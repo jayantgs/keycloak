@@ -1277,6 +1277,7 @@ public class UserResource {
      * @return a reference to the constructed representation or {@code null} if the session is not associated with the specified
      * client.
      */
+    @SuppressWarnings("deprecation")
     private UserSessionRepresentation toUserSessionRepresentation(final UserSessionModel userSession, final String clientUuid) {
         UserSessionRepresentation rep = ModelToRepresentation.toRepresentation(userSession);
         // Update lastSessionRefresh with the timestamp from clientSession

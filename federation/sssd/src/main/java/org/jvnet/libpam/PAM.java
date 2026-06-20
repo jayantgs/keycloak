@@ -23,6 +23,7 @@
  */
 package org.jvnet.libpam;
 
+import java.io.Closeable;
 import java.util.Set;
 
 import com.sun.jna.Pointer;
@@ -60,7 +61,7 @@ import static org.jvnet.libpam.impl.PAMLibrary.libpam;
  *
  * @author Kohsuke Kawaguchi
  */
-public class PAM {
+public class PAM implements Closeable {
     private pam_handle_t pht;
     private int ret;
 
@@ -151,6 +152,7 @@ public class PAM {
      * @throws PAMException
      * @deprecated Pointless and ugly convenience method.
      */
+    @Deprecated
     public Set<String> getGroupsOfUser(String username) throws PAMException {
         return new UnixUser(username).getGroups();
     }
@@ -167,8 +169,7 @@ public class PAM {
      * doing this is a good idea.
      * <p>
      * <p>
-     * This method is called by {@link #finalize()}, too, so it's not required
-     * to call this method explicitly, however.
+     * This method can also be called via try-with-resources since {@link PAM} implements {@link Closeable}.
      */
     public void dispose() {
         if (pht != null) {
@@ -177,10 +178,12 @@ public class PAM {
         }
     }
 
-
+    /**
+     * Implements {@link Closeable} so that PAM can be used in try-with-resources blocks.
+     * Delegates to {@link #dispose()}.
+     */
     @Override
-    protected void finalize() throws Throwable {
-        super.finalize();
+    public void close() {
         dispose();
     }
 

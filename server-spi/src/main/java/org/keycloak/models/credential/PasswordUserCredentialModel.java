@@ -24,6 +24,7 @@ import org.keycloak.models.UserCredentialModel;
  *
  * @deprecated Recommended to use {@link UserCredentialModel} as it contains all the functionality required by this class
  */
+@Deprecated
 public class PasswordUserCredentialModel extends UserCredentialModel {
 
     public PasswordUserCredentialModel(String credentialId, String type, String challengeResponse, boolean adminRequest) {

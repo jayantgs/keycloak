@@ -219,6 +219,7 @@ public class AuthenticationManager {
         return sessionIdleOk && sessionMaxOk;
     }
 
+    @SuppressWarnings("deprecation")
     public static boolean isClientSessionValid(RealmModel realm, ClientModel client,
             UserSessionModel userSession, AuthenticatedClientSessionModel clientSession) {
         if (userSession == null || clientSession == null) {

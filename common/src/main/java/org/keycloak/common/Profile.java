@@ -317,6 +317,7 @@ public class Profile {
              *
              * @deprecated forRemoval, since 26.5
              */
+            @Deprecated(forRemoval = true, since = "26.5")
             PREVIEW_DISABLED_BY_DEFAULT("Preview disabled by default"),
 
             EXPERIMENTAL("Experimental");

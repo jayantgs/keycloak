@@ -89,6 +89,7 @@ public class RemoteInfinispanNotificationManager {
         return existing != null ? existing : callback;
     }
 
+    @SuppressWarnings("removal")
     public void notify(String taskKey, Collection<? extends ClusterEvent> events, boolean ignoreSender, DCNotify dcNotify) {
         if (events == null || events.isEmpty()) {
             return;

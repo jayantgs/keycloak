@@ -52,6 +52,7 @@ public interface EventStoreProvider extends EventListenerProvider {
      *
      * @deprecated Unused method. Currently, used only in the testsuite
      */
+    @Deprecated
     void clear();
 
     /**
@@ -77,6 +78,7 @@ public interface EventStoreProvider extends EventListenerProvider {
      * to each storage provider separately using expiration field on entity level.
      *
      */
+    @Deprecated
     void clearExpiredEvents();
 
     /**
@@ -84,6 +86,7 @@ public interface EventStoreProvider extends EventListenerProvider {
      *
      * @deprecated Unused method. Currently, used only in the testsuite
      */
+    @Deprecated
     void clearAdmin();
 
     /**

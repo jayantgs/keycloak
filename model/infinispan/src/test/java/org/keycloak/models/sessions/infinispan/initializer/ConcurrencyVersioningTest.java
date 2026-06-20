@@ -250,6 +250,7 @@ public class ConcurrencyVersioningTest {
     }
 
 
+    @SuppressWarnings("removal")
     protected DefaultCacheManager getVersionedCacheManager() {
         GlobalConfigurationBuilder gcb = new GlobalConfigurationBuilder();
         gcb.jmx().domain(InfinispanConnectionProvider.JMX_DOMAIN).enable();

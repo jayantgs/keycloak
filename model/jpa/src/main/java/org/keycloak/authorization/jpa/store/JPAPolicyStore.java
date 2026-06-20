@@ -160,12 +160,12 @@ public class JPAPolicyStore implements PolicyStore {
             switch (filterOption) {
                 case ID:
                 case OWNER:
-                    predicates.add(root.get(filterOption.getName()).in(value));
+                    predicates.add(root.get(filterOption.getName()).in((Object[]) value));
                     break;
                 case SCOPE_ID:
                 case RESOURCE_ID:
                     String[] predicateValues = filterOption.getName().split("\\.");
-                    predicates.add(root.join(predicateValues[0]).get(predicateValues[1]).in(value));
+                    predicates.add(root.join(predicateValues[0]).get(predicateValues[1]).in((Object[]) value));
                     break;
                 case PERMISSION: {
                     if (Boolean.parseBoolean(value[0])) {

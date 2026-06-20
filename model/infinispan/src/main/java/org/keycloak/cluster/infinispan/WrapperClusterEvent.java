@@ -61,6 +61,7 @@ public class WrapperClusterEvent implements ClusterEvent {
         return new WrapperClusterEvent(eventKey, senderAddress, senderSite, siteFilter, events);
     }
 
+    @SuppressWarnings("removal")
     public static WrapperClusterEvent wrap(String eventKey, Collection<? extends ClusterEvent> events, String senderAddress, String senderSite, ClusterProvider.DCNotify dcNotify, boolean ignoreSender) {
         senderAddress = ignoreSender ? Objects.requireNonNull(senderAddress) : null;
         senderSite = dcNotify == ClusterProvider.DCNotify.ALL_DCS ? null : senderSite;

@@ -172,6 +172,7 @@ public interface InfinispanConnectionProvider extends Provider {
      * @deprecated The logic in {@link TopologyInfo} is not used anymore in Keycloak. To get the node or site name, use {@link #getNodeInfo()}.
      */
     @Deprecated(since = "26.5", forRemoval = true)
+    @SuppressWarnings("removal")
     TopologyInfo getTopologyInfo();
 
     /**

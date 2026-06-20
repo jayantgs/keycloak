@@ -35,6 +35,7 @@ public class ClearExpiredUserSessions implements ScheduledTask {
     public static final String TASK_NAME = "ClearExpiredUserSessions";
 
     @Override
+    @SuppressWarnings("deprecation")
     public void run(KeycloakSession session) {
         long currentTimeMillis = Time.currentTimeMillis();
 

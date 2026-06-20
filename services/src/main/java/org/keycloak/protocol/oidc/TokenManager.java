@@ -600,6 +600,7 @@ public class TokenManager {
         return attachAuthenticationSession(session, userSession, authSession, null, createTransientIfMissing);
     }
 
+    @SuppressWarnings("deprecation")
     public static ClientSessionContext attachAuthenticationSession(KeycloakSession session, UserSessionModel userSession,
             AuthenticationSessionModel authSession, Set<String> restrictedScopes, boolean createTransientIfMissing) {
         ClientModel client = authSession.getClient();
@@ -1366,6 +1367,7 @@ public class TokenManager {
             return this;
         }
 
+        @SuppressWarnings("deprecation")
         private void generateRefreshToken(boolean offlineTokenRequested) {
             AuthenticatedClientSessionModel clientSession = clientSessionCtx.getClientSession();
             AccessToken.Confirmation confirmation = getConfirmation(clientSession, accessToken);
@@ -1424,6 +1426,7 @@ public class TokenManager {
             return isPublicClient ? accessToken.getConfirmation() : null;
         }
 
+        @SuppressWarnings("deprecation")
         private Long getExpiration(boolean offline) {
             long expiration = SessionExpirationUtils.calculateClientSessionIdleTimestamp(
                     offline, userSession.isRememberMe(),

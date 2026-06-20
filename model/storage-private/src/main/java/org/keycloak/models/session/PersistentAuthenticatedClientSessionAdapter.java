@@ -95,7 +95,9 @@ public class PersistentAuthenticatedClientSessionAdapter implements Authenticate
         };
         model.setClientId(clientSession.getClient().getId());
         model.setUserSessionId(clientSession.getUserSession().getId());
-        model.setTimestamp(clientSession.getTimestamp());
+        @SuppressWarnings("deprecation")
+        int ts = clientSession.getTimestamp();
+        model.setTimestamp(ts);
 
         this.session = session;
         realm = clientSession.getRealm();
@@ -182,11 +184,13 @@ public class PersistentAuthenticatedClientSessionAdapter implements Authenticate
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public int getTimestamp() {
         return model.getTimestamp();
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void setTimestamp(int timestamp) {
         if (timestamp <= model.getTimestamp()) {
             return;

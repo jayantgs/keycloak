@@ -187,6 +187,7 @@ public class DefaultInfinispanConnectionProviderFactory implements InfinispanCon
 
             this.cacheManager = createEmbeddedCacheManager(keycloakSession);
             injectKeycloakTimeService(cacheManager);
+            @SuppressWarnings("removal")
             var topologyInfo = new TopologyInfo(cacheManager);
             var nodeInfo = NodeInfo.of(cacheManager);
             logger.info(nodeInfo.printInfo());

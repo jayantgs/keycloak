@@ -329,6 +329,7 @@ public class TokenVerifier<T extends JsonWebToken> {
      * @deprecated This method is here only for backward compatibility with previous version of {@code TokenVerifier}.
      * @return This token verifier
      */
+    @Deprecated
     public TokenVerifier<T> realmUrl(String realmUrl) {
         this.realmUrl = realmUrl;
         return replaceCheck(RealmUrlCheck.class, checkRealmUrl, new RealmUrlCheck(realmUrl));
@@ -338,6 +339,7 @@ public class TokenVerifier<T extends JsonWebToken> {
      * @deprecated This method is here only for backward compatibility with previous version of {@code TokenVerifier}.
      * @return This token verifier
      */
+    @Deprecated
     public TokenVerifier<T> checkTokenType(boolean checkTokenType) {
         this.checkTokenType = checkTokenType;
         return replaceCheck(TokenTypeCheck.class, this.checkTokenType, new TokenTypeCheck(expectedTokenType));
@@ -356,6 +358,7 @@ public class TokenVerifier<T extends JsonWebToken> {
      * @deprecated This method is here only for backward compatibility with previous version of {@code TokenVerifier}.
      * @return This token verifier
      */
+    @Deprecated
     public TokenVerifier<T> checkActive(boolean checkActive) {
         return replaceCheck(IS_ACTIVE, checkActive, IS_ACTIVE);
     }
@@ -364,6 +367,7 @@ public class TokenVerifier<T extends JsonWebToken> {
      * @deprecated This method is here only for backward compatibility with previous version of {@code TokenVerifier}.
      * @return This token verifier
      */
+    @Deprecated
     public TokenVerifier<T> checkRealmUrl(boolean checkRealmUrl) {
         this.checkRealmUrl = checkRealmUrl;
         return replaceCheck(RealmUrlCheck.class, this.checkRealmUrl, new RealmUrlCheck(realmUrl));

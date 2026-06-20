@@ -17,8 +17,6 @@
 package org.keycloak.saml.processing.api.saml.v2.request;
 
 import java.net.URL;
-import java.security.AccessController;
-import java.security.PrivilegedAction;
 
 /**
  * Privileged Blocks
@@ -41,31 +39,14 @@ class SecurityActions {
      * @return
      */
     static Class<?> loadClass(final Class<?> theClass, final String fullQualifiedName) {
-        SecurityManager sm = System.getSecurityManager();
+        ClassLoader classLoader = theClass.getClassLoader();
 
-        if (sm != null) {
-            return AccessController.doPrivileged(new PrivilegedAction<Class<?>>() {
-                public Class<?> run() {
-                    ClassLoader classLoader = theClass.getClassLoader();
-
-                    Class<?> clazz = loadClass(classLoader, fullQualifiedName);
-                    if (clazz == null) {
-                        classLoader = Thread.currentThread().getContextClassLoader();
-                        clazz = loadClass(classLoader, fullQualifiedName);
-                    }
-                    return clazz;
-                }
-            });
-        } else {
-            ClassLoader classLoader = theClass.getClassLoader();
-
-            Class<?> clazz = loadClass(classLoader, fullQualifiedName);
-            if (clazz == null) {
-                classLoader = Thread.currentThread().getContextClassLoader();
-                clazz = loadClass(classLoader, fullQualifiedName);
-            }
-            return clazz;
+        Class<?> clazz = loadClass(classLoader, fullQualifiedName);
+        if (clazz == null) {
+            classLoader = Thread.currentThread().getContextClassLoader();
+            clazz = loadClass(classLoader, fullQualifiedName);
         }
+        return clazz;
     }
 
     /**
@@ -79,25 +60,11 @@ class SecurityActions {
      * @return
      */
     static Class<?> loadClass(final ClassLoader classLoader, final String fullQualifiedName) {
-        SecurityManager sm = System.getSecurityManager();
-
-        if (sm != null) {
-            return AccessController.doPrivileged(new PrivilegedAction<Class<?>>() {
-                public Class<?> run() {
-                    try {
-                        return classLoader.loadClass(fullQualifiedName);
-                    } catch (ClassNotFoundException e) {
-                    }
-                    return null;
-                }
-            });
-        } else {
-            try {
-                return classLoader.loadClass(fullQualifiedName);
-            } catch (ClassNotFoundException e) {
-            }
-            return null;
+        try {
+            return classLoader.loadClass(fullQualifiedName);
+        } catch (ClassNotFoundException e) {
         }
+        return null;
     }
 
     /**
@@ -110,17 +77,7 @@ class SecurityActions {
      * @return
      */
     static String getSystemProperty(final String key, final String defaultValue) {
-        SecurityManager sm = System.getSecurityManager();
-
-        if (sm != null) {
-            return AccessController.doPrivileged(new PrivilegedAction<String>() {
-                public String run() {
-                    return System.getProperty(key, defaultValue);
-                }
-            });
-        } else {
-            return System.getProperty(key, defaultValue);
-        }
+        return System.getProperty(key, defaultValue);
     }
 
     /**
@@ -132,34 +89,15 @@ class SecurityActions {
      * @return
      */
     static URL loadResource(final Class<?> clazz, final String resourceName) {
-        SecurityManager sm = System.getSecurityManager();
+        URL url = null;
+        ClassLoader clazzLoader = clazz.getClassLoader();
+        url = clazzLoader.getResource(resourceName);
 
-        if (sm != null) {
-            return AccessController.doPrivileged(new PrivilegedAction<URL>() {
-                public URL run() {
-                    URL url = null;
-                    ClassLoader clazzLoader = clazz.getClassLoader();
-                    url = clazzLoader.getResource(resourceName);
-
-                    if (url == null) {
-                        clazzLoader = Thread.currentThread().getContextClassLoader();
-                        url = clazzLoader.getResource(resourceName);
-                    }
-
-                    return url;
-                }
-            });
-        } else {
-            URL url = null;
-            ClassLoader clazzLoader = clazz.getClassLoader();
+        if (url == null) {
+            clazzLoader = Thread.currentThread().getContextClassLoader();
             url = clazzLoader.getResource(resourceName);
-
-            if (url == null) {
-                clazzLoader = Thread.currentThread().getContextClassLoader();
-                url = clazzLoader.getResource(resourceName);
-            }
-
-            return url;
         }
+
+        return url;
     }
 }

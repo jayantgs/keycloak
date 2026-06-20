@@ -125,6 +125,7 @@ public class OAuth2IdentityProviderConfig extends IdentityProviderModel {
         return getClientAuthMethod().equals(OIDCLoginProtocol.CLIENT_SECRET_BASIC);
     }
 
+    @SuppressWarnings("deprecation")
     public boolean isBasicAuthenticationUnencoded(){
         return getClientAuthMethod().equals(OIDCLoginProtocol.CLIENT_SECRET_BASIC_UNENCODED);
     }

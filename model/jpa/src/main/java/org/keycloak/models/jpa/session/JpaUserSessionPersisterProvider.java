@@ -144,7 +144,9 @@ public class JpaUserSessionPersisterProvider implements UserSessionPersisterProv
             entity.setOffline(offlineStr);
         }
 
-        entity.setTimestamp(clientSession.getTimestamp());
+        @SuppressWarnings("deprecation")
+        int timestamp = clientSession.getTimestamp();
+        entity.setTimestamp(timestamp);
         entity.setData(model.getData());
         entity.setRealmId(adapter.getRealm().getId());
 

@@ -248,8 +248,7 @@ public class AssertionType extends CommonAssertionType {
     }
 
     protected void checkSTSPermission() {
-        SecurityManager sm = System.getSecurityManager();
-        if (sm != null)
-            sm.checkPermission(new RuntimePermission("org.picketlink.sts"));
+        // SecurityManager was deprecated for removal in Java 17 and removed in Java 21.
+        // Permission checks via SecurityManager are no-ops in modern JVMs.
     }
 }

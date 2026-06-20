@@ -17,10 +17,10 @@
 
 package org.keycloak.federation.kerberos.impl;
 
-import java.security.PrivilegedExceptionAction;
 import java.util.Base64;
 import java.util.Iterator;
 import java.util.Set;
+import java.util.concurrent.Callable;
 import javax.security.auth.Subject;
 import javax.security.auth.kerberos.KerberosTicket;
 
@@ -66,7 +66,7 @@ public class SPNEGOAuthenticator {
 
         try {
             Subject serverSubject = kerberosSubjectAuthenticator.authenticateServerSubject();
-            authenticated = Subject.doAs(serverSubject, new AcceptSecContext());
+            authenticated = Subject.callAs(serverSubject, new AcceptSecContext());
 
             // kerberosTicketis available in IBM JDK in case that GSSContext supports delegated credentials
             Set<KerberosTicket> kerberosTickets = serverSubject.getPrivateCredentials(KerberosTicket.class);
@@ -118,10 +118,10 @@ public class SPNEGOAuthenticator {
     }
 
 
-    private class AcceptSecContext implements PrivilegedExceptionAction<Boolean> {
+    private class AcceptSecContext implements Callable<Boolean> {
 
         @Override
-        public Boolean run() throws Exception {
+        public Boolean call() throws Exception {
             GSSContext gssContext = null;
             try {
                 if (log.isTraceEnabled()) {

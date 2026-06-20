@@ -97,12 +97,12 @@ public class SamlSPDescriptorClientInstallation implements ClientInstallationPro
             KeyDescriptorType spCertificate = SPMetadataDescriptor.buildKeyDescriptorType(
                     SPMetadataDescriptor.buildKeyInfoElement(null, samlClient.getClientSigningCertificate()),
                     KeyTypes.SIGNING,
-                    null);
+                    (String) null);
 
             KeyDescriptorType encCertificate = SPMetadataDescriptor.buildKeyDescriptorType(
                     SPMetadataDescriptor.buildKeyInfoElement(null, samlClient.getClientEncryptingCertificate()),
                     KeyTypes.ENCRYPTION,
-                    null);
+                    (String) null);
 
             StringWriter sw = new StringWriter();
             XMLStreamWriter writer = StaxUtil.getXMLStreamWriter(sw);

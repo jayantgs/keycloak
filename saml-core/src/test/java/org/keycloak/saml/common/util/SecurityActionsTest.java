@@ -16,10 +16,6 @@
  */
 package org.keycloak.saml.common.util;
 
-import java.security.AccessControlException;
-import java.security.AllPermission;
-import java.security.Policy;
-
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
@@ -33,32 +29,19 @@ public class SecurityActionsTest {
     @Rule
     public ExpectedException expectedException = ExpectedException.none();
 
-    private static final boolean RESTRICTED = System.getSecurityManager() != null && ! Policy.getPolicy().implies(SecurityActionsTest.class.getProtectionDomain(), new AllPermission());
-
     @Test
     public void testLoadClass() {
         SecurityActions.loadClass(SecurityActionsTest.class, "java.lang.String");
-        if (RESTRICTED) {
-            expectedException.expect(SecurityException.class);
-        }
-
-        // Must be a class from a package listed in package.definition property in java.security properties file
         SecurityActions.loadClass(SecurityActions.class, "sun.misc.Unsafe");
     }
 
     @Test
     public void testGetTCCL() {
-        if (RESTRICTED) {
-            expectedException.expect(AccessControlException.class);
-        }
         SecurityActions.getTCCL();
     }
 
     @Test
     public void testSetTCCL() {
-        if (RESTRICTED) {
-            expectedException.expect(AccessControlException.class);
-        }
         SecurityActions.setTCCL(ClassLoader.getSystemClassLoader());
     }
 

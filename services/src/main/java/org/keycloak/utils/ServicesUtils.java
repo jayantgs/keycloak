@@ -34,6 +34,7 @@ import static org.keycloak.common.util.StackUtil.getShortStackTrace;
  * Utility class for general helper methods used across the keycloak-services.
  * @deprecated - DELETE once only used from within legacy datastore module
  */
+@Deprecated
 public class ServicesUtils {
 
     private static final Logger logger = Logger.getLogger(ServicesUtils.class);

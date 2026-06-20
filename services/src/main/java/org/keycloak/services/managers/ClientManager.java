@@ -101,6 +101,7 @@ public class ClientManager {
     }
 
 
+    @SuppressWarnings("deprecation")
     public boolean removeClient(RealmModel realm, ClientModel client) {
         if (!isInternalClient(realm.getName(), client.getClientId()) && realm.removeClient(client.getId())) {
             UserSessionProvider sessions = realmManager.getSession().sessions();

@@ -49,7 +49,7 @@ public class PermissionRequest {
     }
 
     public PermissionRequest() {
-        this(null, null);
+        this(null, (String[]) null);
     }
 
     public String getResourceId() {

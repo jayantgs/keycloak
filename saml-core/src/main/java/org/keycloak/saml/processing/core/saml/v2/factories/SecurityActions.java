@@ -16,9 +16,6 @@
  */
 package org.keycloak.saml.processing.core.saml.v2.factories;
 
-import java.security.AccessController;
-import java.security.PrivilegedAction;
-
 /**
  * Privileged Blocks
  *
@@ -40,31 +37,14 @@ class SecurityActions {
      * @return
      */
     static Class<?> loadClass(final Class<?> theClass, final String fullQualifiedName) {
-        SecurityManager sm = System.getSecurityManager();
+        ClassLoader classLoader = theClass.getClassLoader();
 
-        if (sm != null) {
-            return AccessController.doPrivileged(new PrivilegedAction<Class<?>>() {
-                public Class<?> run() {
-                    ClassLoader classLoader = theClass.getClassLoader();
-
-                    Class<?> clazz = loadClass(classLoader, fullQualifiedName);
-                    if (clazz == null) {
-                        classLoader = Thread.currentThread().getContextClassLoader();
-                        clazz = loadClass(classLoader, fullQualifiedName);
-                    }
-                    return clazz;
-                }
-            });
-        } else {
-            ClassLoader classLoader = theClass.getClassLoader();
-
-            Class<?> clazz = loadClass(classLoader, fullQualifiedName);
-            if (clazz == null) {
-                classLoader = Thread.currentThread().getContextClassLoader();
-                clazz = loadClass(classLoader, fullQualifiedName);
-            }
-            return clazz;
+        Class<?> clazz = loadClass(classLoader, fullQualifiedName);
+        if (clazz == null) {
+            classLoader = Thread.currentThread().getContextClassLoader();
+            clazz = loadClass(classLoader, fullQualifiedName);
         }
+        return clazz;
     }
 
     /**
@@ -78,25 +58,11 @@ class SecurityActions {
      * @return
      */
     static Class<?> loadClass(final ClassLoader classLoader, final String fullQualifiedName) {
-        SecurityManager sm = System.getSecurityManager();
-
-        if (sm != null) {
-            return AccessController.doPrivileged(new PrivilegedAction<Class<?>>() {
-                public Class<?> run() {
-                    try {
-                        return classLoader.loadClass(fullQualifiedName);
-                    } catch (ClassNotFoundException e) {
-                    }
-                    return null;
-                }
-            });
-        } else {
-            try {
-                return classLoader.loadClass(fullQualifiedName);
-            } catch (ClassNotFoundException e) {
-            }
-            return null;
+        try {
+            return classLoader.loadClass(fullQualifiedName);
+        } catch (ClassNotFoundException e) {
         }
+        return null;
     }
 
     /**
@@ -109,17 +75,7 @@ class SecurityActions {
      * @return
      */
     static String getSystemProperty(final String key, final String defaultValue) {
-        SecurityManager sm = System.getSecurityManager();
-
-        if (sm != null) {
-            return AccessController.doPrivileged(new PrivilegedAction<String>() {
-                public String run() {
-                    return System.getProperty(key, defaultValue);
-                }
-            });
-        } else {
-            return System.getProperty(key, defaultValue);
-        }
+        return System.getProperty(key, defaultValue);
     }
 
 }

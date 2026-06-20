@@ -143,6 +143,7 @@ public class DefaultDatastoreProviderFactory implements DatastoreProviderFactory
         }
     }
 
+    @SuppressWarnings("deprecation")
     protected static List<ScheduledTask> getScheduledTasks() {
         return Arrays.asList(new ClearExpiredEvents(), new ClearExpiredAdminEvents(), new ClearExpiredClientInitialAccessTokens(), new ClearExpiredUserSessions());
     }
@@ -152,6 +153,7 @@ public class DefaultDatastoreProviderFactory implements DatastoreProviderFactory
         logger.debugf("Scheduled cluster task %s with interval %s ms", task.getTaskName(), interval);
     }
 
+    @SuppressWarnings("deprecation")
     public static void setupClearExpiredRevokedTokensScheduledTask(KeycloakSessionFactory sessionFactory) {
         try (KeycloakSession session = sessionFactory.create()) {
             TimerProvider timer = session.getProvider(TimerProvider.class);

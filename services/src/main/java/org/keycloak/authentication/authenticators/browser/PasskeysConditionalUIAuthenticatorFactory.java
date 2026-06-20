@@ -46,6 +46,7 @@ public class PasskeysConditionalUIAuthenticatorFactory extends WebAuthnPasswordl
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public Authenticator create(KeycloakSession session) {
         return new PasskeysConditionalUIAuthenticator(session);
     }

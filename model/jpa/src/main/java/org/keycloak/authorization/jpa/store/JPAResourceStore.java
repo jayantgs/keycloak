@@ -171,10 +171,10 @@ public class JPAResourceStore implements ResourceStore {
             switch (filterOption) {
                 case ID:
                 case OWNER:
-                    predicates.add(root.get(filterOption.getName()).in(value));
+                    predicates.add(root.get(filterOption.getName()).in((Object[]) value));
                     break;
                 case SCOPE_ID:
-                    predicates.add(root.join("scopes").get("id").in(value));
+                    predicates.add(root.join("scopes").get("id").in((Object[]) value));
                     break;
                 case OWNER_MANAGED_ACCESS:
                     predicates.add(builder.equal(root.get(filterOption.getName()), Boolean.valueOf(value[0])));

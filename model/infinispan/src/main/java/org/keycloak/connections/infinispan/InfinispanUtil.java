@@ -55,6 +55,7 @@ public class InfinispanUtil {
      * @see TopologyInfo
      */
     @Deprecated
+    @SuppressWarnings("removal")
     public static TopologyInfo getTopologyInfo(KeycloakSession session) {
         return session.getProvider(InfinispanConnectionProvider.class).getTopologyInfo();
     }

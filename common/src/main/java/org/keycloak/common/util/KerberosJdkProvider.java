@@ -20,7 +20,7 @@ package org.keycloak.common.util;
 import java.io.File;
 import java.lang.reflect.Method;
 import java.net.MalformedURLException;
-import java.security.PrivilegedExceptionAction;
+import java.util.concurrent.Callable;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -90,10 +90,10 @@ public abstract class KerberosJdkProvider {
             Set<KerberosTicket> privateCreds = Collections.singleton(kerberosTicket);
             Subject subject = new Subject(false, principals, publicCreds, privateCreds);
 
-            return Subject.doAs(subject, new PrivilegedExceptionAction<GSSCredential>() {
+            return Subject.callAs(subject, new Callable<GSSCredential>() {
 
                 @Override
-                public GSSCredential run() throws Exception {
+                public GSSCredential call() throws Exception {
                     return gssManager.createCredential(gssName, lifetime, KerberosConstants.KRB5_OID, usage);
                 }
 

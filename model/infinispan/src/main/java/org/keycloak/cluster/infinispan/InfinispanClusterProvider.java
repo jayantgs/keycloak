@@ -176,15 +176,18 @@ public class InfinispanClusterProvider implements ClusterProvider {
     }
 
     @Override
+    @SuppressWarnings("removal")
     public void notify(String taskKey, ClusterEvent event, boolean ignoreSender, DCNotify dcNotify) {
         notify(taskKey, Collections.singleton(event), ignoreSender, dcNotify);
     }
 
+    @SuppressWarnings("removal")
     public void notify(String taskKey, Collection<? extends ClusterEvent> events, boolean ignoreSender) {
         notify(taskKey, events, ignoreSender, DCNotify.ALL_DCS);
     }
 
     @Override
+    @SuppressWarnings("removal")
     public void notify(String taskKey, Collection<? extends ClusterEvent> events, boolean ignoreSender, DCNotify dcNotify) {
         if (events == null || events.isEmpty()) {
             return;

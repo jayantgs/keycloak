@@ -64,6 +64,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
     /**
      * @deprecated User {@link #getRequiredActionsStream()}
      */
+    @Deprecated
     public Set<String> getRequiredActions() {
         return Collections.emptySet();
     }
@@ -119,6 +120,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
     /**
      * @deprecated Use {@link #getGroupsStream()} instead
      */
+    @Deprecated
     public Set<GroupModel> getGroups() {
         Set<GroupModel> set = new HashSet<>();
         if (appendDefaultGroups()) set.addAll(realm.getDefaultGroupsStream().collect(Collectors.toSet()));
@@ -152,6 +154,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
      *
      * @deprecated Use {@link #getRealmRoleMappingsStream()} instead
      */
+    @Deprecated
     public Set<RoleModel> getRealmRoleMappings() {
         return getRoleMappings().stream().filter(RoleUtils::isRealmRole).collect(Collectors.toSet());
     }
@@ -165,6 +168,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
      *
      * @deprecated Use {@link #getClientRoleMappingsStream(ClientModel)} instead
      */
+    @Deprecated
     public Set<RoleModel> getClientRoleMappings(ClientModel app) {
         return getRoleMappings().stream().filter(r -> RoleUtils.isClientRole(r, app)).collect(Collectors.toSet());
     }
@@ -205,6 +209,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
      *
      * @deprecated Use {@link #getRoleMappingsStream()} instead
      */
+    @Deprecated
     public Set<RoleModel> getRoleMappings() {
         Set<RoleModel> set = new HashSet<>();
         if (appendDefaultRolesToRoleMappings()) set.addAll(realm.getDefaultRole().getCompositesStream().collect(Collectors.toSet()));
@@ -344,6 +349,7 @@ public abstract class AbstractUserAdapter extends UserModelDefaultMethods {
     /**
      * @deprecated Use {@link #getAttributeStream(String)} instead
      */
+    @Deprecated
     public List<String> getAttribute(String name) {
         if (name.equals(UserModel.USERNAME)) {
             return Collections.singletonList(getUsername());

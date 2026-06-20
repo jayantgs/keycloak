@@ -82,6 +82,7 @@ public interface ClientModel extends ClientScopeModel, RoleContainerModel,  Prot
      * @see ProviderEventManager
      * @see ClientUpdatedEvent
      */
+    @Deprecated
     void updateClient();
 
     /**

@@ -36,6 +36,7 @@ import org.infinispan.util.concurrent.BlockingManager;
 /**
  * @author <a href="mailto:sthorger@redhat.com">Stian Thorgersen</a>
  */
+@SuppressWarnings("removal")
 public record DefaultInfinispanConnectionProvider(EmbeddedCacheManager cacheManager,
                                                   TopologyInfo topologyInfo,
                                                   NodeInfo nodeInfo) implements InfinispanConnectionProvider {
@@ -66,6 +67,7 @@ public record DefaultInfinispanConnectionProvider(EmbeddedCacheManager cacheMana
     }
 
     @Override
+    @SuppressWarnings("removal")
     public TopologyInfo getTopologyInfo() {
         return topologyInfo;
     }

@@ -145,7 +145,7 @@ public class JPAScopeStore implements ScopeStore {
         attributes.forEach((filterOption, value) -> {
             switch (filterOption) {
                 case ID:
-                    predicates.add(root.get(filterOption.getName()).in(value));
+                    predicates.add(root.get(filterOption.getName()).in((Object[]) value));
                     break;
                 case NAME:
                     String escapedValue = value[0].toLowerCase().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_").replace("*", "%");

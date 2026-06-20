@@ -18,11 +18,13 @@ public class TestAuthenticatedClientSessionModel implements AuthenticatedClientS
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public int getTimestamp() {
         return 0;
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void setTimestamp(int timestamp) {
 
     }

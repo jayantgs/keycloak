@@ -77,6 +77,7 @@ public class DatabaseAwareClusterProvider implements ClusterProvider {
     }
 
     @Override
+    @SuppressWarnings("removal")
     public void notify(String taskKey, ClusterEvent event, boolean ignoreSender, DCNotify dcNotify) {
         delegate.notify(taskKey, event, ignoreSender, dcNotify);
         if (dcNotify != DCNotify.LOCAL_DC_ONLY) {
@@ -85,12 +86,14 @@ public class DatabaseAwareClusterProvider implements ClusterProvider {
     }
 
     @Override
+    @SuppressWarnings("removal")
     public void notify(String taskKey, ClusterEvent event, boolean ignoreSender) {
         delegate.notify(taskKey, event, ignoreSender);
         persistToDatabase(taskKey, Collections.singleton(event), ignoreSender, DCNotify.ALL_DCS);
     }
 
     @Override
+    @SuppressWarnings("removal")
     public void notify(String taskKey, Collection<? extends ClusterEvent> events, boolean ignoreSender, DCNotify dcNotify) {
         delegate.notify(taskKey, events, ignoreSender, dcNotify);
         if (dcNotify != DCNotify.LOCAL_DC_ONLY) {
@@ -99,11 +102,13 @@ public class DatabaseAwareClusterProvider implements ClusterProvider {
     }
 
     @Override
+    @SuppressWarnings("removal")
     public void notify(String taskKey, Collection<? extends ClusterEvent> events, boolean ignoreSender) {
         delegate.notify(taskKey, events, ignoreSender);
         persistToDatabase(taskKey, events, ignoreSender, DCNotify.ALL_DCS);
     }
 
+    @SuppressWarnings("removal")
     private void persistToDatabase(String taskKey, Collection<? extends ClusterEvent> events, boolean ignoreSender, DCNotify dcNotify) {
         if (events == null || events.isEmpty() || nodeInfo.clusterName() == null) {
             return;

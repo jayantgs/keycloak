@@ -38,6 +38,7 @@ import org.infinispan.util.concurrent.BlockingManager;
 
 import static org.keycloak.connections.infinispan.InfinispanConnectionProvider.skipSessionsCacheIfRequired;
 
+@SuppressWarnings("removal")
 public record RemoteInfinispanConnectionProvider(EmbeddedCacheManager embeddedCacheManager,
                                                  RemoteCacheManager remoteCacheManager,
                                                  TopologyInfo topologyInfo,
@@ -61,6 +62,7 @@ public record RemoteInfinispanConnectionProvider(EmbeddedCacheManager embeddedCa
     }
 
     @Override
+    @SuppressWarnings("removal")
     public TopologyInfo getTopologyInfo() {
         return topologyInfo;
     }

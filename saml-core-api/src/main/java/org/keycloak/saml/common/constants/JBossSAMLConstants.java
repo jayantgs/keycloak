@@ -230,8 +230,10 @@ public enum JBossSAMLConstants {
     VERSION_2_0("2.0"),
 
     /** @deprecated Use namespace-aware variant instead */
+    @Deprecated
     RESPONSE("Response"),
     /** @deprecated Use namespace-aware variant instead */
+    @Deprecated
     EXTENSIONS("Extensions"),
 
     UNKNOWN_VALUE(null)

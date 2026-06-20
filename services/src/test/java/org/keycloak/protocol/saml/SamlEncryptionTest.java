@@ -99,6 +99,7 @@ public class SamlEncryptionTest {
         testEncryption(pair, alg, keySize, keyWrapAlg, keyWrapHashMethod, keyWrapMgf, Function.identity());
     }
 
+    @SuppressWarnings("deprecation")
     private void testEncryption(KeyPair pair, String alg, int keySize, String keyWrapAlg,
             String keyWrapHashMethod, String keyWrapMgf, Function<Document,Document> transformer) throws Exception {
         SAML2LoginResponseBuilder builder = new SAML2LoginResponseBuilder();

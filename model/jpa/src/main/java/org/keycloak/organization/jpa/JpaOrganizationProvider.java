@@ -418,6 +418,7 @@ public class JpaOrganizationProvider implements OrganizationProvider {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public Stream<UserModel> getMembersStream(OrganizationModel organization, String search, Boolean exact, Integer first, Integer max) {
         return getMembersStream(organization, Map.of(UserModel.SEARCH, search), exact, first, max);
     }

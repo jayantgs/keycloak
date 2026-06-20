@@ -92,6 +92,7 @@ public class StorageId implements Serializable {
     /**
      * @deprecated Use {@link #providerId(String)} instead.
      */
+    @Deprecated
     public static String resolveProviderId(UserModel user) {
         return providerId(user.getId());
     }
@@ -99,6 +100,7 @@ public class StorageId implements Serializable {
     /**
      * @deprecated Use {@link #isLocalStorage(String)} instead.
      */
+    @Deprecated
     public static boolean isLocalStorage(UserModel user) {
         return isLocalStorage(user.getId());
     }
@@ -106,6 +108,7 @@ public class StorageId implements Serializable {
     /**
      * @deprecated Use {@link #providerId(String)} instead.
      */
+    @Deprecated
     public static String resolveProviderId(ClientModel client) {
         return providerId(client.getId());
     }
@@ -113,6 +116,7 @@ public class StorageId implements Serializable {
     /**
      * @deprecated Use {@link #isLocalStorage(String)} instead.
      */
+    @Deprecated
     public static boolean isLocalStorage(ClientModel client) {
         return isLocalStorage(client.getId());
     }

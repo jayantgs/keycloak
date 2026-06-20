@@ -94,12 +94,14 @@ public class OIDCProviderConfig {
     /**
      * @deprecated to be removed in Keycloak 27
      */
+    @Deprecated
     public static final boolean DEFAULT_ALLOW_MULTIPLE_AUDIENCES_FOR_JWT_CLIENT_AUTHENTICATION = false;
 
     /**
      * Whether to allow multiple audiences for JWT client authentication
      * @deprecated To be removed in Keycloak 27
      */
+    @Deprecated
     private final boolean allowMultipleAudiencesForJwtClientAuthentication;
 
     public static final boolean DEFAULT_ALLOW_TOKEN_INTROSPECTION_WITHOUT_AUDIENCE_CHECK = false;

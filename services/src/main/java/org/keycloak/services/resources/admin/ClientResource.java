@@ -879,6 +879,7 @@ public class ClientResource {
      * @param userSession the model to be converted.
      * @return a reference to the constructed representation.
      */
+    @SuppressWarnings("deprecation")
     private UserSessionRepresentation toUserSessionRepresentation(final UserSessionModel userSession) {
         UserSessionRepresentation rep = ModelToRepresentation.toRepresentation(userSession);
 

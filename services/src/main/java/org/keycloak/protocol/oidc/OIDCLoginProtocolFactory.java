@@ -138,6 +138,7 @@ public class OIDCLoginProtocolFactory extends AbstractLoginProtocolFactory {
     /**
      * @deprecated To be removed in Keycloak 27
      */
+    @Deprecated
     public static final String CONFIG_OIDC_ALLOW_MULTIPLE_AUDIENCES_FOR_JWT_CLIENT_AUTHENTICATION = "allow-multiple-audiences-for-jwt-client-authentication";
 
     public static final String CONFIG_ALLOW_TOKEN_INTROSPECTION_WITHOUT_AUDIENCE_CHECK = "allow-token-introspection-without-audience-check";
