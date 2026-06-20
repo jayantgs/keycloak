@@ -141,7 +141,7 @@ public class KcAdmUpdateTest extends AbstractAdmCliTest {
             exe = execute("update clients/" + client.getId() + " --nonexisting --config '" + configFile.getName() + "'");
 
             assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-            Assertions.assertEquals("Unknown option: '--nonexisting'", exe.stderrLines().get(0), "error message");
+            Assertions.assertEquals("Unknown option: '--nonexisting'", exe.stderrLines().getFirst(), "error message");
             Assertions.assertEquals("Try '" + CMD + " update --help' for more information on the available options.", exe.stderrLines().get(2), "try help");
 
 

@@ -56,7 +56,7 @@ public class SAMLDataMarshallerTest {
         Assert.assertEquals("ID_4804cf50-cd96-4b92-823e-89adaa0c78ba", responseType.getID());
         Assert.assertEquals("http://localhost:8081/auth/realms/realm-with-broker/broker/kc-saml-idp-basic/endpoint", responseType.getDestination());
         Assert.assertEquals("http://localhost:8082/auth/realms/realm-with-saml-idp-basic", responseType.getIssuer().getValue());
-        Assert.assertEquals("ID_29b196c2-d641-45c8-a423-8ed8e54d4cf9", responseType.getAssertions().get(0).getID());
+        Assert.assertEquals("ID_29b196c2-d641-45c8-a423-8ed8e54d4cf9", responseType.getAssertions().getFirst().getID());
 
         // back to String
         String serialized = serializer.serialize(responseType);
@@ -114,7 +114,7 @@ public class SAMLDataMarshallerTest {
             ResponseType response = (ResponseType) parsedObject;
 
             SAMLDataMarshaller serializer = new SAMLDataMarshaller();
-            String serialized = serializer.serialize(response.getAssertions().get(0).getAssertion());
+            String serialized = serializer.serialize(response.getAssertions().getFirst().getAssertion());
 
             AssertionType deserialized = serializer.deserialize(serialized, AssertionType.class);
             assertThat(deserialized, CoreMatchers.notNullValue());
@@ -133,7 +133,7 @@ public class SAMLDataMarshallerTest {
 
             SAMLDataMarshaller serializer = new SAMLDataMarshaller();
             String serializedResponse = serializer.serialize(response);
-            String serializedAssertion = serializer.serialize(response.getAssertions().get(0).getAssertion());
+            String serializedAssertion = serializer.serialize(response.getAssertions().getFirst().getAssertion());
 
             ResponseType deserializedResponse = serializer.deserialize(serializedResponse, ResponseType.class);
             assertThat(deserializedResponse, CoreMatchers.notNullValue());

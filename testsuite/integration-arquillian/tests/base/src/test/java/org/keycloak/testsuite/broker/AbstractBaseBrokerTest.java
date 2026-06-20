@@ -322,7 +322,7 @@ public abstract class AbstractBaseBrokerTest extends AbstractKeycloakTest {
 
         assertThat(clients, Matchers.is(Matchers.not(Matchers.empty())));
 
-        String redirectURI = clients.get(0).getBaseUrl();
+        String redirectURI = clients.getFirst().getBaseUrl();
         if (redirectURI.startsWith("/")) {
             redirectURI = contextRoot + "/auth" + redirectURI;
         }

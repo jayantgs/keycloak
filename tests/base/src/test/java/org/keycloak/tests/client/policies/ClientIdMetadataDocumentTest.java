@@ -918,7 +918,7 @@ public class ClientIdMetadataDocumentTest {
     private ClientRepresentation findByClientIdByAdmin() {
         List<ClientRepresentation> clients = realm.admin().clients().findByClientId(CLIENT_ID);
         Assertions.assertEquals(1, clients.size());
-        return clients.iterator().next();
+        return clients.getFirst();
     }
 
     private void deleteClientByAdmin(String id) {

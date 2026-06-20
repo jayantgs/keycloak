@@ -258,7 +258,7 @@ public class LoginPageTest {
         EventAssertion.assertSuccess(events.poll()).type(EventType.LOGIN).userId(user.getId());
 
         UserRepresentation userRep = user.admin().toRepresentation();
-        assertEquals("de", userRep.getAttributes().get("locale").get(0));
+        assertEquals("de", userRep.getAttributes().get("locale").getFirst());
 
         String code = oauth.parseLoginResponse().getCode();
         String idTokenHint = oauth.doAccessTokenRequest(code).getIdToken();

@@ -212,7 +212,7 @@ public class UserSyncTest extends KeycloakModelTest {
         // Read attribute that should be mapped by created mapper
         String id = withRealm(realmId, (session, realm) -> {
             UserModel user1 = session.users().getUserByUsername(realm, "user1");
-            assertThat(user1.getAttributes().get(LDAPConstants.STREET).get(0), is(equalTo(MY_STREET_NAME)));
+            assertThat(user1.getAttributes().get(LDAPConstants.STREET).getFirst(), is(equalTo(MY_STREET_NAME)));
             return user1.getId();
         });
 
@@ -231,7 +231,7 @@ public class UserSyncTest extends KeycloakModelTest {
         // Check local storage contains the old value
         withRealm(realmId, (session, realm) -> {
             UserModel user1 = UserStoragePrivateUtil.userLocalStorage(session).getUserById(realm, id);
-            assertThat(user1.getAttributes().get(LDAPConstants.STREET).get(0), is(equalTo(MY_STREET_NAME)));
+            assertThat(user1.getAttributes().get(LDAPConstants.STREET).getFirst(), is(equalTo(MY_STREET_NAME)));
             return user1.getId();
         });
 

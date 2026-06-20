@@ -120,8 +120,8 @@ public class RoleListMapper extends AbstractSAMLProtocolMapper implements SAMLRo
                     ProtocolMapperModel mapping = entry.getKey();
                     ProtocolMapper mapper = entry.getValue();
 
-                    if (mapper instanceof SAMLRoleNameMapper) {
-                        roleNameMappers.add(new SamlProtocol.ProtocolMapperProcessor<>((SAMLRoleNameMapper) mapper,mapping));
+                    if (mapper instanceof SAMLRoleNameMapper nameMapper) {
+                        roleNameMappers.add(new SamlProtocol.ProtocolMapperProcessor<>(nameMapper,mapping));
                     }
 
                     if (mapper instanceof HardcodedRole) {

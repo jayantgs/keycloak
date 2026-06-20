@@ -54,16 +54,15 @@ public class ClaimsPathPointer {
                 continue;
             }
 
-            if (component instanceof String) {
+            if (component instanceof String string) {
                 // String is valid for object key selection, but should not be blank
-                if (StringUtil.isBlank((String) component)) {
+                if (StringUtil.isBlank(string)) {
                     return false;
                 }
                 continue;
             }
 
-            if (component instanceof Integer) {
-                Integer index = (Integer) component;
+            if (component instanceof Integer index) {
                 if (index < 0) {
                     // Negative integers are not allowed
                     return false;
@@ -208,7 +207,7 @@ public class ClaimsPathPointer {
                     // Add all selected claim values to filtered results
                     if (claimValues.size() == 1) {
                         // Single value, use existing method
-                        addClaimByPath(filteredClaims, path, claimValues.get(0));
+                        addClaimByPath(filteredClaims, path, claimValues.getFirst());
                     } else {
                         // Multiple values from array selection, use helper method
                         addMultipleClaimsByPath(filteredClaims, path, claimValues);
@@ -265,29 +264,24 @@ public class ClaimsPathPointer {
             for (Object current : currentSelection) {
                 if (component instanceof String) {
                     // String component: select element by key
-                    if (current instanceof Map) {
-                        Map<?, ?> map = (Map<?, ?>) current;
+                    if (current instanceof Map<?, ?> map) {
                         Object value = map.get(component);
                         if (value != null) {
                             nextSelection.add(value);
                         }
                     }
-                } else if (component instanceof Integer) {
-                    // Integer component: select element by index
-                    int index = (Integer) component;
+                } else if (component instanceof Integer index) {
                     if (index < 0) {
                         throw new IllegalArgumentException("Negative integer values are not allowed in claims path pointer");
                     }
-                    if (current instanceof List) {
-                        List<?> list = (List<?>) current;
+                    if (current instanceof List<?> list) {
                         if (index < list.size()) {
                             nextSelection.add(list.get(index));
                         }
                     }
                 } else if (component == null) {
                     // Null component: select all elements of currently selected array(s)
-                    if (current instanceof List) {
-                        List<?> list = (List<?>) current;
+                    if (current instanceof List<?> list) {
                         nextSelection.addAll(list);
                     }
                 } else {
@@ -320,8 +314,8 @@ public class ClaimsPathPointer {
         }
 
         // For simple paths, add the first value
-        if (path.size() == 1 && path.get(0) instanceof String) {
-            claims.put((String) path.get(0), values.get(0));
+        if (path.size() == 1 && path.getFirst() instanceof String) {
+            claims.put((String) path.getFirst(), values.getFirst());
             return;
         }
 
@@ -329,7 +323,7 @@ public class ClaimsPathPointer {
         // This creates the appropriate nested structure to hold the selected values
         if (values.size() == 1) {
             // Single value, use existing method
-            addClaimByPath(claims, path, values.get(0));
+            addClaimByPath(claims, path, values.getFirst());
         } else {
             // Multiple values - this indicates array selection
             // We need to create an array structure to hold all values
@@ -361,9 +355,9 @@ public class ClaimsPathPointer {
             return;
         }
 
-        if (path.size() == 1 && path.get(0) instanceof String) {
+        if (path.size() == 1 && path.getFirst() instanceof String) {
             // Simple case: direct key assignment
-            claims.put((String) path.get(0), value);
+            claims.put((String) path.getFirst(), value);
             return;
         }
 
@@ -396,7 +390,7 @@ public class ClaimsPathPointer {
         }
 
         Object current = claims;
-        String rootKey = (String) path.get(0);
+        String rootKey = (String) path.getFirst();
 
         // Ensure root key exists
         if (!(current instanceof Map)) {
@@ -415,21 +409,20 @@ public class ClaimsPathPointer {
         for (int i = 1; i < path.size() - 1; i++) {
             Object component = path.get(i);
 
-            if (component instanceof String) {
+            if (component instanceof String string) {
                 if (!(current instanceof Map)) {
                     return; // Can't navigate further
                 }
                 Map<String, Object> map = (Map<String, Object>) current;
                 if (!map.containsKey(component)) {
-                    map.put((String) component, new HashMap<String, Object>());
+                    map.put(string, new HashMap<String, Object>());
                 }
                 current = map.get(component);
-            } else if (component instanceof Integer) {
+            } else if (component instanceof Integer index) {
                 if (!(current instanceof List)) {
                     return; // Can't navigate further
                 }
                 List<Object> list = (List<Object>) current;
-                int index = (Integer) component;
                 while (list.size() <= index) {
                     // Use HashMap for single values, null for array selection
                     list.add(isArraySelection ? null : new HashMap<String, Object>());
@@ -439,7 +432,7 @@ public class ClaimsPathPointer {
         }
 
         // Set the final value
-        Object finalComponent = path.get(path.size() - 1);
+        Object finalComponent = path.getLast();
         if (finalComponent instanceof String) {
             if (current instanceof Map) {
                 Map<String, Object> map = (Map<String, Object>) current;

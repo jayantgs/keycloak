@@ -129,7 +129,7 @@ public class MigrateTo26_7_0 extends RealmMigration {
         }
 
         // Should not happen
-        return reqActionPriorities.get(reqActionPriorities.size() - 1) + 1;
+        return reqActionPriorities.getLast() + 1;
     }
 
     private void addOrganizationAdminRoles(RealmModel realm) {

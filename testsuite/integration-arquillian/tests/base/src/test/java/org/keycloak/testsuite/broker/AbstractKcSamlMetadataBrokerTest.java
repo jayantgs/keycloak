@@ -155,7 +155,7 @@ public abstract class AbstractKcSamlMetadataBrokerTest extends AbstractBrokerTes
         RealmResource realm = adminClient.realm(realmName);
         List<ComponentRepresentation> components = realm.components().query(null, KeyProvider.class.getName(), providerId);
         Assertions.assertEquals(1, components.size(), "Key provider " + providerId + " not found.");
-        ComponentRepresentation key = components.iterator().next();
+        ComponentRepresentation key = components.getFirst();
         MultivaluedHashMap<String, String> config = key.getConfig();
         if (config == null) {
             config = new MultivaluedHashMap<>();

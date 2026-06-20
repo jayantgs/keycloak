@@ -240,9 +240,9 @@ public class UserAttributeLDAPStorageMapper extends AbstractLDAPStorageMapper {
                 @Override
                 public void setAttribute(String name, List<String> values) {
                     if (UserModel.USERNAME.equals(name)) {
-                        setUsername((values != null && values.size() > 0) ? values.get(0) : null);
+                        setUsername((values != null && values.size() > 0) ? values.getFirst() : null);
                     } else if (UserModel.EMAIL.equals(name)) {
-                        setEmail((values != null && values.size() > 0) ? values.get(0) : null);
+                        setEmail((values != null && values.size() > 0) ? values.getFirst() : null);
                     } else if (setLDAPAttribute(name, values)) {
                         super.setAttribute(name, values);
                     }
@@ -327,20 +327,22 @@ public class UserAttributeLDAPStorageMapper extends AbstractLDAPStorageMapper {
 
                         markUpdatedAttributeInTransaction(modelAttrName);
 
-                        if (value == null) {
-                            if (isMandatoryInLdap && attributeDefaultValue != null) {
-                                ldapUser.setSingleAttribute(ldapAttrName, attributeDefaultValue);
-                            } else {
-                                ldapUser.setAttribute(ldapAttrName, new LinkedHashSet<String>());
+                        switch (value) {
+                            case null -> {
+                                if (isMandatoryInLdap && attributeDefaultValue != null) {
+                                    ldapUser.setSingleAttribute(ldapAttrName, attributeDefaultValue);
+                                } else {
+                                    ldapUser.setAttribute(ldapAttrName, new LinkedHashSet<String>());
+                                }
                             }
-                        } else if (value instanceof String) {
-                            ldapUser.setSingleAttribute(ldapAttrName, (String) value);
-                        } else {
-                            List<String> asList = (List<String>) value;
-                            if (asList.isEmpty() && isMandatoryInLdap && attributeDefaultValue != null) {
-                                ldapUser.setSingleAttribute(ldapAttrName, attributeDefaultValue);
-                            } else {
-                                ldapUser.setAttribute(ldapAttrName, new LinkedHashSet<>(asList));
+                            case String string -> ldapUser.setSingleAttribute(ldapAttrName, string);
+                            default -> {
+                                List<String> asList = (List<String>) value;
+                                if (asList.isEmpty() && isMandatoryInLdap && attributeDefaultValue != null) {
+                                    ldapUser.setSingleAttribute(ldapAttrName, attributeDefaultValue);
+                                } else {
+                                    ldapUser.setAttribute(ldapAttrName, new LinkedHashSet<>(asList));
+                                }
                             }
                         }
 

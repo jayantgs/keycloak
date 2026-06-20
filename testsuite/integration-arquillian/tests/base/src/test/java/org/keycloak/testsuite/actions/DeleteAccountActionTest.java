@@ -140,7 +140,7 @@ public class DeleteAccountActionTest extends AbstractTestRealmKeycloakTest {
   private void removeDeleteAccountRoleFromUserClientRoles() {
     UserRepresentation user = ActionUtil.findUserWithAdminClient(adminClient, "test-user@localhost");
     UserResource userResource = managedRealm.admin().users().get(user.getId());
-    ClientRepresentation clientRepresentation = managedRealm.admin().clients().findByClientId("account").get(0);
+    ClientRepresentation clientRepresentation = managedRealm.admin().clients().findByClientId("account").getFirst();
     String deleteRoleId = userResource.roles().clientLevel(clientRepresentation.getId()).listAll().stream().filter(role -> Objects
         .equals(role.getName(), "delete-account")).findFirst().get().getId();
     RoleRepresentation deleteRole = new RoleRepresentation();

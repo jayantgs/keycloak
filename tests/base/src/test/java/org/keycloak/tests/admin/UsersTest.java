@@ -69,11 +69,11 @@ public class UsersTest {
         createUser("user", "firstName", "lastName", "user@example.com");
 
         List<UserRepresentation> users = realm.admin().users().search("user", null, null, false);
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         assertThat(user.getRequiredActions(), empty());
 
         users = realm.admin().users().search("user", null, null, true);
-        user = users.get(0);
+        user = users.getFirst();
         assertThat(user.getRequiredActions(), nullValue());
         assertThat(user.isTotp(), nullValue());
     }
@@ -93,7 +93,7 @@ public class UsersTest {
         assertThat(realm.admin().users().count(search), is(1));
         List<UserRepresentation> users = realm.admin().users().search(search, null, null);
         assertThat(users, hasSize(1));
-        assertThat(users.get(0).getUsername(), is("john.doe"));
+        assertThat(users.getFirst().getUsername(), is("john.doe"));
     }
 
     /**
@@ -122,7 +122,7 @@ public class UsersTest {
         emailVerified = true;
         List<UserRepresentation> usersEmailVerified = realm.admin().users().search(null, null, null, null, emailVerified, null, null, null, true);
         assertThat(usersEmailVerified, is(not(empty())));
-        assertThat(usersEmailVerified.get(0).getUsername(), is("user1"));
+        assertThat(usersEmailVerified.getFirst().getUsername(), is("user1"));
 
         createUser(UserBuilder.create()
                 .username("testuser2")
@@ -136,13 +136,13 @@ public class UsersTest {
         usersEmailVerified = realm.admin().users().search("user", null, null, null, emailVerified, null, null, null);
         assertThat(usersEmailVerified, is(not(empty())));
         assertThat(usersEmailVerified.size(), is(1));
-        assertThat(usersEmailVerified.get(0).getUsername(), is("user1"));
+        assertThat(usersEmailVerified.getFirst().getUsername(), is("user1"));
         assertThat(realm.admin().users().count("user", null, null, null, emailVerified, null, null, null), is(1));
 
         emailVerified = false;
         List<UserRepresentation> usersEmailNotVerified = realm.admin().users().search(null, null, null, null, emailVerified, null, null, null, true);
         assertThat(usersEmailNotVerified, is(not(empty())));
-        assertThat(usersEmailNotVerified.get(0).getUsername(), is("user2"));
+        assertThat(usersEmailNotVerified.getFirst().getUsername(), is("user2"));
 
         createUser(UserBuilder.create()
                 .username("testuser3")
@@ -155,7 +155,7 @@ public class UsersTest {
         usersEmailVerified = realm.admin().users().search("user", null, null, null, emailVerified, null, null, null);
         assertThat(usersEmailVerified, is(not(empty())));
         assertThat(usersEmailVerified.size(), is(1));
-        assertThat(usersEmailVerified.get(0).getUsername(), is("user2"));
+        assertThat(usersEmailVerified.getFirst().getUsername(), is("user2"));
         assertThat(realm.admin().users().count("user", null, null, null, emailVerified, null, null, null), is(1));
     }
 

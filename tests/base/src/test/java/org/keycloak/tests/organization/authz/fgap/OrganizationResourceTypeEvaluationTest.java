@@ -179,7 +179,7 @@ public class OrganizationResourceTypeEvaluationTest {
         OrganizationRepresentation orgARep = realmAdminClient.realm(realm.getName()).organizations().get(orgAId).toRepresentation();
         assertNotNull(orgARep);
 
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation denyPolicy = PermissionTestUtils.createUserPolicy(Logic.NEGATIVE, realm, clientResource, "Deny Admin " + KeycloakModelUtils.generateId(), myadmin.getId());
         PermissionTestUtils.createPermission(clientResource, orgAId, ORGANIZATIONS_RESOURCE_TYPE, Set.of(VIEW), denyPolicy);
 
@@ -300,7 +300,7 @@ public class OrganizationResourceTypeEvaluationTest {
     }
 
     private UserPolicyRepresentation createAdminPolicy() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         return PermissionTestUtils.createUserPolicy(realm, clientResource, "Allow My Admin " + KeycloakModelUtils.generateId(), myadmin.getId());
     }
 }

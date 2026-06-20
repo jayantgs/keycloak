@@ -109,8 +109,8 @@ public abstract class AbstractUserRoleMappingMapper extends AbstractOIDCProtocol
             if (i == length) {
                 // Case when we want to add to existing set of roles
                 Object last = jsonObject.get(component);
-                if (last instanceof Collection && attributeValue instanceof Collection) {
-                    ((Collection) last).addAll((Collection) attributeValue);
+                if (last instanceof Collection collection && attributeValue instanceof Collection collection1) {
+                    collection.addAll(collection1);
                 } else {
                     jsonObject.put(component, attributeValue);
                 }
@@ -143,13 +143,13 @@ public abstract class AbstractUserRoleMappingMapper extends AbstractOIDCProtocol
 
         AccessToken token = (AccessToken) idToken;
         AccessToken.Access access = null;
-        if (path.size() == 2 && "realm_access".equals(path.get(0)) && "roles".equals(path.get(1))) {
+        if (path.size() == 2 && "realm_access".equals(path.getFirst()) && "roles".equals(path.get(1))) {
             access = token.getRealmAccess();
             if (access == null) {
                 access = new AccessToken.Access();
                 token.setRealmAccess(access);
             }
-        } else if (path.size() == 3 && "resource_access".equals(path.get(0)) && "roles".equals(path.get(2))) {
+        } else if (path.size() == 3 && "resource_access".equals(path.getFirst()) && "roles".equals(path.get(2))) {
             String clientId = path.get(1);
             access = token.addAccess(clientId);
         } else {

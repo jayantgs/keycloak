@@ -161,7 +161,7 @@ public class OfflineTokenCrossUserSessionIsolationTest {
         Assertions.assertTrue(refreshResponseB.isSuccess(), "Refresh for user B should succeed");
         AccessToken refreshedTokenB = oauth.verifyToken(refreshResponseB.getAccessToken(), AccessToken.class);
 
-        String userBId = realm.admin().users().search("offline-user2@localhost", true).get(0).getId();
+        String userBId = realm.admin().users().search("offline-user2@localhost", true).getFirst().getId();
         Assertions.assertEquals(userBId, refreshedTokenB.getSubject(),
                 "Refreshed token must belong to user B");
     }

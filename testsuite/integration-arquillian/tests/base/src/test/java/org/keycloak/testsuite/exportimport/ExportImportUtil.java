@@ -208,24 +208,24 @@ public class ExportImportUtil {
 
         List<RoleRepresentation> realmRoles = realmRolesForUser(realmRsc, admin);
         Assertions.assertEquals(1, realmRoles.size());
-        Assertions.assertEquals("admin", realmRoles.iterator().next().getName());
+        Assertions.assertEquals("admin", realmRoles.getFirst().getName());
 
         List<RoleRepresentation> appRoles = clientRolesForUser(realmRsc, application, admin);
         Assertions.assertEquals(1, appRoles.size());
-        Assertions.assertEquals("app-admin", appRoles.iterator().next().getName());
+        Assertions.assertEquals("app-admin", appRoles.getFirst().getName());
 
         // Test attributes
         Map<String, List<String>> attrs = wburke.getAttributes();
         Assertions.assertEquals(1, attrs.size());
         List<String> attrVals = attrs.get("old-email");
         Assertions.assertEquals(1, attrVals.size());
-        Assertions.assertEquals("bburke@redhat.com", attrVals.get(0));
+        Assertions.assertEquals("bburke@redhat.com", attrVals.getFirst());
 
         attrs = admin.getAttributes();
         Assertions.assertEquals(2, attrs.size());
         attrVals = attrs.get("key1");
         Assertions.assertEquals(1, attrVals.size());
-        Assertions.assertEquals("val1", attrVals.get(0));
+        Assertions.assertEquals("val1", attrVals.getFirst());
         attrVals = attrs.get("key2");
         Assertions.assertEquals(2, attrVals.size());
         Assertions.assertTrue(attrVals.contains("val21") && attrVals.contains("val22"));
@@ -279,7 +279,7 @@ public class ExportImportUtil {
         UserResource socialUserLowercase = realmRsc.users().get(findByUsername(realmRsc, "lowercasesocialuser").getId());
         List<FederatedIdentityRepresentation> socialLowercaseLinks = socialUserLowercase.getFederatedIdentity();
         Assertions.assertEquals(1, socialLowercaseLinks.size());
-        Assertions.assertEquals("lowercasesocialuser@gmail.com", socialLowercaseLinks.get(0).getUserName());
+        Assertions.assertEquals("lowercasesocialuser@gmail.com", socialLowercaseLinks.getFirst().getUserName());
 
         UserRepresentation foundSocialUser =  runOnServer.fetch(getUserByFederatedIdentity("facebook1", "facebook1", "fbuser1"));
         Assertions.assertEquals(foundSocialUser.getUsername(), socialUser.toRepresentation().getUsername());
@@ -323,7 +323,7 @@ public class ExportImportUtil {
         Assertions.assertTrue(fedProviders == null || fedProviders.size() == 0);
         List<ComponentRepresentation> storageProviders = realmRsc.components().query(realm.getId(), UserStorageProvider.class.getName());
         Assertions.assertTrue(storageProviders.size() == 2);
-        ComponentRepresentation ldap1 = storageProviders.get(0);
+        ComponentRepresentation ldap1 = storageProviders.getFirst();
         ComponentRepresentation ldap2 = storageProviders.get(1);
         if (!"MyLDAPProvider1".equals(ldap1.getName())) {
             ldap2 = ldap1;
@@ -339,7 +339,7 @@ public class ExportImportUtil {
 
         // Test federation mappers
         List<ComponentRepresentation> fedMappers1 = realmRsc.components().query(ldap1.getId(), LDAPStorageMapper.class.getName());
-        ComponentRepresentation fullNameMapper = fedMappers1.iterator().next();
+        ComponentRepresentation fullNameMapper = fedMappers1.getFirst();
         Assertions.assertEquals("FullNameMapper", fullNameMapper.getName());
         Assertions.assertEquals(FullNameLDAPStorageMapperFactory.PROVIDER_ID, fullNameMapper.getProviderId());
         Assertions.assertEquals("cn", fullNameMapper.getConfig().getFirst(FullNameLDAPStorageMapper.LDAP_FULL_NAME_ATTRIBUTE));
@@ -506,7 +506,7 @@ public class ExportImportUtil {
     private static UserRepresentation findByUsername(RealmResource realmRsc, String username) {
         List<UserRepresentation> usersByUsername = realmRsc.users().search(username);
         MatcherAssert.assertThat(usersByUsername, Matchers.hasSize(1));
-        return usersByUsername.get(0);
+        return usersByUsername.getFirst();
     }
 
     private static Set<RoleRepresentation> allScopeMappings(ClientResource client) {
@@ -709,16 +709,14 @@ public class ExportImportUtil {
     }
 
     private static <D> void assertPredicate(List<D> source, List<Predicate<D>> predicate) {
-        Assertions.assertTrue(!source.stream().filter(object -> !predicate.stream().filter(predicate1 -> predicate1.test(object)).findFirst().isPresent()).findAny().isPresent());
+        Assertions.assertTrue(source.stream().filter(object -> predicate.stream().filter(predicate1 -> predicate1.test(object)).findFirst().isEmpty()).findAny().isEmpty());
     }
 
     private static Matcher<Iterable<? super String>> getDefaultClientScopeNameMatcher(ClientRepresentation rep) {
-        switch (rep.getClientId()) {
-            case "client-with-template":
-                return Matchers.hasItem("Default_test_template");
-            default:
-                return Matchers.not(Matchers.hasItem("Default_test_template"));
-        }
+        return switch (rep.getClientId()) {
+            case "client-with-template" -> Matchers.hasItem("Default_test_template");
+            default -> Matchers.not(Matchers.hasItem("Default_test_template"));
+        };
     }
 
     public static void testClientDefaultClientScopes(RealmResource realm) {

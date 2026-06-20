@@ -160,7 +160,7 @@ public class Registry implements ContainerRegistry {
 
     private Container findDefaultContainer() {
         if (containers.size() == 1) {
-            return containers.get(0);
+            return containers.getFirst();
         }
         for (Container container : containers) {
             if (container.getContainerConfiguration().isDefault()) {

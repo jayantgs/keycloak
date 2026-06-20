@@ -478,7 +478,7 @@ public abstract class AbstractClientAuthSignedJWTTest extends AbstractKeycloakTe
         KeyPair keyPair = new KeyPair(x509Cert.getPublicKey(), privateKey);
 
         AccessTokenResponse response = doGrantAccessTokenRequest(user.getUsername(),
-                user.getCredentials().get(0).getValue(),
+                user.getCredentials().getFirst().getValue(),
                 getClientSignedJWT(keyPair, client.getClientId()));
 
         assertEquals(200, response.getStatusCode());

@@ -89,8 +89,8 @@ public class SAMLAttributeQueryParserTest {
 
             assertThat(query.getExtensions(), not(nullValue()));
             assertThat(query.getExtensions().getAny().size(), is(1));
-            assertThat(query.getExtensions().getAny().get(0), instanceOf(Element.class));
-            Element el = (Element) query.getExtensions().getAny().get(0);
+            assertThat(query.getExtensions().getAny().getFirst(), instanceOf(Element.class));
+            Element el = (Element) query.getExtensions().getAny().getFirst();
             assertThat(el.getLocalName(), is("KeyInfo"));
             assertThat(el.getNamespaceURI(), is("urn:keycloak:ext:key:1.0"));
             assertThat(el.getAttribute("MessageSigningKeyId"), is("FJ86GcF3jTbNLOco4NvZkUCIUmfYCqoqtOQeMfbhNlE"));

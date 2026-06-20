@@ -99,7 +99,7 @@ public final class CRDUtils {
                 .map(PodTemplateSpec::getSpec)
                 .map(PodSpec::getContainers)
                 .filter(Predicate.not(List::isEmpty))
-                .map(containers -> containers.get(0));
+                .map(containers -> containers.getFirst());
     }
 
     public static <T> JsonNode toJsonNode(T value, Context<Keycloak> context) {

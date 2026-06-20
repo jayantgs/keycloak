@@ -111,7 +111,7 @@ public class AuthenticationSessionTest extends KeycloakModelTest {
             Assert.assertEquals(tabId, ras.getAuthenticationSession(client, tabId).getTabId());
 
             // assert the first authentication session was deleted
-            Assert.assertNull(ras.getAuthenticationSession(client, tabIds.get(0)));
+            Assert.assertNull(ras.getAuthenticationSession(client, tabIds.getFirst()));
 
             return null;
         });
@@ -153,7 +153,7 @@ public class AuthenticationSessionTest extends KeycloakModelTest {
             });
 
             // remove first two auth sessions
-            rootAuthSession.removeAuthenticationSessionByTabId(tabIds.get(0));
+            rootAuthSession.removeAuthenticationSessionByTabId(tabIds.getFirst());
             rootAuthSession.removeAuthenticationSessionByTabId(tabIds.get(1));
 
             return null;
@@ -166,7 +166,7 @@ public class AuthenticationSessionTest extends KeycloakModelTest {
 
             assertThat(rootAuthSession.getAuthenticationSessions(), Matchers.aMapWithSize(3));
 
-            Assert.assertNull(rootAuthSession.getAuthenticationSessions().get(tabIds.get(0)));
+            Assert.assertNull(rootAuthSession.getAuthenticationSessions().get(tabIds.getFirst()));
             Assert.assertNull(rootAuthSession.getAuthenticationSessions().get(tabIds.get(1)));
             IntStream.range(2,4).mapToObj(i -> rootAuthSession.getAuthenticationSessions().get(tabIds.get(i))).forEach(Assert::assertNotNull);
 

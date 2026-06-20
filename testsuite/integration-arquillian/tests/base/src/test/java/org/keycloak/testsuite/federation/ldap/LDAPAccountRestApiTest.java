@@ -131,16 +131,16 @@ public class LDAPAccountRestApiTest extends AbstractLDAPTest {
         Assertions.assertNull(user.getAttributes());
 
         org.keycloak.representations.idm.UserRepresentation adminRestUserRep = managedRealm.admin().users()
-                .search(user.getUsername()).get(0);
+                .search(user.getUsername()).getFirst();
         List<String> origLdapId = adminRestUserRep.getAttributes().get(LDAPConstants.LDAP_ID);
         List<String> origLdapEntryDn = adminRestUserRep.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN);
-        Assertions.assertNotNull(origLdapId.get(0));
-        Assertions.assertNotNull(origLdapEntryDn.get(0));
+        Assertions.assertNotNull(origLdapId.getFirst());
+        Assertions.assertNotNull(origLdapEntryDn.getFirst());
         adminRestUserRep = managedRealm.admin().users().get(adminRestUserRep.getId()).toRepresentation();
         origLdapId = adminRestUserRep.getAttributes().get(LDAPConstants.LDAP_ID);
         origLdapEntryDn = adminRestUserRep.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN);
-        Assertions.assertNotNull(origLdapId.get(0));
-        Assertions.assertNotNull(origLdapEntryDn.get(0));
+        Assertions.assertNotNull(origLdapId.getFirst());
+        Assertions.assertNotNull(origLdapEntryDn.getFirst());
 
         // Trying to add KERBEROS_PRINCIPAL (Adding attribute, which was not yet present). Request does not fail, but attribute is not updated
         user.setFirstName("JohnUpdated");
@@ -194,11 +194,11 @@ public class LDAPAccountRestApiTest extends AbstractLDAPTest {
             Assertions.assertNull(user.getAttributes());
 
             org.keycloak.representations.idm.UserRepresentation adminRestUserRep = managedRealm.admin().users()
-                    .search(user.getUsername()).get(0);
+                    .search(user.getUsername()).getFirst();
             List<String> origLdapId = adminRestUserRep.getAttributes().get(LDAPConstants.LDAP_ID);
             List<String> origLdapEntryDn = adminRestUserRep.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN);
-            Assertions.assertNotNull(origLdapId.get(0));
-            Assertions.assertNotNull(origLdapEntryDn.get(0));
+            Assertions.assertNotNull(origLdapId.getFirst());
+            Assertions.assertNotNull(origLdapEntryDn.getFirst());
 
             // Trying to add KERBEROS_PRINCIPAL should fail (Adding attribute, which was not yet present)
             user.setFirstName("JohnUpdated");
@@ -246,10 +246,10 @@ public class LDAPAccountRestApiTest extends AbstractLDAPTest {
     public void testGetCredentials() throws IOException {
         List<AccountCredentialResource.CredentialContainer> credentials = getCredentials();
 
-        AccountCredentialResource.CredentialContainer password = credentials.get(0);
+        AccountCredentialResource.CredentialContainer password = credentials.getFirst();
         Assertions.assertEquals(PasswordCredentialModel.TYPE, password.getType());
         Assertions.assertEquals(1, password.getUserCredentialMetadatas().size());
-        CredentialRepresentation userPassword = password.getUserCredentialMetadatas().get(0).getCredential();
+        CredentialRepresentation userPassword = password.getUserCredentialMetadatas().getFirst().getCredential();
 
         // Password won't have createdDate and any metadata set
         Assertions.assertEquals(PasswordCredentialModel.TYPE, userPassword.getType());
@@ -309,7 +309,7 @@ public class LDAPAccountRestApiTest extends AbstractLDAPTest {
         final int i = SimpleHttpDefault.doPost(getAccountUrl(null), httpClient).json(usernew).auth(tokenUtil.getToken()).asStatus();
 
         org.keycloak.representations.idm.UserRepresentation userRep = managedRealm.admin().users()
-                .search(usernew.getUsername()).get(0);
+                .search(usernew.getUsername()).getFirst();
 
         // Metadata attributes present in admin REST API
         assertTrue(userRep.getAttributes().containsKey(LDAPConstants.LDAP_ID));
@@ -324,7 +324,7 @@ public class LDAPAccountRestApiTest extends AbstractLDAPTest {
         Assertions.assertNull(usernew.getAttributes());
 
         // Metadata attributes still present in admin REST API
-        userRep = managedRealm.admin().users().search(usernew.getUsername()).get(0);
+        userRep = managedRealm.admin().users().search(usernew.getUsername()).getFirst();
         assertTrue(userRep.getAttributes().containsKey(LDAPConstants.LDAP_ID));
         assertTrue(userRep.getAttributes().containsKey(LDAPConstants.LDAP_ENTRY_DN));
     }

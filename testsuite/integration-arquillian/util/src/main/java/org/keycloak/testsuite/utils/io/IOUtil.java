@@ -318,7 +318,7 @@ public class IOUtil {
     }
 
     public static void execCommand(String command, File dir) throws IOException, InterruptedException {
-        Process process = Runtime.getRuntime().exec(command, null, dir);
+        Process process = Runtime.getRuntime().exec(command.split(" "), null, dir);
         if (process.waitFor(10, TimeUnit.SECONDS)) {
             if (process.exitValue() != 0) {
                 getOutput("ERROR", process.getErrorStream());

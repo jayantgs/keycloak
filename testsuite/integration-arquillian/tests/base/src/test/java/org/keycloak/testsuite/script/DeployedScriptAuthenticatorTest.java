@@ -240,7 +240,7 @@ public class DeployedScriptAuthenticatorTest extends AbstractFlowTest {
     }
 
     private UserRepresentation okayUser() {
-        return managedRealm.admin().users().search("user", true).get(0);
+        return managedRealm.admin().users().search("user", true).getFirst();
     }
 
     /**

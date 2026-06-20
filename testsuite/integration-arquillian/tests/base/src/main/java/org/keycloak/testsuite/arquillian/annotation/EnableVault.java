@@ -29,8 +29,6 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE})
 public @interface EnableVault {
 
-    ;
-
     enum PROVIDER_ID {
 
         PLAINTEXT("files-plaintext"),
@@ -45,7 +43,7 @@ public @interface EnableVault {
         public String getName() {
             return this.name;
         }
-    };
+    }
 
     PROVIDER_ID providerId() default PROVIDER_ID.PLAINTEXT;
 }

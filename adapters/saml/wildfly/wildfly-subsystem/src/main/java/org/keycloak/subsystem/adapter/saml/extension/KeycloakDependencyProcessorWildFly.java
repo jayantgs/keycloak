@@ -50,7 +50,7 @@ public class KeycloakDependencyProcessorWildFly extends KeycloakDependencyProces
 
     private boolean isJakarta() {
         ClassLoader classLoader = getClass().getClassLoader();
-        String classLoaderName = (classLoader instanceof ModuleClassLoader ? ((ModuleClassLoader) classLoader).getName() : "");
+        String classLoaderName = (classLoader instanceof ModuleClassLoader mcl ? mcl.getName() : "");
         return classLoaderName.contains("jakarta");
     }
 }

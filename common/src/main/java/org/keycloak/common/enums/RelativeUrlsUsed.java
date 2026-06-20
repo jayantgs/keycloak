@@ -30,5 +30,5 @@ public enum RelativeUrlsUsed {
     /**
      * Relative Uri not used. Configuration contains absolute URI
      */
-    NEVER;
+    NEVER
 }

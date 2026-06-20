@@ -153,15 +153,15 @@ public class ScriptBasedMapper extends AbstractSAMLProtocolMapper implements SAM
             if (attributeValue.getClass().isArray()){
                 attributeValue = Arrays.asList((Object[])attributeValue);
             }
-            if (attributeValue instanceof Iterable) {
+            if (attributeValue instanceof Iterable iterable) {
                 if (singleAttribute) {
                     AttributeType singleAttributeType = AttributeStatementHelper.createAttributeType(mappingModel);
                     attributeStatement.addAttribute(new AttributeStatementType.ASTChoiceType(singleAttributeType));
-                    for (Object value : (Iterable)attributeValue) {
+                    for (Object value : iterable) {
                         singleAttributeType.addAttributeValue(value);
                     }
                 } else {
-                    for (Object value : (Iterable)attributeValue) {
+                    for (Object value : iterable) {
                         AttributeStatementHelper.addAttribute(attributeStatement, mappingModel, value.toString());
                     }
                 }

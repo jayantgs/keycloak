@@ -132,7 +132,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
         Map<String, List<String>> attributes = user.getAttributes();
         assertNotNull(attributes.get(UserModel.EMAIL_PENDING));
         assertEquals(1, attributes.get(UserModel.EMAIL_PENDING).size());
-        assertEquals(newEmail, attributes.get(UserModel.EMAIL_PENDING).get(0));
+        assertEquals(newEmail, attributes.get(UserModel.EMAIL_PENDING).getFirst());
 
 		driver.navigate().to(fetchEmailConfirmationLink(newEmail));
 
@@ -187,7 +187,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
 			assertEquals(0, sessions.size());
 		} else {
 			assertEquals(1, sessions.size());
-			assertEquals(event1.getSessionId(), sessions.iterator().next().getId());
+			assertEquals(event1.getSessionId(), sessions.getFirst().getId());
 		}
 
 		UserRepresentation user = ActionUtil.findUserWithAdminClient(adminClient, "test-user@localhost");
@@ -306,7 +306,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
         authMgt.updateRequiredAction(requiredAction.getAlias(), requiredAction);
 
         try {
-            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             user.setEmail("");
             user.setRequiredActions(List.of(RequiredAction.UPDATE_PROFILE.name()));
             managedRealm.admin().users().get(user.getId()).update(user);
@@ -319,7 +319,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
             driver.navigate().to(confirmationLink);
             infoPage.assertCurrent();
 
-            user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             assertEquals("new-email@localhost", user.getEmail());
         } finally {
             realm.setVerifyEmail(true);
@@ -345,7 +345,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
         authMgt.updateRequiredAction(requiredAction.getAlias(), requiredAction);
 
         try {
-            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             user.setEmail("");
             user.setRequiredActions(List.of(RequiredAction.UPDATE_PROFILE.name()));
             managedRealm.admin().users().get(user.getId()).update(user);
@@ -368,7 +368,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
             driver.navigate().to(confirmationLink);
             infoPage.assertCurrent();
 
-            user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             assertEquals("new-email@localhost", user.getEmail());
         } finally {
             realm.setVerifyEmail(true);
@@ -389,7 +389,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
         authMgt.updateRequiredAction(requiredAction.getAlias(), requiredAction);
 
         try {
-            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             user.setEmail("");
             user.setRequiredActions(List.of(RequiredAction.UPDATE_PROFILE.name()));
             managedRealm.admin().users().get(user.getId()).update(user);
@@ -399,10 +399,10 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
             updateProfilePage.assertCurrent();
             updateProfilePage.update("f", "l", "new-email@localhost");
 
-            user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             assertEquals(1, user.getRequiredActions().size());
             // When UPDATE_EMAIL is configured with forced verification, it takes precedence over VERIFY_EMAIL
-            assertEquals(RequiredAction.UPDATE_EMAIL.name(), user.getRequiredActions().get(0));
+            assertEquals(RequiredAction.UPDATE_EMAIL.name(), user.getRequiredActions().getFirst());
         } finally {
             requiredAction.getConfig().put(UpdateEmail.CONFIG_VERIFY_EMAIL, Boolean.FALSE.toString());
             authMgt.updateRequiredAction(requiredAction.getAlias(), requiredAction);
@@ -628,8 +628,8 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
         String confirmationLink = fetchEmailConfirmationLink("test-user@localhost");
         rep = testUser.toRepresentation();
         assertEquals(1, rep.getRequiredActions().size());
-        assertEquals(RequiredAction.UPDATE_EMAIL.name(), rep.getRequiredActions().get(0));
-        assertEquals("test-user@localhost", testUser.toRepresentation().getAttributes().get(UserModel.EMAIL_PENDING).get(0));
+        assertEquals(RequiredAction.UPDATE_EMAIL.name(), rep.getRequiredActions().getFirst());
+        assertEquals("test-user@localhost", testUser.toRepresentation().getAttributes().get(UserModel.EMAIL_PENDING).getFirst());
         assertNull(testUser.toRepresentation().getEmail());
 
         // confirm the email and authenticate to the app
@@ -654,7 +654,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
         // Verify EMAIL_PENDING attribute is set
         UserRepresentation user = ActionUtil.findUserWithAdminClient(adminClient, "test-user@localhost");
         Map<String, List<String>> attributes = user.getAttributes();
-        assertEquals("new@localhost", attributes.get(UserModel.EMAIL_PENDING).get(0), "EMAIL_PENDING should contain new email");
+        assertEquals("new@localhost", attributes.get(UserModel.EMAIL_PENDING).getFirst(), "EMAIL_PENDING should contain new email");
         assertTrue(user.getRequiredActions().contains(UserModel.RequiredAction.UPDATE_EMAIL.name()), "User should have UPDATE_EMAIL required action");
 
         String confirmationLink = fetchEmailConfirmationLink("new@localhost");
@@ -672,7 +672,7 @@ public class RequiredActionUpdateEmailTestWithVerificationTest extends AbstractR
 
     @Test
     public void testUpdateEmailVerificationResendTooFast() throws Exception {
-        UserRepresentation testUser = managedRealm.admin().users().search("test-user@localhost").get(0);
+        UserRepresentation testUser = managedRealm.admin().users().search("test-user@localhost").getFirst();
         
         oauth.openLoginForm();
         loginPage.login("test-user@localhost", "password");

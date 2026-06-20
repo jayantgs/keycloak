@@ -277,7 +277,7 @@ public abstract class AbstractMutualTLSClientTest {
     }
 
     private void disableClient(String clientId) {
-        ClientRepresentation disabledClientRepresentation = managedRealm.admin().clients().findByClientId(clientId).get(0);
+        ClientRepresentation disabledClientRepresentation = managedRealm.admin().clients().findByClientId(clientId).getFirst();
         ClientResource disabledClientResource = managedRealm.admin().clients().get(disabledClientRepresentation.getId());
         disabledClientRepresentation.setEnabled(false);
         disabledClientResource.update(disabledClientRepresentation);
@@ -288,7 +288,7 @@ public abstract class AbstractMutualTLSClientTest {
     }
 
     private void changeCASubjectDN(String clientId, String caSubjectDN) {
-        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId(clientId).get(0);
+        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId(clientId).getFirst();
         ClientResource client = managedRealm.admin().clients().get(clientRep.getId());
         String oldValue = clientRep.getAttributes().get(X509ClientAuthenticator.ATTR_CA_SUBJECT_DN);
         clientRep.getAttributes().put(X509ClientAuthenticator.ATTR_CA_SUBJECT_DN, caSubjectDN);

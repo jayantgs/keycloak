@@ -121,31 +121,31 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
             // search by username
             List<UserModel> users = session.users().searchForUserStream(appRealm, Map.of(UserModel.SEARCH, "username1")).collect(Collectors.toList());
             Assertions.assertEquals(1, users.size());
-            UserModel user = users.get(0);
+            UserModel user = users.getFirst();
             LDAPTestAsserts.assertLoaded(user, "username1", "John1", "Doel1", "user1@email.org", "121");
 
             // search by email
             users = session.users().searchForUserStream(appRealm, Map.of(UserModel.SEARCH, "user2@email.org")).collect(Collectors.toList());
             Assertions.assertEquals(1, users.size());
-            user = users.get(0);
+            user = users.getFirst();
             LDAPTestAsserts.assertLoaded(user, "username2", "John2", "Doel2", "user2@email.org", "122");
 
             // search by lastName
             users = session.users().searchForUserStream(appRealm, Map.of(UserModel.SEARCH, "Doel3")).collect(Collectors.toList());
             Assertions.assertEquals(1, users.size());
-            user = users.get(0);
+            user = users.getFirst();
             LDAPTestAsserts.assertLoaded(user, "username3", "John3", "Doel3", "user3@email.org", "123");
 
             // search by firstName + lastName
             users = session.users().searchForUserStream(appRealm, Map.of(UserModel.SEARCH, "John4 Doel4")).collect(Collectors.toList());
             Assertions.assertEquals(1, users.size());
-            user = users.get(0);
+            user = users.getFirst();
             LDAPTestAsserts.assertLoaded(user, "username4", "John4", "Doel4", "user4@email.org", "124");
 
             // search by a string that matches multiple fields. Should still return the one entity it matches
             users = session.users().searchForUserStream(appRealm, Map.of(UserModel.SEARCH, "*8*")).collect(Collectors.toList());
             Assertions.assertEquals(1, users.size());
-            user = users.get(0);
+            user = users.getFirst();
             LDAPTestAsserts.assertLoaded(user, "username8", "John8", "Doel8", "user8@email.org", "124");
         });
     }
@@ -311,7 +311,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
         String firstNameOrig = johnRep.getFirstName();
         String lastNameOrig = johnRep.getLastName();
         String emailOrig = johnRep.getEmail();
-        String postalCodeOrig = johnRep.getAttributes().get("postal_code").get(0);
+        String postalCodeOrig = johnRep.getAttributes().get("postal_code").getFirst();
 
         try {
             // Attempt to disable user should fail
@@ -356,7 +356,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
             johnRep = john.toRepresentation();
             Assertions.assertEquals("John2", johnRep.getFirstName());
             Assertions.assertEquals("Doe2", johnRep.getLastName());
-            Assertions.assertEquals("654321", johnRep.getAttributes().get("postal_code").get(0));
+            Assertions.assertEquals("654321", johnRep.getAttributes().get("postal_code").getFirst());
         } finally {
             // Revert
             johnRep = john.toRepresentation();
@@ -367,7 +367,7 @@ public class LDAPProvidersIntegrationNoImportTest extends LDAPProvidersIntegrati
             Assertions.assertEquals(firstNameOrig, johnRep.getFirstName());
             Assertions.assertEquals(lastNameOrig, johnRep.getLastName());
             Assertions.assertEquals(emailOrig, johnRep.getEmail());
-            Assertions.assertEquals(postalCodeOrig, johnRep.getAttributes().get("postal_code").get(0));
+            Assertions.assertEquals(postalCodeOrig, johnRep.getAttributes().get("postal_code").getFirst());
         }
     }
 

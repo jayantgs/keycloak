@@ -136,8 +136,8 @@ public class FeatureDeployerUtil {
             Config.Scope scope = Config.scope(spi.getName(), Config.getProvider(spi.getName()));
             List<ProviderFactory> currentFactories = loader.load(spi);
             for (ProviderFactory factory : currentFactories) {
-                if (factory instanceof EnvironmentDependentProviderFactory) {
-                    if (((EnvironmentDependentProviderFactory) factory).isSupported(scope)) {
+                if (factory instanceof EnvironmentDependentProviderFactory providerFactory) {
+                    if (providerFactory.isSupported(scope)) {
                         providerFactories.put(factory, spi);
                     }
                 }

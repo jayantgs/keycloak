@@ -50,7 +50,7 @@ public class BrokeringFederatedUsernameHasValueValidator implements SimpleValida
         String value = null;
 
         if (!values.isEmpty()) {
-            value = values.get(0);
+            value = values.getFirst();
         }
 
         RealmModel realm = context.getSession().getContext().getRealm();

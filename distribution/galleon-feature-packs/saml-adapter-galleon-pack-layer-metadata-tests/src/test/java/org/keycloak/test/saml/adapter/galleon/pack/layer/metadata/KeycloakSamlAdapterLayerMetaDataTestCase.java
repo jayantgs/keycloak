@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Collections;
@@ -28,7 +27,7 @@ import org.wildfly.glow.maven.MavenResolver;
 public class KeycloakSamlAdapterLayerMetaDataTestCase {
 
     private static final String URL_PROPERTY = "wildfly-glow-galleon-feature-packs-url";
-    private static final Path ARCHIVES_PATH = Paths.get("target/glow-archives");
+    private static final Path ARCHIVES_PATH = Path.of("target/glow-archives");
     private static final String WEB_XML = "<web-app>" +
                 "  <login-config>" +
                 "    <auth-method>KEYCLOAK-SAML</auth-method>" +
@@ -36,7 +35,7 @@ public class KeycloakSamlAdapterLayerMetaDataTestCase {
                 "</web-app>";
     @BeforeClass
     public static void prepareArchivesDirectory() throws Exception {
-        Path glowXmlPath = Paths.get("target/test-classes/glow");
+        Path glowXmlPath = Path.of("target/test-classes/glow");
         System.out.println(glowXmlPath.toUri());
         System.setProperty(URL_PROPERTY, glowXmlPath.toUri().toString());
         if (Files.exists(ARCHIVES_PATH)) {

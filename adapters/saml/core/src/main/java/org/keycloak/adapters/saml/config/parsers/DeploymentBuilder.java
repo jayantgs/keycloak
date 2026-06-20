@@ -66,7 +66,7 @@ public class DeploymentBuilder {
         defaultIDP.setSingleLogoutService(slo);
 
         KeycloakSamlAdapter adapter = (KeycloakSamlAdapter) KeycloakSamlAdapterParser.getInstance().parse(xml);
-        SP sp = adapter.getSps().get(0);
+        SP sp = adapter.getSps().getFirst();
         deployment.setConfigured(true);
         deployment.setEntityID(sp.getEntityID());
         try {
@@ -241,8 +241,8 @@ public class DeploymentBuilder {
             Certificate cert = null;
             try {
                 cert = keyStore.getCertificate(key.getKeystore().getCertificateAlias());
-                if (cert instanceof X509Certificate) {
-                    ((X509Certificate) cert).checkValidity();
+                if (cert instanceof X509Certificate certificate) {
+                    certificate.checkValidity();
                 }
             } catch (KeyStoreException e) {
                 throw new RuntimeException(e);

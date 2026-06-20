@@ -103,8 +103,7 @@ public class SAMLAssertionWriter extends BaseWriter {
             List<ConditionAbstractType> typeOfConditions = conditions.getConditions();
             if (typeOfConditions != null) {
                 for (ConditionAbstractType typeCondition : typeOfConditions) {
-                    if (typeCondition instanceof AudienceRestrictionType) {
-                        AudienceRestrictionType art = (AudienceRestrictionType) typeCondition;
+                    if (typeCondition instanceof AudienceRestrictionType art) {
                         StaxUtil.writeStartElement(writer, ASSERTION_PREFIX, JBossSAMLConstants.AUDIENCE_RESTRICTION.get(),
                                 ASSERTION_NSURI.get());
                         List<URI> audiences = art.getAudience();
@@ -137,12 +136,11 @@ public class SAMLAssertionWriter extends BaseWriter {
         Set<StatementAbstractType> statements = assertion.getStatements();
         if (statements != null) {
             for (StatementAbstractType statement : statements) {
-                if (statement instanceof AuthnStatementType) {
-                    write((AuthnStatementType) statement, false);
-                } else if (statement instanceof AttributeStatementType) {
-                    write((AttributeStatementType) statement);
-                } else
-                    throw logger.writerUnknownTypeError(statement.getClass().getName());
+                switch (statement) {
+                    case AuthnStatementType type1 -> write(type1, false);
+                    case AttributeStatementType type -> write(type);
+                    case null, default -> throw logger.writerUnknownTypeError(statement.getClass().getName());
+                }
             }
         }
 

@@ -105,7 +105,7 @@ public class AdminEventQueryTest extends KeycloakModelTest {
                     .getResultStream()
                     .collect(Collectors.toList());
             assertThat(adminEventsAsc.size(), is(2));
-            assertThat(adminEventsAsc.get(0).getOperationType(), is(OperationType.CREATE));
+            assertThat(adminEventsAsc.getFirst().getOperationType(), is(OperationType.CREATE));
             assertThat(adminEventsAsc.get(1).getOperationType(), is(OperationType.DELETE));
 
             List<AdminEvent> adminEventsDesc = eventStore.createAdminQuery()
@@ -114,7 +114,7 @@ public class AdminEventQueryTest extends KeycloakModelTest {
                     .getResultStream()
                     .collect(Collectors.toList());
             assertThat(adminEventsDesc.size(), is(2));
-            assertThat(adminEventsDesc.get(0).getOperationType(), is(OperationType.DELETE));
+            assertThat(adminEventsDesc.getFirst().getOperationType(), is(OperationType.DELETE));
             assertThat(adminEventsDesc.get(1).getOperationType(), is(OperationType.CREATE));
             return null;
         });
@@ -138,7 +138,7 @@ public class AdminEventQueryTest extends KeycloakModelTest {
             List<AdminEvent> events = session.getProvider(EventStoreProvider.class).createAdminQuery().realm(realmId).getResultStream().collect(Collectors.toList());
             assertThat(events, hasSize(1));
 
-            assertThat(events.get(0).getRepresentation(), equalTo(longValue));
+            assertThat(events.getFirst().getRepresentation(), equalTo(longValue));
 
             return null;
         });

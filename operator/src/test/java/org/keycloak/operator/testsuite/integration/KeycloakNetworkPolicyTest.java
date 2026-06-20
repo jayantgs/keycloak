@@ -142,7 +142,7 @@ public class KeycloakNetworkPolicyTest extends BaseOperatorTest {
         CRAssert.assertIngressRules(networkPolicy(kc), kc, -1, Constants.KEYCLOAK_HTTPS_PORT, Constants.KEYCLOAK_MANAGEMENT_PORT);
 
         var namespace = namespaceOf(kc);
-        var podIp = k8sclient.pods().inNamespace(namespace).list().getItems().get(0).getStatus().getPodIP();
+        var podIp = k8sclient.pods().inNamespace(namespace).list().getItems().getFirst().getStatus().getPodIP();
 
         // pod in the same namespace, labels match: able to connect.
         CRAssert.assertJGroupsConnection(k8sclient, podIp, namespace, Utils.allInstanceLabels(kc), true);

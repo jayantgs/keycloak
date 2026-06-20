@@ -66,6 +66,14 @@
                     <groupId>org.bouncycastle</groupId>
                     <artifactId>bcprov-jdk15on</artifactId>
                 </exclusion>
+        <exclusion>
+          <groupId>org.bouncycastle</groupId>
+          <artifactId>bcprov-jdk15to18</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.bouncycastle</groupId>
+          <artifactId>bcprov-jdk18on</artifactId>
+        </exclusion>
             </exclusions>
         </dependency>
         <dependency>
@@ -211,6 +219,12 @@
             <artifactId>titanium-json-ld</artifactId>
             <scope>provided</scope>
         </dependency>
+    <dependency>
+      <groupId>com.sun.xml.ws</groupId>
+      <artifactId>jaxws-rt</artifactId>
+      <version>2.3.7</version>
+      <scope>provided</scope>
+    </dependency>
         <dependency>
             <groupId>io.setl</groupId>
             <artifactId>rdf-urdna</artifactId>

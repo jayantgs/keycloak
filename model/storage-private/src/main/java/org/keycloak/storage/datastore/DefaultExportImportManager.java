@@ -174,7 +174,7 @@ public class DefaultExportImportManager implements ExportImportManager {
             if (++count % 64 == 0) {
                 EntityManagers.flush(session, true);
             }
-        };
+        }
     }
 
     public DefaultExportImportManager(KeycloakSession session) {

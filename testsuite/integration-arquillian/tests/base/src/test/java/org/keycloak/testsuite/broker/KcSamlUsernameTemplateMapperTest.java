@@ -124,7 +124,7 @@ public class KcSamlUsernameTemplateMapperTest extends AbstractUsernameTemplateMa
         updateAccountInformationPage.updateAccountInformation("valid-username", "user@example.com", "John", "Doe");
         Assertions.assertFalse(updateAccountInformationPage.isCurrent(), "Should not be on update profile page");
 
-        UserRepresentation user = adminClient.realm(bc.consumerRealmName()).users().search("valid-username").get(0);
+        UserRepresentation user = adminClient.realm(bc.consumerRealmName()).users().search("valid-username").getFirst();
         Assertions.assertNotNull(user);
         Assertions.assertEquals("valid-username", user.getUsername());
     }

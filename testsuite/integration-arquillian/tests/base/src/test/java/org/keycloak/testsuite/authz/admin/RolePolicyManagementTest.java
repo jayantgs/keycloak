@@ -245,7 +245,7 @@ public class RolePolicyManagementTest extends AbstractPolicyManagementTest {
         representation.addRole("Role A");
 
         try (
-            Response response = authorization.policies().role().create(representation);
+            Response response = authorization.policies().role().create(representation)
         ) {
             assertEquals(Status.BAD_REQUEST.getStatusCode(), response.getStatus());
             assertEquals("Role can't be specified multiple times - Role A", response.readEntity(OAuth2ErrorRepresentation.class).getError());
@@ -283,9 +283,9 @@ public class RolePolicyManagementTest extends AbstractPolicyManagementTest {
         assertRepresentation(representation, actual, () -> permission.resources(), () -> Collections.emptyList(), () -> permission.associatedPolicies());
         assertEquals(representation.getRoles().size(), actual.getRoles().size());
         ClientRepresentation clientRep = getClient().toRepresentation();
-        assertEquals(0, actual.getRoles().stream().filter(actualDefinition -> !representation.getRoles().stream()
-                .filter(roleDefinition -> (getRoleName(actualDefinition.getId()).equals(roleDefinition.getId()) || (clientRep.getClientId() + "/" + getRoleName(actualDefinition.getId())).equals(roleDefinition.getId())) && actualDefinition.isRequired() == roleDefinition.isRequired())
-                .findFirst().isPresent())
+        assertEquals(0, actual.getRoles().stream().filter(actualDefinition -> representation.getRoles().stream()
+                        .filter(roleDefinition -> (getRoleName(actualDefinition.getId()).equals(roleDefinition.getId()) || (clientRep.getClientId() + "/" + getRoleName(actualDefinition.getId())).equals(roleDefinition.getId())) && actualDefinition.isRequired() == roleDefinition.isRequired())
+                        .findFirst().isEmpty())
                 .count());
         assertEquals(representation.isFetchRoles(), actual.isFetchRoles());
     }

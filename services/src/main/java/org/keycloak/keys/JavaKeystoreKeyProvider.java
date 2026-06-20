@@ -239,9 +239,9 @@ public class JavaKeystoreKeyProvider implements KeyProvider {
         key.setCertificate(certificate);
 
         if (!certificateChain.isEmpty()) {
-            if (certificate != null && !certificate.equals(certificateChain.get(0))) {
+            if (certificate != null && !certificate.equals(certificateChain.getFirst())) {
                 // just in case the chain does not contain the end-user certificate
-                certificateChain.add(0, certificate);
+                certificateChain.addFirst(certificate);
             }
             key.setCertificateChain(certificateChain);
         }

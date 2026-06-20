@@ -89,7 +89,7 @@ public class MigrateTo2_1_0 implements Migration {
                         throw new RuntimeException("Malformed configuration for role policy [" + policy.getName() + "].", e);
                     }
 
-                    if (!roleConfig.isEmpty() && roleConfig.get(0) instanceof String) {
+                    if (!roleConfig.isEmpty() && roleConfig.getFirst() instanceof String) {
                         try {
                             config.put("roles", JsonSerialization.writeValueAsString(roleConfig.stream().map(new Function<String, Map>() {
                                 @Override

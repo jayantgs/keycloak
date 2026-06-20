@@ -82,7 +82,7 @@ public class TestsuiteCLI {
         for (Class<?> clazz : BUILTIN_COMMANDS) {
             Class<? extends AbstractCommand> commandClazz = (Class<? extends AbstractCommand>) clazz;
             try {
-                AbstractCommand command = commandClazz.newInstance();
+                AbstractCommand command = commandClazz.getDeclaredConstructor().newInstance();
                 commands.put(command.getName(), commandClazz);
             } catch (Exception ex) {
                 log.error("Error registering command of class: " + commandClazz.getName(), ex);
@@ -112,7 +112,7 @@ public class TestsuiteCLI {
                     try {
                         AbstractCommand command = commandClass.newInstance();
                         List<String> args = new ArrayList<>(Arrays.asList(splits));
-                        args.remove(0);
+                        args.removeFirst();
                         command.injectProperties(args, this, sessionFactory);
                         command.runCommand();
 

@@ -73,15 +73,15 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
                 // check created user is attached to the first workflow
                 List<WorkflowRepresentation> activeWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userId);
                 assertThat(activeWorkflows, hasSize(1));
-                assertThat(activeWorkflows.get(0).getName(), is("user-workflow"));
+                assertThat(activeWorkflows.getFirst().getName(), is("user-workflow"));
             }
         }
 
         // attempt to migrate the users from the user workflow to the client workflow - should fail
         WorkflowRepresentation userWorkflow = managedRealm.admin().workflows().workflow(userWorkflowId).toRepresentation();
-        String fromStepId = userWorkflow.getSteps().get(0).getId();
+        String fromStepId = userWorkflow.getSteps().getFirst().getId();
         WorkflowRepresentation clientWorkflow = managedRealm.admin().workflows().workflow(clientWorkflowId).toRepresentation();
-        String toStepId = clientWorkflow.getSteps().get(0).getId();
+        String toStepId = clientWorkflow.getSteps().getFirst().getId();
 
         try (var migrateResponse = managedRealm.admin().workflows().migrate(fromStepId, toStepId)) {
             assertThat(migrateResponse.getStatus(), is(Response.Status.BAD_REQUEST.getStatusCode()));
@@ -124,15 +124,15 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
                 // check created user is attached to the first workflow
                 List<WorkflowRepresentation> activeWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userId);
                 assertThat(activeWorkflows, hasSize(1));
-                assertThat(activeWorkflows.get(0).getName(), is("workflow-1"));
+                assertThat(activeWorkflows.getFirst().getName(), is("workflow-1"));
             }
         }
 
         // attempt to migrate the users from the first workflow to the second workflow - should fail
         WorkflowRepresentation firstWorkflow = managedRealm.admin().workflows().workflow(firstWorkflowId).toRepresentation();
-        String fromStepId = firstWorkflow.getSteps().get(0).getId();
+        String fromStepId = firstWorkflow.getSteps().getFirst().getId();
         WorkflowRepresentation secondWorkflow = managedRealm.admin().workflows().workflow(secondWorkflowId).toRepresentation();
-        String toStepId = secondWorkflow.getSteps().get(0).getId();
+        String toStepId = secondWorkflow.getSteps().getFirst().getId();
 
         try (var migrateResponse = managedRealm.admin().workflows().migrate(fromStepId, toStepId)) {
             assertThat(migrateResponse.getStatus(), is(Response.Status.BAD_REQUEST.getStatusCode()));
@@ -178,13 +178,13 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
                 // check created user is attached to the first workflow
                 List<WorkflowRepresentation> activeWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userIds[i]);
                 assertThat(activeWorkflows, hasSize(1));
-                assertThat(activeWorkflows.get(0).getName(), is("workflow-1"));
+                assertThat(activeWorkflows.getFirst().getName(), is("workflow-1"));
             }
         }
 
         // migrate users to the delete step in the second workflow
         WorkflowRepresentation firstWorkflow = managedRealm.admin().workflows().workflow(firstWorkflowId).toRepresentation();
-        String fromStepId = firstWorkflow.getSteps().get(0).getId();
+        String fromStepId = firstWorkflow.getSteps().getFirst().getId();
         WorkflowRepresentation secondWorkflow = managedRealm.admin().workflows().workflow(secondWorkflowId).toRepresentation();
         assertThat(secondWorkflow.getSteps().get(1).getUses(), is(DeleteUserStepProviderFactory.ID));
         String toStepId = secondWorkflow.getSteps().get(1).getId();
@@ -200,8 +200,8 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
                 WorkflowStateProvider stateProvider = session.getKeycloakSessionFactory().getProviderFactory(WorkflowStateProvider.class).create(session);
                 List<WorkflowStateProvider.ScheduledStep> steps = stateProvider.getScheduledStepsByResource(userIds[i]).toList();
                 assertThat(steps, hasSize(1));
-                assertThat(steps.get(0).workflowId(), is(secondWorkflowId));
-                assertThat(steps.get(0).stepId(), is(toStepId));
+                assertThat(steps.getFirst().workflowId(), is(secondWorkflowId));
+                assertThat(steps.getFirst().stepId(), is(toStepId));
             }
         });
     }
@@ -243,15 +243,15 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
                 // check created user is attached to the first workflow
                 List<WorkflowRepresentation> activeWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userIds[i]);
                 assertThat(activeWorkflows, hasSize(1));
-                assertThat(activeWorkflows.get(0).getName(), is("workflow-1"));
+                assertThat(activeWorkflows.getFirst().getName(), is("workflow-1"));
             }
         }
 
         // migrate users to the first step in the second workflow - it is an immediate step, so it should run right away
         WorkflowRepresentation firstWorkflow = managedRealm.admin().workflows().workflow(firstWorkflowId).toRepresentation();
-        String fromStepId = firstWorkflow.getSteps().get(0).getId();
+        String fromStepId = firstWorkflow.getSteps().getFirst().getId();
         WorkflowRepresentation secondWorkflow = managedRealm.admin().workflows().workflow(secondWorkflowId).toRepresentation();
-        String toStepId = secondWorkflow.getSteps().get(0).getId();
+        String toStepId = secondWorkflow.getSteps().getFirst().getId();
 
         try (var migrateResponse = managedRealm.admin().workflows().migrate(fromStepId, toStepId)) {
             assertThat(migrateResponse.getStatus(), is(Response.Status.NO_CONTENT.getStatusCode()));
@@ -263,10 +263,10 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
             assertThat(user.isEnabled(), is(false));
             List<WorkflowRepresentation> activeWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userIds[i]);
             assertThat(activeWorkflows, hasSize(1));
-            WorkflowRepresentation firstActiveWorkflow = activeWorkflows.get(0);
+            WorkflowRepresentation firstActiveWorkflow = activeWorkflows.getFirst();
             assertThat(firstActiveWorkflow.getName(), is("workflow-2"));
             assertThat(firstActiveWorkflow.getSteps(), hasSize(2));
-            assertThat(firstActiveWorkflow.getSteps().get(0).getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
+            assertThat(firstActiveWorkflow.getSteps().getFirst().getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
             assertThat(firstActiveWorkflow.getSteps().get(1).getExecutionStatus(), is(StepExecutionStatus.PENDING));
         }
     }
@@ -303,15 +303,15 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
                 // check created user is attached to the first workflow
                 List<WorkflowRepresentation> activeWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userIds[i]);
                 assertThat(activeWorkflows, hasSize(1));
-                assertThat(activeWorkflows.get(0).getName(), is("workflow"));
-                assertThat(activeWorkflows.get(0).getSteps(), hasSize(3));
-                assertThat(activeWorkflows.get(0).getSteps().get(0).getExecutionStatus(), is(StepExecutionStatus.PENDING));
+                assertThat(activeWorkflows.getFirst().getName(), is("workflow"));
+                assertThat(activeWorkflows.getFirst().getSteps(), hasSize(3));
+                assertThat(activeWorkflows.getFirst().getSteps().getFirst().getExecutionStatus(), is(StepExecutionStatus.PENDING));
             }
         }
 
         // migrate users to the delete step in the same workflow
         WorkflowRepresentation workflow = managedRealm.admin().workflows().workflow(workflowId).toRepresentation();
-        String fromStepId = workflow.getSteps().get(0).getId();
+        String fromStepId = workflow.getSteps().getFirst().getId();
         String toStepId = workflow.getSteps().get(2).getId();
 
         try (var migrateResponse = managedRealm.admin().workflows().migrate(fromStepId, toStepId)) {
@@ -322,10 +322,10 @@ public class WorkflowMigrationTest extends AbstractWorkflowTest {
         for (int i = 0; i <= 3; i++) {
             List<WorkflowRepresentation> activeWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userIds[i]);
             assertThat(activeWorkflows, hasSize(1));
-            WorkflowRepresentation firstActiveWorkflow = activeWorkflows.get(0);
+            WorkflowRepresentation firstActiveWorkflow = activeWorkflows.getFirst();
             assertThat(firstActiveWorkflow.getName(), is("workflow"));
             assertThat(firstActiveWorkflow.getSteps(), hasSize(3));
-            assertThat(firstActiveWorkflow.getSteps().get(0).getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
+            assertThat(firstActiveWorkflow.getSteps().getFirst().getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
             assertThat(firstActiveWorkflow.getSteps().get(1).getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
             assertThat(firstActiveWorkflow.getSteps().get(2).getExecutionStatus(), is(StepExecutionStatus.PENDING));
         }

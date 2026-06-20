@@ -352,7 +352,7 @@ public class LogoutTest extends AbstractKeycloakTest {
     @Test
     public void successfulKLogoutAfterEmptyBackChannelUrl() throws Exception {
         ClientsResource clients = adminClient.realm(oauth.getRealm()).clients();
-        ClientRepresentation rep = clients.findByClientId(oauth.getClientId()).get(0);
+        ClientRepresentation rep = clients.findByClientId(oauth.getClientId()).getFirst();
 
         rep.getAttributes().put(OIDCConfigAttributes.BACKCHANNEL_LOGOUT_URL, "");
 
@@ -389,7 +389,7 @@ public class LogoutTest extends AbstractKeycloakTest {
     @Test
     public void backChannelPreferenceOverKLogout() throws Exception {
         ClientsResource clients = adminClient.realm(oauth.getRealm()).clients();
-        ClientRepresentation rep = clients.findByClientId(oauth.getClientId()).get(0);
+        ClientRepresentation rep = clients.findByClientId(oauth.getClientId()).getFirst();
 
         rep.getAttributes().put(OIDCConfigAttributes.BACKCHANNEL_LOGOUT_URL, oauth.APP_ROOT + "/admin/backchannelLogout");
 
@@ -429,7 +429,7 @@ public class LogoutTest extends AbstractKeycloakTest {
     @Test
     public void backChannelWithPairwiseLogout() throws Exception {
         ClientsResource clients = adminClient.realm(oauth.getRealm()).clients();
-        ClientRepresentation rep = clients.findByClientId(oauth.getClientId()).get(0);
+        ClientRepresentation rep = clients.findByClientId(oauth.getClientId()).getFirst();
 
         rep.getAttributes().put(OIDCConfigAttributes.BACKCHANNEL_LOGOUT_URL, oauth.APP_ROOT + "/admin/backchannelLogout");
         List<ProtocolMapperRepresentation> mappers = new LinkedList<>();
@@ -492,7 +492,7 @@ public class LogoutTest extends AbstractKeycloakTest {
             List<UserRepresentation> users = adminClient.realm("test")
                     .users()
                     .search("test-user@localhost");
-            adminClient.realm("test").users().get(users.get(0).getId()).logout();
+            adminClient.realm("test").users().get(users.getFirst().getId()).logout();
 
             assertNull(testingClient.testApp().getBackChannelRawLogoutToken(),
                     "There should be no Backchannel logout token for an untrusted client session host");

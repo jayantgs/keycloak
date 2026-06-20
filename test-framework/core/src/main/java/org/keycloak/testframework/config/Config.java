@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Optional;
 
 import org.keycloak.testframework.injection.ValueTypeAlias;
@@ -109,7 +108,7 @@ public class Config {
     }
 
     private static ConfigSource initTestEnvConfigSource() {
-        Path currentPath = Paths.get(System.getProperty("user.dir"));
+        Path currentPath = Path.of(System.getProperty("user.dir"));
         while (Files.isDirectory(currentPath)) {
             Path envTestPath = currentPath.resolve(".env.test");
             if (Files.isRegularFile(envTestPath)) {

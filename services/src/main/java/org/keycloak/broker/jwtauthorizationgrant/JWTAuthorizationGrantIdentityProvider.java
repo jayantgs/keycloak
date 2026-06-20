@@ -86,7 +86,7 @@ public class JWTAuthorizationGrantIdentityProvider implements JWTAuthorizationGr
 
     @Override
     public JWTAuthorizationGrantIdentityProviderConfig getConfig() {
-        return this.config instanceof  JWTAuthorizationGrantIdentityProviderConfig ? (JWTAuthorizationGrantIdentityProviderConfig)this.config : null;
+        return this.config instanceof  JWTAuthorizationGrantIdentityProviderConfig jwtagipc ? jwtagipc : null;
     }
 
     private boolean verifySignature(JWSInput jws) {

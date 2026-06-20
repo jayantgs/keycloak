@@ -363,8 +363,7 @@ public class TestingOIDCEndpointsApplicationResource {
 
     private boolean isSupportedAlgorithm(String signingAlgorithm) {
         if (signingAlgorithm == null) return false;
-        boolean ret = false;
-        switch (signingAlgorithm) {
+        return switch (signingAlgorithm) {
             case "none":
             case Algorithm.RS256:
             case Algorithm.RS384:
@@ -381,10 +380,10 @@ public class TestingOIDCEndpointsApplicationResource {
             case Algorithm.HS512:
             case JWEConstants.RSA1_5:
             case JWEConstants.RSA_OAEP:
-            case JWEConstants.RSA_OAEP_256:
-                ret = true;
-        }
-        return ret;
+            case JWEConstants.RSA_OAEP_256: yield true;
+            default:
+                yield false;
+        };
     }
 
     @GET

@@ -53,7 +53,7 @@ public class KcAdmMain {
         @Override
         public boolean isTokenGlobal() {
             return true;
-        };
+        }
 
     };
 

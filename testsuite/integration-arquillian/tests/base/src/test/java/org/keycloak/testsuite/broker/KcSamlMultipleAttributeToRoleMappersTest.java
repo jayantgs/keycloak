@@ -49,12 +49,13 @@ import com.google.common.collect.ImmutableMap;
  */
 public class KcSamlMultipleAttributeToRoleMappersTest extends AttributeToRoleMapperTest {
 
-    private static final String ATTRIBUTES_TO_MATCH = "[\n" +
-            "  {\n" +
-            "    \"key\": \"test attribute\",\n" +
-            "    \"value\": \"test value\"\n" +
-            "  }\n" +
-            "]";
+    private static final String ATTRIBUTES_TO_MATCH = """
+            [
+              {
+                "key": "test attribute",
+                "value": "test value"
+              }
+            ]""";
 
     @Override
     protected void createMapperInIdp(IdentityProviderMapperSyncMode syncMode, String roleValue) {

@@ -1,6 +1,7 @@
 package org.keycloak.testframework.remote.providers.runonserver;
 
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
 
@@ -9,7 +10,7 @@ public class TestClassLoader extends URLClassLoader {
     private static final String testClassUrl = "http://localhost:8500/test-classes/";
 
     public TestClassLoader() throws MalformedURLException {
-        super(new URL[] { new URL(testClassUrl)}, TestClassLoader.class.getClassLoader());
+        super(new URL[] { URI.create(testClassUrl).toURL()}, TestClassLoader.class.getClassLoader());
     }
 
     @Override

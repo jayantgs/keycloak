@@ -123,7 +123,7 @@ public class AdminEventTest {
         List<AdminEventRepresentation> events = events();
         Assertions.assertEquals(1, events.size());
 
-        AdminEventRepresentation event = events.get(0);
+        AdminEventRepresentation event = events.getFirst();
         AdminEventAssertion.assertSuccess(event).operationType(OperationType.CREATE);
         Assertions.assertTrue(event.getTime() > 0L);
         Assertions.assertEquals(managedRealm.getId(), event.getRealmId());
@@ -147,7 +147,7 @@ public class AdminEventTest {
         orgRep.setAlias(orgRep.getName());
         orgRep.addDomain(new OrganizationDomainRepresentation(orgRep.getName()));
         managedRealm.admin().organizations().create(orgRep).close();
-        orgRep = managedRealm.admin().organizations().list(-1, -1).get(0);
+        orgRep = managedRealm.admin().organizations().list(-1, -1).getFirst();
         managedRealm.admin().organizations().get(orgRep.getId()).members().addMember(userUuid).close();
         String orgId = orgRep.getId();
         managedRealm.cleanup().add(r -> r.organizations().get(orgId).delete());
@@ -155,7 +155,7 @@ public class AdminEventTest {
         List<AdminEventRepresentation> events = events();
         Assertions.assertEquals(4, events.size());
 
-        AdminEventRepresentation event = events.get(0);
+        AdminEventRepresentation event = events.getFirst();
         AdminEventAssertion.assertSuccess(event)
                 .operationType(OperationType.CREATE)
                 .resourceType(ResourceType.ORGANIZATION_MEMBERSHIP);
@@ -169,7 +169,7 @@ public class AdminEventTest {
         List<AdminEventRepresentation> events = events();
 
         Assertions.assertEquals(1, events.size());
-        AdminEventRepresentation event = events().get(0);
+        AdminEventRepresentation event = events().getFirst();
         AdminEventAssertion.assertSuccess(event).operationType(OperationType.CREATE);
 
         Assertions.assertEquals(managedRealm.getId(), event.getRealmId());
@@ -250,7 +250,7 @@ public class AdminEventTest {
         List<AdminEventRepresentation> adminEvents = realm.getAdminEvents(null, null, null, null, null, null, null, null, null, null);
 
         Assertions.assertEquals(1, adminEvents.size());
-        Assertions.assertEquals(longValue, adminEvents.get(0).getRepresentation());
+        Assertions.assertEquals(longValue, adminEvents.getFirst().getRepresentation());
     }
 
     @Test
@@ -279,13 +279,13 @@ public class AdminEventTest {
 
         List<AdminEventRepresentation> adminEvents = realm.getAdminEvents(null, null, null, null, null, null, null, null, null, null, null, "desc");
         Assertions.assertEquals(2, adminEvents.size());
-        Assertions.assertEquals(OperationType.DELETE.toString(), adminEvents.get(0).getOperationType());
+        Assertions.assertEquals(OperationType.DELETE.toString(), adminEvents.getFirst().getOperationType());
         Assertions.assertEquals(OperationType.CREATE.toString(), adminEvents.get(1).getOperationType());
 
         adminEvents = realm.getAdminEvents(null, null, null, null, null, null, null, null, null, null, null, "asc");
         Assertions.assertEquals(2, adminEvents.size());
         Assertions.assertEquals(OperationType.DELETE.toString(), adminEvents.get(1).getOperationType());
-        Assertions.assertEquals(OperationType.CREATE.toString(), adminEvents.get(0).getOperationType());
+        Assertions.assertEquals(OperationType.CREATE.toString(), adminEvents.getFirst().getOperationType());
     }
 
     @Test
@@ -332,7 +332,7 @@ public class AdminEventTest {
         List<AdminEventRepresentation> events = events();
         Assertions.assertEquals(size, events.size());
 
-        AdminEventRepresentation event = events.get(0);
+        AdminEventRepresentation event = events.getFirst();
         AdminEventAssertion.assertSuccess(event)
                 .operationType(OperationType.UPDATE)
                 .resourcePath("events", "config");
@@ -408,7 +408,7 @@ public class AdminEventTest {
         Assertions.assertEquals(masterRealm.getId(), createEvent.getRealmId());
         Assertions.assertNotNull(createEvent.getRepresentation());
 
-        AdminEventRepresentation deleteEvent = events.get(0);
+        AdminEventRepresentation deleteEvent = events.getFirst();
         AdminEventAssertion.assertSuccess(deleteEvent)
                 .operationType(OperationType.DELETE)
                 .resourceType(ResourceType.REALM)
@@ -426,14 +426,14 @@ public class AdminEventTest {
 
         UserResource user = managedRealm.admin().users().get(createUser("sensitive"));
         List<AdminEventRepresentation> events = events();
-        UserRepresentation eventUserRep = JsonSerialization.readValue(events.get(0).getRepresentation(), UserRepresentation.class);
+        UserRepresentation eventUserRep = JsonSerialization.readValue(events.getFirst().getRepresentation(), UserRepresentation.class);
         Assertions.assertNull(eventUserRep.getCredentials());
 
         UserRepresentation userRep = user.toRepresentation();
         userRep = UserBuilder.update(userRep).password("password").build();
         user.update(userRep);
         events = events();
-        eventUserRep = JsonSerialization.readValue(events.get(0).getRepresentation(), UserRepresentation.class);
+        eventUserRep = JsonSerialization.readValue(events.getFirst().getRepresentation(), UserRepresentation.class);
         Assertions.assertNull(eventUserRep.getCredentials());
     }
 

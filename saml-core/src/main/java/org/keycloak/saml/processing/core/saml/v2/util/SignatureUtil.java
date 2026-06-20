@@ -179,8 +179,7 @@ public class SignatureUtil {
      *         key.
      */
     public static KeyValueType createKeyValue(PublicKey key) {
-        if (key instanceof RSAPublicKey) {
-            RSAPublicKey pubKey = (RSAPublicKey) key;
+        if (key instanceof RSAPublicKey pubKey) {
             byte[] modulus = pubKey.getModulus().toByteArray();
             byte[] exponent = pubKey.getPublicExponent().toByteArray();
 
@@ -188,8 +187,7 @@ public class SignatureUtil {
             rsaKeyValue.setModulus(Base64.getEncoder().encodeToString(modulus).getBytes(GeneralConstants.SAML_CHARSET));
             rsaKeyValue.setExponent(Base64.getEncoder().encodeToString(exponent).getBytes(GeneralConstants.SAML_CHARSET));
             return rsaKeyValue;
-        } else if (key instanceof DSAPublicKey) {
-            DSAPublicKey pubKey = (DSAPublicKey) key;
+        } else if (key instanceof DSAPublicKey pubKey) {
             byte[] P = pubKey.getParams().getP().toByteArray();
             byte[] Q = pubKey.getParams().getQ().toByteArray();
             byte[] G = pubKey.getParams().getG().toByteArray();

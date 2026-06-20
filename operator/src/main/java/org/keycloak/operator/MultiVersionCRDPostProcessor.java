@@ -9,7 +9,7 @@ public class MultiVersionCRDPostProcessor implements CRDPostProcessor {
     @Override
     public HasMetadata process(HasMetadata crd, String crdSpecVersion) {
         CustomResourceDefinition v1crd = (CustomResourceDefinition) crd;
-        var mainVersion = v1crd.getSpec().getVersions().get(0);
+        var mainVersion = v1crd.getSpec().getVersions().getFirst();
         if (!Constants.CRDS_VERSION_ALPHA.equals(mainVersion.getName())) {
             v1crd.getSpec().getVersions()
                     .add(mainVersion.edit().withDeprecated()

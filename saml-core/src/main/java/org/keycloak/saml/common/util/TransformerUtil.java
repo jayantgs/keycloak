@@ -399,8 +399,7 @@ public class TransformerUtil {
             }
 
             XMLEvent nextEvent = StaxParserUtil.peek(xmlEventReader);
-            if (nextEvent instanceof Comment) {
-                Comment commentEvent = (Comment) nextEvent;
+            if (nextEvent instanceof Comment commentEvent) {
                 Node commentNode = doc.createComment(commentEvent.getText());
                 commentNode = doc.importNode(commentNode, true);
                 el.appendChild(commentNode);

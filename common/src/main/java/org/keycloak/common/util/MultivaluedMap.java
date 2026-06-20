@@ -44,7 +44,7 @@ public interface MultivaluedMap<K, V> extends Map<K, List<V>> {
     }
 
     public default void addFirst(K key, V value) {
-        getList(key).add(0, value);
+        getList(key).addFirst(value);
     }
 
     public default void add(K key, V value) {
@@ -56,7 +56,7 @@ public interface MultivaluedMap<K, V> extends Map<K, List<V>> {
     }
 
     public default V getFirst(K key) {
-        return Optional.ofNullable(get(key)).filter(l -> !l.isEmpty()).map(l -> l.get(0)).orElse(null);
+        return Optional.ofNullable(get(key)).filter(l -> !l.isEmpty()).map(l -> l.getFirst()).orElse(null);
     }
 
     default V getFirstOrDefault(K key, V defaultValue) {

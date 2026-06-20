@@ -76,7 +76,7 @@ public class CacheTest extends BaseOperatorTest {
                     CRAssert.assertKeycloakStatusCondition(keycloak, KeycloakStatusCondition.HAS_ERRORS, false);
                     CRAssert.assertKeycloakStatusCondition(keycloak, KeycloakStatusCondition.READY, false);
                     var pod = k8sclient.pods().withLabelSelector(deployment.getSpec().getSelector()).list().getItems()
-                            .get(0);
+                            .getFirst();
                     assertThat(pod.getStatus().getPhase()).isEqualTo("Pending");
                 });
 
@@ -89,8 +89,8 @@ public class CacheTest extends BaseOperatorTest {
             assertThat(deployment).isNotNull();
             // check the pod directly - it takes longer for us to update our Keycloak status
             // with an error
-            var pod = k8sclient.pods().withLabelSelector(deployment.getSpec().getSelector()).list().getItems().get(0);
-            assertThat(Serialization.asYaml(pod.getStatus().getContainerStatuses().get(0))).contains("terminated");
+            var pod = k8sclient.pods().withLabelSelector(deployment.getSpec().getSelector()).list().getItems().getFirst();
+            assertThat(Serialization.asYaml(pod.getStatus().getContainerStatuses().getFirst())).contains("terminated");
         });
 
         // should become fully ready

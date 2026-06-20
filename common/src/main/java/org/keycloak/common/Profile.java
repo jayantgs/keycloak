@@ -360,7 +360,7 @@ public class Profile {
             ProfileConfigResolver.FeatureConfig unversionedConfig = getFeatureConfig(unversionedFeature, resolvers);
             Feature enabledFeature = null;
             if (unversionedConfig == FeatureConfig.ENABLED) {
-                enabledFeature = entry.getValue().iterator().next();
+                enabledFeature = entry.getValue().getFirst();
                 if (!enabledFeature.isAvailable()) {
                     throw new ProfileException(String.format("Feature %s cannot be enabled as it is not available.", unversionedFeature));
                 }
@@ -412,14 +412,11 @@ public class Profile {
     }
 
     private static boolean isEnabledByDefault(ProfileName profile, Feature f) {
-        switch (f.getType()) {
-        case DEFAULT:
-            return true;
-        case PREVIEW:
-            return profile.equals(ProfileName.PREVIEW);
-        default:
-            return false;
-        }
+        return switch (f.getType()) {
+        case DEFAULT -> true;
+        case PREVIEW -> profile.equals(ProfileName.PREVIEW);
+        default -> false;
+        };
     }
 
     private static ProfileConfigResolver.FeatureConfig getFeatureConfig(String feature,
@@ -592,6 +589,6 @@ public class Profile {
         // Allow rolling update, but not when going from V1 to V2 or V2 to V1
         ROLLING_NO_UPGRADE,
         // Always require a cluster shutdown when the Feature is enabled/disabled
-        SHUTDOWN;
+        SHUTDOWN
     }
 }

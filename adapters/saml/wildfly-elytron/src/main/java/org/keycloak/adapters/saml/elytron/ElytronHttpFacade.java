@@ -34,7 +34,7 @@ import java.util.function.Consumer;
 import java.util.regex.Pattern;
 import javax.security.auth.callback.Callback;
 import javax.security.auth.callback.CallbackHandler;
-import javax.security.cert.X509Certificate;
+import java.security.cert.X509Certificate;
 
 import org.keycloak.adapters.saml.SamlDeployment;
 import org.keycloak.adapters.saml.SamlDeploymentContext;

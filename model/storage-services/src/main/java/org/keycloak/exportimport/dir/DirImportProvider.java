@@ -125,7 +125,7 @@ public class DirImportProvider extends AbstractFileBasedImportProvider {
 
             // Ensure that master realm is imported first
             if (Config.getAdminRealm().equals(realmName)) {
-                realmNames.add(0, realmName);
+                realmNames.addFirst(realmName);
             } else {
                 realmNames.add(realmName);
             }

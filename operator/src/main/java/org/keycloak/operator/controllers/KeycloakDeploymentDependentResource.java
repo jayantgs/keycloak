@@ -128,7 +128,7 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
         if (isTlsConfigured(primary)) {
             configureTLS(primary, baseDeployment, allSecrets);
         }
-        Container kcContainer = baseDeployment.getSpec().getTemplate().getSpec().getContainers().get(0);
+        Container kcContainer = baseDeployment.getSpec().getTemplate().getSpec().getContainers().getFirst();
         addTruststores(primary, baseDeployment, kcContainer, allSecrets, allConfigMaps);
         addEnvVars(baseDeployment, primary, allSecrets, context);
         addResources(primary.getSpec().getResourceRequirements(), operatorConfig, kcContainer);
@@ -202,8 +202,8 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
                     .withMountPath(Constants.CACHE_CONFIG_FOLDER)
                     .build();
 
-            deployment.getSpec().getTemplate().getSpec().getVolumes().add(0, volume);
-            kcContainer.getVolumeMounts().add(0, volumeMount);
+            deployment.getSpec().getTemplate().getSpec().getVolumes().addFirst(volume);
+            kcContainer.getVolumeMounts().addFirst(volumeMount);
             allConfigMaps.add(configFile.getName(), configFile.getOptional());
         });
     }
@@ -227,8 +227,8 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
                         .withMountPath(Constants.TRUSTSTORES_FOLDER + "/secret-" + secretName)
                         .build();
 
-                deployment.getSpec().getTemplate().getSpec().getVolumes().add(0, volume);
-                kcContainer.getVolumeMounts().add(0, volumeMount);
+                deployment.getSpec().getTemplate().getSpec().getVolumes().addFirst(volume);
+                kcContainer.getVolumeMounts().addFirst(volumeMount);
                 allSecrets.add(secretName, source.getOptional());
             } else {
                 source = truststore.getConfigMap();
@@ -247,8 +247,8 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
                             .withMountPath(Constants.TRUSTSTORES_FOLDER + "/configmap-" + name)
                             .build();
 
-                    deployment.getSpec().getTemplate().getSpec().getVolumes().add(0, volume);
-                    kcContainer.getVolumeMounts().add(0, volumeMount);
+                    deployment.getSpec().getTemplate().getSpec().getVolumes().addFirst(volume);
+                    kcContainer.getVolumeMounts().addFirst(volumeMount);
                     allConfigMaps.add(name, source.getOptional());
                 }
             }
@@ -256,7 +256,7 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
     }
 
     void configureTLS(Keycloak keycloakCR, StatefulSet deployment, WatchedResources.Watched allSecrets) {
-        var kcContainer = deployment.getSpec().getTemplate().getSpec().getContainers().get(0);
+        var kcContainer = deployment.getSpec().getTemplate().getSpec().getContainers().getFirst();
 
         var volume = new VolumeBuilder()
                 .withName("keycloak-tls-certificates")
@@ -271,8 +271,8 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
                 .withMountPath(Constants.CERTIFICATES_FOLDER)
                 .build();
 
-        deployment.getSpec().getTemplate().getSpec().getVolumes().add(0, volume);
-        kcContainer.getVolumeMounts().add(0, volumeMount);
+        deployment.getSpec().getTemplate().getSpec().getVolumes().addFirst(volume);
+        kcContainer.getVolumeMounts().addFirst(volumeMount);
         allSecrets.add(keycloakCR.getSpec().getHttpSpec().getTlsSecret(), null);
     }
 
@@ -460,7 +460,7 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
 
         var additionalEnvVars = getDefaultAndAdditionalEnvVars(keycloakCR);
 
-        var unsupportedEnv = Optional.ofNullable(baseDeployment.getSpec().getTemplate().getSpec().getContainers().get(0).getEnv()).orElse(List.of());
+        var unsupportedEnv = Optional.ofNullable(baseDeployment.getSpec().getTemplate().getSpec().getContainers().getFirst().getEnv()).orElse(List.of());
 
         var env = keycloakCR.getSpec().getEnv().stream().map(this::toEnvVar);
 
@@ -476,7 +476,7 @@ public class KeycloakDeploymentDependentResource extends VersionTolerantCRUDKube
         setTelemetryEnvVars(keycloakCR, varMap);
 
         var envVars = new ArrayList<>(varMap.values());
-        baseDeployment.getSpec().getTemplate().getSpec().getContainers().get(0).setEnv(envVars);
+        baseDeployment.getSpec().getTemplate().getSpec().getContainers().getFirst().setEnv(envVars);
 
         // watch the secrets used by secret key - we don't currently expect configmaps or watch the initial-admin
         TreeSet<String> serverConfigSecretsNames = envVars.stream().map(EnvVar::getValueFrom).filter(Objects::nonNull)

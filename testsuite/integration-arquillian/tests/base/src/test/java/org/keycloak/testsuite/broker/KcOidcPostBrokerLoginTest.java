@@ -74,7 +74,7 @@ public class KcOidcPostBrokerLoginTest extends AbstractInitializedBaseBrokerTest
     @Test
     public void testReauthenticationSamlBrokerWithOTPRequired() throws Exception {
         KcSamlBrokerConfiguration samlBrokerConfig = KcSamlBrokerConfiguration.INSTANCE;
-        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().get(0);
+        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().getFirst();
         IdentityProviderRepresentation samlBroker = samlBrokerConfig.setUpIdentityProvider();
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
 
@@ -112,7 +112,7 @@ public class KcOidcPostBrokerLoginTest extends AbstractInitializedBaseBrokerTest
             log.debug("Logging in");
             loginTotpPage.login(totp.generateTOTP(totpSecret));
 
-            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).get(0).getId(), 2);
+            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).getFirst().getId(), 2);
         } finally {
             updateExecutions(AbstractBrokerTest::setUpMissingUpdateProfileOnFirstLogin);
             removeUserByUsername(consumerRealm, "consumer");
@@ -123,7 +123,7 @@ public class KcOidcPostBrokerLoginTest extends AbstractInitializedBaseBrokerTest
     @Test
     public void testReauthenticationOIDCBrokerWithOTPRequired() throws Exception {
         KcSamlBrokerConfiguration samlBrokerConfig = KcSamlBrokerConfiguration.INSTANCE;
-        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().get(0);
+        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().getFirst();
         IdentityProviderRepresentation samlBroker = samlBrokerConfig.setUpIdentityProvider();
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
 
@@ -156,7 +156,7 @@ public class KcOidcPostBrokerLoginTest extends AbstractInitializedBaseBrokerTest
             totpPage.configure(totp.generateTOTP(totpSecret));
             logoutFromRealm(getConsumerRoot(), bc.consumerRealmName());
 
-            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).get(0).getId(), 2);
+            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).getFirst().getId(), 2);
         } finally {
             updateExecutions(AbstractBrokerTest::setUpMissingUpdateProfileOnFirstLogin);
             removeUserByUsername(consumerRealm, "consumer");
@@ -173,7 +173,7 @@ public class KcOidcPostBrokerLoginTest extends AbstractInitializedBaseBrokerTest
              RealmAttributeUpdater rauProvider = new RealmAttributeUpdater(providerRealm).setOtpPolicyCodeReusable(true).update()) {
 
             KcSamlBrokerConfiguration samlBrokerConfig = KcSamlBrokerConfiguration.INSTANCE;
-            ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().get(0);
+            ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().getFirst();
             IdentityProviderRepresentation samlBroker = samlBrokerConfig.setUpIdentityProvider();
 
             try {
@@ -216,7 +216,7 @@ public class KcOidcPostBrokerLoginTest extends AbstractInitializedBaseBrokerTest
                 loginTotpPage.assertCurrent();
                 loginTotpPage.login(totp.generateTOTP(totpSecret));
 
-                assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).get(0).getId(), 2);
+                assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).getFirst().getId(), 2);
             } finally {
                 updateExecutions(AbstractBrokerTest::setUpMissingUpdateProfileOnFirstLogin);
                 removeUserByUsername(consumerRealm, "consumer");
@@ -241,7 +241,7 @@ public class KcOidcPostBrokerLoginTest extends AbstractInitializedBaseBrokerTest
         totpPage.configure(totp.generateTOTP(totpSecret));
 
         RealmResource realm = adminClient.realm(bc.consumerRealmName());
-        assertNumFederatedIdentities(realm.users().search(bc.getUserLogin()).get(0).getId(), 1);
+        assertNumFederatedIdentities(realm.users().search(bc.getUserLogin()).getFirst().getId(), 1);
 
         appPage.assertCurrent();
         AccountHelper.logout(adminClient.realm(bc.consumerRealmName()), bc.getUserLogin());

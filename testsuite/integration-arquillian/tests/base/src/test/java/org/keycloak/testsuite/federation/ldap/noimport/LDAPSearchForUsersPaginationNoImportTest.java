@@ -217,7 +217,7 @@ public class LDAPSearchForUsersPaginationNoImportTest extends AbstractLDAPTest {
                 .search("john14@email.org", null, null)
                 .stream().collect(Collectors.toList());
         Assertions.assertEquals(1, search.size(), "User not found");
-        Assertions.assertEquals("jdoe", search.get(0).getUsername(), "Incorrect User");
+        Assertions.assertEquals("jdoe", search.getFirst().getUsername(), "Incorrect User");
         Assertions.assertTrue(managedRealm.admin().users().search("john", true).isEmpty(), "Duplicated user created");
     }
 

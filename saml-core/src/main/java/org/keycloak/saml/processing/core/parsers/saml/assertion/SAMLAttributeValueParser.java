@@ -88,8 +88,8 @@ public class SAMLAttributeValueParser implements StaxParser {
             }
             // Else we may have Child Element
             XMLEvent xmlEvent = StaxParserUtil.peek(xmlEventReader);
-            if (xmlEvent instanceof StartElement) {
-                element = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement startElement) {
+                element = startElement;
                 final QName qName = element.getName();
                 if (Objects.equals(qName, SAMLAssertionQNames.NAMEID.getQName())) {
                     return SAMLParserUtil.parseNameIDType(xmlEventReader);

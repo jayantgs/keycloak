@@ -653,7 +653,7 @@ public class UserProfileTest extends AbstractUserProfileTest {
     private static String getSingleValue(List<String> vals) {
         if(vals==null || vals.isEmpty())
             return null;
-        return vals.get(0);
+        return vals.getFirst();
     }
 
     @Test
@@ -2125,7 +2125,7 @@ public class UserProfileTest extends AbstractUserProfileTest {
         assertNull(user.getLastName());
         assertNull(upAttributes.getFirst(UserModel.EMAIL));
         assertNull(user.getEmail());
-        assertEquals(upAttributes.getFirst(UserModel.FIRST_NAME), attributes.get(UserModel.FIRST_NAME).get(0));
+        assertEquals(upAttributes.getFirst(UserModel.FIRST_NAME), attributes.get(UserModel.FIRST_NAME).getFirst());
     }
 
     @Test

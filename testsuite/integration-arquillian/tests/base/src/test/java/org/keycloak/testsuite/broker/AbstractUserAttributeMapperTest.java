@@ -77,13 +77,13 @@ public abstract class AbstractUserAttributeMapperTest extends AbstractIdentityPr
         }
 
         if (attrs.containsKey("email")) {
-            assertThat(userRep.getEmail(), equalTo(attrs.get("email").get(0)));
+            assertThat(userRep.getEmail(), equalTo(attrs.get("email").getFirst()));
         }
         if (attrs.containsKey("firstName")) {
-            assertThat(userRep.getFirstName(), equalTo(attrs.get("firstName").get(0)));
+            assertThat(userRep.getFirstName(), equalTo(attrs.get("firstName").getFirst()));
         }
         if (attrs.containsKey("lastName")) {
-            assertThat(userRep.getLastName(), equalTo(attrs.get("lastName").get(0)));
+            assertThat(userRep.getLastName(), equalTo(attrs.get("lastName").getFirst()));
         }
     }
 
@@ -122,14 +122,14 @@ public abstract class AbstractUserAttributeMapperTest extends AbstractIdentityPr
           .collect(Collectors.toMap(p -> p.getKey(), p -> p.getValue()));
         userRepProvider.setAttributes(modifiedWithoutSpecialKeys);
         if (modifiedUserAttributes.containsKey("email")) {
-            userRepProvider.setEmail(modifiedUserAttributes.get("email").get(0));
-            email = modifiedUserAttributes.get("email").get(0);
+            userRepProvider.setEmail(modifiedUserAttributes.get("email").getFirst());
+            email = modifiedUserAttributes.get("email").getFirst();
         }
         if (modifiedUserAttributes.containsKey("firstName")) {
-            userRepProvider.setFirstName(modifiedUserAttributes.get("firstName").get(0));
+            userRepProvider.setFirstName(modifiedUserAttributes.get("firstName").getFirst());
         }
         if (modifiedUserAttributes.containsKey("lastName")) {
-            userRepProvider.setLastName(modifiedUserAttributes.get("lastName").get(0));
+            userRepProvider.setLastName(modifiedUserAttributes.get("lastName").getFirst());
         }
         adminClient.realm(bc.providerRealmName()).users().get(userRepProvider.getId()).update(userRepProvider);
 

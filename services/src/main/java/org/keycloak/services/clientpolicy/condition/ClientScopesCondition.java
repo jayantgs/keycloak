@@ -79,9 +79,9 @@ public class ClientScopesCondition extends AbstractClientPolicyConditionProvider
 
     @Override
     public ClientPolicyVote applyPolicy(ClientPolicyContext context) throws ClientPolicyException {
-        if (context instanceof ScopeParameterContext && context instanceof ClientModelContext) {
-            String scope = ((ScopeParameterContext) context).getScopeParameter();
-            ClientModel client = ((ClientModelContext) context).getClient();
+        if (context instanceof ScopeParameterContext parameterContext && context instanceof ClientModelContext modelContext) {
+            String scope = parameterContext.getScopeParameter();
+            ClientModel client = modelContext.getClient();
 
             if (isScopeMatched(scope, client)) return ClientPolicyVote.YES;
             return ClientPolicyVote.NO;

@@ -134,7 +134,7 @@ public class BCFIPSUserIdentityExtractorProvider  extends UserIdentityExtractorP
                 while (iterator.hasNext() && !foundUpn) {
                     List<?> next = iterator.next();
 
-                    if (Integer.class.cast(next.get(0)) == generalName) {
+                    if (Integer.class.cast(next.getFirst()) == generalName) {
 
                         // We will try to find UPN_OID among the subjectAltNames of type 'otherName' . Just if not found, we will fallback to the other type
                         for (int i = 1 ; i<next.size() ; i++) {
@@ -149,8 +149,7 @@ public class BCFIPSUserIdentityExtractorProvider  extends UserIdentityExtractorP
                             // From Java 21, the 3rd entry can be present with the type-id as String and 4th entry with the value (either in String or byte format).
                             // See javadoc of X509Certificate.getSubjectAlternativeNames in Java 21. For the sake of simplicity, we just ignore those additional String entries and
                             // always parse it from byte (2nd entry) as we still need to support Java 17 and it is not reliable anyway that entries are present in Java 21.
-                            if (obj instanceof byte[]) {
-                                byte[] otherNameBytes = (byte[]) obj;
+                            if (obj instanceof byte[] otherNameBytes) {
 
                                 try {
                                     ASN1InputStream asn1Stream = new ASN1InputStream(new ByteArrayInputStream(otherNameBytes));

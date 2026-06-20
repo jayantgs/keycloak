@@ -74,7 +74,7 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testMapRoleClientScopeAllRoles() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation onlyMyAdminUserPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         // we need to be able to list client scopes
         createAllPermission(adminPermissionsClient, AdminPermissionsSchema.CLIENTS.getType(), onlyMyAdminUserPolicy, Set.of(VIEW));
@@ -103,7 +103,7 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testMapCompositeRoleAllRoles() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
 
         // create a role and sub-role
         RoleRepresentation role = new RoleRepresentation();
@@ -125,7 +125,7 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
             assertThat(ex, instanceOf(ForbiddenException.class));
         }
 
-        String clientId = realm.admin().clients().findByClientId("realm-management").get(0).getId();
+        String clientId = realm.admin().clients().findByClientId("realm-management").getFirst().getId();
         RoleRepresentation manageRealmRole = realm.admin().clients().get(clientId).roles().get("manage-realm").toRepresentation();
         realm.admin().users().get(myadmin.getId()).roles().clientLevel(clientId).add(List.of(manageRealmRole));
         realmAdminClient.tokenManager().grantToken();
@@ -138,7 +138,7 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testMapRoleOnlySpecificRole() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
 
         // create some roles
         RoleRepresentation role = new RoleRepresentation();
@@ -180,8 +180,8 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testMappingAdminRoles() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
-        ClientRepresentation realmManagement = realm.admin().clients().findByClientId("realm-management").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
+        ClientRepresentation realmManagement = realm.admin().clients().findByClientId("realm-management").getFirst();
         RoleRepresentation createClientRole = realm.admin().clients().get(realmManagement.getId()).roles().get(AdminRoles.CREATE_CLIENT).toRepresentation();
 
         // create permission to map roles from all clients and to all users
@@ -192,7 +192,7 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
         // create a role
         RoleRepresentation role = new RoleRepresentation();
         role.setName("myRole");
-        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").get(0);
+        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").getFirst();
         realm.admin().clients().get(myclient.getId()).roles().create(role);
         role = realm.admin().clients().get(myclient.getId()).roles().get("myRole").toRepresentation();
 
@@ -217,7 +217,7 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testUiExtRoleMappingDeleteRespectsPerRolePermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserRepresentation targetUser = createUser("targetUser");
 
         RoleRepresentation allowedRole = new RoleRepresentation();
@@ -260,7 +260,7 @@ public class RoleResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testUiExtGroupRoleMappingDeleteRespectsPerRolePermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         GroupRepresentation group = createGroup("testGroup");
 
         RoleRepresentation allowedRole = new RoleRepresentation();

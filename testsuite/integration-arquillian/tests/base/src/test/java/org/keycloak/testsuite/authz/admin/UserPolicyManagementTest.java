@@ -110,7 +110,7 @@ public class UserPolicyManagementTest extends AbstractPolicyManagementTest {
         assertRepresentation(representation, permission);
 
         String userName = representation.getUsers().iterator().next();
-        UserRepresentation user = getRealm().users().search(userName).get(0);
+        UserRepresentation user = getRealm().users().search(userName).getFirst();
         getRealm().users().delete(user.getId()).close();
 
         representation.getUsers().clear();
@@ -159,7 +159,7 @@ public class UserPolicyManagementTest extends AbstractPolicyManagementTest {
         assertCreated(authorization, representation);
 
         UsersResource users = getRealm().users();
-        UserRepresentation user = users.search("User D").get(0);
+        UserRepresentation user = users.search("User D").getFirst();
 
         users.get(user.getId()).remove();
 
@@ -168,7 +168,7 @@ public class UserPolicyManagementTest extends AbstractPolicyManagementTest {
         Assertions.assertEquals(2, representation.getUsers().size());
         Assertions.assertFalse(representation.getUsers().contains(user.getId()));
 
-        user = users.search("User E").get(0);
+        user = users.search("User E").getFirst();
         users.get(user.getId()).remove();
 
         representation = authorization.policies().user().findById(representation.getId()).toRepresentation();
@@ -176,7 +176,7 @@ public class UserPolicyManagementTest extends AbstractPolicyManagementTest {
         Assertions.assertEquals(1, representation.getUsers().size());
         Assertions.assertFalse(representation.getUsers().contains(user.getId()));
 
-        user = users.search("User F").get(0);
+        user = users.search("User F").getFirst();
         users.get(user.getId()).remove();
 
         representation = authorization.policies().user().findById(representation.getId()).toRepresentation();
@@ -204,7 +204,7 @@ public class UserPolicyManagementTest extends AbstractPolicyManagementTest {
             assertNotNull(genericConfig.getConfig());
             assertNotNull(genericConfig.getConfig().get("users"));
 
-            UserRepresentation user = getRealm().users().search("User A").get(0);
+            UserRepresentation user = getRealm().users().search("User A").getFirst();
 
             assertTrue(genericConfig.getConfig().get("users").contains(user.getId()));
         }
@@ -266,9 +266,9 @@ public class UserPolicyManagementTest extends AbstractPolicyManagementTest {
         UserPolicyRepresentation actual = permission.toRepresentation();
         assertRepresentation(representation, actual, () -> permission.resources(), () -> Collections.emptyList(), () -> permission.associatedPolicies());
         assertEquals(representation.getUsers().size(), actual.getUsers().size());
-        assertEquals(0, actual.getUsers().stream().filter(userId -> !representation.getUsers().stream()
-                .filter(userName -> getUserName(userId).equalsIgnoreCase(userName))
-                .findFirst().isPresent())
+        assertEquals(0, actual.getUsers().stream().filter(userId -> representation.getUsers().stream()
+                        .filter(userName -> getUserName(userId).equalsIgnoreCase(userName))
+                        .findFirst().isEmpty())
                 .count());
     }
 

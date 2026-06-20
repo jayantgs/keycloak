@@ -413,7 +413,7 @@ public class LDAPStorageProvider implements UserStorageProvider,
             .sorted(ldapMappersComparator.sortAsc())
             .map(mapperModel ->
                 mapperManager.getMapper(mapperModel).getGroupMembers(realm, group, first, max))
-            .filter(((Predicate<List>) List::isEmpty).negate())
+            .filter(Predicate.not(List::isEmpty))
             .map(List::stream)
             .findFirst().orElse(Stream.empty());
     }
@@ -426,7 +426,7 @@ public class LDAPStorageProvider implements UserStorageProvider,
         return realm.getComponentsStream(model.getId(), LDAPStorageMapper.class.getName())
                 .sorted(ldapMappersComparator.sortAsc())
                 .map(mapperModel -> mapperManager.getMapper(mapperModel).getRoleMembers(realm, role, first, max))
-                .filter(((Predicate<List>) List::isEmpty).negate())
+                .filter(Predicate.not(List::isEmpty))
                 .map(List::stream)
                 .findFirst().orElse(Stream.empty());
     }
@@ -697,7 +697,7 @@ public class LDAPStorageProvider implements UserStorageProvider,
         FORCED, // the import is forced
         NOT_FORCED_RETURN_NULL, // the import is not forced and null is returned when a previous user exists
         NOT_FORCED_RETURN_EXISTING  // the import is not forced and existing user is returned
-    };
+    }
 
     protected UserModel importUserFromLDAP(KeycloakSession session, RealmModel realm, LDAPObject ldapUser, ImportType importType) {
         String ldapUsername = LDAPUtils.getUsername(ldapUser, ldapIdentityStore.getConfig());

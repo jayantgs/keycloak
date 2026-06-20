@@ -22,7 +22,7 @@ public class HelpCmd implements Runnable {
             printOut(KcRegCmd.usage());
         } else {
             outer:
-            switch (args.get(0)) {
+            switch (args.getFirst()) {
                 case "config": {
                     if (args.size() > 1) {
                         switch (args.get(1)) {
@@ -72,7 +72,7 @@ public class HelpCmd implements Runnable {
                     break;
                 }
                 default: {
-                    throw new IllegalArgumentException("Unknown command: " + args.get(0));
+                    throw new IllegalArgumentException("Unknown command: " + args.getFirst());
                 }
             }
         }

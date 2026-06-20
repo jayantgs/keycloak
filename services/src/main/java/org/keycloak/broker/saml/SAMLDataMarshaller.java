@@ -47,24 +47,24 @@ public class SAMLDataMarshaller extends DefaultDataMarshaller {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
 
             try {
-                if (obj instanceof ResponseType) {
-                    ResponseType responseType = (ResponseType) obj;
-                    SAMLResponseWriter samlWriter = new SAMLResponseWriter(StaxUtil.getXMLStreamWriter(bos));
-                    samlWriter.write(responseType);
-                } else if (obj instanceof AssertionType) {
-                    AssertionType assertion = (AssertionType) obj;
-                    SAMLAssertionWriter samlWriter = new SAMLAssertionWriter(StaxUtil.getXMLStreamWriter(bos));
-                    samlWriter.write(assertion);
-                } else if (obj instanceof AuthnStatementType) {
-                    AuthnStatementType authnStatement = (AuthnStatementType) obj;
-                    SAMLAssertionWriter samlWriter = new SAMLAssertionWriter(StaxUtil.getXMLStreamWriter(bos));
-                    samlWriter.write(authnStatement, true);
-                } else if (obj instanceof ArtifactResponseType) {
-                    ArtifactResponseType artifactResponseType = (ArtifactResponseType) obj;
-                    SAMLResponseWriter samlWriter = new SAMLResponseWriter(StaxUtil.getXMLStreamWriter(bos));
-                    samlWriter.write(artifactResponseType);
-                } else {
-                    throw new IllegalArgumentException("Don't know how to serialize object of type " + obj.getClass().getName());
+                switch (obj) {
+                    case ResponseType responseType -> {
+                        SAMLResponseWriter samlWriter = new SAMLResponseWriter(StaxUtil.getXMLStreamWriter(bos));
+                        samlWriter.write(responseType);
+                    }
+                    case AssertionType assertion -> {
+                        SAMLAssertionWriter samlWriter = new SAMLAssertionWriter(StaxUtil.getXMLStreamWriter(bos));
+                        samlWriter.write(assertion);
+                    }
+                    case AuthnStatementType authnStatement -> {
+                        SAMLAssertionWriter samlWriter = new SAMLAssertionWriter(StaxUtil.getXMLStreamWriter(bos));
+                        samlWriter.write(authnStatement, true);
+                    }
+                    case ArtifactResponseType artifactResponseType -> {
+                        SAMLResponseWriter samlWriter = new SAMLResponseWriter(StaxUtil.getXMLStreamWriter(bos));
+                        samlWriter.write(artifactResponseType);
+                    }
+                    case null, default -> throw new IllegalArgumentException("Don't know how to serialize object of type " + obj.getClass().getName());
                 }
             } catch (ProcessingException pe) {
                 throw new RuntimeException(pe);

@@ -59,7 +59,7 @@ public class UserFedarationTest extends AbstractUserTest {
         // Verify social link is here
         List<FederatedIdentityRepresentation> federatedIdentities = user.getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        link = federatedIdentities.get(0);
+        link = federatedIdentities.getFirst();
         assertEquals("social-provider-id", link.getIdentityProvider());
         assertEquals("social-user-id", link.getUserId());
         assertEquals("social-username", link.getUserName());
@@ -111,14 +111,14 @@ public class UserFedarationTest extends AbstractUserTest {
         List<CredentialRepresentation> credentials = user.credentials();
         Assertions.assertNotNull(credentials);
         Assertions.assertEquals(1, credentials.size());
-        Assertions.assertEquals("label", credentials.get(0).getUserLabel());
+        Assertions.assertEquals("label", credentials.getFirst().getUserLabel());
 
         // Update federated credential user label
-        user.setCredentialUserLabel(credentials.get(0).getId(), "updatedLabel");
+        user.setCredentialUserLabel(credentials.getFirst().getId(), "updatedLabel");
         credentials = user.credentials();
         Assertions.assertNotNull(credentials);
         Assertions.assertEquals(1, credentials.size());
-        Assertions.assertEquals("updatedLabel", credentials.get(0).getUserLabel());
+        Assertions.assertEquals("updatedLabel", credentials.getFirst().getUserLabel());
     }
 
     @Test
@@ -141,9 +141,9 @@ public class UserFedarationTest extends AbstractUserTest {
 
         //then
         assertEquals(1, obtainedFederatedIdentities.size());
-        assertEquals(federatedUserId, obtainedFederatedIdentities.get(0).getUserId());
-        assertEquals(username, obtainedFederatedIdentities.get(0).getUserName());
-        assertEquals(identityProviderAlias, obtainedFederatedIdentities.get(0).getIdentityProvider());
+        assertEquals(federatedUserId, obtainedFederatedIdentities.getFirst().getUserId());
+        assertEquals(username, obtainedFederatedIdentities.getFirst().getUserName());
+        assertEquals(identityProviderAlias, obtainedFederatedIdentities.getFirst().getIdentityProvider());
     }
 
     private void removeSampleIdentityProvider() {

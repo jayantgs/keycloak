@@ -602,7 +602,7 @@ public class AuthServerTestEnricher {
                             Security.getProviders()
                         ).filter(p -> p.getName().equals("SunJSSE"))
                         .collect(Collectors.toList())
-                        .get(0);
+                        .getFirst();
 
                     // Use it or throw an error if absent
                     if (sunJsseProvider != null) {

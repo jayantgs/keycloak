@@ -104,7 +104,7 @@ public final class AuthZen {
         DENY_ON_FIRST_DENY,
 
         @JsonProperty("permit_on_first_permit")
-        PERMIT_ON_FIRST_PERMIT;
+        PERMIT_ON_FIRST_PERMIT
     }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)

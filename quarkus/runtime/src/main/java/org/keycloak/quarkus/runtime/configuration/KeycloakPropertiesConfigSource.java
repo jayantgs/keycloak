@@ -22,7 +22,6 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -91,7 +90,7 @@ public class KeycloakPropertiesConfigSource extends AbstractLocationConfigSource
 
             if (filePath == null) {
                 filePath = Environment.getHomeDir()
-                        .map(f -> Paths.get(f, "conf", KeycloakPropertiesConfigSource.KEYCLOAK_CONF_FILE).toFile())
+                        .map(f -> Path.of(f, "conf", KeycloakPropertiesConfigSource.KEYCLOAK_CONF_FILE).toFile())
                         .filter(File::exists).map(File::getAbsolutePath).orElse(null);
             }
 
@@ -104,7 +103,7 @@ public class KeycloakPropertiesConfigSource extends AbstractLocationConfigSource
                         String.format("Configuration file '%s' must have the '.conf' extension.", filePath));
             }
 
-            return Paths.get(filePath);
+            return Path.of(filePath);
         }
     }
 

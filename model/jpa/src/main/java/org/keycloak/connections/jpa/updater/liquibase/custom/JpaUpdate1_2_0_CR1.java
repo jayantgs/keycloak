@@ -36,11 +36,8 @@ public class JpaUpdate1_2_0_CR1 extends CustomKeycloakTask {
 
         try {
             String trueValue = DataTypeFactory.getInstance().getTrueBooleanValue(database);
-            PreparedStatement statement = jdbcConnection.prepareStatement("select CLIENT.REALM_ID, CLIENT.ID CLIENT_ID from " + getTableName("CLIENT") + " CLIENT where CLIENT.CONSENT_REQUIRED = " + trueValue);
-
-            try {
-                ResultSet resultSet = statement.executeQuery();
-                try {
+            try (PreparedStatement statement = jdbcConnection.prepareStatement("select CLIENT.REALM_ID, CLIENT.ID CLIENT_ID from " + getTableName("CLIENT") + " CLIENT where CLIENT.CONSENT_REQUIRED = " + trueValue)) {
+                try (ResultSet resultSet = statement.executeQuery()) {
                     while (resultSet.next()) {
                         String realmId = resultSet.getString("REALM_ID");
                         String oauthClientId = resultSet.getString("CLIENT_ID");
@@ -50,11 +47,7 @@ public class JpaUpdate1_2_0_CR1 extends CustomKeycloakTask {
                                 .addColumnValue("CLIENT_ID", oauthClientId);
                         statements.add(realmClientInsert);
                     }
-                } finally {
-                    resultSet.close();
                 }
-            } finally {
-                statement.close();
             }
 
             confirmationMessage.append("Inserted " + statements.size() + " OAuth Clients to REALM_CLIENT table");

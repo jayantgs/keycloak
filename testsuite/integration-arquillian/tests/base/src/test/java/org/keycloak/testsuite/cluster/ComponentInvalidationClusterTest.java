@@ -119,7 +119,7 @@ public class ComponentInvalidationClusterTest extends AbstractInvalidationCluste
 
         // config - update 1
         comp.getConfig().get("val1").set(0,
-                comp.getConfig().get("val1").get(0) + " - updated");
+                comp.getConfig().get("val1").getFirst() + " - updated");
         comp = updateEntityOnCurrentFailNode(comp, "config");
         verifyEntityUpdateDuringFailover(comp, backendFailover);
 
@@ -162,7 +162,7 @@ public class ComponentInvalidationClusterTest extends AbstractInvalidationCluste
 
         // config - update 1
         comp.getConfig().get("val1").set(0,
-                comp.getConfig().get("val1").get(0) + " - updated");
+                comp.getConfig().get("val1").getFirst() + " - updated");
         comp = updateEntityOnCurrentFailNode(comp, "config");
 
         for (ContainerInfo ci : suiteContext.getAuthServerBackendsInfo()) {

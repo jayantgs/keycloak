@@ -49,17 +49,17 @@ public class RealmManagerProviderFactory implements ProviderFactory<RealmManager
     @Override
     public void postInit(KeycloakSessionFactory factory) {
         factory.register(event -> {
-            if (event instanceof ImportRealmFromRepresentationEvent) {
-                ImportRealmFromRepresentationEvent importRealmFromRepresentationEvent = (ImportRealmFromRepresentationEvent) event;
-                RealmModel realmModel = new RealmManager(importRealmFromRepresentationEvent.getSession()).importRealm(importRealmFromRepresentationEvent.getRealmRepresentation());
-                importRealmFromRepresentationEvent.setRealmModel(realmModel);
-            } else if (event instanceof PartialImportRealmFromRepresentationEvent) {
-                PartialImportRealmFromRepresentationEvent partialImportRealmFromRepresentationEvent = (PartialImportRealmFromRepresentationEvent) event;
-                PartialImportManager partialImportManager = new PartialImportManager(partialImportRealmFromRepresentationEvent.getRep(), partialImportRealmFromRepresentationEvent.getSession(), partialImportRealmFromRepresentationEvent.getRealm());
-                partialImportRealmFromRepresentationEvent.setPartialImportResults(partialImportManager.saveResources());
-            } else if (event instanceof SetDefaultsForNewRealm) {
-                SetDefaultsForNewRealm setDefaultsForNewRealm = (SetDefaultsForNewRealm) event;
-                new RealmManager(setDefaultsForNewRealm.getSession()).setDefaultsForNewRealm(setDefaultsForNewRealm.getRealmModel());
+            switch (event) {
+                case ImportRealmFromRepresentationEvent importRealmFromRepresentationEvent -> {
+                    RealmModel realmModel = new RealmManager(importRealmFromRepresentationEvent.getSession()).importRealm(importRealmFromRepresentationEvent.getRealmRepresentation());
+                    importRealmFromRepresentationEvent.setRealmModel(realmModel);
+                }
+                case PartialImportRealmFromRepresentationEvent partialImportRealmFromRepresentationEvent -> {
+                    PartialImportManager partialImportManager = new PartialImportManager(partialImportRealmFromRepresentationEvent.getRep(), partialImportRealmFromRepresentationEvent.getSession(), partialImportRealmFromRepresentationEvent.getRealm());
+                    partialImportRealmFromRepresentationEvent.setPartialImportResults(partialImportManager.saveResources());
+                }
+                case SetDefaultsForNewRealm setDefaultsForNewRealm -> new RealmManager(setDefaultsForNewRealm.getSession()).setDefaultsForNewRealm(setDefaultsForNewRealm.getRealmModel());
+                case null, default -> {}
             }
         });
     }

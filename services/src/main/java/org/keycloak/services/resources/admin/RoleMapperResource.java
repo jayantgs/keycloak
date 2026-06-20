@@ -146,8 +146,7 @@ public class RoleMapperResource {
             RoleContainerModel container = roleMapping.getContainer();
             if (container instanceof RealmModel) {
                 realmRolesRepresentation.add(ModelToRepresentation.toBriefRepresentation(roleMapping));
-            } else if (container instanceof ClientModel) {
-                ClientModel clientModel = (ClientModel) container;
+            } else if (container instanceof ClientModel clientModel) {
                 mappings.set(appMappings.get(clientModel.getClientId()));
                 if (mappings.get() == null) {
                     mappings.set(new ClientMappingsRepresentation());
@@ -237,7 +236,7 @@ public class RoleMapperResource {
 
         return realm.getRolesStream()
                 .filter(this::canMapRole)
-                .filter(((Predicate<RoleModel>) roleMapper::hasDirectRole).negate())
+                .filter(Predicate.not(roleMapper::hasDirectRole))
                 .map(ModelToRepresentation::toBriefRepresentation);
     }
 

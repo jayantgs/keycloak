@@ -105,12 +105,12 @@ public abstract class SamlAbstractMetadataPublicKeyLoader implements PublicKeyLo
                     X509Certificate cert = null;
                     String kid = null;
                     for (XMLStructure xs : (List<XMLStructure>) keyInfo.getContent()) {
-                        if (kid == null && xs instanceof KeyName) {
-                            kid = ((KeyName) xs).getName();
-                        } else if (cert == null && xs instanceof X509Data) {
-                            for (Object content : ((X509Data) xs).getContent()) {
-                                if (content instanceof X509Certificate) {
-                                    cert = ((X509Certificate) content);
+                        if (kid == null && xs instanceof KeyName name) {
+                            kid = name.getName();
+                        } else if (cert == null && xs instanceof X509Data data) {
+                            for (Object content : data.getContent()) {
+                                if (content instanceof X509Certificate certificate) {
+                                    cert = certificate;
                                     // only the first X509Certificate is the signer
                                     // the rest are just part of the chain
                                     break;

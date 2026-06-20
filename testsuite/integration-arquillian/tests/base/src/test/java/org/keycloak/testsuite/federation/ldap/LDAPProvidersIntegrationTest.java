@@ -455,14 +455,14 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
 
         // search by username
         List<UserRepresentation> users = managedRealm.admin().users().search("JBROwn4", 0, 10);
-        UserRepresentation user4 = users.get(0);
+        UserRepresentation user4 = users.getFirst();
         Assertions.assertEquals("jbrown4", user4.getUsername());
         Assertions.assertEquals("jbrown4@email.org", user4.getEmail());
 
         // search by email
         users = managedRealm.admin().users().search("JBROwn5@eMAil.org", 0, 10);
         Assertions.assertEquals(1, users.size());
-        UserRepresentation user5 = users.get(0);
+        UserRepresentation user5 = users.getFirst();
         Assertions.assertEquals("jbrown5", user5.getUsername());
         Assertions.assertEquals("jbrown5@email.org", user5.getEmail());
     }
@@ -793,7 +793,7 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
         RealmResource realm = managedRealm.admin();
         List<UserRepresentation> users = realm.users().search("johnzip", true);
         Assertions.assertEquals(1, users.size(), "User not found");
-        UserRepresentation user = users.iterator().next();
+        UserRepresentation user = users.getFirst();
         Assertions.assertEquals(Collections.singletonList("12398"), user.getAttributes().get("postal_code"), "Incorrect postal code");
         UserResource userRes = realm.users().get(user.getId());
         user.getAttributes().put("postal_code", Collections.singletonList("9876"));
@@ -1298,7 +1298,7 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
         List<ComponentRepresentation> components = managedRealm.admin().components().query(
                 managedRealm.admin().toRepresentation().getId(), UserStorageProvider.class.getName(), "test-ldap");
         Assertions.assertEquals(1, users.size(), "LDAP component not found");
-        Assertions.assertEquals(components.iterator().next().getId(), users.iterator().next().getFederationLink());
+        Assertions.assertEquals(components.getFirst().getId(), users.getFirst().getFederationLink());
 
         // Revert
         testingClient.server().run(session -> {
@@ -1338,13 +1338,13 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
             List<UserModel> users = ctx.getLdapProvider().searchForUserByUserAttributeStream(appRealm, ATTRIBUTE, ATTRIBUTE_VALUE)
                 .collect(Collectors.toList());
             assertEquals(2, users.size());
-            List<String> attrList = users.get(0).getAttributeStream(ATTRIBUTE).collect(Collectors.toList());
+            List<String> attrList = users.getFirst().getAttributeStream(ATTRIBUTE).collect(Collectors.toList());
             assertEquals(1, attrList.size());
-            assertEquals(ATTRIBUTE_VALUE, attrList.get(0));
+            assertEquals(ATTRIBUTE_VALUE, attrList.getFirst());
 
             attrList = users.get(1).getAttributeStream(ATTRIBUTE).collect(Collectors.toList());
             assertEquals(1, attrList.size());
-            assertEquals(ATTRIBUTE_VALUE, attrList.get(0));
+            assertEquals(ATTRIBUTE_VALUE, attrList.getFirst());
 
             // user are now imported to local store
             LDAPTestAsserts.assertUserImported(UserStoragePrivateUtil.userLocalStorage(session), appRealm, "username8", "John8", "Doel8", "user8@email.org", ATTRIBUTE_VALUE);
@@ -1499,7 +1499,7 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
             // import user from the ldap johnkeycloak and cache it reading it by id
             List<UserRepresentation> users = managedRealm.admin().users().search("johnkeycloak", true);
             Assertions.assertEquals(1, users.size());
-            UserRepresentation john = users.iterator().next();
+            UserRepresentation john = users.getFirst();
             Assertions.assertEquals("Doe", john.getLastName());
             john = managedRealm.admin().users().get(john.getId()).toRepresentation();
             Assertions.assertEquals("Doe", john.getLastName());
@@ -1515,7 +1515,7 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
             // it's cached so it should be still the initial one
             users = managedRealm.admin().users().search("johnkeycloak", true);
             Assertions.assertEquals(1, users.size());
-            john = users.iterator().next();
+            john = users.getFirst();
             Assertions.assertEquals("Doe", john.getLastName());
             john = managedRealm.admin().users().get(john.getId()).toRepresentation();
             Assertions.assertEquals("Doe", john.getLastName());
@@ -1526,7 +1526,7 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
             // new sn should be present
             users = managedRealm.admin().users().search("johnkeycloak", true);
             Assertions.assertEquals(1, users.size());
-            john = users.iterator().next();
+            john = users.getFirst();
             Assertions.assertEquals("sn-modified", john.getLastName());
             john = managedRealm.admin().users().get(john.getId()).toRepresentation();
             Assertions.assertEquals("sn-modified", john.getLastName());
@@ -1557,7 +1557,7 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
             // import user from the ldap johnkeycloak
             List<UserRepresentation> users = managedRealm.admin().users().search("johnkeycloak", true);
             Assertions.assertEquals(1, users.size());
-            UserRepresentation john = users.iterator().next();
+            UserRepresentation john = users.getFirst();
             Assertions.assertEquals("Doe", john.getLastName());
             john = managedRealm.admin().users().get(john.getId()).toRepresentation();
             Assertions.assertEquals("Doe", john.getLastName());
@@ -1574,7 +1574,7 @@ public class LDAPProvidersIntegrationTest extends AbstractLDAPTest {
             // no cache, so it should be validated and new data received
             users = managedRealm.admin().users().search("johnkeycloak", true);
             Assertions.assertEquals(1, users.size());
-            john = users.iterator().next();
+            john = users.getFirst();
             Assertions.assertEquals("sn-modified", john.getLastName());
             john = managedRealm.admin().users().get(john.getId()).toRepresentation();
             Assertions.assertEquals("sn-modified", john.getLastName());

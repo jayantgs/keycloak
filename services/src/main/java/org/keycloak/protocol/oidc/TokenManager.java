@@ -820,7 +820,7 @@ public class TokenManager {
             AtomicBoolean anyInvalid = new AtomicBoolean(false);
 
             clientScopes = getRequestedClientScopes(session, scopes, client, user)
-                    .filter(((Predicate<ClientScopeModel>) ClientModel.class::isInstance).negate())
+                    .filter(Predicate.not(ClientModel.class::isInstance))
                     .peek(clientScope -> {
                         LoginProtocolFactory factory = (LoginProtocolFactory) session.getKeycloakSessionFactory().getProviderFactory(LoginProtocol.class, clientScope.getProtocol());
                         if (factory != null && !factory.isValidClientScope(session, client, clientScope)) {
@@ -1776,17 +1776,16 @@ public class TokenManager {
         List<String> orgAlias = List.of();
         Object organizations = token.getOtherClaims().get(ORGANIZATION);
 
-        if (organizations instanceof String) {
-            orgAlias = List.of((String) organizations);
-        } else if (organizations instanceof Collection<?> orgList) {
-            orgAlias = orgList.stream().map(String::valueOf).collect(Collectors.toList());
-        } else if (organizations instanceof Map<?,?> orgMap) {
-            orgAlias = orgMap.keySet().stream().map(String::valueOf).collect(Collectors.toList());
+        switch (organizations) {
+            case String string -> orgAlias = List.of(string);
+            case Collection<?> orgList -> orgAlias = orgList.stream().map(String::valueOf).collect(Collectors.toList());
+            case Map<?,?> orgMap -> orgAlias = orgMap.keySet().stream().map(String::valueOf).collect(Collectors.toList());
+            case null, default -> {}
         }
 
         if (orgAlias.size() == 1) {
             OrganizationProvider provider = Organizations.getProvider(session);
-            OrganizationModel organization = provider.getByAlias(orgAlias.get(0));
+            OrganizationModel organization = provider.getByAlias(orgAlias.getFirst());
 
             if (organization == null || !organization.isEnabled() || !organization.isMember(user)) {
                 throw new ErrorResponseException(OAuthErrorException.INVALID_GRANT, "Invalid organization", Status.BAD_REQUEST);

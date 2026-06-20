@@ -865,7 +865,7 @@ public class AuthZenEvaluationTest {
     private String lookupUserId(String username) {
         List<UserRepresentation> users = realm.admin().users().search(username, true);
         assertEquals(1, users.size(), "Expected exactly one user with username: " + username);
-        return users.get(0).getId();
+        return users.getFirst().getId();
     }
 
     private String realmUrl() {
@@ -1005,7 +1005,7 @@ public class AuthZenEvaluationTest {
                                                  String resourceName, String policyId) {
         ResourcePermissionRepresentation permission = ResourcePermissionRepresentation.create()
               .name(name)
-              .resources(Set.of(authz.resources().findByName(resourceName).get(0).getId()))
+              .resources(Set.of(authz.resources().findByName(resourceName).getFirst().getId()))
               .policies(Set.of(policyId))
               .build();
         try (Response response = authz.permissions().resource().create(permission)) {
@@ -1017,7 +1017,7 @@ public class AuthZenEvaluationTest {
                                               String resourceName, String scopeName, String policyName) {
         ScopePermissionRepresentation permission = new ScopePermissionRepresentation();
         permission.setName(name);
-        permission.setResources(Set.of(authz.resources().findByName(resourceName).get(0).getId()));
+        permission.setResources(Set.of(authz.resources().findByName(resourceName).getFirst().getId()));
         permission.setScopes(Set.of(authz.scopes().findByName(scopeName).getId()));
         permission.addPolicy(policyName);
         try (Response response = authz.permissions().scope().create(permission)) {

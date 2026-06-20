@@ -77,19 +77,23 @@ public class AbstractJsonUserAttributeMapperTest {
 	@Test
 	public void getJsonValue_nestedSimpleValues() throws IOException {
 		// JsonNode if path points to JSON object
-		Assert.assertEquals(mapper.readTree("{\n"
-			+ "		\"value1\": \" fgh \",\n"
-			+ "		\"value_null\" : null,\n"
-			+ "		\"value_empty\" : \"\",\n"
-			+ "		\"nest2\":{\n"
-			+ "			\"value_b\" : false,\n"
-			+ "			\"value_i\" : 43\n"
-			+ "		}\n"
-			+ "	}"), AbstractJsonUserAttributeMapper.getJsonValue(getJsonNode(), "nest1"));
-		Assert.assertEquals(mapper.readTree("{\n"
-			+ "			\"value_b\" : false,\n"
-			+ "			\"value_i\" : 43\n"
-			+ "		}"), AbstractJsonUserAttributeMapper.getJsonValue(getJsonNode(), "nest1.nest2"));
+		Assert.assertEquals(mapper.readTree("""
+            {
+            		"value1": " fgh ",
+            		"value_null" : null,
+            		"value_empty" : "",
+            		"nest2":{
+            			"value_b" : false,
+            			"value_i" : 43
+            		}
+            	}\
+            """), AbstractJsonUserAttributeMapper.getJsonValue(getJsonNode(), "nest1"));
+		Assert.assertEquals(mapper.readTree("""
+            {
+            			"value_b" : false,
+            			"value_i" : 43
+            		}\
+            """), AbstractJsonUserAttributeMapper.getJsonValue(getJsonNode(), "nest1.nest2"));
 		Assert.assertEquals(mapper.readTree("{\"av1\": \"vala1\"}"), AbstractJsonUserAttributeMapper.getJsonValue(getJsonNode(), "nesta.a[0]"));
 
 		//unknown field returns null

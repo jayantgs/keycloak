@@ -37,7 +37,7 @@ public class UserStorageProviderModel extends CacheableStorageProviderModel {
     public static final String REMOVE_INVALID_USERS_ENABLED = "removeInvalidUsersEnabled";
 
     public enum SyncMode {
-        FULL, CHANGED;
+        FULL, CHANGED
     }
 
     public UserStorageProviderModel() {

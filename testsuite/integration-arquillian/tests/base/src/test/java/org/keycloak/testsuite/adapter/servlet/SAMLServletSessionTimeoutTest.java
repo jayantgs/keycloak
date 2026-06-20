@@ -58,7 +58,7 @@ public class SAMLServletSessionTimeoutTest extends AbstractSAMLServletAdapterTes
         assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
         ResponseType resp = (ResponseType) ob;
 
-        Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+        Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
         AuthnStatementType authType = (AuthnStatementType) statements.stream()
                 .filter(statement -> statement instanceof AuthnStatementType)
@@ -66,7 +66,7 @@ public class SAMLServletSessionTimeoutTest extends AbstractSAMLServletAdapterTes
         XMLGregorianCalendar sessionTimeout = XMLTimeUtil.add(XMLTimeUtil.getIssueInstant(), SESSION_LENGTH_IN_SECONDS * 1000);
         sessionNotOnOrAfter.set(sessionTimeout.toString());
         authType.setSessionNotOnOrAfter(sessionTimeout);
-        resp.getAssertions().get(0).getAssertion().addStatement(authType);
+        resp.getAssertions().getFirst().getAssertion().addStatement(authType);
 
         return ob;
     }
@@ -146,7 +146,7 @@ public class SAMLServletSessionTimeoutTest extends AbstractSAMLServletAdapterTes
                             assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
                             ResponseType resp = (ResponseType) ob;
 
-                            Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+                            Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
                             AuthnStatementType authType = (AuthnStatementType) statements.stream()
                                     .filter(statement -> statement instanceof AuthnStatementType)

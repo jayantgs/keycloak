@@ -24,5 +24,5 @@ import org.keycloak.provider.Provider;
  */
 public interface ComponentFactoryProvider extends Provider {
     @Override
-    default void close() {};
+    default void close() {}
 }

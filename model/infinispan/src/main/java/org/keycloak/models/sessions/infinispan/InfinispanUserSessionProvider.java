@@ -778,7 +778,7 @@ public class InfinispanUserSessionProvider implements UserSessionProvider, Sessi
 
     @Override
     public AuthenticatedClientSessionModel createOfflineClientSession(AuthenticatedClientSessionModel clientSession, UserSessionModel offlineUserSession) {
-        UserSessionAdapter<?> userSessionAdapter = (offlineUserSession instanceof UserSessionAdapter) ? (UserSessionAdapter<?>) offlineUserSession :
+        UserSessionAdapter<?> userSessionAdapter = (offlineUserSession instanceof UserSessionAdapter<?> usa) ? usa :
                 getOfflineUserSession(offlineUserSession.getRealm(), offlineUserSession.getId());
 
         InfinispanChangelogBasedTransaction<String, UserSessionEntity> userSessionUpdateTx = getTransaction(true);

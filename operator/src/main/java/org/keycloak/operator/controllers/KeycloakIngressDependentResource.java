@@ -159,7 +159,7 @@ public class KeycloakIngressDependentResource extends VersionTolerantCRUDKuberne
                 Log.debug("Hostname is not a URL, using as is: " + hostname);
             }
 
-            ingress.getSpec().getRules().get(0).setHost(hostname);
+            ingress.getSpec().getRules().getFirst().setHost(hostname);
         }
 
         if (hostname != null) {

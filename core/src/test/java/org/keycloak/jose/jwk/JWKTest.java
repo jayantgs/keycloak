@@ -246,15 +246,17 @@ public abstract class JWKTest {
     @Test
     public void parseEc() {
 
-        String jwkJson = "{\n" +
-                         "    \"kty\": \"EC\",\n" +
-                         "    \"use\": \"sig\",\n" +
-                         "    \"crv\": \"P-384\",\n" +
-                         "    \"kid\": \"KTGEM0qFeO9VGjTLjmXiE_R_eSBUkU87xmytygI1pFQ\",\n" +
-                         "    \"x\": \"_pYSppQj0JkrXFQdJPOTiktUxy_giDnqc-PEmNShrWrZm8Ol6E5qB3m1kmZJ7HUF\",\n" +
-                         "    \"y\": \"BVlstiJytsgOxrsC1VuNYdx86KKMeJg5WvJhEi-5kMpF2aMHZqbJCcIq0uRdzi7Q\",\n" +
-                         "    \"alg\": \"ES256\"\n" +
-                         "}";
+        String jwkJson = """
+                         {
+                             "kty": "EC",
+                             "use": "sig",
+                             "crv": "P-384",
+                             "kid": "KTGEM0qFeO9VGjTLjmXiE_R_eSBUkU87xmytygI1pFQ",
+                             "x": "_pYSppQj0JkrXFQdJPOTiktUxy_giDnqc-PEmNShrWrZm8Ol6E5qB3m1kmZJ7HUF",
+                             "y": "BVlstiJytsgOxrsC1VuNYdx86KKMeJg5WvJhEi-5kMpF2aMHZqbJCcIq0uRdzi7Q",
+                             "alg": "ES256"
+                         }\
+                         """;
 
         JWKParser sut = JWKParser.create().parse(jwkJson);
 

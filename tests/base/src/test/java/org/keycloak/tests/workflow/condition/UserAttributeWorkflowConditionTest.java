@@ -114,7 +114,7 @@ public class UserAttributeWorkflowConditionTest extends AbstractWorkflowTest {
                         WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
                         List<Workflow> registeredWorkflows = provider.getWorkflows().toList();
                         assertThat(registeredWorkflows, hasSize(1));
-                        Workflow workflow = registeredWorkflows.get(0);
+                        Workflow workflow = registeredWorkflows.getFirst();
                         // check workflow was correctly assigned to the users
                         WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
                         List<ScheduledStep> scheduledSteps = stateProvider.getScheduledStepsByWorkflow(workflow.getId()).toList();

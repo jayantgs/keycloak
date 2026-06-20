@@ -89,7 +89,7 @@ public class OID4VCGeneratedIdMapper extends OID4VCMapper {
         if (attributePath.isEmpty()) {
             return;
         }
-        String propertyName = attributePath.get(attributePath.size() - 1);
+        String propertyName = attributePath.getLast();
         claims.put(propertyName, String.format("urn:uuid:%s", UUID.randomUUID()));
     }
 

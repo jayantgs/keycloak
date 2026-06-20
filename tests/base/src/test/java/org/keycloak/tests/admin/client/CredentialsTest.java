@@ -151,7 +151,7 @@ public class CredentialsTest {
 
         ClientAttributeCertificateResource certRsc = accountClient.getCertficateResource("jwt.credential");
 
-        KeystoreUtil.KeystoreFormat preferredKeystoreType = KeystoreUtil.KeystoreFormat.valueOf(adminClient.serverInfo().getInfo().getCryptoInfo().getSupportedKeystoreTypes().get(0));
+        KeystoreUtil.KeystoreFormat preferredKeystoreType = KeystoreUtil.KeystoreFormat.valueOf(adminClient.serverInfo().getInfo().getCryptoInfo().getSupportedKeystoreTypes().getFirst());
 
         // Generate keystore file and upload privateKey and certificate from it as JKS store (or eventually PKCS12 or BCFKS store according to which one is preferred type)
         KeystoreInfo generatedKeystore = cryptoHelper.keystore().generateKeystore(folder, preferredKeystoreType, "clientkey", "storepass", "keypass");
@@ -234,7 +234,7 @@ public class CredentialsTest {
         // generate a key pair first
         CertificateRepresentation certrep = certRsc.generate();
 
-        KeystoreUtil.KeystoreFormat preferredKeystoreType = KeystoreUtil.KeystoreFormat.valueOf(adminClient.serverInfo().getInfo().getCryptoInfo().getSupportedKeystoreTypes().get(0));
+        KeystoreUtil.KeystoreFormat preferredKeystoreType = KeystoreUtil.KeystoreFormat.valueOf(adminClient.serverInfo().getInfo().getCryptoInfo().getSupportedKeystoreTypes().getFirst());
 
         // download the key and certificate
         KeyStoreConfig config = new KeyStoreConfig();
@@ -264,7 +264,7 @@ public class CredentialsTest {
         // generate a key pair first
         CertificateRepresentation firstcert = certRsc.generate();
 
-        KeystoreUtil.KeystoreFormat preferredKeystoreType = KeystoreUtil.KeystoreFormat.valueOf(adminClient.serverInfo().getInfo().getCryptoInfo().getSupportedKeystoreTypes().get(0));
+        KeystoreUtil.KeystoreFormat preferredKeystoreType = KeystoreUtil.KeystoreFormat.valueOf(adminClient.serverInfo().getInfo().getCryptoInfo().getSupportedKeystoreTypes().getFirst());
 
         KeyStoreConfig config = new KeyStoreConfig();
         config.setFormat(preferredKeystoreType.toString());

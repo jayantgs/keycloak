@@ -123,8 +123,8 @@ public class Rfc9440ClientCertificateLookupTest {
         HttpRequest httpRequest = createHttpRequest(headers -> {
             headers.add(CLIENT_CERT_HEADER, clientCertHeaderValue);
             List<String> chainCerts = Splitter.on(", ").splitToList(clientChainHeaderValue);
-            headers.add(CLIENT_CHAIN_HEADER, chainCerts.get(0));
-            headers.add(CLIENT_CHAIN_HEADER, chainCerts.get(0) + "," + chainCerts.get(1));
+            headers.add(CLIENT_CHAIN_HEADER, chainCerts.getFirst());
+            headers.add(CLIENT_CHAIN_HEADER, chainCerts.getFirst() + "," + chainCerts.get(1));
         });
 
         X509Certificate[] actualChain = subject.getCertificateChain(httpRequest);

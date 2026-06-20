@@ -27,7 +27,7 @@ public class ThemeSelectorTest extends AbstractTestRealmKeycloakTest {
         oauth.openLoginForm();
         assertEquals(System.getProperty(PROPERTY_LOGIN_THEME_DEFAULT, SYSTEM_DEFAULT_LOGIN_THEME), detectTheme());
 
-        ClientRepresentation rep = managedRealm.admin().clients().findByClientId("test-app").get(0);
+        ClientRepresentation rep = managedRealm.admin().clients().findByClientId("test-app").getFirst();
 
         try {
             rep.getAttributes().put("login_theme", "base");

@@ -200,19 +200,13 @@ public class FlowTest extends AbstractAuthenticationTest {
         }
 
         // try create new flow using alias of already existing flow
-        Response response = authMgmtResource.createFlow(newFlow("browser", "Browser flow", "basic-flow", true, false));
-        try {
+        try (Response response = authMgmtResource.createFlow(newFlow("browser", "Browser flow", "basic-flow", true, false))) {
             Assertions.assertEquals(409, response.getStatus(), "createFlow using the alias of existing flow should fail");
-        } finally {
-            response.close();
         }
 
         // try create flow without alias
-        response = authMgmtResource.createFlow(newFlow(null, "Browser flow", "basic-flow", true, false));
-        try {
+        try (Response response = authMgmtResource.createFlow(newFlow(null, "Browser flow", "basic-flow", true, false))) {
             Assertions.assertEquals(409, response.getStatus(), "createFlow using the alias of existing flow should fail");
-        } finally {
-            response.close();
         }
 
 
@@ -295,7 +289,7 @@ public class FlowTest extends AbstractAuthenticationTest {
         expected.setAuthenticatorFlow(true);
         expected.setRequirement("DISABLED");
         expected.setPriority(0);
-        compareExecution(expected, execs.get(0));
+        compareExecution(expected, execs.getFirst());
 
         expected = new AuthenticationExecutionExportRepresentation();
         expected.setFlowAlias("SomeFlow2");
@@ -367,7 +361,7 @@ public class FlowTest extends AbstractAuthenticationTest {
 
         {
             // used by client override
-            ClientRepresentation client = realmResource.clients().findByClientId("account").get(0);
+            ClientRepresentation client = realmResource.clients().findByClientId("account").getFirst();
             ClientResource clientResource = realmResource.clients().get(client.getId());
 
             try {
@@ -436,32 +430,23 @@ public class FlowTest extends AbstractAuthenticationTest {
         params.put("newName", "clients");
 
         // copy using existing alias as new name
-        Response response = authMgmtResource.copy("browser", params);
-        try {
+        try (Response response = authMgmtResource.copy("browser", params)) {
             assertThat("Copy flow using the new alias of existing flow should fail", response, statusCodeIs(Status.CONFLICT));
             assertThat("Copy flow using the new alias of existing flow should fail", response, body(containsString("already exists")));
             assertThat("Copy flow using the new alias of existing flow should fail", response, body(containsString("flow alias")));
-        } finally {
-            response.close();
         }
 
         // copy non-existing flow
         params.clear();
-        response = authMgmtResource.copy("non-existent", params);
-        try {
+        try (Response response = authMgmtResource.copy("non-existent", params)) {
             assertThat("Copy non-existing flow", response, statusCodeIs(Status.NOT_FOUND));
-        } finally {
-            response.close();
         }
 
         // copy that should succeed
         params.put("newName", "Copy of browser");
-        response = authMgmtResource.copy("browser", params);
-        AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
-        try {
+        try (Response response = authMgmtResource.copy("browser", params)) {
+            AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
             assertThat("Copy flow", response, statusCodeIs(Status.CREATED));
-        } finally {
-            response.close();
         }
 
         // compare original flow with a copy - fields should be the same except id, alias, and builtIn
@@ -520,10 +505,8 @@ public class FlowTest extends AbstractAuthenticationTest {
         params.put("newName", "Copy of browser");
         Response response = authMgmtResource.copy("browser", params);
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
-        try {
+        try (response) {
             Assertions.assertEquals(201, response.getStatus(), "Copy flow");
-        } finally {
-            response.close();
         }
 
         //load the newly copied flow
@@ -623,7 +606,7 @@ public class FlowTest extends AbstractAuthenticationTest {
             // Expected
         }
 
-        AuthenticationExecutionInfoRepresentation found = executionReps.get(0);
+        AuthenticationExecutionInfoRepresentation found = executionReps.getFirst();
         found.setDisplayName("Parent-Flow");
 
         try {
@@ -639,8 +622,8 @@ public class FlowTest extends AbstractAuthenticationTest {
         authMgmtResource.updateExecutions("Parent-Flow", found);
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.UPDATE, AdminEventPaths.authUpdateExecutionPath("Parent-Flow"), ResourceType.AUTH_EXECUTION);
         executionReps = authMgmtResource.getExecutions("Parent-Flow");
-        Assertions.assertEquals("Child-Flow2", executionReps.get(0).getDisplayName());
-        Assertions.assertEquals("This is another child flow2", executionReps.get(0).getDescription());
+        Assertions.assertEquals("Child-Flow2", executionReps.getFirst().getDisplayName());
+        Assertions.assertEquals("This is another child flow2", executionReps.getFirst().getDescription());
 
         //edit only description
         found.setDescription("This is another child flow3");
@@ -648,8 +631,8 @@ public class FlowTest extends AbstractAuthenticationTest {
 
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.UPDATE, AdminEventPaths.authUpdateExecutionPath("Parent-Flow"), ResourceType.AUTH_EXECUTION);
         executionReps = authMgmtResource.getExecutions("Parent-Flow");
-        Assertions.assertEquals("Child-Flow2", executionReps.get(0).getDisplayName());
-        Assertions.assertEquals("This is another child flow3", executionReps.get(0).getDescription());
+        Assertions.assertEquals("Child-Flow2", executionReps.getFirst().getDisplayName());
+        Assertions.assertEquals("This is another child flow3", executionReps.getFirst().getDescription());
     }
 
     @Test
@@ -690,8 +673,8 @@ public class FlowTest extends AbstractAuthenticationTest {
 
         List<AuthenticationExecutionInfoRepresentation> executionReps = authMgmtResource.getExecutions("Parent-Flow");
         // Verify the initial order and priority value
-        Assertions.assertEquals("Child-Flow2", executionReps.get(0).getDisplayName());
-        Assertions.assertEquals(10, executionReps.get(0).getPriority());
+        Assertions.assertEquals("Child-Flow2", executionReps.getFirst().getDisplayName());
+        Assertions.assertEquals(10, executionReps.getFirst().getPriority());
         Assertions.assertEquals("Child-Flow3", executionReps.get(1).getDisplayName());
         Assertions.assertEquals(20, executionReps.get(1).getPriority());
         Assertions.assertEquals("Child-Flow1", executionReps.get(2).getDisplayName());
@@ -704,8 +687,8 @@ public class FlowTest extends AbstractAuthenticationTest {
         executionReps = authMgmtResource.getExecutions("Parent-Flow");
 
         // Verify new order and priority
-        Assertions.assertEquals("Child-Flow1", executionReps.get(0).getDisplayName());
-        Assertions.assertEquals(5, executionReps.get(0).getPriority());
+        Assertions.assertEquals("Child-Flow1", executionReps.getFirst().getDisplayName());
+        Assertions.assertEquals(5, executionReps.getFirst().getPriority());
         Assertions.assertEquals("Child-Flow2", executionReps.get(1).getDisplayName());
         Assertions.assertEquals(10, executionReps.get(1).getPriority());
         Assertions.assertEquals("Child-Flow3", executionReps.get(2).getDisplayName());
@@ -763,7 +746,7 @@ public class FlowTest extends AbstractAuthenticationTest {
         List<AuthenticationExecutionInfoRepresentation> executions = authMgmtResource.getExecutions(flow.getAlias());
         Assertions.assertNotNull(executions, "The builtin flow has no executions");
         Assertions.assertFalse(executions.isEmpty(), "The builtin flow has no executions");
-        e = Assertions.assertThrows(BadRequestException.class, () -> authMgmtResource.removeExecution(executions.get(0).getId()));
+        e = Assertions.assertThrows(BadRequestException.class, () -> authMgmtResource.removeExecution(executions.getFirst().getId()));
         error = e.getResponse().readEntity(OAuth2ErrorRepresentation.class);
         Assertions.assertEquals("It is illegal to remove execution from a built in flow", error.getError());
     }

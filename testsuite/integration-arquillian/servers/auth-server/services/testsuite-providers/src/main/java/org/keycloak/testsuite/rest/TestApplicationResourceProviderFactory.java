@@ -91,14 +91,14 @@ public class TestApplicationResourceProviderFactory implements RealmResourceProv
         }
 
         public OIDCKeyData getFirstKey() {
-            return keys.isEmpty() ? null : keys.get(0);
+            return keys.isEmpty() ? null : keys.getFirst();
         }
 
         public void addKey(OIDCKeyData key, boolean keepExistingKeys) {
             if (!keepExistingKeys) {
                 this.keys = new ArrayList<>();
             }
-            this.keys.add(0, key);
+            this.keys.addFirst(key);
         }
 
         public String getOidcRequest() {

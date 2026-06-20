@@ -93,7 +93,7 @@ public class GroupResourceTypeFilteringTest extends AbstractPermissionTest {
         List<GroupRepresentation> search = realmAdminClient.realm(realm.getName()).groups().groups();
         assertTrue(search.isEmpty());
 
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, GROUPS_RESOURCE_TYPE, policy, Set.of(VIEW));
 
         search = realmAdminClient.realm(realm.getName()).groups().groups();
@@ -103,14 +103,14 @@ public class GroupResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testDeniedResourcesPrecedenceOverGrantedResources() {
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, GROUPS_RESOURCE_TYPE, policy, Set.of(VIEW));
 
         List<GroupRepresentation> search = realmAdminClient.realm(realm.getName()).groups().groups();
         assertFalse(search.isEmpty());
         assertEquals(50, search.size());
 
-        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         Set<String> notAllowedGroups = search.stream()
                 .filter((g) -> Set.of("group-0", "group-15", "group-30", "group-45").contains(g.getName()))
                 .map(GroupRepresentation::getId)
@@ -124,20 +124,20 @@ public class GroupResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testFilterSubGroups() {
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, GROUPS_RESOURCE_TYPE, policy, Set.of(VIEW));
 
         List<GroupRepresentation> search = realmAdminClient.realm(realm.getName()).groups().groups("group-0", -1, -1);
         assertFalse(search.isEmpty());
         assertEquals(1, search.size());
 
-        GroupRepresentation parentGroup = search.get(0);
+        GroupRepresentation parentGroup = search.getFirst();
         assertEquals(5, parentGroup.getSubGroups().size());
         assertEquals(5, parentGroup.getSubGroupCount());
         GroupRepresentation subGroup = parentGroup.getSubGroups().stream().filter(group -> group.getName().equals("subgroup-0.0")).findFirst().orElse(null);
         assertNotNull(subGroup);
 
-        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, subGroup.getId(), GROUPS_RESOURCE_TYPE, Set.of(VIEW), notMyAdminPolicy);
         search = realmAdminClient.realm(realm.getName()).groups().groups("subgroup-0.0", -1, -1);
         assertTrue(search.isEmpty());
@@ -147,7 +147,7 @@ public class GroupResourceTypeFilteringTest extends AbstractPermissionTest {
         assertTrue(subGroups.stream().map(GroupRepresentation::getId).noneMatch(subGroup.getId()::equals));
         search = realmAdminClient.realm(realm.getName()).groups().groups("group-0", -1, -1);
         assertFalse(search.isEmpty());
-        parentGroup = search.get(0);
+        parentGroup = search.getFirst();
         assertEquals(4, parentGroup.getSubGroups().size());
         assertEquals(4, parentGroup.getSubGroupCount());
 
@@ -163,8 +163,8 @@ public class GroupResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testGetUserGroups() {
-        GroupRepresentation parentGroup = realm.admin().groups().groups("group-0", -1, -1).get(0);
-        GroupRepresentation subGroup = realm.admin().groups().groups("subgroup-1.0", -1, -1).get(0);
+        GroupRepresentation parentGroup = realm.admin().groups().groups("group-0", -1, -1).getFirst();
+        GroupRepresentation subGroup = realm.admin().groups().groups("subgroup-1.0", -1, -1).getFirst();
 
         userAlice.admin().joinGroup(parentGroup.getId());
         userAlice.admin().joinGroup(subGroup.getId());
@@ -172,7 +172,7 @@ public class GroupResourceTypeFilteringTest extends AbstractPermissionTest {
         List<GroupRepresentation> groups = userAlice.admin().groups();
         assertEquals(2, groups.size());
 
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, userAlice.getId(), USERS_RESOURCE_TYPE, Set.of(VIEW), policy);
         createPermission(adminPermissionsClient, subGroup.getId(), GROUPS_RESOURCE_TYPE, Set.of(VIEW), policy);
 
@@ -216,7 +216,7 @@ public class GroupResourceTypeFilteringTest extends AbstractPermissionTest {
         realm.cleanup().add(r -> userIds.forEach(userId -> r.users().delete(userId).close()));
 
         // add myadmin as member of Sub1
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         realm.admin().users().get(myadmin.getId()).joinGroup(sub1.getId());
 
         // create policies

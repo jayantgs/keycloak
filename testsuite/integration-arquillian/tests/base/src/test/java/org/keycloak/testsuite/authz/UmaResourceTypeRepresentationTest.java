@@ -57,7 +57,7 @@ public class UmaResourceTypeRepresentationTest extends AbstractResourceServerTes
         Assertions.assertFalse(permissionTickets.isEmpty());
         Assertions.assertEquals(1, permissionTickets.size());
 
-        PermissionTicketRepresentation ticket = permissionTickets.get(0);
+        PermissionTicketRepresentation ticket = permissionTickets.getFirst();
         Assertions.assertEquals(ticket.getOwnerName(), "marta");
         Assertions.assertEquals(ticket.getRequesterName(), "kolo");
         Assertions.assertEquals(ticket.getResourceName(), "Resource A");
@@ -75,7 +75,7 @@ public class UmaResourceTypeRepresentationTest extends AbstractResourceServerTes
         Assertions.assertFalse(permissionTickets.isEmpty());
         Assertions.assertEquals(1, permissionTickets.size());
 
-        PermissionTicketRepresentation ticket = permissionTickets.get(0);
+        PermissionTicketRepresentation ticket = permissionTickets.getFirst();
         Assertions.assertEquals(ticket.getOwnerName(), "resource-server-test");
         Assertions.assertEquals(ticket.getRequesterName(), "kolo");
         Assertions.assertEquals(ticket.getResourceName(), "Resource A");
@@ -91,7 +91,7 @@ public class UmaResourceTypeRepresentationTest extends AbstractResourceServerTes
 
         RealmResource realm = getRealm();
         String resourceServerId = getClient(realm).toRepresentation().getId();
-        UserRepresentation user = realm.users().search("kolo").get(0);
+        UserRepresentation user = realm.users().search("kolo").getFirst();
 
         PolicyEvaluationRequest request = new PolicyEvaluationRequest();
         request.setUserId(user.getId());
@@ -104,7 +104,7 @@ public class UmaResourceTypeRepresentationTest extends AbstractResourceServerTes
         Assertions.assertFalse(evaluations.isEmpty());
         Assertions.assertEquals(1, evaluations.size());
 
-        Set<PolicyResultRepresentation> policies = evaluations.get(0).getPolicies();
+        Set<PolicyResultRepresentation> policies = evaluations.getFirst().getPolicies();
         Assertions.assertFalse(evaluations.isEmpty());
         Assertions.assertEquals(1, evaluations.size());
 
@@ -120,7 +120,7 @@ public class UmaResourceTypeRepresentationTest extends AbstractResourceServerTes
 
         RealmResource realm = getRealm();
         String resourceServerId = getClient(realm).toRepresentation().getId();
-        UserRepresentation user = realm.users().search("kolo").get(0);
+        UserRepresentation user = realm.users().search("kolo").getFirst();
 
         PolicyEvaluationRequest request = new PolicyEvaluationRequest();
         request.setUserId(user.getId());
@@ -133,7 +133,7 @@ public class UmaResourceTypeRepresentationTest extends AbstractResourceServerTes
         Assertions.assertFalse(evaluations.isEmpty());
         Assertions.assertEquals(1, evaluations.size());
 
-        Set<PolicyEvaluationResponse.PolicyResultRepresentation> policies = evaluations.get(0).getPolicies();
+        Set<PolicyEvaluationResponse.PolicyResultRepresentation> policies = evaluations.getFirst().getPolicies();
         Assertions.assertFalse(evaluations.isEmpty());
         Assertions.assertEquals(1, evaluations.size());
 

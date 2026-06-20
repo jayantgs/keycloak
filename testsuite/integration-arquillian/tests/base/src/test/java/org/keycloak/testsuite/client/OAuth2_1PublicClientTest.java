@@ -181,7 +181,7 @@ public class OAuth2_1PublicClientTest extends AbstractFAPITest {
             clientRep.setPublicClient(Boolean.TRUE);
             clientRep.setRedirectUris(List.of(validRedirectUri.replace(":8543/", "/")));
         });
-        assertEquals(validRedirectUri.replace(":8543/", "/"), getClientByAdmin(cId).getRedirectUris().get(0));
+        assertEquals(validRedirectUri.replace(":8543/", "/"), getClientByAdmin(cId).getRedirectUris().getFirst());
 
         // update with valid redirect_uri - fail
         try {

@@ -58,10 +58,10 @@ public class IdentityProviderTest extends AbstractIdentityProviderTest {
 
         List<IdentityProviderRepresentation> results = managedRealm.admin().identityProviders().find("\"twitter\"", true, 0, 5);
         Assert.assertNames(results, "twitter");
-        Assertions.assertTrue(results.iterator().next().getConfig().isEmpty(), "Result is not in brief representation");
+        Assertions.assertTrue(results.getFirst().getConfig().isEmpty(), "Result is not in brief representation");
         results = managedRealm.admin().identityProviders().find("\"twitter\"", null, 0, 5);
         Assert.assertNames(results, "twitter");
-        Assertions.assertFalse(results.iterator().next().getConfig().isEmpty(), "Config should be present in full representation");
+        Assertions.assertFalse(results.getFirst().getConfig().isEmpty(), "Config should be present in full representation");
     }
 
     @Test

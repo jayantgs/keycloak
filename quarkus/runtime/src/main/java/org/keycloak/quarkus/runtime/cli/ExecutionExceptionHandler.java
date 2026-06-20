@@ -93,8 +93,7 @@ public final class ExecutionExceptionHandler implements CommandLine.IExecutionEx
     }
 
     private void printErrorHints(PrintWriter errorWriter, Throwable cause) {
-        if (cause instanceof FileSystemException) {
-            FileSystemException fse = (FileSystemException) cause;
+        if (cause instanceof FileSystemException fse) {
             ConfigValue httpsCertFile = getConfig().getConfigValue("kc.https-certificate-file");
 
             if (fse.getFile().equals(Optional.ofNullable(httpsCertFile.getValue()).orElse(null))) {

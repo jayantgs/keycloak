@@ -590,17 +590,13 @@ public class DefaultSsfTransmitterProviderFactory implements SsfTransmitterProvi
         return new ProviderEventListener() {
             @Override
             public void onEvent(ProviderEvent event) {
-                if (event instanceof RealmModel.RealmRemovedEvent ev) {
-                    submitOutboxCleanup(ev.getKeycloakSession(),
+                switch (event) {
+                    case RealmModel.RealmRemovedEvent ev -> submitOutboxCleanup(ev.getKeycloakSession(),
                             OutboxCleanupTask.Scope.REALM, ev.getRealm().getId());
-                } else if (event instanceof ClientModel.ClientRemovedEvent ev) {
-                    submitOutboxCleanup(ev.getKeycloakSession(),
+                    case ClientModel.ClientRemovedEvent ev -> submitOutboxCleanup(ev.getKeycloakSession(),
                             OutboxCleanupTask.Scope.OWNER, ev.getClient().getId());
-                } else if (event instanceof ClientModel.ClientUpdatedEvent ev) {
-                    // Deliberately does not catch — a ModelDuplicateException
-                    // from the validator must propagate so the offending
-                    // import / update is rolled back with a clear error.
-                    validateImportedStreamId(ev.getKeycloakSession(), ev.getUpdatedClient());
+                    case ClientModel.ClientUpdatedEvent ev -> validateImportedStreamId(ev.getKeycloakSession(), ev.getUpdatedClient());
+                    case null, default -> {}
                 }
             }
         };

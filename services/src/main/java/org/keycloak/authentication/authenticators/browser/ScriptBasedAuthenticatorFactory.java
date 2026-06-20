@@ -135,8 +135,9 @@ public class ScriptBasedAuthenticatorFactory implements AuthenticatorFactory, En
         script.setReadOnly(true);
         script.setLabel("Script Source");
 
-        script.setHelpText("The script used to authenticate. Scripts must at least define a function with the name 'authenticate(context)' that accepts a context (AuthenticationFlowContext) parameter.\n" +
-                "This authenticator exposes the following additional variables: 'script', 'realm', 'user', 'session', 'authenticationSession', 'httpRequest', 'LOG'");
+        script.setHelpText("""
+                The script used to authenticate. Scripts must at least define a function with the name 'authenticate(context)' that accepts a context (AuthenticationFlowContext) parameter.
+                This authenticator exposes the following additional variables: 'script', 'realm', 'user', 'session', 'authenticationSession', 'httpRequest', 'LOG'""");
 
         return asList(name, description, script);
     }

@@ -8,7 +8,7 @@ import java.net.Socket;
 import java.net.SocketAddress;
 import java.net.UnknownHostException;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.KeyFactory;
 import java.security.KeyPairGenerator;
@@ -154,17 +154,11 @@ public class FIPS1402Provider implements CryptoProvider {
         X9ECParameters params = ECNamedCurveTable.getByName(curveName);
         ECField field ;
         ECCurve ecCurve = params.getCurve();
-        if (ecCurve instanceof ECCurve.F2m) {
-            ECCurve.F2m f2m = (ECCurve.F2m) ecCurve;
-            field = new ECFieldF2m(f2m.getM(), new int[] { f2m.getK1(), f2m.getK2(), f2m.getK3()});
+        switch (ecCurve) {
+            case ECCurve.F2m f2m -> field = new ECFieldF2m(f2m.getM(), new int[]{f2m.getK1(), f2m.getK2(), f2m.getK3()});
+            case ECCurve.Fp fp -> field = new ECFieldFp(fp.getQ());
+            case null, default -> throw new RuntimeException("Unsupported curve");
         }
-        else
-        if (ecCurve instanceof ECCurve.Fp) {
-            ECCurve.Fp fp = (ECCurve.Fp) ecCurve;
-            field = new ECFieldFp(fp.getQ());
-        }
-        else
-            throw new RuntimeException("Unsupported curve");
 
 
         EllipticCurve c = new EllipticCurve(field,
@@ -256,13 +250,13 @@ public class FIPS1402Provider implements CryptoProvider {
                 // Configuration of SNI hostname needs to be postponed as we don't yet know the hostname
                 Socket socket = delegate.createSocket();
 
-                if (socket instanceof SSLSocket) {
-                    return new AbstractDelegatingSSLSocket((SSLSocket) socket) {
+                if (socket instanceof SSLSocket lSocket) {
+                    return new AbstractDelegatingSSLSocket(lSocket) {
                         @Override
                         public void connect(SocketAddress endpoint) throws IOException {
                             log.tracef("Calling connect(%s)", endpoint);
-                            if (endpoint instanceof InetSocketAddress) {
-                                configureSocket(getDelegate(), ((InetSocketAddress) endpoint).getHostName());
+                            if (endpoint instanceof InetSocketAddress address) {
+                                configureSocket(getDelegate(), address.getHostName());
                             }
                             super.connect(endpoint);
                         }
@@ -270,8 +264,8 @@ public class FIPS1402Provider implements CryptoProvider {
                         @Override
                         public void connect(SocketAddress endpoint, int timeout) throws IOException {
                             log.tracef("Calling connect(%s, %d)", endpoint, timeout);
-                            if (endpoint instanceof InetSocketAddress) {
-                                configureSocket(getDelegate(), ((InetSocketAddress) endpoint).getHostName());
+                            if (endpoint instanceof InetSocketAddress address) {
+                                configureSocket(getDelegate(), address.getHostName());
                             }
                             super.connect(endpoint, timeout);
                         }
@@ -303,8 +297,7 @@ public class FIPS1402Provider implements CryptoProvider {
             }
 
             private Socket configureSocket(Socket s, String hostname) {
-                if (s instanceof SSLSocket) {
-                    SSLSocket ssl = (SSLSocket)s;
+                if (s instanceof SSLSocket ssl) {
                     SNIHostName sniHostname = getSNIHostName(hostname);
                     log.tracef("Configuration of SSL Socket - using sniHostname '%s' for the socket host '%s'", sniHostname, hostname);
 
@@ -403,7 +396,7 @@ public class FIPS1402Provider implements CryptoProvider {
     public static String isSystemFipsEnabled() {
         // java 25 does not have any class and checks directly the file
         // check kernel file is 1 and the first security provider is the FIPS one
-        try (InputStream is = Files.newInputStream(Paths.get(FIPS_FILE))) {
+        try (InputStream is = Files.newInputStream(Path.of(FIPS_FILE))) {
             final String name =  Security.getProviders()[0].getName();
             return is.read() == '1' && Pattern.matches(PKCS11_FIPS_NAME, name) ? "enabled" : "disabled";
         } catch (Throwable ignore) {

@@ -51,22 +51,22 @@ public class NotEmptyValidator implements SimpleValidator {
             return context;
         }
 
-        if (input instanceof String) {
-            if (((String) input).length() == 0) {
+        if (input instanceof String string) {
+            if (string.length() == 0) {
                 context.addError(new ValidationError(ID, inputHint, MESSAGE_ERROR_EMPTY, input));
             }
             return context;
         }
 
-        if (input instanceof Collection) {
-            if (((Collection<?>) input).isEmpty()) {
+        if (input instanceof Collection<?> collection) {
+            if (collection.isEmpty()) {
                 context.addError(new ValidationError(ID, inputHint, MESSAGE_ERROR_EMPTY, input));
             }
             return context;
         }
 
-        if (input instanceof Map) {
-            if (((Map<?, ?>) input).isEmpty()) {
+        if (input instanceof Map<?, ?> map) {
+            if (map.isEmpty()) {
                 context.addError(new ValidationError(ID, inputHint, MESSAGE_ERROR_EMPTY, input));
             }
             return context;

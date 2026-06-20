@@ -173,13 +173,13 @@ public class LDAPSpecialCharsTest extends AbstractLDAPTest {
                     .collect(Collectors.toList());
 
             Assertions.assertEquals(1, groupMembers.size());
-            Assertions.assertEquals("jamees,key*cložak)ppp", groupMembers.get(0).getUsername());
+            Assertions.assertEquals("jamees,key*cložak)ppp", groupMembers.getFirst().getUsername());
 
             groupMembers = session.users().getGroupMembersStream(appRealm, groupWithSlashes, 0, 10)
                     .collect(Collectors.toList());
 
             Assertions.assertEquals(1, groupMembers.size());
-            Assertions.assertEquals("jamees,key*cložak)ppp", groupMembers.get(0).getUsername());
+            Assertions.assertEquals("jamees,key*cložak)ppp", groupMembers.getFirst().getUsername());
 
             // 4 - Delete some group mappings and check they are deleted
 
@@ -212,7 +212,7 @@ public class LDAPSpecialCharsTest extends AbstractLDAPTest {
             // assert the user is found and UUID is the name
             List<UserRepresentation> users = managedRealm.admin().users().search("jamees,key*cložak)ppp", true);
             Assertions.assertEquals(1, users.size(), "User not found");
-            UserRepresentation jamees = users.iterator().next();
+            UserRepresentation jamees = users.getFirst();
             Assertions.assertEquals("jamees,key*cložak)ppp", jamees.getUsername(), "Incorrect user");
             Assertions.assertEquals("jamees,key*cložak)ppp", jamees.firstAttribute(LDAPConstants.LDAP_ID), "Incorrect UUID attribute");
 

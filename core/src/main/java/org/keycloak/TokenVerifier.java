@@ -441,10 +441,9 @@ public class TokenVerifier<T extends JsonWebToken> {
             }
         } else {
             AlgorithmType algorithmType = getHeader().getAlgorithm().getType();
-            if (null == algorithmType) {
-                throw new VerificationException("Unknown or unsupported token algorithm");
-            }
             switch (algorithmType) {
+                case null:
+                    throw new VerificationException("Unknown or unsupported token algorithm");
                 case RSA:
                     if (publicKey == null) {
                         throw new VerificationException("Public key not set");

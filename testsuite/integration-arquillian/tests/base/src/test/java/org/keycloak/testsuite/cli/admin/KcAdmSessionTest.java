@@ -51,7 +51,7 @@ public class KcAdmSessionTest extends AbstractAdmCliTest {
             exe = execute("create users --config '" + configFile.getName() + "' -r demorealm -s username=testuser -s firstName=testuser -s lastName=testuser -s email=testuser@keycloak.org -s enabled=true -i");
 
             assertExitCodeAndStreamSizes(exe, 0, 1, 0);
-            String userId = exe.stdoutLines().get(0);
+            String userId = exe.stdoutLines().getFirst();
 
             exe = execute("get users --config '" + configFile.getName() + "' -r demorealm -q q=username:testuser");
             assertExitCodeAndStdErrSize(exe, 0, 0);
@@ -104,7 +104,7 @@ public class KcAdmSessionTest extends AbstractAdmCliTest {
             exe = execute("create clients --config '" + configFile.getName() + "' -s clientId=testclient -i");
 
             assertExitCodeAndStreamSizes(exe, 0, 1, 0);
-            String idOfClient = exe.stdoutLines().get(0);
+            String idOfClient = exe.stdoutLines().getFirst();
 
 
             // create client role
@@ -119,7 +119,7 @@ public class KcAdmSessionTest extends AbstractAdmCliTest {
             assertExitCodeAndStdErrSize(exe, 0, 0);
             roles = loadJson(exe.stdout(), LIST_OF_JSON);
             assertThat("expected one role", roles.size(), equalTo(1));
-            Assertions.assertEquals("clientrole", roles.get(0).get("name").asText());
+            Assertions.assertEquals("clientrole", roles.getFirst().get("name").asText());
 
             // add created role to user - we are realm admin so we can add role to ourself
             exe = execute("add-roles --config '" + configFile.getName() + "' --uusername testuser --cclientid testclient --rolename clientrole");
@@ -174,12 +174,12 @@ public class KcAdmSessionTest extends AbstractAdmCliTest {
             // create a group
             exe = execute("create groups --config '" + configFile.getName() + "' -s name=TestUsers -i");
             assertExitCodeAndStdErrSize(exe, 0, 0);
-            String groupId = exe.stdoutLines().get(0);
+            String groupId = exe.stdoutLines().getFirst();
 
             // create a sub-group
             exe = execute("create groups/" + groupId + "/children --config '" + configFile.getName() + "' -s name=TestPowerUsers -i");
             assertExitCodeAndStdErrSize(exe, 0, 0);
-            String subGroupId = exe.stdoutLines().get(0);
+            String subGroupId = exe.stdoutLines().getFirst();
 
             // add testuser to TestPowerUsers
             exe = execute("update users/" + userId + "/groups/" + subGroupId + " --config '" + configFile.getName()

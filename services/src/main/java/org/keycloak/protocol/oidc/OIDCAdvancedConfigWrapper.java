@@ -39,7 +39,7 @@ import static org.keycloak.protocol.oidc.OIDCConfigAttributes.USE_RFC9068_ACCESS
  */
 public class OIDCAdvancedConfigWrapper extends AbstractClientConfigWrapper {
 
-    public static enum TokenExchangeRefreshTokenEnabled {NO, SAME_SESSION};
+    public static enum TokenExchangeRefreshTokenEnabled {NO, SAME_SESSION}
 
     private OIDCAdvancedConfigWrapper(ClientModel client, ClientRepresentation clientRep) {
         super(client,clientRep);
@@ -497,7 +497,7 @@ public class OIDCAdvancedConfigWrapper extends AbstractClientConfigWrapper {
             }
             return null;
         }
-        else if(postLogoutRedirectUris.get(0).equals("-")) {
+        else if(postLogoutRedirectUris.getFirst().equals("-")) {
             return new ArrayList<String>();
         }
         else if (postLogoutRedirectUris.contains("+")) {

@@ -155,7 +155,7 @@ public class UserCredentialTest extends AbstractUserTest {
     @Test
     public void testShouldFailToSetCredentialUserLabelWhenLabelIsEmpty() {
         UserResource user = userOtp1.admin();
-        CredentialRepresentation otpCred = user.credentials().get(0);
+        CredentialRepresentation otpCred = user.credentials().getFirst();
         BadRequestException ex = Assertions.assertThrows(BadRequestException.class, () -> {
             user.setCredentialUserLabel(otpCred.getId(), "   ");
         });
@@ -177,7 +177,7 @@ public class UserCredentialTest extends AbstractUserTest {
                 .toList();
         Assertions.assertEquals(2, credentials.size());
 
-        String firstId = credentials.get(0).getId();
+        String firstId = credentials.getFirst().getId();
         String secondId = credentials.get(1).getId();
 
         user.setCredentialUserLabel(firstId, "Device");
@@ -202,7 +202,7 @@ public class UserCredentialTest extends AbstractUserTest {
         UserResource user = johnDoh.admin();
         List<CredentialRepresentation> creds = user.credentials();
         Assertions.assertEquals(1, creds.size());
-        CredentialRepresentation credPasswd = creds.get(0);
+        CredentialRepresentation credPasswd = creds.getFirst();
         Assertions.assertEquals("password", credPasswd.getType());
 
         // Remove password
@@ -260,24 +260,24 @@ public class UserCredentialTest extends AbstractUserTest {
     public void testGetAndMoveCredentials() {
         UserResource user = userOtp2.admin();
         List<CredentialRepresentation> creds = user.credentials();
-        List<String> expectedCredIds = Arrays.asList(creds.get(0).getId(), creds.get(1).getId(), creds.get(2).getId());
+        List<String> expectedCredIds = Arrays.asList(creds.getFirst().getId(), creds.get(1).getId(), creds.get(2).getId());
 
         // Check actual user credentials
         assertSameIds(expectedCredIds, user.credentials());
 
         // Move first credential after second one
-        user.moveCredentialAfter(expectedCredIds.get(0), expectedCredIds.get(1));
-        List<String> newOrderCredIds = Arrays.asList(expectedCredIds.get(1), expectedCredIds.get(0), expectedCredIds.get(2));
+        user.moveCredentialAfter(expectedCredIds.getFirst(), expectedCredIds.get(1));
+        List<String> newOrderCredIds = Arrays.asList(expectedCredIds.get(1), expectedCredIds.getFirst(), expectedCredIds.get(2));
         assertSameIds(newOrderCredIds, user.credentials());
 
         // Move last credential in first position
         user.moveCredentialToFirst(expectedCredIds.get(2));
-        newOrderCredIds = Arrays.asList(expectedCredIds.get(2), expectedCredIds.get(1), expectedCredIds.get(0));
+        newOrderCredIds = Arrays.asList(expectedCredIds.get(2), expectedCredIds.get(1), expectedCredIds.getFirst());
         assertSameIds(newOrderCredIds, user.credentials());
 
         // Restore initial state
         user.moveCredentialToFirst(expectedCredIds.get(1));
-        user.moveCredentialToFirst(expectedCredIds.get(0));
+        user.moveCredentialToFirst(expectedCredIds.getFirst());
         assertSameIds(expectedCredIds, user.credentials());
     }
 

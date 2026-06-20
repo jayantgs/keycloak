@@ -125,11 +125,11 @@ public class BackchannelLogoutTest extends AbstractNestedBrokerTest {
         RealmResource realmResourceConsumerRealm = adminClient.realm(nbc.consumerRealmName());
         realmIdConsumerRealm = realmResourceConsumerRealm.toRepresentation().getId();
         accountClientIdConsumerRealm =
-                adminClient.realm(nbc.consumerRealmName()).clients().findByClientId(OidcBackchannelLogoutBrokerConfiguration.CONSUMER_CLIENT_ID).get(0).getId();
+                adminClient.realm(nbc.consumerRealmName()).clients().findByClientId(OidcBackchannelLogoutBrokerConfiguration.CONSUMER_CLIENT_ID).getFirst().getId();
 
         RealmResource realmResourceSubConsumerRealm = adminClient.realm(nbc.subConsumerRealmName());
         accountClientIdSubConsumerRealm =
-                adminClient.realm(nbc.subConsumerRealmName()).clients().findByClientId(ACCOUNT_CLIENT_NAME).get(0)
+                adminClient.realm(nbc.subConsumerRealmName()).clients().findByClientId(ACCOUNT_CLIENT_NAME).getFirst()
                         .getId();
     }
 
@@ -734,7 +734,7 @@ public class BackchannelLogoutTest extends AbstractNestedBrokerTest {
 
     private String getUserId(String realmName) {
         RealmResource realmResourceConsumerRealm = adminClient.realm(realmName);
-        return realmResourceConsumerRealm.users().list().get(0).getId();
+        return realmResourceConsumerRealm.users().list().getFirst().getId();
     }
 
     private void assertActiveSessionInClient(String realmName, String clientId, String userId,

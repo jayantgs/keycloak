@@ -123,7 +123,7 @@ public class KeycloakClientTest extends BaseOperatorTest {
             Awaitility.await().until(() -> adminClient.realm("master").clients().findAll().stream().anyMatch(cr -> cr.getClientId().equals(clientName)));
 
             KeycloakClientStatus status = k8sclient.resource(client).get().getStatus();
-            String clientUuid = adminClient.realm("master").clients().findByClientId(clientName).get(0).getId();
+            String clientUuid = adminClient.realm("master").clients().findByClientId(clientName).getFirst().getId();
             assertThat(status.getUuid(), is(clientUuid));
 
             k8sclient.resource(client).withTimeout(10, TimeUnit.SECONDS).delete();
@@ -181,7 +181,7 @@ public class KeycloakClientTest extends BaseOperatorTest {
             Awaitility.await().until(() -> adminClient.realm("master").clients().findAll().stream().anyMatch(cr -> cr.getClientId().equals(clientName)));
 
             KeycloakClientStatus status = k8sclient.resource(client).get().getStatus();
-            String clientUuid = adminClient.realm("master").clients().findByClientId(clientName).get(0).getId();
+            String clientUuid = adminClient.realm("master").clients().findByClientId(clientName).getFirst().getId();
             assertThat(status.getUuid(), is(clientUuid));
 
             k8sclient.resource(client).withTimeout(10, TimeUnit.SECONDS).delete();
@@ -200,7 +200,7 @@ public class KeycloakClientTest extends BaseOperatorTest {
                 .withType("NodePort").addToSelector(labels).addNewPort().withPort(https?Constants.KEYCLOAK_HTTPS_PORT:Constants.KEYCLOAK_HTTP_PORT)
                 .endPort().endSpec().build();
         nodeport = k8sclient.resource(nodeport).serverSideApply();
-        int port = nodeport.getSpec().getPorts().get(0).getNodePort();
+        int port = nodeport.getSpec().getPorts().getFirst().getNodePort();
 
         String addressOverride = kubernetesIp + ":" + port;
         if (operatorDeployment == OperatorDeployment.local) {

@@ -180,7 +180,7 @@ public class PodTemplateTest {
         var podTemplate = getDeployment(additionalPodTemplate).getSpec().getTemplate();
 
         // Assert
-        assertEquals("keycloak", podTemplate.getSpec().getContainers().get(0).getName());
+        assertEquals("keycloak", podTemplate.getSpec().getContainers().getFirst().getName());
     }
 
     @Test
@@ -244,8 +244,8 @@ public class PodTemplateTest {
         var podTemplate = getDeployment(additionalPodTemplate).getSpec().getTemplate();
 
         // Assert
-        assertEquals(volumeMountName, podTemplate.getSpec().getContainers().get(0).getVolumeMounts().get(1).getName());
-        assertEquals(volumeMountPath, podTemplate.getSpec().getContainers().get(0).getVolumeMounts().get(1).getMountPath());
+        assertEquals(volumeMountName, podTemplate.getSpec().getContainers().getFirst().getVolumeMounts().get(1).getName());
+        assertEquals(volumeMountPath, podTemplate.getSpec().getContainers().getFirst().getVolumeMounts().get(1).getMountPath());
     }
 
     @Test
@@ -266,10 +266,10 @@ public class PodTemplateTest {
         var podTemplate = getDeployment(additionalPodTemplate).getSpec().getTemplate();
 
         // Assert
-        assertEquals(1, podTemplate.getSpec().getContainers().get(0).getCommand().size());
-        assertEquals(command, podTemplate.getSpec().getContainers().get(0).getCommand().get(0));
-        assertEquals(2, podTemplate.getSpec().getContainers().get(0).getArgs().size());
-        assertEquals(arg, podTemplate.getSpec().getContainers().get(0).getArgs().get(1));
+        assertEquals(1, podTemplate.getSpec().getContainers().getFirst().getCommand().size());
+        assertEquals(command, podTemplate.getSpec().getContainers().getFirst().getCommand().getFirst());
+        assertEquals(2, podTemplate.getSpec().getContainers().getFirst().getArgs().size());
+        assertEquals(arg, podTemplate.getSpec().getContainers().getFirst().getArgs().get(1));
     }
 
     @Test
@@ -306,9 +306,9 @@ public class PodTemplateTest {
         var podTemplate = getDeployment(additionalPodTemplate).getSpec().getTemplate();
 
         // Assert
-        var readyProbe = podTemplate.getSpec().getContainers().get(0).getReadinessProbe();
-        var liveProbe = podTemplate.getSpec().getContainers().get(0).getLivenessProbe();
-        assertEquals("foo", ready.getExec().getCommand().get(0));
+        var readyProbe = podTemplate.getSpec().getContainers().getFirst().getReadinessProbe();
+        var liveProbe = podTemplate.getSpec().getContainers().getFirst().getLivenessProbe();
+        assertEquals("foo", ready.getExec().getCommand().getFirst());
         assertEquals(1, readyProbe.getFailureThreshold());
         assertEquals(2, readyProbe.getInitialDelaySeconds());
         assertEquals(3, readyProbe.getTimeoutSeconds());
@@ -340,7 +340,7 @@ public class PodTemplateTest {
         var podTemplate = getDeployment(additionalPodTemplate).getSpec().getTemplate();
 
         // Assert
-        var envVar = podTemplate.getSpec().getContainers().get(0).getEnv().stream().filter(e -> e.getName().equals(env)).findFirst().get();
+        var envVar = podTemplate.getSpec().getContainers().getFirst().getEnv().stream().filter(e -> e.getName().equals(env)).findFirst().get();
         assertEquals(env, envVar.getName());
         assertEquals(value, envVar.getValue());
     }
@@ -371,7 +371,7 @@ public class PodTemplateTest {
                 .getSpec().getTemplate();
 
         // Assert
-        var envVar = podTemplate.getSpec().getContainers().get(0).getEnv();
+        var envVar = podTemplate.getSpec().getContainers().getFirst().getEnv();
         var envVarMap = envVar.stream().collect(Collectors.toMap(EnvVar::getName, Function.identity(), (e1, e2) -> {
             Assertions.fail("duplicate env" + e1.getName());
             return e1;
@@ -462,7 +462,7 @@ public class PodTemplateTest {
                 .getTemplate()
                 .getSpec()
                 .getContainers()
-                .get(0);
+                .getFirst();
 
         assertEquals("HTTP", result.getReadinessProbe().getHttpGet().getScheme());
         assertEquals(9000, result.getReadinessProbe().getHttpGet().getPort().getIntVal());
@@ -476,7 +476,7 @@ public class PodTemplateTest {
                 .getTemplate()
                 .getSpec()
                 .getContainers()
-                .get(0);
+                .getFirst();
 
         assertEquals("HTTPS", result.getReadinessProbe().getHttpGet().getScheme());
         assertEquals(8443, result.getReadinessProbe().getHttpGet().getPort().getIntVal());
@@ -490,7 +490,7 @@ public class PodTemplateTest {
                 .getTemplate()
                 .getSpec()
                 .getContainers()
-                .get(0);
+                .getFirst();
 
         var first = setUpRelativePath.apply("/");
         assertEquals("/health/ready", first.getReadinessProbe().getHttpGet().getPath());
@@ -521,7 +521,7 @@ public class PodTemplateTest {
         // Act
         StatefulSetSpec spec = getDeployment(additionalPodTemplate).getSpec();
         var podTemplate = spec.getTemplate();
-        var container = podTemplate.getSpec().getContainers().get(0);
+        var container = podTemplate.getSpec().getContainers().getFirst();
 
         // Assert
         assertThat(spec.getServiceName()).isEqualTo("instance-discovery");
@@ -587,7 +587,7 @@ public class PodTemplateTest {
                 .getSpec().getTemplate();
 
         // Assert
-        assertThat(podTemplate.getSpec().getContainers().get(0).getArgs()).doesNotContain(KeycloakDeploymentDependentResource.OPTIMIZED_ARG);
+        assertThat(podTemplate.getSpec().getContainers().getFirst().getArgs()).doesNotContain(KeycloakDeploymentDependentResource.OPTIMIZED_ARG);
     }
 
     @Test
@@ -601,7 +601,7 @@ public class PodTemplateTest {
                 .getSpec().getTemplate();
 
         // Assert
-        assertThat(podTemplate.getSpec().getContainers().get(0).getEnv().stream())
+        assertThat(podTemplate.getSpec().getContainers().getFirst().getEnv().stream())
                 .anyMatch(envVar -> envVar.getName().equals(KeycloakDeploymentDependentResource.KC_TRUSTSTORE_PATHS)
                         && envVar.getValue().equals("/something"));
     }
@@ -656,7 +656,7 @@ public class PodTemplateTest {
                 "KC_TELEMETRY_METRICS_HEADER_AUTHORIZATION", "Bearer aldskfjqweoiruzxcv-metrics"
         );
 
-        var envVars = podTemplate.getSpec().getContainers().get(0).getEnv().stream()
+        var envVars = podTemplate.getSpec().getContainers().getFirst().getEnv().stream()
                 .filter(e -> e.getValue() != null)
                 .collect(Collectors.toMap(EnvVar::getName, EnvVar::getValue));
 
@@ -677,7 +677,7 @@ public class PodTemplateTest {
                 .getSpec().getTemplate();
 
         // Assert
-        assertThat(podTemplate.getSpec().getContainers().get(0).getArgs()).contains(KeycloakDeploymentDependentResource.OPTIMIZED_ARG);
+        assertThat(podTemplate.getSpec().getContainers().getFirst().getArgs()).contains(KeycloakDeploymentDependentResource.OPTIMIZED_ARG);
     }
 
     @Test
@@ -691,7 +691,7 @@ public class PodTemplateTest {
                 .getSpec().getTemplate();
 
         // Assert
-        VolumeMount volumeMount = podTemplate.getSpec().getContainers().get(0).getVolumeMounts().stream()
+        VolumeMount volumeMount = podTemplate.getSpec().getContainers().getFirst().getVolumeMounts().stream()
                 .filter(vm -> vm.getName().equals(KeycloakDeploymentDependentResource.CACHE_CONFIG_FILE_MOUNT_NAME))
                 .findFirst().orElseThrow();
         assertThat(volumeMount.getMountPath()).isEqualTo(Constants.CACHE_CONFIG_FOLDER);
@@ -808,24 +808,24 @@ public class PodTemplateTest {
                         .withProbeFailureThreshold(1)
                         .withProbePeriodSeconds(2)
                         .endReadinessProbeSpec()).getSpec().getTemplate();
-        assertThat(readinessPodTemplate.getSpec().getContainers().get(0).getReadinessProbe().getPeriodSeconds()).isEqualTo(readinessProbe.getPeriodSeconds());
-        assertThat(readinessPodTemplate.getSpec().getContainers().get(0).getReadinessProbe().getFailureThreshold()).isEqualTo(readinessProbe.getFailureThreshold());
+        assertThat(readinessPodTemplate.getSpec().getContainers().getFirst().getReadinessProbe().getPeriodSeconds()).isEqualTo(readinessProbe.getPeriodSeconds());
+        assertThat(readinessPodTemplate.getSpec().getContainers().getFirst().getReadinessProbe().getFailureThreshold()).isEqualTo(readinessProbe.getFailureThreshold());
 
         var livenessPodTemplate = getDeployment(additionalPodTemplate, null,
                 s-> s.withNewLivenessProbeSpec()
                         .withProbeFailureThreshold(3)
                         .withProbePeriodSeconds(4)
                         .endLivenessProbeSpec()).getSpec().getTemplate();
-        assertThat(livenessPodTemplate.getSpec().getContainers().get(0).getLivenessProbe().getPeriodSeconds()).isEqualTo(livenessProbe.getPeriodSeconds());
-        assertThat(livenessPodTemplate.getSpec().getContainers().get(0).getLivenessProbe().getFailureThreshold()).isEqualTo(livenessProbe.getFailureThreshold());
+        assertThat(livenessPodTemplate.getSpec().getContainers().getFirst().getLivenessProbe().getPeriodSeconds()).isEqualTo(livenessProbe.getPeriodSeconds());
+        assertThat(livenessPodTemplate.getSpec().getContainers().getFirst().getLivenessProbe().getFailureThreshold()).isEqualTo(livenessProbe.getFailureThreshold());
 
         var startupPodTemplate = getDeployment(additionalPodTemplate, null,
                 s-> s.withNewStartupProbeSpec()
                         .withProbeFailureThreshold(5)
                         .withProbePeriodSeconds(6)
                         .endStartupProbeSpec()).getSpec().getTemplate();
-        assertThat(startupPodTemplate.getSpec().getContainers().get(0).getStartupProbe().getPeriodSeconds()).isEqualTo(startupProbe.getPeriodSeconds());
-        assertThat(startupPodTemplate.getSpec().getContainers().get(0).getStartupProbe().getFailureThreshold()).isEqualTo(startupProbe.getFailureThreshold());
+        assertThat(startupPodTemplate.getSpec().getContainers().getFirst().getStartupProbe().getPeriodSeconds()).isEqualTo(startupProbe.getPeriodSeconds());
+        assertThat(startupPodTemplate.getSpec().getContainers().getFirst().getStartupProbe().getFailureThreshold()).isEqualTo(startupProbe.getFailureThreshold());
     }
 
     private Job getUpdateJob(Consumer<KeycloakSpecBuilder> newSpec, Consumer<KeycloakSpecBuilder> oldSpec, Consumer<StatefulSetBuilder> existingModifier) {
@@ -909,12 +909,14 @@ public class PodTemplateTest {
                         .endImportSpec(),
                 builder -> {},
                 builder -> {});
-        assertEquals("---\n"
-                + "effect: \"NoSchedule\"\n"
-                + "key: \"key1\"\n"
-                + "operator: \"value1\"\n"
-                + "tolerationSeconds: 10\n"
-                + "value: \"in\"\n", Serialization.asYaml(job.getSpec().getTemplate().getSpec().getTolerations().get(0)));
+        assertEquals("""
+                ---
+                effect: "NoSchedule"
+                key: "key1"
+                operator: "value1"
+                tolerationSeconds: 10
+                value: "in"
+                """, Serialization.asYaml(job.getSpec().getTemplate().getSpec().getTolerations().getFirst()));
     }
 
     @Test
@@ -939,8 +941,8 @@ public class PodTemplateTest {
                 .withNewLifecycle().withNewPostStart().withNewExec().withCommand("hello").endExec().endPostStart()
                 .endLifecycle().endContainer().endSpec().endPodTemplate().endUnsupported(), builder -> {
                 });
-        assertNull(job.getSpec().getTemplate().getSpec().getInitContainers().get(0).getLifecycle());
-        assertNull(job.getSpec().getTemplate().getSpec().getInitContainers().get(0).getRestartPolicy());
+        assertNull(job.getSpec().getTemplate().getSpec().getInitContainers().getFirst().getLifecycle());
+        assertNull(job.getSpec().getTemplate().getSpec().getInitContainers().getFirst().getRestartPolicy());
     }
     
     @Test
@@ -948,7 +950,7 @@ public class PodTemplateTest {
         var statefulSet = getDeployment(null, null, builder -> builder.addNewEnv("JAVA_OPTS", "my opts")
                 .addToEnv(new ValueOrSecret("SECRET", new SecretKeySelector("key", "my-secret", null))));
 
-        var env = statefulSet.getSpec().getTemplate().getSpec().getContainers().get(0).getEnv().stream()
+        var env = statefulSet.getSpec().getTemplate().getSpec().getContainers().getFirst().getEnv().stream()
                 .collect(Collectors.toMap(EnvVar::getName, Function.identity()));
 
         // make sure the raw value is present

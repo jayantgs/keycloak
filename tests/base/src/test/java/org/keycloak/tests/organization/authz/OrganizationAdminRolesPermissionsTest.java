@@ -66,7 +66,7 @@ public class OrganizationAdminRolesPermissionsTest extends AbstractOrganizationT
                 Keycloak manageRealmAdminClient = adminClientFactory.create()
                         .realm(realm.getName()).username("realm-admin").password("password").clientId(Constants.ADMIN_CLI_CLIENT_ID).build();
                 Keycloak userAdminClient = adminClientFactory.create()
-                        .realm(realm.getName()).username("test-user").password("password").clientId(Constants.ADMIN_CLI_CLIENT_ID).build();
+                        .realm(realm.getName()).username("test-user").password("password").clientId(Constants.ADMIN_CLI_CLIENT_ID).build()
         ) {
             RealmResource realmAdminResource = manageRealmAdminClient.realm(realm.getName());
             RealmResource realmUserResource = userAdminClient.realm(realm.getName());
@@ -819,7 +819,7 @@ public class OrganizationAdminRolesPermissionsTest extends AbstractOrganizationT
                 assertThat(response.getStatus(), equalTo(Status.NO_CONTENT.getStatusCode()));
             }
 
-            invitationId = manageOrgsResource.organizations().get(orgId).invitations().list().get(0).getId();
+            invitationId = manageOrgsResource.organizations().get(orgId).invitations().list().getFirst().getId();
             assertThat(manageOrgsResource.organizations().get(orgId).invitations().get(invitationId), Matchers.notNullValue());
         }
 

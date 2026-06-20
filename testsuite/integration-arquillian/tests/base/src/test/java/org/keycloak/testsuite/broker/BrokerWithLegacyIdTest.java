@@ -100,6 +100,6 @@ public class BrokerWithLegacyIdTest extends AbstractInitializedBaseBrokerTest {
     private FederatedIdentityRepresentation getFederatedIdentity() {
         List<FederatedIdentityRepresentation> identities = consumerUserResource.getFederatedIdentity();
         assertEquals(1, identities.size());
-        return identities.get(0);
+        return identities.getFirst();
     }
 }

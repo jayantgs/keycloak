@@ -101,7 +101,7 @@ public class UnlinkUserWorkflowStepTest extends AbstractWorkflowTest {
             var identities = session.users().getFederatedIdentitiesStream(realm, user).toList();
 
             assertThat(identities, hasSize(1));
-            assertEquals(identities.get(0).getIdentityProvider(), SECOND_IDP_OIDC_ALIAS,
+            assertEquals(identities.getFirst().getIdentityProvider(), SECOND_IDP_OIDC_ALIAS,
                     "Remaining federated identity should be linked only to the second "
                             + "Identity Provider after unlinking the first one.");
         });

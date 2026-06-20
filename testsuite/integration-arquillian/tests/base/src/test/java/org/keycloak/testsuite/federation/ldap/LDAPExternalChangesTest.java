@@ -82,7 +82,7 @@ public class LDAPExternalChangesTest extends AbstractLDAPTest {
         // import user from the ldap johnkeycloak and cache it reading it by id
         List<UserRepresentation> users = managedRealm.admin().users().search("johnkeycloak", true);
         assertEquals(1, users.size());
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         String userId = user.getId();
         AccessTokenResponse tokenResponse = oauth.doPasswordGrantRequest(originalEmail, "Password1");
         assertTrue(tokenResponse.isSuccess());
@@ -111,7 +111,7 @@ public class LDAPExternalChangesTest extends AbstractLDAPTest {
         assertTrue(users.isEmpty());
         users = managedRealm.admin().users().search("johnkeycloak", true);
         assertEquals(1, users.size());
-        user = users.get(0);
+        user = users.getFirst();
         assertEquals(userId, user.getId());
         assertEquals(user.getEmail(), updatedEmail);
     }
@@ -132,7 +132,7 @@ public class LDAPExternalChangesTest extends AbstractLDAPTest {
         // import user from the ldap johnkeycloak and cache it reading it by id
         List<UserRepresentation> users = managedRealm.admin().users().search(originalUsername, true);
         assertEquals(1, users.size());
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         String userId = user.getId();
         AccessTokenResponse tokenResponse = oauth.doPasswordGrantRequest(originalUsername, "Password1");
         assertTrue(tokenResponse.isSuccess());
@@ -160,7 +160,7 @@ public class LDAPExternalChangesTest extends AbstractLDAPTest {
         users = managedRealm.admin().users().search(originalUsername, true);
         assertTrue(users.isEmpty());
         users = managedRealm.admin().users().search(updatedUsername, true);
-        user = users.get(0);
+        user = users.getFirst();
         assertEquals(userId, user.getId());
         assertEquals(user.getUsername(), updatedUsername);
     }

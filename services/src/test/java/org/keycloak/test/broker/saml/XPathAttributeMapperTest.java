@@ -135,7 +135,7 @@ public class XPathAttributeMapperTest {
         new XPathAttributeMapper().preprocessFederatedIdentity(null, null, mapperModel, context);
 
         Object userAttributes = context.getContextData().get("user.attributes." + attribute);
-        return userAttributes == null ? null : ((List<?>) userAttributes).get(0).toString();
+        return userAttributes == null ? null : ((List<?>) userAttributes).getFirst().toString();
     }
 
     private IdentityProviderModel createIdentityProviderModel() {

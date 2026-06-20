@@ -129,7 +129,7 @@ public class TracingProviderTest {
                 assertThat(spanData.getName(), is("something"));
                 assertThat(spanData.getTotalRecordedEvents(), is(1));
 
-                var eventData = spanData.getEvents().get(0);
+                var eventData = spanData.getEvents().getFirst();
                 assertThat(eventData instanceof ExceptionEventData, is(true));
 
                 var exceptionData = (ExceptionEventData) eventData;

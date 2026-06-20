@@ -61,7 +61,7 @@ public class MigrationModelAdapter implements MigrationModel {
         if (l.isEmpty()) {
             latest = null;
         } else {
-            latest = l.get(0);
+            latest = l.getFirst();
         }
     }
 

@@ -79,15 +79,15 @@ public class JtaTransactionWrapper implements KeycloakTransaction {
                 .map(factory -> ((ExceptionConverter) factory).convert(finalE))
                 .filter(Objects::nonNull)
                 .forEach(throwable -> {
-                    if (throwable instanceof RuntimeException) {
-                        throw (RuntimeException)throwable;
+                    if (throwable instanceof RuntimeException exception) {
+                        throw exception;
                     } else {
                         throw new RuntimeException(throwable);
                     }
                 });
 
-        if (e instanceof RuntimeException) {
-            throw (RuntimeException)e;
+        if (e instanceof RuntimeException exception1) {
+            throw exception1;
         } else {
             throw new RuntimeException(e);
         }

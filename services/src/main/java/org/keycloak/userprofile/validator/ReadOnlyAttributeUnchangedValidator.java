@@ -79,7 +79,7 @@ public class ReadOnlyAttributeUnchangedValidator implements SimpleValidator {
 
         String value = null;
         if (!values.isEmpty()) {
-            value = values.get(0);
+            value = values.getFirst();
         }
 
         if (!isUnchanged(existingValue, value)) {

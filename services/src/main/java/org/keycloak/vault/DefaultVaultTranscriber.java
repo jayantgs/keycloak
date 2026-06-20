@@ -75,7 +75,7 @@ public class DefaultVaultTranscriber implements VaultTranscriber {
     public VaultCharSecret getCharSecret(final String value) {
         // obtain the raw secret and convert it into a char secret.
         try (VaultRawSecret rawSecret = this.getRawSecret(value)) {
-            if (!rawSecret.get().isPresent()) {
+            if (rawSecret.get().isEmpty()) {
                 return DefaultVaultCharSecret.forBuffer(Optional.empty());
             }
             ByteBuffer rawSecretBuffer = rawSecret.get().get();
@@ -88,7 +88,7 @@ public class DefaultVaultTranscriber implements VaultTranscriber {
     public VaultStringSecret getStringSecret(final String value) {
         // obtain the raw secret and convert it into a string string.
         try (VaultRawSecret rawSecret = this.getRawSecret(value)) {
-            if (!rawSecret.get().isPresent()) {
+            if (rawSecret.get().isEmpty()) {
                 return DefaultVaultStringSecret.forString(Optional.empty());
             }
             ByteBuffer rawSecretBuffer = rawSecret.get().get();

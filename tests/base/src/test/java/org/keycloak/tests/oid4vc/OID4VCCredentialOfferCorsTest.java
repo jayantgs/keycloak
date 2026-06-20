@@ -156,7 +156,7 @@ public class OID4VCCredentialOfferCorsTest extends OID4VCIssuerEndpointTest {
 
         // The credential_type detail contains the credential configuration ID from the offer
         // We already assert that credentialConfigurationIds is not null and not empty above
-        String expectedCredentialType = offer.getCredentialConfigurationIds().get(0);
+        String expectedCredentialType = offer.getCredentialConfigurationIds().getFirst();
 
         EventAssertion.assertSuccess(events.poll()).type(EventType.VERIFIABLE_CREDENTIAL_OFFER_REQUEST)
                 .clientId(clientId)

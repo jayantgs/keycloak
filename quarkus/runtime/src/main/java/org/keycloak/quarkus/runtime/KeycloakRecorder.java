@@ -154,8 +154,8 @@ public class KeycloakRecorder {
 
     public void configureLiquibase(Map<String, List<String>> services) {
         ServiceLocator locator = Scope.getCurrentScope().getServiceLocator();
-        if (locator instanceof FastServiceLocator) {
-            ((FastServiceLocator) locator).initServices(services);
+        if (locator instanceof FastServiceLocator serviceLocator) {
+            serviceLocator.initServices(services);
         }
     }
 

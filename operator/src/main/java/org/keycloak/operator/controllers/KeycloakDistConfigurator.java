@@ -293,8 +293,8 @@ public class KeycloakDistConfigurator {
                 EnvVarBuilder envVarBuilder = new EnvVarBuilder()
                         .withName(getKeycloakOptionEnvVarName(optionName));
 
-                if (value instanceof SecretKeySelector) {
-                    envVarBuilder.withValueFrom(new EnvVarSourceBuilder().withSecretKeyRef((SecretKeySelector) value).build());
+                if (value instanceof SecretKeySelector selector) {
+                    envVarBuilder.withValueFrom(new EnvVarSourceBuilder().withSecretKeyRef(selector).build());
                 } else {
                     envVarBuilder.withValue(String.valueOf(value));
                 }

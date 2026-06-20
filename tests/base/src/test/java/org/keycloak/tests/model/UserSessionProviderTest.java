@@ -908,7 +908,7 @@ public class UserSessionProviderTest {
 
             List<UserSessionModel> readOnlySessionList = kcSession.sessions().readOnlyStreamUserSessions(realm).toList();
             assertEquals(1, readOnlySessionList.size());
-            assertNotNull(readOnlySessionList.get(0).getUser().getUsername());
+            assertNotNull(readOnlySessionList.getFirst().getUser().getUsername());
         });
     }
 

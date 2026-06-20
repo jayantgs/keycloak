@@ -43,7 +43,7 @@ public class ShiftRequiredActionTest extends AbstractAuthenticationTest {
         // get action
         List<RequiredActionProviderRepresentation> actions = authMgmtResource.getRequiredActions();
 
-        RequiredActionProviderRepresentation last = actions.get(actions.size() - 1);
+        RequiredActionProviderRepresentation last = actions.getLast();
         RequiredActionProviderRepresentation oneButLast = actions.get(actions.size() - 2);
 
         // Not possible to raisePriority of not-existent required action

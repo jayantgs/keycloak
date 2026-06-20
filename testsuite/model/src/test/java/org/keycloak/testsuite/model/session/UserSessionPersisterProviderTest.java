@@ -206,7 +206,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
                 RealmModel realm = session.realms().getRealm(realmId);
                 session.getContext().setRealm(realm);
                 List<UserSessionModel> loadedSessions = loadPersistedSessionsPaginated(session, false, 1, 1, 1);
-                assertSession(loadedSessions.get(0), session.users().getUserByUsername(realm, "user1"), "127.0.0.1", started, started, "test-app", "third-party");
+                assertSession(loadedSessions.getFirst(), session.users().getUserByUsername(realm, "user1"), "127.0.0.1", started, started, "test-app", "third-party");
             });
         }
 
@@ -257,7 +257,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
             // Load offline session
             List<UserSessionModel> loadedSessions = loadPersistedSessionsPaginated(session, true, 10, 1, 1);
 
-            UserSessionModel persistedSession = loadedSessions.get(0);
+            UserSessionModel persistedSession = loadedSessions.getFirst();
 
             assertSession(persistedSession, session.users().getUserByUsername(realm, "user1"), "127.0.0.2", started, started, "test-app");
 
@@ -286,7 +286,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
 
             // Assert clientSession removed
             List<UserSessionModel> loadedSessions = loadPersistedSessionsPaginated(session, true, 10, 1, 1);
-            UserSessionModel persistedSession = loadedSessions.get(0);
+            UserSessionModel persistedSession = loadedSessions.getFirst();
             assertSession(persistedSession, session.users().getUserByUsername(realm, "user1"), "127.0.0.2", started, started, "test-app");
 
             // Remove userSession
@@ -380,7 +380,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
             session.getContext().setRealm(fooRealm);
 
             // Assert session was persisted with both clientSessions
-            UserSessionModel persistedSession = loadPersistedSessionsPaginated(session, true, 10, 1, 1).get(0);
+            UserSessionModel persistedSession = loadPersistedSessionsPaginated(session, true, 10, 1, 1).getFirst();
             assertSession(persistedSession, session.users().getUserByUsername(fooRealm, "user3"), "127.0.0.1", started, started, "foo-app", "bar-app");
 
             // Remove foo-app client
@@ -395,7 +395,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
             session.getContext().setRealm(fooRealm);
 
             // Assert just one bar-app clientSession persisted now
-            UserSessionModel persistedSession = loadPersistedSessionsPaginated(session, true, 10, 1, 1).get(0);
+            UserSessionModel persistedSession = loadPersistedSessionsPaginated(session, true, 10, 1, 1).getFirst();
             assertSession(persistedSession, session.users().getUserByUsername(fooRealm, "user3"), "127.0.0.1", started, started, "bar-app");
 
             // Remove bar-app client
@@ -540,7 +540,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
             }
 
             List<UserSessionModel> loadedSessions = loadPersistedSessionsPaginated(session, true, 10, 1, 1);
-            UserSessionModel persistedSession = loadedSessions.get(0);
+            UserSessionModel persistedSession = loadedSessions.getFirst();
             assertSession(persistedSession, session.users().getUserByUsername(realm, "user2"), "127.0.0.3", started, started, "test-app");
 
             // KEYCLOAK-2431 Assert that userSessionPersister is resistent even to situation, when users are deleted "directly".
@@ -551,7 +551,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
             loadedSessions = loadPersistedSessionsPaginated(session, true, 10, 1, 1);
 
             // Cleanup
-            UserSessionModel userSession = loadedSessions.get(0);
+            UserSessionModel userSession = loadedSessions.getFirst();
             session.sessions().removeUserSession(realm, userSession);
             persister.removeUserSession(userSession.getId(), userSession.isOffline());
         });
@@ -903,7 +903,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
 
                 // Test the updated session is still in persister. Not updated session is not there anymore
                 List<UserSessionModel> loadedSessions = loadPersistedSessionsPaginated(session, true, 10, 1, 1);
-                UserSessionModel persistedSession = loadedSessions.get(0);
+                UserSessionModel persistedSession = loadedSessions.getFirst();
                 assertSession(persistedSession, session.users().getUserByUsername(realm, "user1"), "127.0.0.2", started, lastSessionRefresh, "test-app");
 
             } finally {
@@ -1050,11 +1050,11 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
                 .toList();
 
         // let ensure it has remember_me set to true
-        withRealmConsumer(realmId, (session, realm) -> assertTrue(loadUserSessionDirectlyDatabase(session, userSessionIds.get(0)).isRememberMe()));
+        withRealmConsumer(realmId, (session, realm) -> assertTrue(loadUserSessionDirectlyDatabase(session, userSessionIds.getFirst()).isRememberMe()));
 
         // set the remember_me to false in the database, to simulate a migration.
         withRealmConsumer(realmId, (session, realm) -> {
-            loadUserSessionDirectlyDatabase(session, userSessionIds.get(0)).setRememberMe(false);
+            loadUserSessionDirectlyDatabase(session, userSessionIds.getFirst()).setRememberMe(false);
 
             //no cache with remote infinispan, but we have to clear the embedded cache.
             if (!Profile.isFeatureEnabled(Profile.Feature.CACHELESS) && InfinispanUtils.isEmbeddedInfinispan()) {
@@ -1063,13 +1063,13 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
         });
 
         // double-check if the column value is false now.
-        withRealmConsumer(realmId, (session, realm) -> assertFalse(loadUserSessionDirectlyDatabase(session, userSessionIds.get(0)).isRememberMe()));
+        withRealmConsumer(realmId, (session, realm) -> assertFalse(loadUserSessionDirectlyDatabase(session, userSessionIds.getFirst()).isRememberMe()));
 
         // loading the session via UserSessionProvider should update the column
-        withRealmConsumer(realmId, (session, realm) -> assertTrue(session.sessions().getUserSession(realm, userSessionIds.get(0)).isRememberMe()));
+        withRealmConsumer(realmId, (session, realm) -> assertTrue(session.sessions().getUserSession(realm, userSessionIds.getFirst()).isRememberMe()));
 
         // ensure the column is updated.
-        withRealmConsumer(realmId, (session, realm) -> assertTrue(loadUserSessionDirectlyDatabase(session, userSessionIds.get(0)).isRememberMe()));
+        withRealmConsumer(realmId, (session, realm) -> assertTrue(loadUserSessionDirectlyDatabase(session, userSessionIds.getFirst()).isRememberMe()));
     }
 
     @Deprecated(since = "26.5", forRemoval = true) // to be removed when remember_me is removed from the data column
@@ -1576,7 +1576,7 @@ public class UserSessionPersisterProviderTest extends KeycloakModelTest {
             } else {
                 pageCount++;
 
-                UserSessionModel lastSession = sess.get(sess.size() - 1);
+                UserSessionModel lastSession = sess.getLast();
                 lastSessionId = lastSession.getId();
             }
 

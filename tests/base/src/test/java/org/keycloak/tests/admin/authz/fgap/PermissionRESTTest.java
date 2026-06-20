@@ -357,7 +357,7 @@ public class PermissionRESTTest extends AbstractPermissionTest {
     public void testAdminPermissionsClientAuthorizationAccess() {
         // Create test user with manage-clients role
         UserRepresentation manageClientsUser = createUser("client-manager-test", "password");
-        ClientRepresentation realmManagement = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation realmManagement = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
         RoleRepresentation manageClientsRole = realm.admin().clients().get(realmManagement.getId())
                 .roles().get(AdminRoles.MANAGE_CLIENTS).toRepresentation();
         realm.admin().users().get(manageClientsUser.getId()).roles().clientLevel(realmManagement.getId())

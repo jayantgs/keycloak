@@ -154,16 +154,10 @@ public class URLAssert {
             StringWriter out = new StringWriter();
             Reader in = new InputStreamReader(entity.getContent(), Charset.forName("utf-8"));
             int rc;
-            try {
+            try (in; out) {
                 while ((rc = in.read(buf)) != -1) {
                     out.write(buf, 0, rc);
                 }
-            } finally {
-                try {
-                    in.close();
-                } catch (Exception ignored) {}
-
-                out.close();
             }
 
             assertResponseBody(out.toString());

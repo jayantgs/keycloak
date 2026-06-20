@@ -31,7 +31,7 @@ public class LinkExpirationFormatterMethod implements TemplateMethodModelEx {
     @SuppressWarnings("rawtypes")
     @Override
     public Object exec(List arguments) throws TemplateModelException {
-        Object val = arguments.isEmpty() ? null : arguments.get(0);
+        Object val = arguments.isEmpty() ? null : arguments.getFirst();
         if (val == null)
             return "";
 

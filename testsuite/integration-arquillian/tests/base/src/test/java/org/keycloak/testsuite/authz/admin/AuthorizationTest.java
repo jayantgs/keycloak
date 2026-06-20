@@ -49,7 +49,7 @@ public class AuthorizationTest extends AbstractAuthorizationTest {
         ClientRepresentation resourceServer = getResourceServer();
         RealmResource realm = realmsResouce().realm(getRealmId());
 
-        UserRepresentation serviceAccount = realm.users().search(ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + resourceServer.getClientId()).get(0);
+        UserRepresentation serviceAccount = realm.users().search(ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + resourceServer.getClientId()).getFirst();
         Assertions.assertNotNull(serviceAccount);
         List<RoleRepresentation> serviceAccountRoles = realm.users().get(serviceAccount.getId()).roles().clientLevel(resourceServer.getId()).listEffective();
         Assertions.assertTrue(serviceAccountRoles.stream().anyMatch(roleRepresentation -> "uma_protection".equals(roleRepresentation.getName())));

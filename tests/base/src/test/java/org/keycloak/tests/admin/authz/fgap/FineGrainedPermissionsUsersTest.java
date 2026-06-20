@@ -178,7 +178,7 @@ public class FineGrainedPermissionsUsersTest extends AbstractPermissionTest {
                 .build();
         String testUserId = ApiUtil.getCreatedId(realm.admin().users().create(user));
         //assign 'query-users' role to test user
-        ClientRepresentation clientRepresentation = realm.admin().clients().findByClientId("realm-management").get(0);
+        ClientRepresentation clientRepresentation = realm.admin().clients().findByClientId("realm-management").getFirst();
         String realmManagementId = clientRepresentation.getId();
         RoleRepresentation roleRepresentation = realm.admin().clients().get(realmManagementId).roles().get("query-users").toRepresentation();
         realm.admin().users().get(testUserId).roles().clientLevel(realmManagementId).add(Collections.singletonList(roleRepresentation));
@@ -189,7 +189,7 @@ public class FineGrainedPermissionsUsersTest extends AbstractPermissionTest {
 
         if (grp1ViewPermissions) {
             UserPolicyRepresentation userPolicy = createUserPolicy(realm, adminPermissionsClient, "allow-test-user", testUserId);
-            createGroupPermission(groups.get(0), Set.of(VIEW_MEMBERS), userPolicy);
+            createGroupPermission(groups.getFirst(), Set.of(VIEW_MEMBERS), userPolicy);
         }
 
         Keycloak testUserClient = KeycloakBuilder.builder()

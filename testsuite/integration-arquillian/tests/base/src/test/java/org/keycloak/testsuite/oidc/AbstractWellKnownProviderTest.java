@@ -128,8 +128,7 @@ public abstract class AbstractWellKnownProviderTest extends AbstractKeycloakTest
 
     @Test
     public void testDiscovery() {
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             OIDCConfigurationRepresentation oidcConfig = getOIDCDiscoveryRepresentation(client, OAuthClient.AUTH_SERVER_ROOT);
 
             // URIs are filled
@@ -234,15 +233,12 @@ public abstract class AbstractWellKnownProviderTest extends AbstractKeycloakTest
             // frontchannel logout
             assertTrue(oidcConfig.getFrontChannelLogoutSessionSupported());
             assertTrue(oidcConfig.getFrontChannelLogoutSupported());
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testHttpDiscovery() {
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             OIDCConfigurationRepresentation oidcConfig = getOIDCDiscoveryRepresentation(client, "http://localhost:8180/auth");
 
             Assertions.assertNotNull(oidcConfig.getJwksUri());
@@ -251,8 +247,6 @@ public abstract class AbstractWellKnownProviderTest extends AbstractKeycloakTest
             Assertions.assertNotNull(oidcConfig.getRevocationEndpoint());
             Assertions.assertNotNull(oidcConfig.getRevocationEndpointAuthMethodsSupported());
             Assertions.assertNotNull(oidcConfig.getRevocationEndpointAuthSigningAlgValuesSupported());
-        } finally {
-            client.close();
         }
     }
 
@@ -263,14 +257,11 @@ public abstract class AbstractWellKnownProviderTest extends AbstractKeycloakTest
         assertEquals(200, response.getStatusCode());
         IDToken idToken = oauth.verifyIDToken(response.getIdToken());
 
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             OIDCConfigurationRepresentation oidcConfig = getOIDCDiscoveryRepresentation(client, OAuthClient.AUTH_SERVER_ROOT);
 
             // assert issuer matches
             assertEquals(idToken.getIssuer(), oidcConfig.getIssuer());
-        } finally {
-            client.close();
         }
     }
 
@@ -325,22 +316,18 @@ public abstract class AbstractWellKnownProviderTest extends AbstractKeycloakTest
 
     @Test
     public void testIntrospectionEndpointClaim() throws IOException {
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             ObjectNode oidcConfig = JsonSerialization
                     .readValue(getOIDCDiscoveryConfiguration(client, OAuthClient.AUTH_SERVER_ROOT), ObjectNode.class);
             assertEquals(oidcConfig.get("introspection_endpoint").asText(),
                     getOIDCDiscoveryRepresentation(client, OAuthClient.AUTH_SERVER_ROOT).getIntrospectionEndpoint());
-        } finally {
-            client.close();
         }
     }
 
     @Test
 
     public void testAcrValuesSupported() throws IOException {
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             // Default values when no "acr-to-loa" mapping and no authentication flow configured
             OIDCConfigurationRepresentation oidcConfig = getOIDCDiscoveryRepresentation(client, OAuthClient.AUTH_SERVER_ROOT);
             Assert.assertNames(oidcConfig.getAcrValuesSupported(), "0", "1");
@@ -382,23 +369,17 @@ public abstract class AbstractWellKnownProviderTest extends AbstractKeycloakTest
             realmRep.getAttributes().remove(Constants.ACR_LOA_MAP);
             testRealm.update(realmRep);
             BrowserFlowTest.revertFlows(testRealm, "browser -  Level of Authentication FLow");
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testDpopSigningAlgValuesSupportedWithDpop() throws IOException {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             OIDCConfigurationRepresentation oidcConfig = getOIDCDiscoveryRepresentation(client, OAuthClient.AUTH_SERVER_ROOT);
 
             // DPoP
             Assert.assertNames(oidcConfig.getDpopSigningAlgValuesSupported(), Algorithm.PS256, Algorithm.PS384, Algorithm.PS512,
                     Algorithm.RS256, Algorithm.RS384, Algorithm.RS512, Algorithm.ES256, Algorithm.ES384, Algorithm.ES512, Algorithm.EdDSA);
-        } finally {
-            client.close();
         }
     }
 

@@ -36,8 +36,7 @@ public class ResponseBodyMatcher extends BaseMatcher<Response> {
 
     @Override
     public boolean matches(Object item) {
-        if (item instanceof Response) {
-            final Response rItem = (Response) item;
+        if (item instanceof Response rItem) {
             rItem.bufferEntity();
             return this.matcher.matches(rItem.readEntity(String.class));
         } else {

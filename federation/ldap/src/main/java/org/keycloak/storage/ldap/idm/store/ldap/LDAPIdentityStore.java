@@ -251,8 +251,7 @@ public class LDAPIdentityStore implements IdentityStore {
 
                 // Check if we are searching by ID
                 String uuidAttrName = getConfig().getUuidLDAPAttributeName();
-                if (condition instanceof EqualCondition) {
-                    EqualCondition equalCondition = (EqualCondition) condition;
+                if (condition instanceof EqualCondition equalCondition) {
                     if (equalCondition.getParameterName().equalsIgnoreCase(uuidAttrName)) {
                         SearchResult search = this.operationManager
                                 .lookupById(baseDN, equalCondition.getValue().toString(), identityQuery.getReturningLdapAttributes());
@@ -323,7 +322,7 @@ public class LDAPIdentityStore implements IdentityStore {
             if (searchResults.size() != 1) {
                 throw new ModelException("Could not query root DSE: unexpected result size");
             }
-            SearchResult rootDse = searchResults.get(0);
+            SearchResult rootDse = searchResults.getFirst();
             Attributes attributes = rootDse.getAttributes();
             for (String attr: attrs) {
                 Attribute attribute = attributes.get(attr);
@@ -482,8 +481,8 @@ public class LDAPIdentityStore implements IdentityStore {
                     while (enumm.hasMoreElements()) {
                         Object val = enumm.next();
 
-                        if (val instanceof byte[]) { // byte[]
-                            String attrVal = Base64.getEncoder().encodeToString((byte[]) val);
+                        if (val instanceof byte[] bytes) { // byte[]
+                            String attrVal = Base64.getEncoder().encodeToString(bytes);
                             attrValues.add(attrVal);
                         } else { // String
                             String attrVal = val.toString().trim();

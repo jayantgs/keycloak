@@ -88,12 +88,12 @@ public class GeneratedRsaKeyProviderTest {
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
 
-        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().get(0);
+        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().getFirst();
 
         assertEquals(id, key.getProviderId());
         assertEquals(AlgorithmType.RSA.name(), key.getType());
         assertEquals(priority, key.getProviderPriority());
-        assertEquals(2048, ((RSAPublicKey) PemUtils.decodePublicKey(keys.getKeys().get(0).getPublicKey())).getModulus().bitLength());
+        assertEquals(2048, ((RSAPublicKey) PemUtils.decodePublicKey(keys.getKeys().getFirst().getPublicKey())).getModulus().bitLength());
         assertEquals(keyUse, key.getUse());
     }
 
@@ -126,12 +126,12 @@ public class GeneratedRsaKeyProviderTest {
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
 
-        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().get(0);
+        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().getFirst();
 
         assertEquals(id, key.getProviderId());
         assertEquals(AlgorithmType.RSA.name(), key.getType());
         assertEquals(priority, key.getProviderPriority());
-        assertEquals(4096, ((RSAPublicKey) PemUtils.decodePublicKey(keys.getKeys().get(0).getPublicKey())).getModulus().bitLength());
+        assertEquals(4096, ((RSAPublicKey) PemUtils.decodePublicKey(keys.getKeys().getFirst().getPublicKey())).getModulus().bitLength());
         assertEquals(keyUse, key.getUse());
     }
 
@@ -159,7 +159,7 @@ public class GeneratedRsaKeyProviderTest {
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
 
-        String publicKey = keys.getKeys().get(0).getPublicKey();
+        String publicKey = keys.getKeys().getFirst().getPublicKey();
 
         ComponentRepresentation createdRep = realm.admin().components().component(id).toRepresentation();
 
@@ -170,10 +170,10 @@ public class GeneratedRsaKeyProviderTest {
 
         keys = realm.admin().keys().getKeyMetadata();
 
-        String publicKey2 = keys.getKeys().get(0).getPublicKey();
+        String publicKey2 = keys.getKeys().getFirst().getPublicKey();
 
         assertEquals(publicKey, publicKey2);
-        assertEquals(keyUse, keys.getKeys().get(0).getUse());
+        assertEquals(keyUse, keys.getKeys().getFirst().getUse());
     }
 
     @Test
@@ -200,7 +200,7 @@ public class GeneratedRsaKeyProviderTest {
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
 
-        String publicKey = keys.getKeys().get(0).getPublicKey();
+        String publicKey = keys.getKeys().getFirst().getPublicKey();
 
         ComponentRepresentation createdRep = realm.admin().components().component(id).toRepresentation();
         createdRep.getConfig().putSingle("keySize", "4096");
@@ -208,12 +208,12 @@ public class GeneratedRsaKeyProviderTest {
 
         keys = realm.admin().keys().getKeyMetadata();
 
-        String publicKey2 = keys.getKeys().get(0).getPublicKey();
+        String publicKey2 = keys.getKeys().getFirst().getPublicKey();
 
         assertNotEquals(publicKey, publicKey2);
         assertEquals(2048, ((RSAPublicKey) PemUtils.decodePublicKey(publicKey)).getModulus().bitLength());
         assertEquals(4096, ((RSAPublicKey) PemUtils.decodePublicKey(publicKey2)).getModulus().bitLength());
-        assertEquals(keyUse, keys.getKeys().get(0).getUse());
+        assertEquals(keyUse, keys.getKeys().getFirst().getUse());
     }
 
     @Test

@@ -90,8 +90,8 @@ public class RoleNameMapper implements SAMLRoleNameMapper, ProtocolMapper {
     public String mapName(ProtocolMapperModel model, RoleModel roleModel) {
         RoleContainerModel container = roleModel.getContainer();
         ClientModel app = null;
-        if (container instanceof ClientModel) {
-            app = (ClientModel) container;
+        if (container instanceof ClientModel clientModel) {
+            app = clientModel;
         }
         String role = model.getConfig().get(ROLE_CONFIG);
         String newName = model.getConfig().get(NEW_ROLE_NAME);

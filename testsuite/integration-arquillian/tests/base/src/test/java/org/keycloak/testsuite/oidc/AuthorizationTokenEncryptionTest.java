@@ -233,20 +233,16 @@ public class AuthorizationTokenEncryptionTest extends AbstractTestRealmKeycloakT
         return new RsaCekManagementProvider(null, algAlgorithm).jweAlgorithmProvider();
     }
     private JWEEncryptionProvider getJweEncryptionProvider(String encAlgorithm) {
-        JWEEncryptionProvider jweEncryptionProvider = null;
-        switch(encAlgorithm) {
+        return switch(encAlgorithm) {
             case JWEConstants.A128GCM:
             case JWEConstants.A192GCM:
-            case JWEConstants.A256GCM:
-                jweEncryptionProvider = new AesGcmContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
-                break;
+            case JWEConstants.A256GCM: yield new AesGcmContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
             case JWEConstants.A128CBC_HS256:
             case JWEConstants.A192CBC_HS384:
-            case JWEConstants.A256CBC_HS512:
-                jweEncryptionProvider = new AesCbcHmacShaContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
-                break;
-        }
-        return jweEncryptionProvider;
+            case JWEConstants.A256CBC_HS512: yield new AesCbcHmacShaContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
+            default:
+                yield null;
+        };
     }
 
     private JOSEHeader getHeader(String base64Header) {

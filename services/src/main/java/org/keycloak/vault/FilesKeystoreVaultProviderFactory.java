@@ -3,7 +3,6 @@ package org.keycloak.vault;
 import java.lang.invoke.MethodHandles;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.Config;
 import org.keycloak.models.KeycloakSession;
@@ -39,7 +38,7 @@ public class FilesKeystoreVaultProviderFactory extends AbstractVaultProviderFact
             logger.debug("Path to the vault keystore is not configured");
             return;
         }
-        keystoreFile = Paths.get(pathConfigProperty);
+        keystoreFile = Path.of(pathConfigProperty);
         if (!Files.exists(keystoreFile)) {
             throw new VaultNotFoundException("The vault does not exist on the path " + keystoreFile.toAbsolutePath());
         }

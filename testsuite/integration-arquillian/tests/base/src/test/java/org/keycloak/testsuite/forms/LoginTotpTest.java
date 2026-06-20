@@ -212,8 +212,7 @@ public class LoginTotpTest extends AbstractChangeImportedUserPasswordsTest {
     //KEYCLOAK-12908
     @Test
     public void loginWithTotp_getToken_checkCompatibilityCLI() throws IOException {
-        Client httpClient = AdminClientUtil.createResteasyClient();
-        try (RealmAttributeUpdater rau = new RealmAttributeUpdater(managedRealm.admin()).setOtpPolicyCodeReusable(true).update()) {
+        try (RealmAttributeUpdater rau = new RealmAttributeUpdater(managedRealm.admin()).setOtpPolicyCodeReusable(true).update(); Client httpClient = AdminClientUtil.createResteasyClient()) {
             WebTarget exchangeUrl = httpClient.target(OAuthClient.AUTH_SERVER_ROOT)
                     .path("/realms")
                     .path(TEST)
@@ -238,14 +237,12 @@ public class LoginTotpTest extends AbstractChangeImportedUserPasswordsTest {
             Assertions.assertEquals(200, response.getStatus());
             response.close();
 
-        } finally {
-            httpClient.close();
         }
     }
 
     @Test
     public void testBase32EncodedSecret() throws IOException {
-        UserRepresentation userRep = managedRealm.admin().users().search("test-user@localhost").get(0);
+        UserRepresentation userRep = managedRealm.admin().users().search("test-user@localhost").getFirst();
         UserResource user = managedRealm.admin().users().get(userRep.getId());
         List<CredentialRepresentation> credentials = user.credentials();
         CredentialRepresentation otpCredential = credentials.stream()

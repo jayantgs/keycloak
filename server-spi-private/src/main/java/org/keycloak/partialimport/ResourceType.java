@@ -31,29 +31,29 @@ public enum ResourceType {
      * @return The resource portion of the path.
      */
     public String getPath() {
-        switch(this) {
-            case USER: return "users";
-            case GROUP: return "groups";
-            case CLIENT: return "clients";
-            case IDP: return "identity-provider-settings";
-            case IDP_MAPPER: return "mappers";
-            case REALM_ROLE: return "realms";
-            case CLIENT_ROLE: return "clients";
-            default: return "";
-        }
+        return switch(this) {
+            case USER -> "users";
+            case GROUP -> "groups";
+            case CLIENT -> "clients";
+            case IDP -> "identity-provider-settings";
+            case IDP_MAPPER -> "mappers";
+            case REALM_ROLE -> "realms";
+            case CLIENT_ROLE -> "clients";
+            default -> "";
+        };
     }
 
     @Override
     public String toString() {
-        switch(this) {
-            case USER: return "User";
-            case GROUP: return "Group";
-            case CLIENT: return "Client";
-            case IDP: return "Identity Provider";
-            case IDP_MAPPER: return "Identity Provider Mapper";
-            case REALM_ROLE: return "Realm Role";
-            case CLIENT_ROLE: return "Client Role";
-            default: return super.toString();
-        }
+        return switch(this) {
+            case USER -> "User";
+            case GROUP -> "Group";
+            case CLIENT -> "Client";
+            case IDP -> "Identity Provider";
+            case IDP_MAPPER -> "Identity Provider Mapper";
+            case REALM_ROLE -> "Realm Role";
+            case CLIENT_ROLE -> "Client Role";
+            default -> super.toString();
+        };
     }
 }

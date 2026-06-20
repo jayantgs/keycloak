@@ -102,7 +102,7 @@ public class OrganizationGroupHierarchyTest extends AbstractOrganizationTest {
         // Verify Engineering contains Backend as subgroup
         List<GroupRepresentation> subGroups = orgResource.groups().group(engineeringId).getSubGroups(null, null, null, null);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is("Backend"));
+        assertThat(subGroups.getFirst().getName(), is("Backend"));
     }
 
     @Test
@@ -250,7 +250,7 @@ public class OrganizationGroupHierarchyTest extends AbstractOrganizationTest {
         // Test getAll() with subGroupsCount
         List<GroupRepresentation> allWithCount = orgResource.groups().getAll(null, null, null, null, null, true, true);
         assertThat(allWithCount, hasSize(2));
-        assertThat(allWithCount.get(0).getSubGroupCount(), notNullValue());
+        assertThat(allWithCount.getFirst().getSubGroupCount(), notNullValue());
         assertThat(allWithCount.get(1).getSubGroupCount(), notNullValue());
     }
 
@@ -315,11 +315,11 @@ public class OrganizationGroupHierarchyTest extends AbstractOrganizationTest {
 
         // Should return Engineering as the root with Backend nested inside
         assertThat(results, hasSize(1));
-        assertThat(results.get(0).getName(), is("Engineering"));
+        assertThat(results.getFirst().getName(), is("Engineering"));
         // The root must NOT be the internal org group (UUID-named)
-        assertThat(results.get(0).getName(), is(not(orgRep.getId())));
-        assertThat(results.get(0).getSubGroups(), hasSize(1));
-        assertThat(results.get(0).getSubGroups().get(0).getName(), is("Backend"));
+        assertThat(results.getFirst().getName(), is(not(orgRep.getId())));
+        assertThat(results.getFirst().getSubGroups(), hasSize(1));
+        assertThat(results.getFirst().getSubGroups().getFirst().getName(), is("Backend"));
     }
 
     @Test

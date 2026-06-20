@@ -1439,7 +1439,7 @@ public class ResetPasswordTest extends AbstractTestRealmKeycloakTest {
     public void failResetPasswordServiceAccount() {
         String username = ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + "client-user";
         UserRepresentation serviceAccount = managedRealm.admin().users()
-                .search(username).get(0);
+                .search(username).getFirst();
 
         serviceAccount.toString();
 

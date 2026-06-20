@@ -561,7 +561,7 @@ public class AuthenticationManagementResource {
     private int getNextPriority(AuthenticationFlowModel parentFlow) {
         List<AuthenticationExecutionModel> executions = realm.getAuthenticationExecutionsStream(parentFlow.getId())
                 .collect(Collectors.toList());
-        return executions.isEmpty() ? 0 : executions.get(executions.size() - 1).getPriority() + 1;
+        return executions.isEmpty() ? 0 : executions.getLast().getPriority() + 1;
     }
 
     /**
@@ -635,8 +635,7 @@ public class AuthenticationManagementResource {
 
 
     private void checkConfigForDeployedProvider(ProviderFactory f, AuthenticationExecutionModel execution) {
-        if (f instanceof ConfiguredProvider) {
-            ConfiguredProvider internalProviderFactory = (ConfiguredProvider) f;
+        if (f instanceof ConfiguredProvider internalProviderFactory) {
             AuthenticatorConfigModel config = internalProviderFactory.getConfig();
 
             if (config != null) {
@@ -866,7 +865,7 @@ public class AuthenticationManagementResource {
         auth.realm().requireViewRealm();
 
         final Optional<AuthenticationExecutionModel> model = Optional.ofNullable(realm.getAuthenticationExecutionById(executionId));
-        if (!model.isPresent()) {
+        if (model.isEmpty()) {
             logger.debugf("Could not find execution by Id: %s", executionId);
             throw new NotFoundException("Illegal execution");
         }
@@ -1194,7 +1193,7 @@ public class AuthenticationManagementResource {
 
     private int getNextRequiredActionPriority() {
         List<RequiredActionProviderModel> actions = realm.getRequiredActionProvidersStream().collect(Collectors.toList());
-        return actions.isEmpty() ? 0 : actions.get(actions.size() - 1).getPriority() + 1;
+        return actions.isEmpty() ? 0 : actions.getLast().getPriority() + 1;
     }
 
 

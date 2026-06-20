@@ -186,8 +186,8 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
         loginPage.open(bc.consumerRealmName());
         logInAsUserInIDPForFirstTime();
 
-        String consumerClientBrokerAppId = adminClient.realm(bc.consumerRealmName()).clients().findByClientId("broker-app").get(0).getId();
-        String transientUserId = adminClient.realm(bc.consumerRealmName()).clients().get(consumerClientBrokerAppId).getUserSessions(0, 10).get(0).getUserId();
+        String consumerClientBrokerAppId = adminClient.realm(bc.consumerRealmName()).clients().findByClientId("broker-app").getFirst().getId();
+        String transientUserId = adminClient.realm(bc.consumerRealmName()).clients().get(consumerClientBrokerAppId).getUserSessions(0, 10).getFirst().getUserId();
         assertThat(adminClient.realm(bc.consumerRealmName()).users().list(), empty());
 
         UserResource consumerUserResource = adminClient.realm(bc.consumerRealmName()).users().get(transientUserId);
@@ -228,7 +228,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
     private void loginFetchingUserFromUserEndpoint(boolean loginIsDenied) {
         RealmResource realm = realmsResouce().realm(bc.providerRealmName());
         ClientsResource clients = realm.clients();
-        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").get(0);
+        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").getFirst();
 
         try {
             IdentityProviderResource identityProviderResource = realmsResouce().realm(bc.consumerRealmName()).identityProviders().get(bc.getIDPAlias());
@@ -287,7 +287,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
     public void loginFetchingUserFromUserEndpointWithClaimMapper() {
         RealmResource realm = realmsResouce().realm(bc.providerRealmName());
         ClientsResource clients = realm.clients();
-        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").get(0);
+        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").getFirst();
         IdentityProviderResource identityProviderResource = getIdentityProviderResource();
 
         clients.get(brokerApp.getId()).getProtocolMappers().createMapper(createHardcodedClaim("hard-coded", "hard-coded", "hard-coded", "String", true, true, true)).close();
@@ -313,7 +313,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
         UserRepresentation user = getFederatedIdentity();
 
         Assertions.assertEquals(1, user.getAttributes().size());
-        Assertions.assertEquals("hard-coded", user.getAttributes().get("hard-coded").get(0));
+        Assertions.assertEquals("hard-coded", user.getAttributes().get("hard-coded").getFirst());
     }
 
     @Test
@@ -330,7 +330,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
         waitForPage(driver, "sign in to", true);
 
         RealmResource realm = adminClient.realm(bc.providerRealmName());
-        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).get(0);
+        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).getFirst();
         ClientResource clientResource = realm.clients().get(rep.getId());
         ProtocolMapperRepresentation hardCodedAzp = createHardcodedClaim("hard", "azp", "invalid-azp", ProviderConfigProperty.STRING_TYPE, true, true, true);
         clientResource.getProtocolMappers().createMapper(hardCodedAzp);
@@ -354,7 +354,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
         waitForPage(driver, "sign in to", true);
 
         RealmResource realm = adminClient.realm(bc.providerRealmName());
-        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).get(0);
+        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).getFirst();
         ClientResource clientResource = realm.clients().get(rep.getId());
         ProtocolMapperRepresentation hardCodedAzp = createHardcodedClaim("hard", "aud", "invalid-aud", ProviderConfigProperty.LIST_TYPE, true, true, true);
         clientResource.getProtocolMappers().createMapper(hardCodedAzp);
@@ -515,13 +515,13 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
             List<Map<String, Object>> consents = userResource.getConsents();
             assertThat("There should be one consent", consents, hasSize(1));
 
-            Map<String, Object> consent = consents.get(0);
+            Map<String, Object> consent = consents.getFirst();
             Assertions.assertEquals(CONSUMER_BROKER_APP_CLIENT_ID, consent.get("clientId"), "Consent should be given to " + CONSUMER_BROKER_APP_CLIENT_ID);
 
             // list sessions. Single client should be in user session
             List<UserSessionRepresentation> sessions = userResource.getUserSessions();
             assertThat("There should be one active session", sessions, hasSize(1));
-            assertThat("There should be one client in user session", sessions.get(0).getClients(), aMapWithSize(1));
+            assertThat("There should be one client in user session", sessions.getFirst().getClients(), aMapWithSize(1));
 
             // Try SSO relogging into the app before revoking consent.
             oauth.client(CONSUMER_BROKER_APP_CLIENT_ID);
@@ -538,7 +538,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
             // list sessions
             sessions = userResource.getUserSessions();
             assertThat("There should be one active session", sessions, hasSize(1));
-            assertThat("There should be no client in user session", sessions.get(0).getClients(), aMapWithSize(0));
+            assertThat("There should be no client in user session", sessions.getFirst().getClients(), aMapWithSize(0));
 
             // Try relogging into the app after consent was revoked.
             oauth.client(CONSUMER_BROKER_APP_CLIENT_ID);
@@ -722,7 +722,7 @@ public final class KcOidcBrokerTransientSessionsTest extends AbstractAdvancedBro
         public List<ClientRepresentation> createProviderClients() {
             List<ClientRepresentation> clients = super.createProviderClients();
 
-            ClientRepresentation client = clients.get(0);
+            ClientRepresentation client = clients.getFirst();
             ProtocolMapperRepresentation userAttrMapper = new ProtocolMapperRepresentation();
             userAttrMapper.setName(USER_ATTRIBUTE_NAME);
             userAttrMapper.setProtocol(OIDCLoginProtocol.LOGIN_PROTOCOL);

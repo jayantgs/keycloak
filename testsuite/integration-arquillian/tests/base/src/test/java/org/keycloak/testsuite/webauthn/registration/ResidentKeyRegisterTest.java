@@ -105,7 +105,7 @@ public class ResidentKeyRegisterTest extends AbstractWebAuthnVirtualTest {
 
             if (PropertyRequirement.YES.equals(requirement)) {
                 final String userId = AdminApiUtil.findUserByUsername(managedRealm.admin(), USERNAME).getId();
-                final Credential credential = credentials.get(0);
+                final Credential credential = credentials.getFirst();
                 assertThat(credential.isResidentCredential(), is(hasResidentKey));
                 assertThat(new String(credential.getUserHandle()), is(userId));
             }

@@ -133,12 +133,12 @@ public class TokenRevocationTest extends AbstractKeycloakTest {
         AccessTokenResponse tokenResponse1 = login("test-app", "test-user@localhost", "password");
         AccessTokenResponse tokenResponse2 = login("test-app-scope", "test-user@localhost", "password");
 
-        UserResource testUser = realm.users().get(realm.users().search("test-user@localhost").get(0).getId());
+        UserResource testUser = realm.users().get(realm.users().search("test-user@localhost").getFirst().getId());
         List<UserSessionRepresentation> userSessions = testUser.getUserSessions();
         assertEquals(1, userSessions.size());
-        Map<String, String> clients = userSessions.get(0).getClients();
-        assertEquals("test-app", clients.get(realm.clients().findByClientId("test-app").get(0).getId()));
-        assertEquals("test-app-scope", clients.get(realm.clients().findByClientId("test-app-scope").get(0).getId()));
+        Map<String, String> clients = userSessions.getFirst().getClients();
+        assertEquals("test-app", clients.get(realm.clients().findByClientId("test-app").getFirst().getId()));
+        assertEquals("test-app-scope", clients.get(realm.clients().findByClientId("test-app-scope").getFirst().getId()));
 
         isTokenEnabled(tokenResponse1, "test-app");
         isTokenEnabled(tokenResponse2, "test-app-scope");
@@ -148,9 +148,9 @@ public class TokenRevocationTest extends AbstractKeycloakTest {
 
         userSessions = testUser.getUserSessions();
         assertEquals(1, userSessions.size());
-        clients = userSessions.get(0).getClients();
-        assertNull(clients.get(realm.clients().findByClientId("test-app").get(0).getId()));
-        assertEquals("test-app-scope", clients.get(realm.clients().findByClientId("test-app-scope").get(0).getId()));
+        clients = userSessions.getFirst().getClients();
+        assertNull(clients.get(realm.clients().findByClientId("test-app").getFirst().getId()));
+        assertEquals("test-app-scope", clients.get(realm.clients().findByClientId("test-app-scope").getFirst().getId()));
 
         isTokenDisabled(tokenResponse1, "test-app");
         isTokenEnabled(tokenResponse2, "test-app-scope");

@@ -284,8 +284,8 @@ public class ClientScopeAdapter implements ClientScopeModel, JpaModel<ClientScop
     }
 
     public static ClientScopeEntity toClientScopeEntity(ClientScopeModel model, EntityManager em) {
-        if (model instanceof ClientScopeAdapter) {
-            return ((ClientScopeAdapter)model).getEntity();
+        if (model instanceof ClientScopeAdapter adapter) {
+            return adapter.getEntity();
         }
         return em.getReference(ClientScopeEntity.class, model.getId());
     }

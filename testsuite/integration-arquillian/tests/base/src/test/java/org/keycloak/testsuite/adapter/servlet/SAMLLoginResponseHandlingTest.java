@@ -85,7 +85,7 @@ public class SAMLLoginResponseHandlingTest extends AbstractSAMLServletAdapterTes
                     assertThat(ob, Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
                     ResponseType resp = (ResponseType) ob;
 
-                    Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+                    Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
                     AttributeStatementType attributeType = (AttributeStatementType) statements.stream()
                             .filter(statement -> statement instanceof AttributeStatementType)
@@ -95,7 +95,7 @@ public class SAMLLoginResponseHandlingTest extends AbstractSAMLServletAdapterTes
                     attr.addAttributeValue(null);
 
                     attributeType.addAttribute(new AttributeStatementType.ASTChoiceType(attr));
-                    resp.getAssertions().get(0).getAssertion().addStatement(attributeType);
+                    resp.getAssertions().getFirst().getAssertion().addStatement(attributeType);
 
                     return ob;
                 })

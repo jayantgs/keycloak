@@ -120,7 +120,7 @@ public class BCOCSPProvider extends OCSPProvider {
 
             JcaCertificateID certificateID = new JcaCertificateID(digCalc, issuerCertificate, cert.getSerialNumber());
 
-            URI responderURI = responderURIs.get(0);
+            URI responderURI = responderURIs.getFirst();
 
             try {
                 // Create a nonce extension to protect against replay attacks
@@ -381,8 +381,7 @@ public class BCOCSPProvider extends OCSPProvider {
         RevocationStatus status = RevocationStatus.UNKNOWN;
         if (certStatus == CertificateStatus.GOOD) {
             status = RevocationStatus.GOOD;
-        } else if (certStatus instanceof RevokedStatus) {
-            RevokedStatus revoked = (RevokedStatus)certStatus;
+        } else if (certStatus instanceof RevokedStatus revoked) {
             revocationTime = revoked.getRevocationTime();
             status = RevocationStatus.REVOKED;
             if (revoked.hasRevocationReason()) {

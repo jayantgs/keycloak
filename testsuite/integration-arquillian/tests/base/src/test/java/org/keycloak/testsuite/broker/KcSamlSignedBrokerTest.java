@@ -199,8 +199,8 @@ public class KcSamlSignedBrokerTest extends AbstractBrokerTest {
         NodeList childNodes = documentElement.getChildNodes();
         for (int i = 0; i < childNodes.getLength(); i ++) {
             Node childNode = childNodes.item(i);
-            if (childNode instanceof Element) {
-                enumerateAndRemoveNamespaces((Element) childNode, namespaces);
+            if (childNode instanceof Element element) {
+                enumerateAndRemoveNamespaces(element, namespaces);
             }
         }
     }
@@ -518,7 +518,7 @@ public class KcSamlSignedBrokerTest extends AbstractBrokerTest {
                 .setAttribute(SAMLIdentityProviderConfig.WANT_ASSERTIONS_ENCRYPTED, "false")
                 .setAttribute(SAMLIdentityProviderConfig.WANT_AUTHN_REQUESTS_SIGNED, "true")
                 .setAttribute(SAMLIdentityProviderConfig.SIGNING_CERTIFICATE_KEY, badCert + "," + goodCert)
-                .update();
+                .update()
           )
         {
             // Build the login request document
@@ -561,7 +561,7 @@ public class KcSamlSignedBrokerTest extends AbstractBrokerTest {
                 .setAttribute(SAMLIdentityProviderConfig.POST_BINDING_AUTHN_REQUEST, "false")
                  .setAttribute(SAMLIdentityProviderConfig.POST_BINDING_RESPONSE, "false")
                 .setAttribute(SAMLIdentityProviderConfig.SIGNING_CERTIFICATE_KEY, badCert + "," + goodCert)
-                .update();
+                .update()
           )
         {
             // Build the login request document

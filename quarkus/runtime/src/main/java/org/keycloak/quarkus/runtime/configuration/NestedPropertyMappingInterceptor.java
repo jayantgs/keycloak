@@ -70,7 +70,7 @@ public class NestedPropertyMappingInterceptor implements ConfigSourceInterceptor
     }
 
     public static Optional<String> getResolvingRoot() {
-        return Optional.ofNullable(recursions.get()).filter(s -> !s.isEmpty()).map(s -> s.iterator().next());
+        return Optional.ofNullable(recursions.get()).filter(s -> !s.isEmpty()).map(s -> s.getFirst());
     }
 
     public static ConfigValue getValueFromPropertyMappers(ConfigSourceInterceptorContext context, String name, boolean augmenting) {

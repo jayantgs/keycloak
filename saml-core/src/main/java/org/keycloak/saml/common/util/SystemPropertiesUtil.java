@@ -48,9 +48,7 @@ public class SystemPropertiesUtil {
         if (StringUtil.isNullOrEmpty(SecurityActions.getSystemProperty(xacmlValidation, ""))) {
             SecurityActions.setSystemProperty(xacmlValidation, "false");
         }
-    };
-
-    /**
+    }/**
      * No-op call such that the default system properties are set
      */
     public static void ensure() {

@@ -75,7 +75,7 @@ public class IssuedVerifiableCredentialTest extends AbstractUserTest {
         assertThat(issuedCreds, hasSize(2));
 
         // Verify field population
-        IssuedVerifiableCredentialRepresentation firstCred = issuedCreds.get(0);
+        IssuedVerifiableCredentialRepresentation firstCred = issuedCreds.getFirst();
         assertNotNull(firstCred.getId());
         assertEquals(userId, firstCred.getUserId());
         assertThat(firstCred.getCredentialType(), is(oneOf(CREDENTIAL_TYPE_1, CREDENTIAL_TYPE_2)));
@@ -99,7 +99,7 @@ public class IssuedVerifiableCredentialTest extends AbstractUserTest {
 
         assertThat(issuedCreds, hasSize(3));
 
-        assertEquals("cert-3", issuedCreds.get(0).getCredentialType());
+        assertEquals("cert-3", issuedCreds.getFirst().getCredentialType());
         assertEquals("cert-2", issuedCreds.get(1).getCredentialType());
         assertEquals("cert-1", issuedCreds.get(2).getCredentialType());
     }
@@ -118,14 +118,14 @@ public class IssuedVerifiableCredentialTest extends AbstractUserTest {
                 managedRealm.admin().users().get(user1Id).verifiableCredentials().getIssuedCredentials();
 
         assertThat(user1Creds, hasSize(1));
-        assertEquals("user1-cert", user1Creds.get(0).getCredentialType());
+        assertEquals("user1-cert", user1Creds.getFirst().getCredentialType());
 
         // User 2 should only see their VC
         List<IssuedVerifiableCredentialRepresentation> user2Creds =
                 managedRealm.admin().users().get(user2Id).verifiableCredentials().getIssuedCredentials();
 
         assertThat(user2Creds, hasSize(1));
-        assertEquals("user2-cert", user2Creds.get(0).getCredentialType());
+        assertEquals("user2-cert", user2Creds.getFirst().getCredentialType());
     }
 
     @Test
@@ -153,7 +153,7 @@ public class IssuedVerifiableCredentialTest extends AbstractUserTest {
         List<IssuedVerifiableCredentialRepresentation> issuedCreds = userResource.verifiableCredentials().getIssuedCredentials();
 
         assertThat(issuedCreds, hasSize(1));
-        IssuedVerifiableCredentialRepresentation cred = issuedCreds.get(0);
+        IssuedVerifiableCredentialRepresentation cred = issuedCreds.getFirst();
         assertEquals(expiresAt, cred.getExpiresAt());
     }
 
@@ -194,7 +194,7 @@ public class IssuedVerifiableCredentialTest extends AbstractUserTest {
         List<IssuedVerifiableCredentialRepresentation> issuedCreds = userResource.verifiableCredentials().getIssuedCredentials();
         assertThat(issuedCreds, hasSize(1));
 
-        String credentialId = issuedCreds.get(0).getId();
+        String credentialId = issuedCreds.getFirst().getId();
 
         // Revoke the credential
         userResource.verifiableCredentials().revokeIssuedCredential(credentialId);
@@ -217,7 +217,7 @@ public class IssuedVerifiableCredentialTest extends AbstractUserTest {
         UserResource userResource = managedRealm.admin().users().get(userId);
         List<IssuedVerifiableCredentialRepresentation> issuedCreds = userResource.verifiableCredentials().getIssuedCredentials();
         assertThat(issuedCreds, hasSize(1));
-        assertEquals(CREDENTIAL_TYPE_1, issuedCreds.get(0).getCredentialType());
+        assertEquals(CREDENTIAL_TYPE_1, issuedCreds.getFirst().getCredentialType());
 
         // Delete UserVerifiableCredential
         userResource.verifiableCredentials().revokeCredential(CREDENTIAL_TYPE_1);

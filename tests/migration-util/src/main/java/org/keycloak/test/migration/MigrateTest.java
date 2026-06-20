@@ -112,7 +112,7 @@ public class MigrateTest {
             if (foundPath.size() != 1) {
                 throw new RuntimeException("Multiple test files found: " + foundPath);
             }
-            return foundPath.get(0).toAbsolutePath();
+            return foundPath.getFirst().toAbsolutePath();
         }
     }
 

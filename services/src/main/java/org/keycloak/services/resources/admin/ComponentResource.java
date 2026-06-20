@@ -214,8 +214,7 @@ public class ComponentResource {
 
         Object[] localizedParameters = cve.getParameters()==null ? null : Arrays.asList(cve.getParameters()).stream().map((Object parameter) -> {
 
-            if (parameter instanceof String) {
-                String paramStr = (String) parameter;
+            if (parameter instanceof String paramStr) {
                 return messages.getProperty(paramStr, paramStr);
             } else {
                 return parameter;
@@ -288,9 +287,9 @@ public class ComponentResource {
         rep.setHelpText(componentFactory.getHelpText());
         List<ProviderConfigProperty> props;
         Map<String, Object> metadata;
-        if (factory instanceof SubComponentFactory) {
-            props = ((SubComponentFactory)factory).getConfigProperties(realm, parent);
-            metadata = ((SubComponentFactory)factory).getTypeMetadata(realm, parent);
+        if (factory instanceof SubComponentFactory subComponentFactory) {
+            props = subComponentFactory.getConfigProperties(realm, parent);
+            metadata = subComponentFactory.getTypeMetadata(realm, parent);
 
         } else {
             props = componentFactory.getConfigProperties();

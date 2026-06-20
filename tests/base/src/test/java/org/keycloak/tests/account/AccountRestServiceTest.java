@@ -367,9 +367,9 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertEquals("Simpsons", user.getLastName());
         Assertions.assertEquals(2, user.getAttributes().size());
         Assertions.assertEquals(1, user.getAttributes().get("attr1").size());
-        Assertions.assertEquals("val1", user.getAttributes().get("attr1").get(0));
+        Assertions.assertEquals("val1", user.getAttributes().get("attr1").getFirst());
         Assertions.assertEquals(1, user.getAttributes().get("attr2").size());
-        Assertions.assertEquals("val2", user.getAttributes().get("attr2").get(0));
+        Assertions.assertEquals("val2", user.getAttributes().get("attr2").getFirst());
 
         // Update attributes
         user.getAttributes().remove("attr1");
@@ -600,12 +600,12 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
 
         Assertions.assertEquals(4, credentials.size());
 
-        AccountCredentialResource.CredentialContainer password = credentials.get(0);
+        AccountCredentialResource.CredentialContainer password = credentials.getFirst();
         assertCredentialContainerExpected(password, PasswordCredentialModel.TYPE, CredentialTypeMetadata.Category.BASIC_AUTHENTICATION.toString(),
                 "password-display-name", "password-help-text", "kcAuthenticatorPasswordClass",
                 null, UserModel.RequiredAction.UPDATE_PASSWORD.toString(), false, 1);
 
-        CredentialRepresentation password1 = password.getUserCredentialMetadatas().get(0).getCredential();
+        CredentialRepresentation password1 = password.getUserCredentialMetadatas().getFirst().getCredential();
         Assertions.assertNull(password1.getSecretData());
         Assertions.assertNotNull(password1.getCredentialData());
 
@@ -642,7 +642,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         credentials = simpleHttp.doGet(getAccountUrl("credentials?" + AccountCredentialResource.TYPE + "=password"))
                 .auth(token).asJson(new TypeReference<List<AccountCredentialResource.CredentialContainer>>() {});
         Assertions.assertEquals(1, credentials.size());
-        password = credentials.get(0);
+        password = credentials.getFirst();
         Assertions.assertEquals(PasswordCredentialModel.TYPE, password.getType());
         Assertions.assertEquals(1, password.getUserCredentialMetadatas().size());
 
@@ -651,7 +651,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
                                                             AccountCredentialResource.USER_CREDENTIALS + "=false"))
                 .auth(token).asJson(new TypeReference<List<AccountCredentialResource.CredentialContainer>>() {});
         Assertions.assertEquals(1, credentials.size());
-        password = credentials.get(0);
+        password = credentials.getFirst();
         Assertions.assertEquals(PasswordCredentialModel.TYPE, password.getType());
         Assertions.assertNull(password.getUserCredentialMetadatas());
     }
@@ -735,7 +735,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         org.keycloak.representations.idm.UserRepresentation userRep = UserBuilder.update(user.toRepresentation())
                 .totpSecret("totpSecret")
                 .build();
-        userRep.getCredentials().get(0).setUserLabel("totpCredentialUserLabel");
+        userRep.getCredentials().getFirst().setUserLabel("totpCredentialUserLabel");
         user.update(userRep);
 
         List<AccountCredentialResource.CredentialContainer> credentials = getCredentials(token);
@@ -814,7 +814,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
             List<AccountCredentialResource.CredentialContainer> credentials = getCredentials(token);
 
             Assertions.assertEquals(1, credentials.size());
-            Assertions.assertEquals(PasswordCredentialModel.TYPE, credentials.get(0).getType());
+            Assertions.assertEquals(PasswordCredentialModel.TYPE, credentials.getFirst().getType());
 
             // Enable browser subflow. OTP should be available then
             setExecutionRequirement(DefaultAuthenticationFlows.BROWSER_FLOW,
@@ -869,7 +869,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertNull(otpCredential.getUpdateAction());
         Assertions.assertTrue(otpCredential.isRemoveable());
 
-        String otpCredentialId = otpCredential.getUserCredentialMetadatas().get(0).getCredential().getId();
+        String otpCredentialId = otpCredential.getUserCredentialMetadatas().getFirst().getCredential().getId();
 
         // remove credential using account console as otp is removable
         try (SimpleHttpResponse response = simpleHttp
@@ -930,12 +930,12 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         List<AccountCredentialResource.CredentialContainer> credentials = getCredentials(token);
 
         // delete password should fail as it is not removable
-        AccountCredentialResource.CredentialContainer password = credentials.get(0);
+        AccountCredentialResource.CredentialContainer password = credentials.getFirst();
         assertCredentialContainerExpected(password, PasswordCredentialModel.TYPE, CredentialTypeMetadata.Category.BASIC_AUTHENTICATION.toString(),
                 "password-display-name", "password-help-text", "kcAuthenticatorPasswordClass",
                 null, UserModel.RequiredAction.UPDATE_PASSWORD.toString(), false, 1);
         try (SimpleHttpResponse response = simpleHttp
-                .doDelete(getAccountUrl("credentials/" + password.getUserCredentialMetadatas().get(0).getCredential().getId()))
+                .doDelete(getAccountUrl("credentials/" + password.getUserCredentialMetadatas().getFirst().getCredential().getId()))
                 .acceptJson()
                 .auth(token)
                 .asResponse()) {
@@ -953,7 +953,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
 
         // Get credentials. Ensure user doesn't have password credential and create action is UPDATE_PASSWORD
         credentials = getCredentials(token);
-        password = credentials.get(0);
+        password = credentials.getFirst();
         assertCredentialContainerExpected(password, PasswordCredentialModel.TYPE, CredentialTypeMetadata.Category.BASIC_AUTHENTICATION.toString(),
                 "password-display-name", "password-help-text", "kcAuthenticatorPasswordClass",
                 UserModel.RequiredAction.UPDATE_PASSWORD.toString(), null, false, 0);
@@ -1330,7 +1330,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         ClientRepresentation app = apps.get(appId);
         assertClientRep(app, null, "A third party application", true, false, false, null, "http://localhost:8180/auth/realms/master/app/auth");
         Assertions.assertFalse(app.getConsent().getGrantedScopes().isEmpty());
-        ConsentScopeRepresentation grantedScope = app.getConsent().getGrantedScopes().get(0);
+        ConsentScopeRepresentation grantedScope = app.getConsent().getGrantedScopes().getFirst();
         Assertions.assertEquals(clientScopeRepresentation.getId(), grantedScope.getId());
 
         if (expectConsentTextAsName) {
@@ -1461,7 +1461,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertTrue(consentRepresentation.getCreatedDate() > 0);
         Assertions.assertTrue(consentRepresentation.getLastUpdatedDate() > 0);
         Assertions.assertEquals(1, consentRepresentation.getGrantedScopes().size());
-        Assertions.assertEquals(requestedScopes.get(0).getId(), consentRepresentation.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(requestedScopes.getFirst().getId(), consentRepresentation.getGrantedScopes().getFirst().getId());
 
         requestedScopes = managedRealm.admin().clientScopes().findAll().subList(1,2);
         requestedConsent = createRequestedConsent(requestedScopes);
@@ -1477,7 +1477,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertTrue(consentRepresentation2.getLastUpdatedDate() > 0);
         Assertions.assertTrue(consentRepresentation2.getLastUpdatedDate() > consentRepresentation.getLastUpdatedDate());
         Assertions.assertEquals(1, consentRepresentation2.getGrantedScopes().size());
-        Assertions.assertEquals(requestedScopes.get(0).getId(), consentRepresentation2.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(requestedScopes.getFirst().getId(), consentRepresentation2.getGrantedScopes().getFirst().getId());
 
         events.skip(2);
         EventAssertion.assertSuccess(events.poll())
@@ -1485,7 +1485,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
                 .clientId("account")
                 .userId(getUser(manageConsentToken).getId())
                 .details(Details.GRANTED_CLIENT, appId)
-                .details(Details.SCOPE, requestedScopes.get(0).getName());
+                .details(Details.SCOPE, requestedScopes.getFirst().getName());
         Assertions.assertNull(events.poll());
 
         //Cleanup
@@ -1546,7 +1546,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertTrue(consentRepresentation.getCreatedDate() > 0);
         Assertions.assertTrue(consentRepresentation.getLastUpdatedDate() > 0);
         Assertions.assertEquals(1, consentRepresentation.getGrantedScopes().size());
-        Assertions.assertEquals(requestedScopes.get(0).getId(), consentRepresentation.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(requestedScopes.getFirst().getId(), consentRepresentation.getGrantedScopes().getFirst().getId());
 
         events.skip();
         EventAssertion.assertSuccess(events.poll())
@@ -1554,7 +1554,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
                 .clientId("account")
                 .userId(getUser(manageConsentToken).getId())
                 .details(Details.GRANTED_CLIENT, appId)
-                .details(Details.SCOPE, requestedScopes.get(0).getName());
+                .details(Details.SCOPE, requestedScopes.getFirst().getName());
         Assertions.assertNull(events.poll());
 
         //Cleanup
@@ -1581,7 +1581,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertTrue(consentRepresentation.getCreatedDate() > 0);
         Assertions.assertTrue(consentRepresentation.getLastUpdatedDate() > 0);
         Assertions.assertEquals(1, consentRepresentation.getGrantedScopes().size());
-        Assertions.assertEquals(requestedScopes.get(0).getId(), consentRepresentation.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(requestedScopes.getFirst().getId(), consentRepresentation.getGrantedScopes().getFirst().getId());
 
         requestedScopes = managedRealm.admin().clientScopes().findAll().subList(1,2);
         requestedConsent = createRequestedConsent(requestedScopes);
@@ -1597,7 +1597,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertTrue(consentRepresentation2.getLastUpdatedDate() > 0);
         Assertions.assertTrue(consentRepresentation2.getLastUpdatedDate() > consentRepresentation.getLastUpdatedDate());
         Assertions.assertEquals(1, consentRepresentation2.getGrantedScopes().size());
-        Assertions.assertEquals(requestedScopes.get(0).getId(), consentRepresentation2.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(requestedScopes.getFirst().getId(), consentRepresentation2.getGrantedScopes().getFirst().getId());
 
         events.skip(2);
         EventAssertion.assertSuccess(events.poll())
@@ -1605,7 +1605,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
                 .clientId("account")
                 .userId(getUser(manageConsentToken).getId())
                 .details(Details.GRANTED_CLIENT, appId)
-                .details(Details.SCOPE, requestedScopes.get(0).getName());
+                .details(Details.SCOPE, requestedScopes.getFirst().getName());
         Assertions.assertNull(events.poll());
 
         //Cleanup
@@ -1666,7 +1666,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertTrue(consentRepresentation1.getCreatedDate() > 0);
         Assertions.assertTrue(consentRepresentation1.getLastUpdatedDate() > 0);
         Assertions.assertEquals(1, consentRepresentation1.getGrantedScopes().size());
-        Assertions.assertEquals(requestedScopes.get(0).getId(), consentRepresentation1.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(requestedScopes.getFirst().getId(), consentRepresentation1.getGrantedScopes().getFirst().getId());
 
         ConsentRepresentation consentRepresentation2 = simpleHttp
                 .doGet(getAccountUrl("applications/" + appId + "/consent"))
@@ -1675,7 +1675,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
                 .asJson(ConsentRepresentation.class);
         Assertions.assertEquals(consentRepresentation1.getLastUpdatedDate(), consentRepresentation2.getLastUpdatedDate());
         Assertions.assertEquals(consentRepresentation1.getCreatedDate(), consentRepresentation2.getCreatedDate());
-        Assertions.assertEquals(consentRepresentation1.getGrantedScopes().get(0).getId(), consentRepresentation2.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(consentRepresentation1.getGrantedScopes().getFirst().getId(), consentRepresentation2.getGrantedScopes().getFirst().getId());
 
         ConsentRepresentation consentRepresentationFull = simpleHttp
                 .doGet(getAccountUrl("applications/" + appId + "/consent"))
@@ -1684,13 +1684,13 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
                 .json(requestedConsent)
                 .auth(manageConsentToken)
                 .asJson(ConsentRepresentation.class);
-        final var requestedScopeDescription = requestedScopes.get(0).getDescription();
-        final var requestedScopeProtocol = requestedScopes.get(0).getProtocol();
+        final var requestedScopeDescription = requestedScopes.getFirst().getDescription();
+        final var requestedScopeProtocol = requestedScopes.getFirst().getProtocol();
 
         Assertions.assertFalse(requestedScopeDescription.isEmpty());
         Assertions.assertFalse(requestedScopeProtocol.isEmpty());
-        Assertions.assertEquals(requestedScopeDescription, consentRepresentationFull.getGrantedScopes().get(0).getDescription());
-        Assertions.assertEquals(requestedScopeProtocol, consentRepresentationFull.getGrantedScopes().get(0).getProtocol());
+        Assertions.assertEquals(requestedScopeDescription, consentRepresentationFull.getGrantedScopes().getFirst().getDescription());
+        Assertions.assertEquals(requestedScopeProtocol, consentRepresentationFull.getGrantedScopes().getFirst().getProtocol());
     }
 
     @Test
@@ -1746,7 +1746,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         Assertions.assertTrue(consentRepresentation.getCreatedDate() > 0);
         Assertions.assertTrue(consentRepresentation.getLastUpdatedDate() > 0);
         Assertions.assertEquals(1, consentRepresentation.getGrantedScopes().size());
-        Assertions.assertEquals(requestedScopes.get(0).getId(), consentRepresentation.getGrantedScopes().get(0).getId());
+        Assertions.assertEquals(requestedScopes.getFirst().getId(), consentRepresentation.getGrantedScopes().getFirst().getId());
 
         try (SimpleHttpResponse response = simpleHttp
                 .doDelete(getAccountUrl("applications/" + appId + "/consent"))
@@ -1872,7 +1872,7 @@ public class AccountRestServiceTest extends AbstractRestServiceTest {
         }
 
         // update to correct audience
-        org.keycloak.representations.idm.ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("custom-audience").get(0);
+        org.keycloak.representations.idm.ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("custom-audience").getFirst();
         ProtocolMapperRepresentation mapperRep = clientRep.getProtocolMappers().stream().filter(m -> m.getName().equals("aud")).findFirst().orElse(null);
         Assertions.assertNotNull(mapperRep, "Audience mapper not found");
         mapperRep.getConfig().put("included.custom.audience", "account");

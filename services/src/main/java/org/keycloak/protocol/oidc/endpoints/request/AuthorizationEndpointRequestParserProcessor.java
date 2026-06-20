@@ -121,7 +121,7 @@ public class AuthorizationEndpointRequestParserProcessor {
     public static String getClientId(EventBuilder event, KeycloakSession session, MultivaluedMap<String, String> requestParams) {
         List<String> clientParam = requestParams.get(OIDCLoginProtocol.CLIENT_ID_PARAM);
         if (clientParam != null && clientParam.size() == 1) {
-            return clientParam.get(0);
+            return clientParam.getFirst();
         } else {
             String errorMessage = "Parameter 'client_id' not present or present multiple times in the HTTP request parameters";
             logger.warnf(errorMessage);

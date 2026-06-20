@@ -234,7 +234,7 @@ public class RoleModelTest extends KeycloakModelTest {
 
             clientRolesByDescription = session.roles().searchForClientRolesStream(client, "role-composite-13 client role", null, null).collect(Collectors.toList());
             assertThat(clientRolesByDescription, hasSize(1));
-            assertThat(clientRolesByDescription.get(0).getDescription(), is("This is a description for main-role-composite-13 client role."));
+            assertThat(clientRolesByDescription.getFirst().getDescription(), is("This is a description for main-role-composite-13 client role."));
 
             return null;
         });

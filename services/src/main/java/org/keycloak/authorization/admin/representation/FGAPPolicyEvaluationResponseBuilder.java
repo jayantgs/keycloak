@@ -114,7 +114,7 @@ class FGAPPolicyEvaluationResponseBuilder {
         }
 
         rep.getAllowedScopes().removeAll(rep.getDeniedScopes());
-        rep.getDeniedScopes().addAll(request.getResources().get(0).getScopes());
+        rep.getDeniedScopes().addAll(request.getResources().getFirst().getScopes());
         rep.getDeniedScopes().removeAll(rep.getAllowedScopes());
 
         String resourceName = AdminPermissionsSchema.SCHEMA.getResourceName(authorization.getKeycloakSession(), resourceServer, request.getResourceType(), rep.getResource().getName());

@@ -108,7 +108,7 @@ public class AdminApiUtil {
         UserRepresentation user = null;
         List<UserRepresentation> ur = realm.users().search(username, true);
         if (ur.size() == 1) {
-            user = ur.get(0);
+            user = ur.getFirst();
         }
 
         if (ur.size() > 1) { // try to be more specific

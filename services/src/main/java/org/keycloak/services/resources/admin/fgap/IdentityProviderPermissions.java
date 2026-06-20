@@ -102,7 +102,7 @@ class IdentityProviderPermissions implements  IdentityProviderPermissionManageme
         ResourceServer server = root.initializeRealmResourceServer();
         if (server == null) return;
         deletePolicy(getExchangeToPermissionName(idp), server);
-        Resource resource = authz.getStoreFactory().getResourceStore().findByName(server, getResourceName(idp));;
+        Resource resource = authz.getStoreFactory().getResourceStore().findByName(server, getResourceName(idp));
         if (resource != null) authz.getStoreFactory().getResourceStore().delete(resource.getId());
     }
 

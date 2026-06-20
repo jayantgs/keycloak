@@ -158,11 +158,11 @@ public class SSSDTest extends AbstractBaseSSSDTest {
         RealmResource realm = adminClient.realm(REALM_NAME);
         List<UserRepresentation> users = realm.users().search(username, true);
         Assertions.assertEquals(1, users.size());
-        UserRepresentation user = users.iterator().next();
+        UserRepresentation user = users.getFirst();
         user.setLastName("changed");
 
         BadRequestException e = Assertions.assertThrows(BadRequestException.class,
-                () -> realm.users().get(users.iterator().next().getId()).update(user));
+                () -> realm.users().get(users.getFirst().getId()).update(user));
         ErrorRepresentation error = e.getResponse().readEntity(ErrorRepresentation.class);
         Assertions.assertEquals(error.getErrorMessage(), "error-user-attribute-read-only");
     }
@@ -182,7 +182,7 @@ public class SSSDTest extends AbstractBaseSSSDTest {
         newPassword.setTemporary(false);
 
         BadRequestException e = Assertions.assertThrows(BadRequestException.class,
-                () -> realm.users().get(users.iterator().next().getId()).resetPassword(newPassword));
+                () -> realm.users().get(users.getFirst().getId()).resetPassword(newPassword));
         OAuth2ErrorRepresentation error = e.getResponse().readEntity(OAuth2ErrorRepresentation.class);
         Assertions.assertEquals(error.getError(), "Can't reset password as account is read only");
     }
@@ -190,8 +190,8 @@ public class SSSDTest extends AbstractBaseSSSDTest {
     private void verifyUserGroups(String username, List<String> groups) {
         List<UserRepresentation> users = adminClient.realm(REALM_NAME).users().search(username, 0, 1);
         assertThat("There must be at least one user", users.size(), greaterThan(0));
-        assertThat("Exactly our test user", users.get(0).getUsername(), is(username));
-        List<GroupRepresentation> assignedGroups = adminClient.realm(REALM_NAME).users().get(users.get(0).getId()).groups();
+        assertThat("Exactly our test user", users.getFirst().getUsername(), is(username));
+        List<GroupRepresentation> assignedGroups = adminClient.realm(REALM_NAME).users().get(users.getFirst().getId()).groups();
         List<String> assignedGroupNames = assignedGroups.stream().map(GroupRepresentation::getName).collect(Collectors.toList());
         MatcherAssert.assertThat(assignedGroupNames, Matchers.hasItems(groups.toArray(new String[0])));
     }

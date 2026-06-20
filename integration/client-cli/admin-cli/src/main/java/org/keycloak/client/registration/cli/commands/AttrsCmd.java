@@ -73,22 +73,22 @@ public class AttrsCmd extends BaseGlobalOptionsCmd {
             boolean eol = false;
 
             Type t = f.getGenericType();
-            if (isListType(f.getType()) && t instanceof ParameterizedType) {
-                t = ((ParameterizedType) t).getActualTypeArguments()[0];
-                if (!isBasicType(t) && t instanceof Class) {
+            if (isListType(f.getType()) && t instanceof ParameterizedType parameterizedType1) {
+                t = parameterizedType1.getActualTypeArguments()[0];
+                if (!isBasicType(t) && t instanceof Class class1) {
                     eol = true;
                     out.printf(", where value is:\n", ts);
-                    LinkedHashMap<String, String> items = ReflectionUtil.getAttributeListWithJSonTypes((Class) t, null);
+                    LinkedHashMap<String, String> items = ReflectionUtil.getAttributeListWithJSonTypes(class1, null);
                     for (Map.Entry<String, String> item : items.entrySet()) {
                         out.printf("    %-36s %s\n", item.getKey(), item.getValue());
                     }
                 }
-            } else if (isMapType(f.getType()) && t instanceof ParameterizedType) {
-                t = ((ParameterizedType) t).getActualTypeArguments()[1];
-                if (!isBasicType(t) && t instanceof Class) {
+            } else if (isMapType(f.getType()) && t instanceof ParameterizedType parameterizedType) {
+                t = parameterizedType.getActualTypeArguments()[1];
+                if (!isBasicType(t) && t instanceof Class class11) {
                     eol = true;
                     out.printf(", where value is:\n", ts);
-                    LinkedHashMap<String, String> items = ReflectionUtil.getAttributeListWithJSonTypes((Class) t, null);
+                    LinkedHashMap<String, String> items = ReflectionUtil.getAttributeListWithJSonTypes(class11, null);
                     for (Map.Entry<String, String> item : items.entrySet()) {
                         out.printf("    %-36s %s\n", item.getKey(), item.getValue());
                     }

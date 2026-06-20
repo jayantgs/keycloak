@@ -105,7 +105,7 @@ public class ClusteringTest extends BaseOperatorTest {
 
         assertThat(pods.size()).isEqualTo(2);
 
-        Function<Pod, String> getTelemetryServiceName = (pod) -> pod.getSpec().getContainers().get(0).getEnv().stream()
+        Function<Pod, String> getTelemetryServiceName = (pod) -> pod.getSpec().getContainers().getFirst().getEnv().stream()
                 .filter(f -> f.getName().equals(KC_TELEMETRY_SERVICE_NAME)).findAny().map(EnvVar::getValue).orElse(null);
 
         var kc1Pod = pods.stream().filter(f -> f.getMetadata().getName().startsWith("another-example-")).findAny().orElse(null);

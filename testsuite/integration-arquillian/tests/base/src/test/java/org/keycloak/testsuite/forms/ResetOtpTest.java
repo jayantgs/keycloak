@@ -125,7 +125,7 @@ public class ResetOtpTest extends AbstractTestRealmKeycloakTest {
     public void noOtpIsRemovedOnResetWithoutConfig_LegacyBehaviour() {
         createOrChangeResetOtpFlowConfig(null);
 
-        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_NONE).get(0);
+        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_NONE).getFirst();
         var credentials = realmResource.users().get(userRep.getId()).credentials();
         var otpCredentials = credentials.stream().filter(credentialRep -> "otp".equals(credentialRep.getType()))
                 .collect(Collectors.toList());
@@ -147,7 +147,7 @@ public class ResetOtpTest extends AbstractTestRealmKeycloakTest {
     public void noOtpIsRemovedOnResetWithConfig() {
         createOrChangeResetOtpFlowConfig("Remove none");
 
-        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_NONE).get(0);
+        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_NONE).getFirst();
         var credentials = realmResource.users().get(userRep.getId()).credentials();
         var otpCredentials = credentials.stream().filter(credentialRep -> "otp".equals(credentialRep.getType()))
                 .collect(Collectors.toList());
@@ -169,7 +169,7 @@ public class ResetOtpTest extends AbstractTestRealmKeycloakTest {
     public void removeOneSpecificOtpOnReset() {
         createOrChangeResetOtpFlowConfig("Remove one");
 
-        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_ONE).get(0);
+        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_ONE).getFirst();
         var credentials = realmResource.users().get(userRep.getId()).credentials();
         var otpCredentials = credentials.stream().filter(credentialRep -> "otp".equals(credentialRep.getType()))
                 .collect(Collectors.toList());
@@ -188,7 +188,7 @@ public class ResetOtpTest extends AbstractTestRealmKeycloakTest {
 
         assertTrue(otpCredentials.size() == 1);
         // Since we selected to remove the second OTP, the first one should still be there.
-        assertTrue("Otp1-RemoveOne".equals(otpCredentials.get(0).getId()));
+        assertTrue("Otp1-RemoveOne".equals(otpCredentials.getFirst().getId()));
 
         oauth.openLoginForm();
         loginPage.resetPassword();
@@ -208,7 +208,7 @@ public class ResetOtpTest extends AbstractTestRealmKeycloakTest {
     public void removeAllOtpsOnReset() {
         createOrChangeResetOtpFlowConfig("Remove all");
 
-        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_ALL).get(0);
+        var userRep = realmResource.users().search(RESET_OTP_TEST_USER_REMOVE_ALL).getFirst();
         var credentials = realmResource.users().get(userRep.getId()).credentials();
         var otpCredentials = credentials.stream().filter(credentialRep -> "otp".equals(credentialRep.getType()))
                 .collect(Collectors.toList());

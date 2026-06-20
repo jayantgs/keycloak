@@ -22,7 +22,6 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.it.junit5.extension.CLIResult;
 import org.keycloak.it.utils.RawDistRootPath;
@@ -101,7 +100,7 @@ public abstract class BasicDatabaseTest {
 
     protected static String readKeycloakDbUpdateScript(RawDistRootPath path) {
         final String defaultScriptName = "keycloak-database-update.sql";
-        Path scriptPath = Paths.get(path.getDistRootPath() + File.separator + "bin" + File.separator + defaultScriptName);
+        Path scriptPath = Path.of(path.getDistRootPath() + File.separator + "bin" + File.separator + defaultScriptName);
         File script = new File(scriptPath.toString());
         assertThat(String.format("Script '%s' does not exist!", defaultScriptName), script.isFile(), is(true));
 

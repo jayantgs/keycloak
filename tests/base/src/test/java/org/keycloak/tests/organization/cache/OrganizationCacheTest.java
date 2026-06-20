@@ -84,7 +84,7 @@ public class OrganizationCacheTest extends AbstractOrganizationTest {
         List<UserRepresentation> users = realm.admin().users().search("member");
 
         if (!users.isEmpty()) {
-            UserRepresentation member = users.get(0);
+            UserRepresentation member = users.getFirst();
             realm.admin().users().get(member.getId()).remove();
         }
 
@@ -336,7 +336,7 @@ public class OrganizationCacheTest extends AbstractOrganizationTest {
             });
         }
 
-        String orgaId = realm.admin().organizations().list(-1, -1).get(0).getId();
+        String orgaId = realm.admin().organizations().list(-1, -1).getFirst().getId();
         String orgbId = realm.admin().organizations().list(-1, -1).get(1).getId();
 
         for (int i = 0; i < 5; i++) {
@@ -413,7 +413,7 @@ public class OrganizationCacheTest extends AbstractOrganizationTest {
             realm.cleanup().add(r -> r.identityProviders().findAll().forEach(idp -> r.identityProviders().get(idp.getAlias()).remove()));
         }
 
-        String orgaId = realm.admin().organizations().list(-1, -1).get(0).getId();
+        String orgaId = realm.admin().organizations().list(-1, -1).getFirst().getId();
         for (int i = 10; i < 20; i++) {
             realm.admin().organizations().get(orgaId).identityProviders().addIdentityProvider("idp-alias-" + i).close();
         }

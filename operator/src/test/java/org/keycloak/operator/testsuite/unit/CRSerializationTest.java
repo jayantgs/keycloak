@@ -117,7 +117,7 @@ public class CRSerializationTest {
         assertEquals(1,keycloak.getSpec().getLivenessProbeSpec().getProbeFailureThreshold());
         assertEquals(40,keycloak.getSpec().getStartupProbeSpec().getProbePeriodSeconds());
         assertEquals(2,keycloak.getSpec().getStartupProbeSpec().getProbeFailureThreshold());
-        assertEquals("MY_ENV_VAR", keycloak.getSpec().getEnv().get(0).getName());
+        assertEquals("MY_ENV_VAR", keycloak.getSpec().getEnv().getFirst().getName());
         assertEquals("--- {}\n", Serialization.asYaml(keycloak.getSpec().getUpdateSpec().getSchedulingSpec()));
         assertEquals("x", keycloak.getSpec().getSchedulingSpec().getPriorityClassName());
     }
@@ -131,12 +131,12 @@ public class CRSerializationTest {
 
         final List<String> enabledFeatures = featureSpec.getEnabledFeatures();
         assertThat(enabledFeatures.size(), CoreMatchers.is(2));
-        assertThat(enabledFeatures.get(0), CoreMatchers.is("docker"));
+        assertThat(enabledFeatures.getFirst(), CoreMatchers.is("docker"));
         assertThat(enabledFeatures.get(1), CoreMatchers.is("authorization"));
 
         final List<String> disabledFeatures = featureSpec.getDisabledFeatures();
         assertThat(disabledFeatures.size(), CoreMatchers.is(2));
-        assertThat(disabledFeatures.get(0), CoreMatchers.is("admin"));
+        assertThat(disabledFeatures.getFirst(), CoreMatchers.is("admin"));
         assertThat(disabledFeatures.get(1), CoreMatchers.is("step-up-authentication"));
     }
 
@@ -375,7 +375,7 @@ public class CRSerializationTest {
                 assertEquals("172.17.0.0/16", peer.getIpBlock().getCidr());
                 var except = peer.getIpBlock().getExcept();
                 assertEquals(1, except.size());
-                assertEquals("172.17.1.0/24", except.get(0));
+                assertEquals("172.17.1.0/24", except.getFirst());
                 continue;
             }
             fail();

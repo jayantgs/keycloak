@@ -66,9 +66,9 @@ public class AdminEventAuthDetailsTest {
 
     @BeforeEach
     public void initConfig() {
-        clientUuid = adminClient.realm(managedRealm.getName()).clients().findByClientId("client").get(0).getId();
-        adminId = adminClient.realm(managedRealm.getName()).users().search("admin", true).get(0).getId();
-        appUserId = adminClient.realm(managedRealm.getName()).users().search("app-user", true).get(0).getId();
+        clientUuid = adminClient.realm(managedRealm.getName()).clients().findByClientId("client").getFirst().getId();
+        adminId = adminClient.realm(managedRealm.getName()).users().search("admin", true).getFirst().getId();
+        appUserId = adminClient.realm(managedRealm.getName()).users().search("app-user", true).getFirst().getId();
         adminCliUuid = AdminApiUtil.findClientByClientId(managedRealm.admin(), Constants.ADMIN_CLI_CLIENT_ID).toRepresentation().getId();
     }
 

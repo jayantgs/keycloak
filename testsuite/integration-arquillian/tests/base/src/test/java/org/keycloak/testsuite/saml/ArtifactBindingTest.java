@@ -135,7 +135,7 @@ public class ArtifactBindingTest extends AbstractSamlTest {
         assertThat(artifactResponse.getAny(), instanceOf(ResponseType.class));
         ResponseType samlResponse = (ResponseType)artifactResponse.getAny();
         assertThat(samlResponse, isSamlStatusResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
-        assertThat(samlResponse.getAssertions().get(0).getAssertion().getSignature(), not(nullValue()));
+        assertThat(samlResponse.getAssertions().getFirst().getAssertion().getSignature(), not(nullValue()));
 
         SamlDeployment deployment = SamlUtils.getSamlDeploymentForClient("sales-post-assertion-and-response-sig");
         SamlProtocolUtils.verifyDocumentSignature(response.getSamlDocument(), deployment.getIDP().getSignatureValidationKeyLocator()); // Checks the signature of the response as well as the signature of the assertion
@@ -158,15 +158,15 @@ public class ArtifactBindingTest extends AbstractSamlTest {
         assertThat(response.getSamlObject(), instanceOf(ResponseType.class));
         ResponseType loginResponse = (ResponseType) response.getSamlObject();
         assertThat(loginResponse, isSamlStatusResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
-        assertThat(loginResponse.getAssertions().get(0).getAssertion(), nullValue());
-        assertThat(loginResponse.getAssertions().get(0).getEncryptedAssertion(), not(nullValue()));
+        assertThat(loginResponse.getAssertions().getFirst().getAssertion(), nullValue());
+        assertThat(loginResponse.getAssertions().getFirst().getEncryptedAssertion(), not(nullValue()));
 
         SamlDeployment deployment = SamlUtils.getSamlDeploymentForClient("sales-post-enc");
         AssertionUtil.decryptAssertion(loginResponse, deployment.getDecryptionKey());
 
-        assertThat(loginResponse.getAssertions().get(0).getAssertion(), not(nullValue()));
-        assertThat(loginResponse.getAssertions().get(0).getEncryptedAssertion(), nullValue());
-        assertThat(loginResponse.getAssertions().get(0).getAssertion().getIssuer().getValue(), equalTo(getAuthServerRealmBase(REALM_NAME).toString()));
+        assertThat(loginResponse.getAssertions().getFirst().getAssertion(), not(nullValue()));
+        assertThat(loginResponse.getAssertions().getFirst().getEncryptedAssertion(), nullValue());
+        assertThat(loginResponse.getAssertions().getFirst().getAssertion().getIssuer().getValue(), equalTo(getAuthServerRealmBase(REALM_NAME).toString()));
     }
 
     @Test
@@ -240,7 +240,7 @@ public class ArtifactBindingTest extends AbstractSamlTest {
 
         ResponseType samlResponse = (ResponseType)artifactResponse.getAny();
         assertThat(samlResponse, isSamlStatusResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
-        assertThat(samlResponse.getAssertions().get(0).getAssertion().getSignature(), nullValue());
+        assertThat(samlResponse.getAssertions().getFirst().getAssertion().getSignature(), nullValue());
 
     }
 
@@ -755,7 +755,7 @@ public class ArtifactBindingTest extends AbstractSamlTest {
      // Won't work with openshift, because openshift wouldn't see ArtifactResolutionService
     @Test
     public void testSessionStateDuringArtifactBindingLogoutWithOneClient() {
-        ClientRepresentation salesRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST).get(0);
+        ClientRepresentation salesRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST).getFirst();
         final String clientId = salesRep.getId();
 
         getCleanup()
@@ -823,10 +823,10 @@ public class ArtifactBindingTest extends AbstractSamlTest {
                     .update()
             );
 
-        ClientRepresentation salesRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST).get(0);
+        ClientRepresentation salesRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST).getFirst();
         final String salesRepId = salesRep.getId();
 
-        ClientRepresentation salesRep2 = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST2).get(0);
+        ClientRepresentation salesRep2 = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST2).getFirst();
         final String salesRep2Id = salesRep2.getId();
 
         final AtomicReference<String> userSessionId = new AtomicReference<>();
@@ -1034,11 +1034,11 @@ public class ArtifactBindingTest extends AbstractSamlTest {
                         .update()
                 );
         SPSSODescriptorType spDescriptor = getSPInstallationDescriptor(adminClient.realm(REALM_NAME).clients(), SAML_CLIENT_ID_SALES_POST);
-        assertThat(spDescriptor.getAssertionConsumerService().get(0).getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_ARTIFACT_BINDING.getUri())));
-        assertThat(spDescriptor.getAssertionConsumerService().get(0).getLocation(), is(equalTo(new URI("http://url.artifact.test"))));
+        assertThat(spDescriptor.getAssertionConsumerService().getFirst().getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_ARTIFACT_BINDING.getUri())));
+        assertThat(spDescriptor.getAssertionConsumerService().getFirst().getLocation(), is(equalTo(new URI("http://url.artifact.test"))));
 
-        assertThat(spDescriptor.getSingleLogoutService().get(0).getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_REDIRECT_BINDING.getUri())));
-        assertThat(spDescriptor.getSingleLogoutService().get(0).getLocation(), is(equalTo(new URI("http://admin.url.test"))));
+        assertThat(spDescriptor.getSingleLogoutService().getFirst().getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_REDIRECT_BINDING.getUri())));
+        assertThat(spDescriptor.getSingleLogoutService().getFirst().getLocation(), is(equalTo(new URI("http://admin.url.test"))));
     }
 
     @Test
@@ -1053,11 +1053,11 @@ public class ArtifactBindingTest extends AbstractSamlTest {
                 );
 
         SPSSODescriptorType spDescriptor = getSPInstallationDescriptor(adminClient.realm(REALM_NAME).clients(), SAML_CLIENT_ID_SALES_POST);
-        assertThat(spDescriptor.getAssertionConsumerService().get(0).getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_ARTIFACT_BINDING.getUri())));
-        assertThat(spDescriptor.getAssertionConsumerService().get(0).getLocation(), is(equalTo(new URI("http://url.artifact.test"))));
+        assertThat(spDescriptor.getAssertionConsumerService().getFirst().getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_ARTIFACT_BINDING.getUri())));
+        assertThat(spDescriptor.getAssertionConsumerService().getFirst().getLocation(), is(equalTo(new URI("http://url.artifact.test"))));
 
-        assertThat(spDescriptor.getSingleLogoutService().get(0).getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_ARTIFACT_BINDING.getUri())));
-        assertThat(spDescriptor.getSingleLogoutService().get(0).getLocation(), is(equalTo(new URI("http://url.artifact.test"))));
+        assertThat(spDescriptor.getSingleLogoutService().getFirst().getBinding(), is(equalTo(JBossSAMLURIConstants.SAML_HTTP_ARTIFACT_BINDING.getUri())));
+        assertThat(spDescriptor.getSingleLogoutService().getFirst().getLocation(), is(equalTo(new URI("http://url.artifact.test"))));
     }
 
     @Test
@@ -1065,7 +1065,7 @@ public class ArtifactBindingTest extends AbstractSamlTest {
         ClientRepresentation clientRepresentation = adminClient.realm(REALM_NAME)
                 .clients()
                 .findByClientId(SAML_CLIENT_ID_SALES_POST)
-                .get(0);
+                .getFirst();
 
         String oldIdentifier = clientRepresentation.getAttributes().get(SamlConfigAttributes.SAML_ARTIFACT_BINDING_IDENTIFIER);
         assertThat(oldIdentifier, notNullValue());
@@ -1079,7 +1079,7 @@ public class ArtifactBindingTest extends AbstractSamlTest {
             clientRepresentation = adminClient.realm(REALM_NAME)
                     .clients()
                     .findByClientId(newClientId)
-                    .get(0);
+                    .getFirst();
 
             String identifier = clientRepresentation.getAttributes().get(SamlConfigAttributes.SAML_ARTIFACT_BINDING_IDENTIFIER);
 
@@ -1090,7 +1090,7 @@ public class ArtifactBindingTest extends AbstractSamlTest {
         clientRepresentation = adminClient.realm(REALM_NAME)
                 .clients()
                 .findByClientId(SAML_CLIENT_ID_SALES_POST)
-                .get(0);
+                .getFirst();
 
         assertThat(clientRepresentation.getAttributes().get(SamlConfigAttributes.SAML_ARTIFACT_BINDING_IDENTIFIER), equalTo(oldIdentifier));
     }

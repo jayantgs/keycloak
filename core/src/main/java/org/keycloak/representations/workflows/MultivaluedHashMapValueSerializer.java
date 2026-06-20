@@ -32,7 +32,7 @@ public final class MultivaluedHashMapValueSerializer extends JsonSerializer<Mult
             List<String> values = entry.getValue();
 
             if (values.size() == 1) {
-                String value = values.get(0);
+                String value = values.getFirst();
 
                 if (Boolean.TRUE.toString().equalsIgnoreCase(value) || Boolean.FALSE.toString().equalsIgnoreCase(value)) {
                     gen.writeBooleanField(key, Boolean.parseBoolean(value));

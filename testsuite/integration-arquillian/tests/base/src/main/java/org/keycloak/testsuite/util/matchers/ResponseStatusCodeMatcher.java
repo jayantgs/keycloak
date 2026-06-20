@@ -36,7 +36,7 @@ public class ResponseStatusCodeMatcher extends BaseMatcher<Response> {
 
     @Override
     public boolean matches(Object item) {
-        return (item instanceof Response) && this.matcher.matches(((Response) item).getStatus());
+        return (item instanceof Response r) && this.matcher.matches(r.getStatus());
     }
 
     @Override

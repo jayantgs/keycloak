@@ -116,7 +116,7 @@ public class RolePolicyTest extends AbstractAuthzTest {
         ticket = authzClient.protection().permission().create(request).getTicket();
         assertNotNull(authzClient.authorization("kolo", "password").authorize(new AuthorizationRequest(ticket)));
 
-        UserRepresentation user = getRealm().users().search("kolo").get(0);
+        UserRepresentation user = getRealm().users().search("kolo").getFirst();
         RoleRepresentation roleA = getRealm().roles().get("Role A").toRepresentation();
         getRealm().users().get(user.getId()).roles().realmLevel().add(Arrays.asList(roleA));
 
@@ -135,7 +135,7 @@ public class RolePolicyTest extends AbstractAuthzTest {
         String ticket = authzClient.protection().permission().create(request).getTicket();
         assertNotNull(authzClient.authorization("alice", "password").authorize(new AuthorizationRequest(ticket)));
 
-        UserRepresentation user = getRealm().users().search("alice").get(0);
+        UserRepresentation user = getRealm().users().search("alice").getFirst();
         GroupRepresentation groupB = getRealm().groups().groups().stream().filter(representation -> "Group B".equals(representation.getName())).findFirst().get();
         getRealm().users().get(user.getId()).leaveGroup(groupB.getId());
 
@@ -167,7 +167,7 @@ public class RolePolicyTest extends AbstractAuthzTest {
         AuthzClient authzClient = getAuthzClient();
         RealmResource realm = getRealm();
         ClientsResource clients = realm.clients();
-        ClientRepresentation client = clients.findByClientId(authzClient.getConfiguration().getResource()).get(0);
+        ClientRepresentation client = clients.findByClientId(authzClient.getConfiguration().getResource()).getFirst();
         ClientScopeRepresentation rolesScope = AdminApiUtil.findClientScopeByName(realm, OIDCLoginProtocolFactory.ROLES_SCOPE).toRepresentation();
         ClientResource clientResource = clients.get(client.getId());
         clientResource.removeDefaultClientScope(rolesScope.getId());
@@ -191,7 +191,7 @@ public class RolePolicyTest extends AbstractAuthzTest {
         AuthzClient authzClient = getAuthzClient();
         RealmResource realm = getRealm();
         ClientsResource clients = realm.clients();
-        ClientRepresentation client = clients.findByClientId(authzClient.getConfiguration().getResource()).get(0);
+        ClientRepresentation client = clients.findByClientId(authzClient.getConfiguration().getResource()).getFirst();
         ClientScopeRepresentation rolesScope = AdminApiUtil.findClientScopeByName(realm, OIDCLoginProtocolFactory.ROLES_SCOPE).toRepresentation();
         ClientResource clientResource = clients.get(client.getId());
         clientResource.removeDefaultClientScope(rolesScope.getId());

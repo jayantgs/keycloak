@@ -59,12 +59,10 @@ public class ReflectionUtil {
 
     public static Map<String, Field> getAttrFieldsForType(Type gtype) {
         Class type;
-        if (gtype instanceof Class) {
-            type = (Class) gtype;
-        } else if (gtype instanceof ParameterizedType) {
-            type = (Class) ((ParameterizedType) gtype).getRawType();
-        } else {
-            throw new RuntimeException("Unexpected type: " + gtype);
+        switch (gtype) {
+            case Class class1 -> type = class1;
+            case ParameterizedType parameterizedType -> type = (Class) parameterizedType.getRawType();
+            case null, default -> throw new RuntimeException("Unexpected type: " + gtype);
         }
 
         if (isListType(type) || isMapType(type)) {
@@ -97,21 +95,21 @@ public class ReflectionUtil {
         if (value == null) {
             return null;
 
-        } else if (value instanceof String) {
+        } else if (value instanceof String string) {
             if (type == String.class) {
                 return value;
             } else if (type == Boolean.class) {
-                return Boolean.valueOf((String) value);
+                return Boolean.valueOf(string);
             } else if (type == Integer.class) {
-                return Integer.valueOf((String) value);
+                return Integer.valueOf(string);
             } else if (type == Long.class) {
-                return Long.valueOf((String) value);
+                return Long.valueOf(string);
             } else {
-                return JsonSerialization.readValue((String) value, type);
+                return JsonSerialization.readValue(string, type);
             }
-        } else if (value instanceof Number) {
+        } else if (value instanceof Number number) {
             if (type == Integer.class) {
-                return ((Number) value).intValue();
+                return number.intValue();
             } else if (type == Long.class) {
                 return ((Long) value).longValue();
             } else if (type == String.class) {
@@ -194,10 +192,10 @@ public class ReflectionUtil {
                         // target component
                         Class itype = type;
                         Type gtype = field.getGenericType();
-                        if (gtype instanceof ParameterizedType) {
-                            Type[] typeArgs = ((ParameterizedType) gtype).getActualTypeArguments();
-                            if (typeArgs.length >= 1 && typeArgs[0] instanceof Class) {
-                                itype = (Class) typeArgs[0];
+                        if (gtype instanceof ParameterizedType parameterizedType) {
+                            Type[] typeArgs = parameterizedType.getActualTypeArguments();
+                            if (typeArgs.length >= 1 && typeArgs[0] instanceof Class class1) {
+                                itype = class1;
                             } else {
                                 itype = String.class;
                             }
@@ -256,7 +254,7 @@ public class ReflectionUtil {
 
                         } else {
                             // set the whole list field itself
-                            List value = createNewList(type);;
+                            List value = createNewList(type);
                             if (item.getType() == AttributeOperation.Type.SET) {
                                 List converted = convertValueToList(item.getValue(), itype);
                                 value.addAll(converted);
@@ -324,7 +322,7 @@ public class ReflectionUtil {
     }
 
     private static Object createNewObject(Class type) throws Exception {
-        return type.newInstance();
+        return type.getDeclaredConstructor().newInstance();
     }
 
     public static List createNewList(Class type) {
@@ -336,7 +334,7 @@ public class ReflectionUtil {
         }
 
         try {
-            return (List) type.newInstance();
+            return (List) type.getDeclaredConstructor().newInstance();
         } catch (Exception e) {
             throw new RuntimeException("Failed to instantiate a list type: " + type, e);
         }
@@ -419,8 +417,8 @@ public class ReflectionUtil {
         for (AttributeKey.Component c: attr.getComponents()) {
             if (f != null) {
                 gtype = f.getGenericType();
-                if (gtype instanceof ParameterizedType) {
-                    Type[] typeargs = ((ParameterizedType) gtype).getActualTypeArguments();
+                if (gtype instanceof ParameterizedType parameterizedType) {
+                    Type[] typeargs = parameterizedType.getActualTypeArguments();
                     if (typeargs.length > 0) {
                         gtype = typeargs[typeargs.length-1];
                     }
@@ -442,13 +440,13 @@ public class ReflectionUtil {
             }
             type = field.getGenericType();
         }
-        if (type instanceof ParameterizedType) {
+        if (type instanceof ParameterizedType parameterizedType) {
             StringBuilder sb = new StringBuilder();
-            String rtype = getTypeString(((ParameterizedType) type).getRawType(), null);
+            String rtype = getTypeString(parameterizedType.getRawType(), null);
 
             sb.append(rtype);
             sb.append(" ").append("(");
-            Type[] typeArgs = ((ParameterizedType) type).getActualTypeArguments();
+            Type[] typeArgs = parameterizedType.getActualTypeArguments();
 
             for (int i = 0; i < typeArgs.length; i++) {
                 if (i > 0) {

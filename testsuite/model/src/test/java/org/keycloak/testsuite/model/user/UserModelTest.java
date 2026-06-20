@@ -133,7 +133,7 @@ public class UserModelTest extends KeycloakModelTest {
     @Test
     public void testAddRemoveUsersInTheSameGroupConcurrent() {
         final ConcurrentSkipListSet<String> userIds = new ConcurrentSkipListSet<>();
-        String groupId = groupIds.get(0);
+        String groupId = groupIds.getFirst();
 
         // Create users and let them join first group
         IntStream.range(0, 100).parallel().forEach(index -> inComittedTransaction(index, (session, i) -> {
@@ -206,7 +206,7 @@ public class UserModelTest extends KeycloakModelTest {
     @RequireProvider(UserStorageProvider.class)
     public void testAddDirtyRemoveFederationUsersInTheSameGroupConcurrent() {
         final ConcurrentSkipListSet<String> userIds = new ConcurrentSkipListSet<>();
-        String groupId = groupIds.get(0);
+        String groupId = groupIds.getFirst();
 
         registerUserFederationWithRealm();
 

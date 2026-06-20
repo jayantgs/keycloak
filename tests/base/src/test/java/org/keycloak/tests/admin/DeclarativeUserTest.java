@@ -211,7 +211,7 @@ public class DeclarativeUserTest {
 
             UserResource userResource = managedRealm.admin().users().get(user1Id);
             user1 = userResource.toRepresentation();
-            Assertions.assertEquals("pt_BR", user1.getAttributes().get(UserModel.LOCALE).get(0));
+            Assertions.assertEquals("pt_BR", user1.getAttributes().get(UserModel.LOCALE).getFirst());
 
             realmRep.setInternationalizationEnabled(false);
             managedRealm.admin().update(realmRep);

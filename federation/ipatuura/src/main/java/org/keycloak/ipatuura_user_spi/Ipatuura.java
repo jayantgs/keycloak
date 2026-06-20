@@ -258,7 +258,7 @@ public class Ipatuura {
 
     public SimpleHttpResponse deleteUser(String username) {
         SCIMUser userobj = getUserByUsername(username);
-        SCIMUser.Resource user = userobj.getResources().get(0);
+        SCIMUser.Resource user = userobj.getResources().getFirst();
 
         String userIdUrl = String.format("Users/%s", user.getId());
 
@@ -357,10 +357,10 @@ public class Ipatuura {
         }
 
         SCIMUser userobj = getUserByUsername(username);
-        SCIMUser.Resource user = userobj.getResources().get(0);
+        SCIMUser.Resource user = userobj.getResources().getFirst();
 
         /* Modify attributes */
-        setUserAttr(user, attr, values.get(0));
+        setUserAttr(user, attr, values.getFirst());
 
         /* Update user in SCIM */
         String modifyUrl = String.format("Users/%s", user.getId());
@@ -377,31 +377,31 @@ public class Ipatuura {
     }
 
     public boolean getActive(SCIMUser user) {
-        return user.getResources().get(0).getActive();
+        return user.getResources().getFirst().getActive();
     }
 
     public String getEmail(SCIMUser user) {
-        return user.getResources().get(0).getEmails().get(0).getValue();
+        return user.getResources().getFirst().getEmails().getFirst().getValue();
     }
 
     public String getFirstName(SCIMUser user) {
-        return user.getResources().get(0).getName().getGivenName();
+        return user.getResources().getFirst().getName().getGivenName();
     }
 
     public String getLastName(SCIMUser user) {
-        return user.getResources().get(0).getName().getFamilyName();
+        return user.getResources().getFirst().getName().getFamilyName();
     }
 
     public String getUserName(SCIMUser user) {
-        return user.getResources().get(0).getUserName();
+        return user.getResources().getFirst().getUserName();
     }
 
     public String getId(SCIMUser user) {
-        return user.getResources().get(0).getId();
+        return user.getResources().getFirst().getId();
     }
 
     public List<String> getGroupsList(SCIMUser user) {
-        List<SCIMUser.Resource.Group> groups = user.getResources().get(0).getGroups();
+        List<SCIMUser.Resource.Group> groups = user.getResources().getFirst().getGroups();
         List<String> groupnames = new ArrayList<String>();
 
         for (SCIMUser.Resource.Group group : groups) {

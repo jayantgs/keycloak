@@ -135,7 +135,7 @@ public abstract class AbstractInMemoryUserAdapter extends UserModelDefaultMethod
     public void setAttribute(String name, List<String> values) {
         checkReadonly();
         if (UserModel.USERNAME.equals(name) || UserModel.EMAIL.equals(name)) {
-            String lowerCasedFirstValue = KeycloakModelUtils.toLowerCaseSafe((values != null && values.size() > 0) ? values.get(0) : null);
+            String lowerCasedFirstValue = KeycloakModelUtils.toLowerCaseSafe((values != null && values.size() > 0) ? values.getFirst() : null);
             if (lowerCasedFirstValue != null) values.set(0, lowerCasedFirstValue);
         }
         attributes.put(name, values);

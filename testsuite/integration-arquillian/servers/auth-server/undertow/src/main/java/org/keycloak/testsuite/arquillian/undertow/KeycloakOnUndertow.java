@@ -118,10 +118,10 @@ public class KeycloakOnUndertow implements DeployableContainer<KeycloakOnUnderto
     }
 
     public DeploymentInfo getDeplotymentInfoFromArchive(Archive<?> archive) {
-        if (archive instanceof UndertowWebArchive) {
-            return ((UndertowWebArchive) archive).getDeploymentInfo();
-        } else if (archive instanceof WebArchive) {
-            return new UndertowDeployerHelper().getDeploymentInfo(configuration, (WebArchive)archive);
+        if (archive instanceof UndertowWebArchive webArchive1) {
+            return webArchive1.getDeploymentInfo();
+        } else if (archive instanceof WebArchive webArchive) {
+            return new UndertowDeployerHelper().getDeploymentInfo(configuration, webArchive);
         } else {
             throw new IllegalArgumentException("UndertowContainer only supports UndertowWebArchive or WebArchive.");
         }

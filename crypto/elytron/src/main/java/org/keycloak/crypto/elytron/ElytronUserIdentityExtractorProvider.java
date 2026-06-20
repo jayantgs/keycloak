@@ -115,7 +115,7 @@ public class ElytronUserIdentityExtractorProvider  extends UserIdentityExtractor
                 while (iterator.hasNext() && !upnOidFound) {
                     List<?> sbjAltName = iterator.next();
 
-                    Integer nameType = (Integer) sbjAltName.get(0);
+                    Integer nameType = (Integer) sbjAltName.getFirst();
     
                     if (nameType == generalName) {
 
@@ -131,8 +131,7 @@ public class ElytronUserIdentityExtractorProvider  extends UserIdentityExtractor
                             // From Java 21, the 3rd entry can be present with the type-id as String and 4th entry with the value (either in String or byte format).
                             // See javadoc of X509Certificate.getSubjectAlternativeNames in Java 21. For the sake of simplicity, we just ignore those additional String entries and
                             // always parse it from byte (2nd entry) as we still need to support Java 17 and it is not reliable anyway that entries are present in Java 21.
-                            if (obj instanceof byte[]) {
-                                byte[] otherNameBytes = (byte[]) obj;
+                            if (obj instanceof byte[] otherNameBytes) {
 
                                 DERDecoder derDecoder = new DERDecoder(otherNameBytes);
                                 derDecoder.startSequence();

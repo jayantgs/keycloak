@@ -12,8 +12,8 @@ class OctetStringEncoder {
 
   public String encode(Object parameterValue, boolean isBinary) {
     String escaped;
-    if (parameterValue instanceof byte[]) {
-      escaped = EscapeStrategy.escapeHex((byte[]) parameterValue);
+    if (parameterValue instanceof byte[] bytes) {
+      escaped = EscapeStrategy.escapeHex(bytes);
     } else {
       escaped = escapeAsString(parameterValue, isBinary);
     }

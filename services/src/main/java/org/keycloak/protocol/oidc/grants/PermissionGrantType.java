@@ -88,7 +88,7 @@ public class PermissionGrantType extends OAuth2GrantTypeBase {
 
         // claim_token is optional, if provided we just grab it from the request
         if (formParams.containsKey("claim_token")) {
-            claimToken = formParams.get("claim_token").get(0);
+            claimToken = formParams.get("claim_token").getFirst();
         }
 
         String claimTokenFormat = formParams.getFirst("claim_token_format");

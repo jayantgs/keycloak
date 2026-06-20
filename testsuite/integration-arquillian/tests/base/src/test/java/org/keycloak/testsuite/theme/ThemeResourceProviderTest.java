@@ -4,7 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -111,7 +111,7 @@ public class ThemeResourceProviderTest extends AbstractTestRealmKeycloakTest {
         // This can happen in rare case when the file were created before in "tmp" directory by different system user and current user can't delete them
         boolean filesNotExistsInTmp = testingClient.server().fetch(session -> {
             boolean deleted = true;
-            File file1 = Paths.get(System.getProperty("java.io.tmpdir"), "kc-gzip-cache", resourcesVersion, "welcome", "keycloak", "css", "welcome.css.gz").toFile();
+            File file1 = Path.of(System.getProperty("java.io.tmpdir"), "kc-gzip-cache", resourcesVersion, "welcome", "keycloak", "css", "welcome.css.gz").toFile();
             if (file1.isFile()) {
                 deleted = file1.delete();
             }
@@ -124,13 +124,13 @@ public class ThemeResourceProviderTest extends AbstractTestRealmKeycloakTest {
         // Check no files exists inside "/tmp" directory. We need to skip this test in the rare case when there are thombstone files created by different user
         if (filesNotExistsInTmp) {
             testingClient.server().run(session -> {
-                assertFalse(Paths.get(System.getProperty("java.io.tmpdir"), "kc-gzip-cache", resourcesVersion, "welcome", "keycloak", "css", "welcome.css.gz").toFile().isFile());
+                assertFalse(Path.of(System.getProperty("java.io.tmpdir"), "kc-gzip-cache", resourcesVersion, "welcome", "keycloak", "css", "welcome.css.gz").toFile().isFile());
             });
         }
 
         testingClient.server().run(session -> {
             String serverTmpDir = KeycloakApplication.getTmpDirectory().toString();
-            assertTrue(Paths.get(serverTmpDir, "kc-gzip-cache", resourcesVersion, "welcome", "keycloak", "css", "welcome.css.gz").toFile().isFile());
+            assertTrue(Path.of(serverTmpDir, "kc-gzip-cache", resourcesVersion, "welcome", "keycloak", "css", "welcome.css.gz").toFile().isFile());
         });
     }
 
@@ -297,24 +297,24 @@ public class ThemeResourceProviderTest extends AbstractTestRealmKeycloakTest {
         testingClient.server().run(session -> {
             try {
                 Theme theme = session.theme().getTheme("base", Theme.Type.LOGIN);
-                assertEquals("Test en_US_variant", theme.getMessages("messages", new Locale("en", "US", "variant")).get("test.keycloak-12926"));
-                assertEquals("Test en_US", theme.getMessages("messages", new Locale("en", "US")).get("test.keycloak-12926"));
+                assertEquals("Test en_US_variant", theme.getMessages("messages", Locale.of("en", "US", "variant")).get("test.keycloak-12926"));
+                assertEquals("Test en_US", theme.getMessages("messages", Locale.of("en", "US")).get("test.keycloak-12926"));
                 assertEquals("Test en", theme.getMessages("messages", Locale.ENGLISH).get("test.keycloak-12926"));
-                assertEquals("Test en_US", theme.getMessages("messages", new Locale("en", "US")).get("test.keycloak-12926"));
+                assertEquals("Test en_US", theme.getMessages("messages", Locale.of("en", "US")).get("test.keycloak-12926"));
                 assertEquals("Test en", theme.getMessages("messages", Locale.ENGLISH).get("test.keycloak-12926"));
 
-                assertEquals("only de_AT_variant", theme.getMessages("messages", new Locale("de", "AT", "variant")).get("test.keycloak-12926-resolving1"));
-                assertNull(theme.getMessages("messages", new Locale("de", "AT")).get("test.keycloak-12926-resolving1"));
+                assertEquals("only de_AT_variant", theme.getMessages("messages", Locale.of("de", "AT", "variant")).get("test.keycloak-12926-resolving1"));
+                assertNull(theme.getMessages("messages", Locale.of("de", "AT")).get("test.keycloak-12926-resolving1"));
 
-                assertEquals("only de_AT", theme.getMessages("messages", new Locale("de", "AT", "variant")).get("test.keycloak-12926-resolving2"));
-                assertNull(theme.getMessages("messages", new Locale("de")).get("test.keycloak-12926-resolving2"));
+                assertEquals("only de_AT", theme.getMessages("messages", Locale.of("de", "AT", "variant")).get("test.keycloak-12926-resolving2"));
+                assertNull(theme.getMessages("messages", Locale.of("de")).get("test.keycloak-12926-resolving2"));
 
-                assertEquals("only de", theme.getMessages("messages", new Locale("de", "AT", "variant")).get("test.keycloak-12926-only_de"));
+                assertEquals("only de", theme.getMessages("messages", Locale.of("de", "AT", "variant")).get("test.keycloak-12926-only_de"));
                 assertNull(theme.getMessages("messages", Locale.ENGLISH).get("test.keycloak-12926-only_de"));
 
-                assertEquals("fallback en", theme.getMessages("messages", new Locale("de", "AT", "variant")).get("test.keycloak-12926-resolving3"));
-                assertEquals("fallback en", theme.getMessages("messages", new Locale("de", "AT")).get("test.keycloak-12926-resolving3"));
-                assertEquals("fallback en", theme.getMessages("messages", new Locale("de")).get("test.keycloak-12926-resolving3"));
+                assertEquals("fallback en", theme.getMessages("messages", Locale.of("de", "AT", "variant")).get("test.keycloak-12926-resolving3"));
+                assertEquals("fallback en", theme.getMessages("messages", Locale.of("de", "AT")).get("test.keycloak-12926-resolving3"));
+                assertEquals("fallback en", theme.getMessages("messages", Locale.of("de")).get("test.keycloak-12926-resolving3"));
                 assertNull(theme.getMessages("messages", Locale.ENGLISH).get("fallback en"));
 
             } catch (IOException e) {

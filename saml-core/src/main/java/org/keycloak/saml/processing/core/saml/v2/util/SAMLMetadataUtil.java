@@ -125,7 +125,7 @@ public class SAMLMetadataUtil {
         EntityDescriptorType entityType;
 
         if (EntitiesDescriptorType.class.isInstance(parsedObject)) {
-            entityType = (EntityDescriptorType) ((EntitiesDescriptorType) parsedObject).getEntityDescriptor().get(0);
+            entityType = (EntityDescriptorType) ((EntitiesDescriptorType) parsedObject).getEntityDescriptor().getFirst();
         } else {
             entityType = (EntityDescriptorType) parsedObject;
         }
@@ -160,8 +160,8 @@ public class SAMLMetadataUtil {
             for (EntityDescriptorType.EDTChoiceType edtChoiceType : entityType.getChoiceType()) {
                 List<EntityDescriptorType.EDTDescriptorChoiceType> descriptors = edtChoiceType.getDescriptors();
 
-                if (!descriptors.isEmpty() && getter.apply(descriptors.get(0)) != null) {
-                    descriptor = getter.apply(descriptors.get(0));
+                if (!descriptors.isEmpty() && getter.apply(descriptors.getFirst()) != null) {
+                    descriptor = getter.apply(descriptors.getFirst());
                 }
             }
         }

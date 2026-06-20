@@ -220,8 +220,8 @@ public class NginxProxySslClientCertificateLookup extends AbstractClientCertific
 
         List<X509Certificate> trustedX509Chain = new ArrayList<X509Certificate>();
         for (Certificate certificate : certPath.getCertificates()) {
-            if (certificate instanceof X509Certificate) {
-                trustedX509Chain.add((X509Certificate) certificate);
+            if (certificate instanceof X509Certificate x509Certificate) {
+                trustedX509Chain.add(x509Certificate);
             }
         }
 

@@ -38,14 +38,14 @@ public class LDAPCapabilityRepresentation {
         UNKNOWN;
 
         public static CapabilityType fromRootDseAttributeName(String attributeName) {
-            switch (attributeName) {
-                case "supportedExtension": return CapabilityType.EXTENSION;
-                case "supportedControl": return CapabilityType.CONTROL;
-                case "supportedFeatures": return CapabilityType.FEATURE;
-                default: return CapabilityType.UNKNOWN;
-            }
+            return switch (attributeName) {
+                case "supportedExtension" -> CapabilityType.EXTENSION;
+                case "supportedControl" -> CapabilityType.CONTROL;
+                case "supportedFeatures" -> CapabilityType.FEATURE;
+                default -> CapabilityType.UNKNOWN;
+            };
         }
-    };
+    }
 
     private Object oid;
 
@@ -60,7 +60,7 @@ public class LDAPCapabilityRepresentation {
     }
 
     public String getOid() {
-        return oid instanceof String ? (String) oid : String.valueOf(oid);
+        return oid instanceof String s ? s : String.valueOf(oid);
     }
 
     public CapabilityType getType() {

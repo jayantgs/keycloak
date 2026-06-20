@@ -415,7 +415,7 @@ public class ClientApiV2Test extends AbstractClientApiV2Test{
     @Test
     public void createFullClient() {
         OIDCClientRepresentation rep = getTestingFullClientRep();
-        try (var response = getClientsApi().createClient(rep);) {
+        try (var response = getClientsApi().createClient(rep)) {
             assertEquals(201, response.getStatus());
             OIDCClientRepresentation client = response.readEntity(OIDCClientRepresentation.class);
             rep.setUuid(client.getUuid()); // needed for the use of equals()
@@ -428,7 +428,7 @@ public class ClientApiV2Test extends AbstractClientApiV2Test{
         OIDCClientRepresentation rep = getTestingFullClientRep();
         rep.setServiceAccountRoles(Set.of("non-existing", "bad-role"));
 
-        try (var response = getClientsApi().createClient(rep);) {
+        try (var response = getClientsApi().createClient(rep)) {
             assertEquals(400, response.getStatus());
             assertThat(response.readEntity(String.class), containsString("Cannot assign role to the service account (field 'serviceAccount.roles') as it does not exist"));
         }

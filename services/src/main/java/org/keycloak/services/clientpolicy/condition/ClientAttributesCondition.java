@@ -75,8 +75,8 @@ public class ClientAttributesCondition extends AbstractClientPolicyConditionProv
             ClientModel client = session.getContext().getRealm().getClientByClientId(paContext.getClientId());
             if (isAttributesMatched(client)) return ClientPolicyVote.YES;
             return ClientPolicyVote.NO;
-        } else if (context instanceof ClientModelContext) {
-            ClientModel client = ((ClientModelContext) context).getClient();
+        } else if (context instanceof ClientModelContext modelContext) {
+            ClientModel client = modelContext.getClient();
             if (isAttributesMatched(client)) return ClientPolicyVote.YES;
             return ClientPolicyVote.NO;
         } else {
@@ -112,7 +112,7 @@ public class ClientAttributesCondition extends AbstractClientPolicyConditionProv
                         logger.warnf("More values in the configuration of client-attributes condition for the attribute %s. This cannot match any client", key);
                         return false;
                     }
-                    String value = entry.getValue().get(0);
+                    String value = entry.getValue().getFirst();
                     return clientAttributes.containsKey(key) && clientAttributes.get(key).equals(value);
                 });
     }

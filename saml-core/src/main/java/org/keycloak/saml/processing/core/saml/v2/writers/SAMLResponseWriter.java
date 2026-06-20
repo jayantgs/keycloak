@@ -134,20 +134,18 @@ public class SAMLResponseWriter extends BaseWriter {
             write(status);
         }
         Object anyObj = response.getAny();
-        if (anyObj instanceof AuthnRequestType) {
-            AuthnRequestType authn = (AuthnRequestType) anyObj;
-            SAMLRequestWriter requestWriter = new SAMLRequestWriter(writer);
-            requestWriter.write(authn);
-        } else if (anyObj instanceof LogoutRequestType) {
-            LogoutRequestType logoutRequestType = (LogoutRequestType) anyObj;
-            SAMLRequestWriter requestWriter = new SAMLRequestWriter(writer);
-            requestWriter.write(logoutRequestType);
-        } else if (anyObj instanceof ResponseType) {
-            ResponseType rt = (ResponseType) anyObj;
-            write(rt);
-        } else if (anyObj instanceof StatusResponseType) {
-            StatusResponseType rt = (StatusResponseType) anyObj;
-            write(rt, new QName(PROTOCOL_NSURI.get(), JBossSAMLConstants.LOGOUT_RESPONSE.get(), "samlp"));
+        switch (anyObj) {
+            case AuthnRequestType authn -> {
+                SAMLRequestWriter requestWriter = new SAMLRequestWriter(writer);
+                requestWriter.write(authn);
+            }
+            case LogoutRequestType logoutRequestType -> {
+                SAMLRequestWriter requestWriter = new SAMLRequestWriter(writer);
+                requestWriter.write(logoutRequestType);
+            }
+            case ResponseType rt -> write(rt);
+            case StatusResponseType rt -> write(rt, new QName(PROTOCOL_NSURI.get(), JBossSAMLConstants.LOGOUT_RESPONSE.get(), "samlp"));
+            case null, default -> {}
         }
 
         StaxUtil.writeEndElement(writer);

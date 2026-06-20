@@ -127,7 +127,7 @@ public class PermissionsTest extends AbstractPermissionsTest {
         l = clients.get(AdminRoles.VIEW_CLIENTS).realm(REALM_NAME).clients().findAll();
         assertThat(l, Matchers.not(Matchers.empty()));
 
-        ClientRepresentation client = l.get(0);
+        ClientRepresentation client = l.getFirst();
         invoke((realm, response) ->
                         response.set(clients.get(AdminRoles.QUERY_USERS).realm(REALM_NAME).clients().create(client)),
                 clients.get(AdminRoles.QUERY_USERS), false);
@@ -143,7 +143,7 @@ public class PermissionsTest extends AbstractPermissionsTest {
                         response.set(realm.clients().create(ClientBuilder.create().clientId("foo").build())),
                 Resource.CLIENT, true);
 
-        ClientRepresentation foo = managedRealm1.admin().clients().findByClientId("foo").get(0);
+        ClientRepresentation foo = managedRealm1.admin().clients().findByClientId("foo").getFirst();
 
         invoke(realm -> realm.clients().get(foo.getId()).toRepresentation(), Resource.CLIENT, false);
         invoke(realm -> realm.clients().get(foo.getId()).getInstallationProvider("nosuch"), Resource.CLIENT, false);
@@ -151,7 +151,7 @@ public class PermissionsTest extends AbstractPermissionsTest {
         invoke(realm -> {
             realm.clients().get(foo.getId()).remove();
             realm.clients().create(foo);
-            ClientRepresentation temp = realm.clients().findByClientId("foo").get(0);
+            ClientRepresentation temp = realm.clients().findByClientId("foo").getFirst();
             foo.setId(temp.getId());
         }, Resource.CLIENT, true);
         invoke(realm -> realm.clients().get(foo.getId()).generateNewSecret(), Resource.CLIENT, true);
@@ -230,7 +230,7 @@ public class PermissionsTest extends AbstractPermissionsTest {
             response.set(realm.clientScopes().create(scope));
         }, Resource.CLIENT, true);
 
-        ClientScopeRepresentation scope = managedRealm1.admin().clientScopes().findAll().get(0);
+        ClientScopeRepresentation scope = managedRealm1.admin().clientScopes().findAll().getFirst();
         invoke((RealmResource realm) -> realm.clientScopes().get(scope.getId()).toRepresentation(), Resource.CLIENT, false);
         invoke((RealmResource realm) -> realm.clientScopes().get(scope.getId()).update(scope), Resource.CLIENT, true);
         invoke((RealmResource realm) -> {
@@ -268,7 +268,7 @@ public class PermissionsTest extends AbstractPermissionsTest {
                 Resource.CLIENT, true);
         invoke((RealmResource realm) -> realm.clientScopes().get(scope.getId()).getScopeMappings().realmLevel().remove(List.of()),
                 Resource.CLIENT, true);
-        ClientRepresentation realmAccessClient = adminClient.realms().realm(REALM_NAME) .clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation realmAccessClient = adminClient.realms().realm(REALM_NAME) .clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
         invoke((RealmResource realm) -> realm.clientScopes().get(scope.getId()).getScopeMappings().clientLevel(realmAccessClient.getId()).listAll(),
                 Resource.CLIENT, false);
         invoke((RealmResource realm) ->
@@ -365,7 +365,7 @@ public class PermissionsTest extends AbstractPermissionsTest {
         }, Resource.USER, true);
 
         GroupRepresentation group = managedRealm1.admin().getGroupByPath("mygroup");
-        ClientRepresentation realmAccessClient = managedRealm1.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation realmAccessClient = managedRealm1.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
 
         // this should throw forbidden as "create-client" role isn't enough
         invoke(realm -> clients.get(AdminRoles.CREATE_CLIENT).realm(REALM_NAME).groups().groups(),
@@ -406,11 +406,11 @@ public class PermissionsTest extends AbstractPermissionsTest {
         invoke((realm, response) ->
                         response.set(realm.users().create(UserBuilder.create().username("testuser").build())),
                 Resource.USER, true);
-        UserRepresentation user = managedRealm1.admin().users().search("testuser").get(0);
+        UserRepresentation user = managedRealm1.admin().users().search("testuser").getFirst();
         invoke(realm -> {
             realm.users().get(user.getId()).remove();
             realm.users().create(user);
-            UserRepresentation temp = realm.users().search("testuser").get(0);
+            UserRepresentation temp = realm.users().search("testuser").getFirst();
             user.setId(temp.getId());
         }, Resource.USER, true);
         invoke(realm -> realm.users().get(user.getId()).toRepresentation(), Resource.USER, false);
@@ -463,7 +463,7 @@ public class PermissionsTest extends AbstractPermissionsTest {
         invoke(realm -> realm.users().get(user.getId()).roles().realmLevel().add(List.of()), Resource.USER, true);
         invoke(realm -> realm.users().get(user.getId()).roles().realmLevel().remove(List.of()), Resource.USER, true);
 
-        ClientRepresentation realmAccessClient = managedRealm1.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation realmAccessClient = managedRealm1.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
         invoke(realm -> realm.users().get(user.getId()).roles().clientLevel(realmAccessClient.getId()).listAll(),
                 Resource.USER, false);
         invoke(realm -> realm.users().get(user.getId()).roles().clientLevel(realmAccessClient.getId()).listAvailable(),

@@ -40,7 +40,7 @@ public class HttpResponseStatusCodeMatcher extends BaseMatcher<HttpResponse> {
 
     @Override
     public boolean matches(Object item) {
-        return (item instanceof HttpResponse) && this.matcher.matches(((HttpResponse) item).getStatusLine().getStatusCode());
+        return (item instanceof HttpResponse hr) && this.matcher.matches(hr.getStatusLine().getStatusCode());
     }
 
     @Override

@@ -249,7 +249,7 @@ public class AllowDenyAuthenticatorTest extends AbstractChangeImportedUserPasswo
                     .details(Details.REDIRECT_URI, oauth.getRedirectUri())
                     .withoutDetails(Details.CONSENT);
 
-            final String userCondNotMatchId = managedRealm.admin().users().search(userCondNotMatch).get(0).getId();
+            final String userCondNotMatchId = managedRealm.admin().users().search(userCondNotMatch).getFirst().getId();
 
             oauth.openLoginForm();
             loginUsernameOnlyPage.assertCurrent();
@@ -284,7 +284,7 @@ public class AllowDenyAuthenticatorTest extends AbstractChangeImportedUserPasswo
             loginUsernameOnlyPage.assertCurrent();
             loginUsernameOnlyPage.login(userWithoutRole);
 
-            final String testUserWithoutRoleId = managedRealm.admin().users().search(userWithoutRole).get(0).getId();
+            final String testUserWithoutRoleId = managedRealm.admin().users().search(userWithoutRole).getFirst().getId();
 
             passwordPage.assertCurrent();
             passwordPage.login(getPassword(userWithoutRole));
@@ -316,7 +316,7 @@ public class AllowDenyAuthenticatorTest extends AbstractChangeImportedUserPasswo
             loginUsernameOnlyPage.assertCurrent();
             loginUsernameOnlyPage.login(userWithRole);
 
-            final String testUserWithRoleId = managedRealm.admin().users().search(userWithRole).get(0).getId();
+            final String testUserWithRoleId = managedRealm.admin().users().search(userWithRole).getFirst().getId();
 
             EventAssertion.expectLoginSuccess(events.poll())
                     .userId(testUserWithRoleId)

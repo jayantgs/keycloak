@@ -47,7 +47,7 @@ public class CredentialModelTest {
             List<CredentialModel> list = user.credentialManager().getStoredCredentialsStream()
                     .collect(Collectors.toList());
             Assertions.assertEquals(1, list.size());
-            passwordId.set(list.get(0).getId());
+            passwordId.set(list.getFirst().getId());
 
             // Create 2 OTP credentials (password was already created)
             CredentialModel otp1 = OTPCredentialModel.createFromPolicy(realm, "secret1", "label1");

@@ -41,9 +41,9 @@ public class KcRegTest extends AbstractRegCliTest {
 
         List<String> lines = exe.stdoutLines();
         Assertions.assertTrue(lines.size() > 0, "stdout output not empty");
-        Assertions.assertEquals("Keycloak Client Registration CLI", lines.get(0), "stdout first line");
+        Assertions.assertEquals("Keycloak Client Registration CLI", lines.getFirst(), "stdout first line");
         Assertions.assertEquals("Use '" + KcRegExec.CMD + " help <command>' for more information about a given command.", lines.get(lines.size() - 2), "stdout one but last line");
-        Assertions.assertEquals("", lines.get(lines.size() - 1), "stdout last line");
+        Assertions.assertEquals("", lines.getLast(), "stdout last line");
 
 
         /*
@@ -52,71 +52,71 @@ public class KcRegTest extends AbstractRegCliTest {
         exe = execute("config");
         assertExitCodeAndStreamSizes(exe, 2, 8, 0);
         Assertions.assertEquals("Usage: kcreg.sh config SUB_COMMAND [ARGUMENTS]",
-                exe.stdoutLines().get(0),
+                exe.stdoutLines().getFirst(),
                 "error message");
 
         exe = execute("config credentials");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " config credentials --server SERVER_URL --realm REALM [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " config credentials --server SERVER_URL --realm REALM [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
 
         exe = execute("config initial-token");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " config initial-token --server SERVER --realm REALM [--delete | TOKEN] [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " config initial-token --server SERVER --realm REALM [--delete | TOKEN] [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
 
         exe = execute("config registration-token");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " config registration-token --server SERVER --realm REALM --client CLIENT [--delete | TOKEN] [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " config registration-token --server SERVER --realm REALM --client CLIENT [--delete | TOKEN] [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
 
         exe = execute("config truststore");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " config truststore [TRUSTSTORE | --delete] [--trustpass PASSWORD] [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " config truststore [TRUSTSTORE | --delete] [--trustpass PASSWORD] [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
 
         exe = execute("create");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " create [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " create [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "No file nor attribute values specified", exe.stderrLines().get(0));
 
         exe = execute("get");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " get CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " get CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "CLIENT not specified", exe.stderrLines().get(0));
 
         exe = execute("update");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " update CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " update CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "No file nor attribute values specified", exe.stderrLines().get(0));
 
         exe = execute("delete");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " delete CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " delete CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "CLIENT not specified", exe.stderrLines().get(0));
 
         exe = execute("attrs");
         Assertions.assertEquals(0, exe.exitCode(), "exit code");
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "stdout has response");
-        Assertions.assertEquals("Attributes for default format:", exe.stdoutLines().get(0), "first line");
+        Assertions.assertEquals("Attributes for default format:", exe.stdoutLines().getFirst(), "first line");
 
         exe = execute("update-token");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " update-token CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " update-token CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "CLIENT not specified", exe.stderrLines().get(0));
 
         exe = execute("help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
         lines = exe.stdoutLines();
         Assertions.assertTrue(lines.size() > 0, "stdout output not empty");
-        Assertions.assertEquals("Keycloak Client Registration CLI", lines.get(0), "stdout first line");
+        Assertions.assertEquals("Keycloak Client Registration CLI", lines.getFirst(), "stdout first line");
         Assertions.assertEquals("Use '" + KcRegExec.CMD + " help <command>' for more information about a given command.", lines.get(lines.size() - 2), "stdout one but last line");
-        Assertions.assertEquals("", lines.get(lines.size() - 1), "stdout last line");
+        Assertions.assertEquals("", lines.getLast(), "stdout last line");
     }
 
     @Test
@@ -126,58 +126,58 @@ public class KcRegTest extends AbstractRegCliTest {
          */
         KcRegExec exe = execute("--help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Keycloak Client Registration CLI", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Keycloak Client Registration CLI", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("create --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " create [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " create [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("get --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " get CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " get CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("update --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " update CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " update CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("delete --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " delete CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " delete CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("attrs --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " attrs [ATTRIBUTE] [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " attrs [ATTRIBUTE] [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("update-token --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " update-token CLIENT [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " update-token CLIENT [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("config --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " config SUB_COMMAND [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " config SUB_COMMAND [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = execute("config credentials --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
         Assertions.assertEquals("Usage: " + CMD + " config credentials --server SERVER_URL --realm REALM [ARGUMENTS]",
-                exe.stdoutLines().get(0),
+                exe.stdoutLines().getFirst(),
                 "stdout first line");
 
         exe = execute("config initial-token --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
         Assertions.assertEquals("Usage: " + CMD + " config initial-token --server SERVER --realm REALM [--delete | TOKEN] [ARGUMENTS]",
-                exe.stdoutLines().get(0),
+                exe.stdoutLines().getFirst(),
                 "stdout first line");
 
         exe = execute("config registration-token --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
         Assertions.assertEquals("Usage: " + CMD + " config registration-token --server SERVER --realm REALM --client CLIENT [--delete | TOKEN] [ARGUMENTS]",
-                exe.stdoutLines().get(0),
+                exe.stdoutLines().getFirst(),
                 "stdout first line");
 
         exe = execute("config truststore --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
         Assertions.assertEquals("Usage: " + CMD + " config truststore [TRUSTSTORE | --delete] [--trustpass PASSWORD] [ARGUMENTS]",
-                exe.stdoutLines().get(0),
+                exe.stdoutLines().getFirst(),
                 "stdout first line");
 
     }
@@ -190,7 +190,7 @@ public class KcRegTest extends AbstractRegCliTest {
         KcRegExec exe = execute("nonexistent");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-        Assertions.assertEquals("Unmatched argument at index 0: 'nonexistent'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unmatched argument at index 0: 'nonexistent'", exe.stderrLines().getFirst(), "stderr first line");
     }
 
     @Test
@@ -201,7 +201,7 @@ public class KcRegTest extends AbstractRegCliTest {
         KcRegExec exe = execute("--nonexistent");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().getFirst(), "stderr first line");
     }
 
     @Test
@@ -213,7 +213,7 @@ public class KcRegTest extends AbstractRegCliTest {
         KcRegExec exe = execute("get my_client --nonexistent");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " get --help' for more information on the available options.", exe.stderrLines().get(2), "try help");
     }
 
@@ -235,7 +235,7 @@ public class KcRegTest extends AbstractRegCliTest {
         KcRegExec exe = execute("config credentials --realm master --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Required option not specified: --server", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Required option not specified: --server", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config credentials --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
     }
 
@@ -247,7 +247,7 @@ public class KcRegTest extends AbstractRegCliTest {
         KcRegExec exe = execute("config credentials --server " + serverUrl + " --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Required option not specified: --realm", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Required option not specified: --realm", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config credentials --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
     }
 
@@ -259,7 +259,7 @@ public class KcRegTest extends AbstractRegCliTest {
         KcRegExec exe = KcRegExec.execute("config credentials --no-config --server " + serverUrl + " --realm master --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config credentials --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
     }
 
@@ -271,7 +271,7 @@ public class KcRegTest extends AbstractRegCliTest {
         KcRegExec exe = execute("config credentials --server " + serverUrl + " --realm master --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 0, 0, 1);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
     }
 
     @Test
@@ -294,7 +294,7 @@ public class KcRegTest extends AbstractRegCliTest {
         exe.waitCompletion();
 
         assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
 
 
         /*
@@ -310,8 +310,8 @@ public class KcRegTest extends AbstractRegCliTest {
             exe = execute("config credentials --server " + serverUrl + " --realm master --user admin < '" + tmpFile.getName() + "'");
 
             assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-            Assertions.assertTrue(exe.stdoutLines().get(0).startsWith("Enter password: "), "Enter password prompt");
-            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+            Assertions.assertTrue(exe.stdoutLines().getFirst().startsWith("Enter password: "), "Enter password prompt");
+            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
 
         } finally {
             tmpFile.delete();
@@ -339,7 +339,7 @@ public class KcRegTest extends AbstractRegCliTest {
         exe.waitCompletion();
 
         assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-        Assertions.assertEquals("Logging into " + serverUrl + " as service-account-reg-cli-secret of realm test", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Logging into " + serverUrl + " as service-account-reg-cli-secret of realm test", exe.stderrLines().getFirst(), "stderr first line");
 
         /*
          *  Run the test one more time with stdin redirect
@@ -356,8 +356,8 @@ public class KcRegTest extends AbstractRegCliTest {
                     .execute();
 
             assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-            Assertions.assertTrue(exe.stdoutLines().get(0).startsWith("Enter client secret: "), "Enter client secret prompt");
-            Assertions.assertEquals("Logging into " + serverUrl + " as service-account-reg-cli-secret of realm test", exe.stderrLines().get(0), "stderr first line");
+            Assertions.assertTrue(exe.stdoutLines().getFirst().startsWith("Enter client secret: "), "Enter client secret prompt");
+            Assertions.assertEquals("Logging into " + serverUrl + " as service-account-reg-cli-secret of realm test", exe.stderrLines().getFirst(), "stderr first line");
         } finally {
             tmpFile.delete();
         }
@@ -376,7 +376,7 @@ public class KcRegTest extends AbstractRegCliTest {
                     " --user admin --password admin --config '" + configFile.getName() + "'");
 
             assertExitCodeAndStreamSizes(exe, 0, 0, 1);
-            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
 
             // make sure the config file exists, and has the right content
             ConfigData config = handler.loadConfig();
@@ -476,7 +476,7 @@ public class KcRegTest extends AbstractRegCliTest {
                 " --user user1 --password userpass --client reg-cli-secret --secret password");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Client not allowed for direct access grants [unauthorized_client]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -485,7 +485,7 @@ public class KcRegTest extends AbstractRegCliTest {
                 " --user user1 --password wrong --client reg-cli-secret-direct --secret password");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Invalid user credentials [invalid_grant]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -494,7 +494,7 @@ public class KcRegTest extends AbstractRegCliTest {
                 " --user user1 --password userpass --client reg-cli-secret-direct --secret wrong");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Invalid client or Invalid client credentials [unauthorized_client]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -529,7 +529,7 @@ public class KcRegTest extends AbstractRegCliTest {
                 " --storepass storepass --keypass keypass --alias reg-cli");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Client not allowed for direct access grants [unauthorized_client]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -539,7 +539,7 @@ public class KcRegTest extends AbstractRegCliTest {
                 " --storepass storepass --keypass keypass --alias reg-cli");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Invalid user credentials [invalid_grant]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -549,7 +549,7 @@ public class KcRegTest extends AbstractRegCliTest {
                 " --storepass wrong --keypass keypass --alias reg-cli");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertTrue(exe.stderrLines().get(exe.stderrLines().size() - 1).startsWith("Failed to load private key: "), "error message");
 
 

@@ -157,7 +157,7 @@ public class ClientRoleMappingsResource {
 
         return client.getRolesStream()
                 .filter(auth.roles()::canMapRole)
-                .filter(((Predicate<RoleModel>) user::hasDirectRole).negate())
+                .filter(Predicate.not(user::hasDirectRole))
                 .map(ModelToRepresentation::toBriefRepresentation);
     }
 

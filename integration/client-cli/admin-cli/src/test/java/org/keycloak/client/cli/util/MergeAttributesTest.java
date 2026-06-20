@@ -54,19 +54,21 @@ public class MergeAttributesTest {
         attrs.add(new AttributeOperation(DELETE, "id"));
         attrs.add(new AttributeOperation(DELETE, "attributes.\"_browser_header.xFrameOptions\""));
 
-        String localJSON = "{\n" +
-                "  \"id\" : \"24e5d572-756a-435b-8b2b-edbd0a7aa93d\",\n" +
-                "  \"realm\" : \"demorealm\",\n" +
-                "  \"notBefore\" : 0,\n" +
-                "  \"revokeRefreshToken\" : false,\n" +
-                "  \"accessTokenLifespan\" : 300,\n" +
-                "  \"defaultRoles\" : [ \"offline_access\", \"uma_authorization\" ],\n" +
-                "  \"smtpServer\" : { },\n" +
-                "  \"attributes\" : {\n" +
-                "    \"_browser_header.xFrameOptions\" : \"SAMEORIGIN\",\n" +
-                "    \"_browser_header.contentSecurityPolicy\" : \"frame-src 'self'\"\n" +
-                "  }\n" +
-                "}";
+        String localJSON = """
+                {
+                  "id" : "24e5d572-756a-435b-8b2b-edbd0a7aa93d",
+                  "realm" : "demorealm",
+                  "notBefore" : 0,
+                  "revokeRefreshToken" : false,
+                  "accessTokenLifespan" : 300,
+                  "defaultRoles" : [ "offline_access", "uma_authorization" ],
+                  "smtpServer" : { },
+                  "attributes" : {
+                    "_browser_header.xFrameOptions" : "SAMEORIGIN",
+                    "_browser_header.contentSecurityPolicy" : "frame-src 'self'"
+                  }
+                }\
+                """;
 
         ObjectNode localNode = MAPPER.readValue(localJSON.getBytes(StandardCharsets.UTF_8), ObjectNode.class);
         CmdStdinContext<JsonNode> ctx = new CmdStdinContext<>();
@@ -75,20 +77,22 @@ public class MergeAttributesTest {
         ctx = CmdStdinContext.mergeAttributes(ctx, MAPPER.createObjectNode(), attrs);
         System.out.println(ctx);
 
-        String remoteJSON = "{\n" +
-                "  \"id\" : \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\n" +
-                "  \"realm\" : \"demorealm\",\n" +
-                "  \"notBefore\" : 0,\n" +
-                "  \"revokeRefreshToken\" : false,\n" +
-                "  \"accessTokenLifespan\" : 300,\n" +
-                "  \"defaultRoles\" : [ \"uma_authorization\" ],\n" +
-                "  \"remote\" : \"value\",\n" +
-                "  \"attributes\" : {\n" +
-                "    \"_browser_header.xFrameOptions\" : \"SAMEORIGIN\",\n" +
-                "    \"_browser_header.x\" : \"ORIGIN\",\n" +
-                "    \"_browser_header.contentSecurityPolicy\" : \"frame-src 'self'\"\n" +
-                "  }\n" +
-                "}";
+        String remoteJSON = """
+                {
+                  "id" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                  "realm" : "demorealm",
+                  "notBefore" : 0,
+                  "revokeRefreshToken" : false,
+                  "accessTokenLifespan" : 300,
+                  "defaultRoles" : [ "uma_authorization" ],
+                  "remote" : "value",
+                  "attributes" : {
+                    "_browser_header.xFrameOptions" : "SAMEORIGIN",
+                    "_browser_header.x" : "ORIGIN",
+                    "_browser_header.contentSecurityPolicy" : "frame-src 'self'"
+                  }
+                }\
+                """;
 
         ObjectNode remoteNode = MAPPER.readValue(remoteJSON.getBytes(StandardCharsets.UTF_8), ObjectNode.class);
         CmdStdinContext<ObjectNode> ctxremote = new CmdStdinContext<>();

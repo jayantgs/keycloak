@@ -105,7 +105,7 @@ public abstract class AbstractContainerTestDatabase implements TestDatabase {
         var url = container.getJdbcUrl();
         if (internal) {
             var ip = container.getContainerInfo().getNetworkSettings().getNetworks().values().iterator().next().getIpAddress();
-            return url.replace(container.getHost() + ":" + container.getFirstMappedPort(), ip + ":" + container.getExposedPorts().get(0));
+            return url.replace(container.getHost() + ":" + container.getFirstMappedPort(), ip + ":" + container.getExposedPorts().getFirst());
         }
         return url;
     }

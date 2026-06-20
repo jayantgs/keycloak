@@ -76,8 +76,8 @@ public class ClientProtocolCondition extends AbstractClientPolicyConditionProvid
                 return ClientPolicyVote.YES;
             }
             return ClientPolicyVote.NO;
-        } else if (context instanceof ClientModelContext) {
-            ClientModel client = ((ClientModelContext) context).getClient();
+        } else if (context instanceof ClientModelContext modelContext) {
+            ClientModel client = modelContext.getClient();
             if (isCorrectClientProtocol(client)) {
                 return ClientPolicyVote.YES;
             } else {

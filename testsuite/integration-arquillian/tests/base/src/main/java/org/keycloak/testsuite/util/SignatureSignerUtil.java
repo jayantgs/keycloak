@@ -20,16 +20,11 @@ public class SignatureSignerUtil {
         keyWrapper.setKid(kid);
         keyWrapper.setPrivateKey(privateKey);
         keyWrapper.setCurve(curve);
-        SignatureSignerContext signer;
-        switch (algorithm) {
+        return switch (algorithm) {
             case Algorithm.ES256:
             case Algorithm.ES384:
-            case Algorithm.ES512:
-                signer = new ServerECDSASignatureSignerContext(keyWrapper);
-                break;
-            default:
-                signer = new AsymmetricSignatureSignerContext(keyWrapper);
-        }
-        return signer;
+            case Algorithm.ES512: yield new ServerECDSASignatureSignerContext(keyWrapper);
+            default: yield new AsymmetricSignatureSignerContext(keyWrapper);
+        };
     }
 }

@@ -373,10 +373,10 @@ public class UserStorageFailureTest extends AbstractTestRealmKeycloakTest {
         enableCache();
         events.clear();
         toggleForceFailOnValidation(true);
-        UserRepresentation user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+        UserRepresentation user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
         assertFalse(user.isEnabled());
         toggleForceFailOnValidation(false);
-        user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+        user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
         assertTrue(user.isEnabled());
         oauth.client("offline-client", "secret");
         oauth.redirectUri(OAuthClient.AUTH_SERVER_ROOT + "/offline-client");
@@ -385,33 +385,33 @@ public class UserStorageFailureTest extends AbstractTestRealmKeycloakTest {
         AccessTokenResponse tokenResponse = oauth.doAccessTokenRequest(code);
         assertNotNull(tokenResponse.getIdToken());
         toggleForceFailOnValidation(true);
-        user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+        user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
         // user still enabled because it was cached before and the cache is still valid based on the storage cache policy config
         assertTrue(user.isEnabled());
 
         try {
             // force cache to expire
             timeOffSet.set(Math.toIntExact(Duration.ofMinutes(10).toSeconds()));
-            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
             assertFalse(user.isEnabled());
             toggleForceFailOnValidation(false);
-            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
             assertTrue(user.isEnabled());
 
             // force cache to expire again and make sure user is disabled
             timeOffSet.set(Math.toIntExact(Duration.ofMinutes(20).toSeconds()));
             toggleForceFailOnValidation(true);
-            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
             assertFalse(user.isEnabled());
 
             // make sure that once provider is available again user is enabled
             toggleForceFailOnValidation(false);
-            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
             assertTrue(user.isEnabled());
 
             // user should still be enabled even if provider is failing again because user is cached and cache is valid based on the storage cache policy config
             toggleForceFailOnValidation(true);
-            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).get(0);
+            user = managedRealm.admin().users().search(FailableHardcodedStorageProvider.username).getFirst();
             assertTrue(user.isEnabled());
         } finally {
             timeOffSet.set(0);

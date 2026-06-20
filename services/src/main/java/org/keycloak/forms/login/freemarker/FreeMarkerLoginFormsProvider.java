@@ -846,7 +846,7 @@ public class FreeMarkerLoginFormsProvider implements LoginFormsProvider {
 
     private FormMessage getFirstMessage() {
         if (messages != null && !messages.isEmpty()) {
-            return messages.get(0);
+            return messages.getFirst();
         }
         return null;
     }

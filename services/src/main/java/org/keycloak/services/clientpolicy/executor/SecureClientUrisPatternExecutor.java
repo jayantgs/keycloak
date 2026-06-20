@@ -187,33 +187,21 @@ public class SecureClientUrisPatternExecutor implements ClientPolicyExecutorProv
 
         Map<String, String> attributes = Optional.ofNullable(client.getAttributes()).orElse(Collections.emptyMap());
 
-        switch (fieldName) {
-            case "rootUrl":
-                return singletonOrEmpty(client.getRootUrl());
-            case "adminUrl":
-                return singletonOrEmpty(client.getAdminUrl());
-            case "baseUrl":
-                return singletonOrEmpty(client.getBaseUrl());
-            case "redirectUris":
-                return client.getRedirectUris();
-            case "webOrigins":
-                return client.getWebOrigins();
+        return switch (fieldName) {
+            case "rootUrl" -> singletonOrEmpty(client.getRootUrl());
+            case "adminUrl" -> singletonOrEmpty(client.getAdminUrl());
+            case "baseUrl" -> singletonOrEmpty(client.getBaseUrl());
+            case "redirectUris" -> client.getRedirectUris();
+            case "webOrigins" -> client.getWebOrigins();
 
             //attributes
-            case "jwksUri":
-                return singletonOrEmpty(attributes.get(OIDCConfigAttributes.JWKS_URL));
-            case "requestUris":
-                return getAttributeMultivalued(attributes, OIDCConfigAttributes.REQUEST_URIS);
-            case "backchannelLogoutUrl":
-                return singletonOrEmpty(attributes.get(OIDCConfigAttributes.BACKCHANNEL_LOGOUT_URL));
-            case "postLogoutRedirectUris":
-                return getAttributeMultivalued(attributes, OIDCConfigAttributes.POST_LOGOUT_REDIRECT_URIS);
-            case "cibaClientNotificationEndpoint":
-                return singletonOrEmpty(attributes.get(CibaConfig.CIBA_BACKCHANNEL_CLIENT_NOTIFICATION_ENDPOINT));
-            default:
-                // for the rest just use the fieldName as the attribute name
-                return singletonOrEmpty(attributes.get(fieldName));
-        }
+            case "jwksUri" -> singletonOrEmpty(attributes.get(OIDCConfigAttributes.JWKS_URL));
+            case "requestUris" -> getAttributeMultivalued(attributes, OIDCConfigAttributes.REQUEST_URIS);
+            case "backchannelLogoutUrl" -> singletonOrEmpty(attributes.get(OIDCConfigAttributes.BACKCHANNEL_LOGOUT_URL));
+            case "postLogoutRedirectUris" -> getAttributeMultivalued(attributes, OIDCConfigAttributes.POST_LOGOUT_REDIRECT_URIS);
+            case "cibaClientNotificationEndpoint" -> singletonOrEmpty(attributes.get(CibaConfig.CIBA_BACKCHANNEL_CLIENT_NOTIFICATION_ENDPOINT));
+            default -> singletonOrEmpty(attributes.get(fieldName));
+        };
     }
 
     private List<String> singletonOrEmpty(String value) {

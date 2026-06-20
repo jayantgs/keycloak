@@ -107,7 +107,7 @@ public class LDAPBinaryAttributesTest extends AbstractLDAPTest {
 
     @After
     public void after() {
-        ComponentRepresentation jpegMapper = adminClient.realm("test").components().query(ldapModelId, LDAPStorageMapper.class.getName(), "jpeg-mapper").get(0);
+        ComponentRepresentation jpegMapper = adminClient.realm("test").components().query(ldapModelId, LDAPStorageMapper.class.getName(), "jpeg-mapper").getFirst();
         adminClient.realm("test").components().component(jpegMapper.getId()).remove();
     }
 
@@ -274,12 +274,12 @@ public class LDAPBinaryAttributesTest extends AbstractLDAPTest {
     private UserRepresentation getUserAndAssertPhoto(String username, boolean isPhotoExpected) {
         List<UserRepresentation> johns = adminClient.realm("test").users().search(username, 0, 10);
         Assertions.assertEquals(1, johns.size());
-        UserRepresentation john = johns.get(0);
+        UserRepresentation john = johns.getFirst();
         Assertions.assertEquals(username, john.getUsername());
         Assertions.assertTrue(john.getAttributes().containsKey(LDAPConstants.LDAP_ID)); // Doublecheck it's the LDAP mapped user
 
         if (isPhotoExpected) {
-            Assertions.assertEquals(JPEG_PHOTO_BASE64, john.getAttributes().get(LDAPConstants.JPEG_PHOTO).get(0));
+            Assertions.assertEquals(JPEG_PHOTO_BASE64, john.getAttributes().get(LDAPConstants.JPEG_PHOTO).getFirst());
         } else {
             Assertions.assertFalse(john.getAttributes().containsKey(LDAPConstants.JPEG_PHOTO));
         }

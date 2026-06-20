@@ -81,20 +81,20 @@ public class RemoteLoginFailureTest extends KeycloakModelTest {
         inComittedTransaction(session -> {
             var realm = session.realms().getRealm(realmId);
             session.getContext().setRealm(realm);
-            var loginFailures = session.loginFailures().addUserLoginFailure(realm, userIds.get(0));
+            var loginFailures = session.loginFailures().addUserLoginFailure(realm, userIds.getFirst());
             loginFailures.incrementFailures();
         });
 
-        var entity = cache.get(new LoginFailureKey(realmId, userIds.get(0)));
-        assertEntity(entity, realmId, userIds.get(0), 0, null, 1, 0, 0);
+        var entity = cache.get(new LoginFailureKey(realmId, userIds.getFirst()));
+        assertEntity(entity, realmId, userIds.getFirst(), 0, null, 1, 0, 0);
     }
 
     @Test
     public void testLoginFailureChangeLog() {
         Assume.assumeTrue(InfinispanUtils.isRemoteInfinispan());
         var cache = getLoginFailureCache();
-        var key = new LoginFailureKey(realmId, userIds.get(0));
-        var entity = new LoginFailureEntity(realmId, userIds.get(0));
+        var key = new LoginFailureKey(realmId, userIds.getFirst());
+        var entity = new LoginFailureEntity(realmId, userIds.getFirst());
         entity.setLastFailure(1000);
         entity.setNumFailures(2);
         entity.setNumTemporaryLockouts(10);
@@ -106,7 +106,7 @@ public class RemoteLoginFailureTest extends KeycloakModelTest {
         inComittedTransaction(session -> {
             var realm = session.realms().getRealm(realmId);
             session.getContext().setRealm(realm);
-            var loginFailures = session.loginFailures().getUserLoginFailure(realm, userIds.get(0));
+            var loginFailures = session.loginFailures().getUserLoginFailure(realm, userIds.getFirst());
 
             // update all fields
             loginFailures.setLastFailure(10000);
@@ -117,15 +117,15 @@ public class RemoteLoginFailureTest extends KeycloakModelTest {
         });
 
         entity = cache.get(key);
-        assertEntity(entity, realmId, userIds.get(0), 10000, "127.0.1.1", 3, 20000, 11);
+        assertEntity(entity, realmId, userIds.getFirst(), 10000, "127.0.1.1", 3, 20000, 11);
     }
 
     @Test
     public void testLoginFailureChangeLogWithConcurrent() {
         Assume.assumeTrue(InfinispanUtils.isRemoteInfinispan());
         var cache = getLoginFailureCache();
-        var key = new LoginFailureKey(realmId, userIds.get(0));
-        var entity = new LoginFailureEntity(realmId, userIds.get(0));
+        var key = new LoginFailureKey(realmId, userIds.getFirst());
+        var entity = new LoginFailureEntity(realmId, userIds.getFirst());
         entity.setLastFailure(1000);
         entity.setNumFailures(2);
         entity.setNumTemporaryLockouts(10);
@@ -137,7 +137,7 @@ public class RemoteLoginFailureTest extends KeycloakModelTest {
         inComittedTransaction(session -> {
             var realm = session.realms().getRealm(realmId);
             session.getContext().setRealm(realm);
-            var loginFailures = session.loginFailures().getUserLoginFailure(realm, userIds.get(0));
+            var loginFailures = session.loginFailures().getUserLoginFailure(realm, userIds.getFirst());
 
             // update all fields
             loginFailures.setLastFailure(10000);
@@ -146,19 +146,19 @@ public class RemoteLoginFailureTest extends KeycloakModelTest {
             loginFailures.setLastIPFailure("127.0.1.1");
             loginFailures.setFailedLoginNotBefore(20000);
 
-            createRandomEntityInCache(cache, 20, 30, realmId, userIds.get(0));
+            createRandomEntityInCache(cache, 20, 30, realmId, userIds.getFirst());
         });
 
         entity = cache.get(key);
-        assertEntity(entity, realmId, userIds.get(0), 10000, "127.0.1.1", 21, 20000, 31);
+        assertEntity(entity, realmId, userIds.getFirst(), 10000, "127.0.1.1", 21, 20000, 31);
     }
 
     @Test
     public void testLoginFailureClear() {
         Assume.assumeTrue(InfinispanUtils.isRemoteInfinispan());
         var cache = getLoginFailureCache();
-        var key = new LoginFailureKey(realmId, userIds.get(0));
-        var entity = new LoginFailureEntity(realmId, userIds.get(0));
+        var key = new LoginFailureKey(realmId, userIds.getFirst());
+        var entity = new LoginFailureEntity(realmId, userIds.getFirst());
         entity.setLastFailure(1000);
         entity.setNumFailures(2);
         entity.setNumTemporaryLockouts(10);
@@ -170,30 +170,30 @@ public class RemoteLoginFailureTest extends KeycloakModelTest {
         inComittedTransaction(session -> {
             var realm = session.realms().getRealm(realmId);
             session.getContext().setRealm(realm);
-            var loginFailures = session.loginFailures().getUserLoginFailure(realm, userIds.get(0));
+            var loginFailures = session.loginFailures().getUserLoginFailure(realm, userIds.getFirst());
             loginFailures.incrementTemporaryLockouts();
             loginFailures.clearFailures();
 
             // create a conflict? should not make a difference
-            createRandomEntityInCache(cache, 1, 0, realmId, userIds.get(0));
+            createRandomEntityInCache(cache, 1, 0, realmId, userIds.getFirst());
         });
 
         entity = cache.get(key);
-        assertEntity(entity, realmId, userIds.get(0), 0, null, 0, 0, 0);
+        assertEntity(entity, realmId, userIds.getFirst(), 0, null, 0, 0, 0);
     }
 
     @Test
     public void testLoginFailureRemove() {
         Assume.assumeTrue(InfinispanUtils.isRemoteInfinispan());
         var cache = getLoginFailureCache();
-        var key = new LoginFailureKey(realmId, userIds.get(0));
-        var entity = new LoginFailureEntity(realmId, userIds.get(0));
+        var key = new LoginFailureKey(realmId, userIds.getFirst());
+        var entity = new LoginFailureEntity(realmId, userIds.getFirst());
 
         cache.put(key, entity);
 
         inComittedTransaction(session -> {
             var realm = session.realms().getRealm(realmId);
-            session.loginFailures().removeUserLoginFailure(realm, userIds.get(0));
+            session.loginFailures().removeUserLoginFailure(realm, userIds.getFirst());
         });
 
         entity = cache.get(key);

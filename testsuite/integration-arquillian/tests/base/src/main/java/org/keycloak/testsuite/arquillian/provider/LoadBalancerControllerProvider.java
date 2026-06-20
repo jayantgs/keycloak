@@ -43,7 +43,7 @@ public class LoadBalancerControllerProvider implements ResourceProvider {
         Container container = null;
         if (balancerName == null || "".equals(balancerName.trim())) {
             if (reg.getContainers().size() == 1) {
-                container = reg.getContainers().get(0);
+                container = reg.getContainers().getFirst();
             } else {
                 throw new IllegalArgumentException("Invalid load balancer configuration request - need to specify load balancer name in @LoadBalancerController");
             }

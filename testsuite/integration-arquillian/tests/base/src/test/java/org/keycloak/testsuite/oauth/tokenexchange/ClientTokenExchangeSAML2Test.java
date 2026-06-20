@@ -267,8 +267,8 @@ public class ClientTokenExchangeSAML2Test extends AbstractKeycloakTest {
             Assertions.assertEquals(60, response.getExpiresIn());
 
             // Audience
-            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().get(0);
-            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().get(0).toString());
+            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().getFirst();
+            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().getFirst().toString());
 
             // NameID
             Assertions.assertEquals("user", ((NameIDType) assertion.getSubject().getSubType().getBaseID()).getValue());
@@ -295,8 +295,8 @@ public class ClientTokenExchangeSAML2Test extends AbstractKeycloakTest {
             Assertions.assertTrue(AssertionUtil.isSignatureValid(assertionElement, publicKeyFromString()));
 
             // Audience
-            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().get(0);
-            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().get(0).toString());
+            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().getFirst();
+            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().getFirst().toString());
 
             // NameID
             Assertions.assertEquals("user", ((NameIDType) assertion.getSubject().getSubType().getBaseID()).getValue());
@@ -345,8 +345,8 @@ public class ClientTokenExchangeSAML2Test extends AbstractKeycloakTest {
             Assertions.assertEquals(30, response.getExpiresIn());
 
             // Audience
-            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().get(0);
-            Assertions.assertEquals(SAML_ENCRYPTED_TARGET, aud.getAudience().get(0).toString());
+            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().getFirst();
+            Assertions.assertEquals(SAML_ENCRYPTED_TARGET, aud.getAudience().getFirst().toString());
 
             // NameID
             Assertions.assertEquals("user", ((NameIDType) assertion.getSubject().getSubType().getBaseID()).getValue());
@@ -388,8 +388,8 @@ public class ClientTokenExchangeSAML2Test extends AbstractKeycloakTest {
             Assertions.assertTrue(AssertionUtil.isSignatureValid(assertionElement, publicKeyFromString()));
 
             // Audience
-            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().get(0);
-            Assertions.assertEquals(SAML_SIGNED_AND_ENCRYPTED_TARGET, aud.getAudience().get(0).toString());
+            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().getFirst();
+            Assertions.assertEquals(SAML_SIGNED_AND_ENCRYPTED_TARGET, aud.getAudience().getFirst().toString());
 
             // NameID
             Assertions.assertEquals("user", ((NameIDType) assertion.getSubject().getSubType().getBaseID()).getValue());
@@ -429,8 +429,8 @@ public class ClientTokenExchangeSAML2Test extends AbstractKeycloakTest {
             AssertionType assertion = (AssertionType) SAMLParser.getInstance().parse(assertionDoc);
 
             // Audience
-            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().get(0);
-            Assertions.assertEquals(SAML_UNSIGNED_AND_UNENCRYPTED_TARGET, aud.getAudience().get(0).toString());
+            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().getFirst();
+            Assertions.assertEquals(SAML_UNSIGNED_AND_UNENCRYPTED_TARGET, aud.getAudience().getFirst().toString());
 
             // NameID
             Assertions.assertEquals("user", ((NameIDType) assertion.getSubject().getSubType().getBaseID()).getValue());
@@ -474,8 +474,8 @@ public class ClientTokenExchangeSAML2Test extends AbstractKeycloakTest {
             Assertions.assertTrue(AssertionUtil.isSignatureValid(assertionElement, publicKeyFromString()));
 
             // Audience
-            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().get(0);
-            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().get(0).toString());
+            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().getFirst();
+            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().getFirst().toString());
 
             // NameID
             Assertions.assertEquals("impersonated-user", ((NameIDType) assertion.getSubject().getSubType().getBaseID()).getValue());
@@ -548,8 +548,8 @@ public class ClientTokenExchangeSAML2Test extends AbstractKeycloakTest {
             Assertions.assertTrue(AssertionUtil.isSignatureValid(assertionElement, publicKeyFromString()));
 
             // Audience
-            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().get(0);
-            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().get(0).toString());
+            AudienceRestrictionType aud = (AudienceRestrictionType) assertion.getConditions().getConditions().getFirst();
+            Assertions.assertEquals(SAML_SIGNED_TARGET, aud.getAudience().getFirst().toString());
 
             // NameID
             Assertions.assertEquals("impersonated-user", ((NameIDType) assertion.getSubject().getSubType().getBaseID()).getValue());

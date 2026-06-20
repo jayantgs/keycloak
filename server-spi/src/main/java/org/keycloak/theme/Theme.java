@@ -34,7 +34,7 @@ public interface Theme {
     String CONTENT_HASH_PATTERN = "contentHashPattern";
     String ABSTRACT_PROPERTY = "abstract";
 
-    enum Type { LOGIN, ACCOUNT, ADMIN, EMAIL, WELCOME, COMMON };
+    enum Type { LOGIN, ACCOUNT, ADMIN, EMAIL, WELCOME, COMMON }
 
     String getName();
 

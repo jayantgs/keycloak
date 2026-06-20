@@ -21,7 +21,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -129,7 +128,7 @@ public class LoggingDistTest {
     @Test
     @Launch({ "start-dev", "--log=console,file"})
     void testKeycloakLogFileCreated(RawDistRootPath path) {
-        Path logFilePath = Paths.get(path.getDistRootPath() + File.separator + LoggingOptions.DEFAULT_LOG_PATH);
+        Path logFilePath = Path.of(path.getDistRootPath() + File.separator + LoggingOptions.DEFAULT_LOG_PATH);
         File logFile = new File(logFilePath.toString());
         assertTrue(logFile.isFile(), "Log file does not exist!");
     }
@@ -149,14 +148,14 @@ public class LoggingDistTest {
 
     @Test
     void failUnknownHandlersInConfFile(KeycloakRunner runner) {
-        runner.getDistribution(RawKeycloakDistribution.class).copyOrReplaceFileFromClasspath("/logging/keycloak.conf", Paths.get("conf", "keycloak.conf"));
+        runner.getDistribution(RawKeycloakDistribution.class).copyOrReplaceFileFromClasspath("/logging/keycloak.conf", Path.of("conf", "keycloak.conf"));
         CLIResult cliResult = runner.run("start-dev");
         cliResult.assertError("Invalid value for option 'kc.log' in keycloak.conf: foo. Expected values are: console, file, syslog");
     }
 
     @Test
     void failEmptyLogErrorFromConfFileError(KeycloakRunner runner) {
-        runner.getDistribution(RawKeycloakDistribution.class).copyOrReplaceFileFromClasspath("/logging/emptylog.conf", Paths.get("conf", "emptylog.conf"));
+        runner.getDistribution(RawKeycloakDistribution.class).copyOrReplaceFileFromClasspath("/logging/emptylog.conf", Path.of("conf", "emptylog.conf"));
         CLIResult cliResult = runner.run(CONFIG_FILE_LONG_NAME+"=../conf/emptylog.conf", "start-dev");
         cliResult.assertError("Invalid value for option 'kc.log' in emptylog.conf: . Expected values are: console, file, syslog");
     }
@@ -311,7 +310,7 @@ public class LoggingDistTest {
     }
 
     protected static String readFile(String path, String fileType) {
-        Path logFilePath = Paths.get(path);
+        Path logFilePath = Path.of(path);
         File logFile = new File(logFilePath.toString());
         assertTrue(logFile.isFile(), "%s file does not exist!".formatted(fileType));
 

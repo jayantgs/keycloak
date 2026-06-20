@@ -48,7 +48,7 @@ public class CredentialScopeUtils {
                     credConfigId, realmModel.getName());
             return null;
         } else {
-            return credScopes.get(0);
+            return credScopes.getFirst();
         }
     }
 
@@ -67,7 +67,7 @@ public class CredentialScopeUtils {
                     scope, realmModel.getName(), clientScopeNames);
             return null;
         }
-        return !credScopes.isEmpty() ? credScopes.get(0) : null;
+        return !credScopes.isEmpty() ? credScopes.getFirst() : null;
     }
 
     /**

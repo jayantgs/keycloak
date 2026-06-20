@@ -127,7 +127,7 @@ public class BrokerTest extends AbstractSamlTest {
             attribute.addAttributeValue("v@w.x");
             attrStatement.addAttribute(new ASTChoiceType(attribute));
 
-            res.getAssertions().get(0).getAssertion().addStatement(attrStatement);
+            res.getAssertions().getFirst().getAssertion().addStatement(attrStatement);
 
             return res;
         } catch (ConfigurationException | ProcessingException ex) {
@@ -256,7 +256,7 @@ public class BrokerTest extends AbstractSamlTest {
                         final ResponseType rt = (ResponseType) resp;
 
                         final AssertionType assertion = rt.getAssertions()
-                                .get(0)
+                                .getFirst()
                                 .getAssertion();
 
                         // Remove NameID from subject
@@ -268,7 +268,7 @@ public class BrokerTest extends AbstractSamlTest {
                         AttributeType attribute = new AttributeType("user");
                         attribute.addAttributeValue(userName);
                         attrStatement.addAttribute(new ASTChoiceType(attribute));
-                        rt.getAssertions().get(0).getAssertion().addStatement(attrStatement);
+                        rt.getAssertions().getFirst().getAssertion().addStatement(attrStatement);
 
                         return rt;
                     })
@@ -428,7 +428,7 @@ public class BrokerTest extends AbstractSamlTest {
               .transformObject(this::createAuthnResponse)
               .transformObject(resp -> {  // always invent a new user identified by a different email address
                   ResponseType rt = (ResponseType) resp;
-                  AssertionType a = rt.getAssertions().get(0).getAssertion();
+                  AssertionType a = rt.getAssertions().getFirst().getAssertion();
 
                   NameIDType nameId = new NameIDType();
                   nameId.setFormat(URI.create(JBossSAMLURIConstants.NAMEID_FORMAT_EMAIL.get()));
@@ -458,7 +458,7 @@ public class BrokerTest extends AbstractSamlTest {
 
         try (SamlBackchannelArtifactResolveReceiver samlBackchannelArtifactResolveReceiver = new SamlBackchannelArtifactResolveReceiver(
                 8082,
-                realm.clients().findByClientId(SAML_CLIENT_ID_SALES_POST).get(0)
+                realm.clients().findByClientId(SAML_CLIENT_ID_SALES_POST).getFirst()
         )) {
 
             IdentityProviderRepresentation rep = addIdentityProvider("https://saml.idp/saml");

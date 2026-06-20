@@ -23,6 +23,8 @@
  */
 package org.jvnet.libpam;
 
+import java.io.Serial;
+
 /**
  * Exception in PAM invoactions.
  *
@@ -44,5 +46,6 @@ public class PAMException extends Exception {
         super(cause);
     }
 
+    @Serial
     private static final long serialVersionUID = 1L;
 }

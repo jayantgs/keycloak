@@ -430,7 +430,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
                 assertUserDisabledReason(BruteForceProtector.DISABLED_BY_PERMANENT_LOCKOUT);
             }
         } finally {
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
         }
@@ -440,7 +440,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
     @Test
     public void testNumberOfFailuresForDisabledUsersWithPasswordGrantType() {
         try {
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             assertUserNumberOfFailures(user.getId(), 0);
             user.setEnabled(false);
             updateUser(user);
@@ -464,7 +464,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
 
             assertUserNumberOfFailures(user.getId(), 0);
         } finally {
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
             events.clear();
@@ -473,7 +473,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
 
     @Test
     public void testNumberOfFailuresForTemporaryDisabledUsersWithPasswordGrantType() throws Exception {
-        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
 
         // Lock user (temporarily) and make sure the number of failures matches failure factor
         lockUserWithPasswordGrant();
@@ -494,7 +494,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             realm.setPermanentLockout(true);
             managedRealm.admin().update(realm);
 
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
 
             // Lock user (permanently) and make sure the number of failures matches failure factor
             lockUserWithPasswordGrant();
@@ -509,7 +509,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
         } finally {
             realm.setPermanentLockout(false);
             managedRealm.admin().update(realm);
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
         }
@@ -589,7 +589,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             realm.setPermanentLockout(false);
             realm.setMaxDeltaTimeSeconds(20);
             managedRealm.admin().update(realm);
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
         }
@@ -633,7 +633,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
     public void testByMultipleStrategy() {
 
         try {
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             loginSuccess();
             loginInvalidPassword();
             loginInvalidPassword();
@@ -653,7 +653,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
     @Test
     public void testLinearStrategy() {
         RealmRepresentation realm = managedRealm.admin().toRepresentation();
-        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
         try {
             realm.setBruteForceStrategy(RealmRepresentation.BruteForceStrategy.LINEAR);
             managedRealm.admin().update(realm);
@@ -691,7 +691,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
 
     @Test
     public void testEmail() {
-        String userId = adminClient.realm("test").users().search("user2", null, null, null, 0, 1).get(0).getId();
+        String userId = adminClient.realm("test").users().search("user2", null, null, null, 0, 1).getFirst().getId();
 
         loginInvalidPassword("user2");
         loginInvalidPassword("user2");
@@ -701,21 +701,21 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
     
     @Test
     public void testUserDisabledTemporaryLockout() {
-        String userId = adminClient.realm("test").users().search("test-user@localhost", null, null, null, 0, 1).get(0).getId();
+        String userId = adminClient.realm("test").users().search("test-user@localhost", null, null, null, 0, 1).getFirst().getId();
 
         loginInvalidPassword();
         loginInvalidPassword();
         expectTemporarilyDisabled();
 
         assertTrue(managedRealm.admin().users().get(userId).toRepresentation().isEnabled());
-        assertTrue(managedRealm.admin().users().search("test-user@localhost", true).get(0).isEnabled());
+        assertTrue(managedRealm.admin().users().search("test-user@localhost", true).getFirst().isEnabled());
         assertEquals(Boolean.TRUE, managedRealm.admin().attackDetection().bruteForceUserStatus(userId).get("disabled"));
     }
 
     @Test
     public void testUserDisabledAfterSwitchFromMixedToPermanentLockout() {
         UsersResource users = managedRealm.admin().users();
-        UserRepresentation user = users.search("test-user@localhost", null, null, null, 0, 1).get(0);
+        UserRepresentation user = users.search("test-user@localhost", null, null, null, 0, 1).getFirst();
 
         // temporarily lockout
         loginInvalidPassword();
@@ -724,7 +724,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
         assertUserNumberOfFailures(user.getId(), 2);
         // user is still enabled during temporary lockout
         assertTrue(users.get(user.getId()).toRepresentation().isEnabled());
-        assertTrue(users.search("test-user@localhost", true).get(0).isEnabled());
+        assertTrue(users.search("test-user@localhost", true).getFirst().isEnabled());
         assertEquals(Boolean.TRUE, managedRealm.admin().attackDetection().bruteForceUserStatus(user.getId()).get("disabled"));
 
         RealmRepresentation realm = managedRealm.admin().toRepresentation();
@@ -741,7 +741,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             // the user did not try to successfully authenticate yet to clear the login failures
             user = users.get(user.getId()).toRepresentation();
             assertFalse(user.isEnabled());
-            assertFalse(users.search("test-user@localhost", true).get(0).isEnabled());
+            assertFalse(users.search("test-user@localhost", true).getFirst().isEnabled());
             assertEquals(Boolean.TRUE, managedRealm.admin().attackDetection().bruteForceUserStatus(user.getId()).get("disabled"));
             expectPermanentlyDisabled();
 
@@ -750,7 +750,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             users.get(user.getId()).update(user);
             user = users.get(user.getId()).toRepresentation();
             assertTrue(user.isEnabled());
-            assertTrue(users.search("test-user@localhost", true).get(0).isEnabled());
+            assertTrue(users.search("test-user@localhost", true).getFirst().isEnabled());
             Map<String, Object> userAttackInfo = managedRealm.admin().attackDetection().bruteForceUserStatus(user.getId());
             assertEquals(Boolean.FALSE, userAttackInfo.get("disabled"));
             assertThat((Integer) userAttackInfo.get("numFailures"), is(0));
@@ -839,7 +839,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             // assert
             expectPermanentlyDisabled();
 
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             assertFalse(user.isEnabled());
             assertUserDisabledReason(BruteForceProtector.DISABLED_BY_PERMANENT_LOCKOUT);
 
@@ -848,7 +848,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             assertUserDisabledReason(null);
         } finally {
             runOnServerMaster.run(RunHelpers.removeEventsToEmailEventListenerProvider(Collections.singletonList(EventType.USER_DISABLED_BY_PERMANENT_LOCKOUT)));
-            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
         }
@@ -879,7 +879,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             // assert
             expectPermanentlyDisabled();
 
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             assertFalse(user.isEnabled());
             assertUserDisabledReason(BruteForceProtector.DISABLED_BY_PERMANENT_LOCKOUT);
 
@@ -889,7 +889,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
         } finally {
             realm.setPermanentLockout(false);
             managedRealm.admin().update(realm);
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
         }
@@ -934,7 +934,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             realm.setPermanentLockout(false);
             realm.setMaxTemporaryLockouts(0);
             managedRealm.admin().update(realm);
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
         }
@@ -952,7 +952,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             loginInvalidPassword();
             expectTemporarilyDisabled();
             timeOffSet.set(21);
-            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             Map<String, Object> status = adminClient.realm("test").attackDetection().bruteForceUserStatus(user.getId());
             assertEquals(1, status.get("numTemporaryLockouts"));
             loginSuccess();
@@ -981,7 +981,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             loginSuccess();
 
             // assert
-            assertTrue(adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0).isEnabled());
+            assertTrue(adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst().isEnabled());
         } finally {
             realm.setPermanentLockout(false);
             managedRealm.admin().update(realm);
@@ -996,7 +996,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
         Assertions.assertEquals(response.getError(), "invalid_grant");
         Assertions.assertEquals(response.getErrorDescription(), "Invalid user credentials");
 
-        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
         Map<String, Object> userAttackInfo = adminClient.realm("test").attackDetection().bruteForceUserStatus(user.getId());
         assertThat((Integer) userAttackInfo.get("numFailures"), is(1));
 
@@ -1022,7 +1022,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
 
     @Test
     public void testResetPassword() throws Exception {
-        String userId = adminClient.realm("test").users().search("user2", null, null, null, 0, 1).get(0).getId();
+        String userId = adminClient.realm("test").users().search("user2", null, null, null, 0, 1).getFirst().getId();
 
         loginInvalidPassword("user2");
         loginInvalidPassword("user2");
@@ -1073,14 +1073,14 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
     @Test
     public void testRaceAttackTemporaryLockout() throws Exception {
         RealmRepresentation realm = managedRealm.admin().toRepresentation();
-        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
         try {
             realm.setWaitIncrementSeconds(120);
             realm.setQuickLoginCheckMilliSeconds(120000L);
             managedRealm.admin().update(realm);
             clearUserFailures();
             clearAllUserFailures();
-            user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             managedRealm.admin().users().get(user.getId()).update(user);
             String totpSecret = totp.generateTOTP("totpSecret");
@@ -1129,14 +1129,14 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
     @Test
     public void testRaceAttackPermanentLockout() throws Exception {
         RealmRepresentation realm = managedRealm.admin().toRepresentation();
-        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+        UserRepresentation user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
         try {
             realm.setPermanentLockout(true);
             managedRealm.admin().update(realm);
             raceAttack(user);
             clearUserFailures();
             clearAllUserFailures();
-            user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).get(0);
+            user = adminClient.realm("test").users().search("test-user@localhost", 0, 1).getFirst();
             user.setEnabled(true);
             managedRealm.admin().users().get(user.getId()).update(user);
             String totpSecret = totp.generateTOTP("totpSecret");
@@ -1222,12 +1222,12 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
             .details(Details.USERNAME, username)
             .details(Details.REDIRECT_URI, oauth.getRedirectUri())
             .withoutDetails(Details.CONSENT);
-        UserRepresentation user = managedRealm.admin().users().search(username, true).get(0);
+        UserRepresentation user = managedRealm.admin().users().search(username, true).getFirst();
         user = managedRealm.admin().users().get(user.getId()).toRepresentation();
         List<String> disabledReason = user.getAttributes().get(UserModel.DISABLED_REASON);
         assertNotNull(disabledReason);
         assertEquals(1, disabledReason.size());
-        assertEquals(BruteForceProtector.DISABLED_BY_PERMANENT_LOCKOUT, disabledReason.get(0));
+        assertEquals(BruteForceProtector.DISABLED_BY_PERMANENT_LOCKOUT, disabledReason.getFirst());
     }
 
     public void loginSuccess() {
@@ -1379,7 +1379,7 @@ public class BruteForceTest extends AbstractChangeImportedUserPasswordsTest {
     private void assertUserDisabledReason(String expected) {
         String actual = adminClient.realm("test").users()
                 .search("test-user@localhost", 0, 1)
-                .get(0)
+                .getFirst()
                 .firstAttribute(UserModel.DISABLED_REASON);
         assertEquals(expected, actual);
     }

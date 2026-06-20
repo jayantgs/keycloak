@@ -35,11 +35,8 @@ public class ExtractRealmKeysFromRealmTable extends CustomKeycloakTask {
     @Override
     protected void generateStatementsImpl() throws CustomChangeException {
         try {
-            PreparedStatement statement = jdbcConnection.prepareStatement("select ID, PRIVATE_KEY, CERTIFICATE from " + getTableName("REALM"));
-
-            try {
-                ResultSet resultSet = statement.executeQuery();
-                try {
+            try (PreparedStatement statement = jdbcConnection.prepareStatement("select ID, PRIVATE_KEY, CERTIFICATE from " + getTableName("REALM"))) {
+                try (ResultSet resultSet = statement.executeQuery()) {
                     while (resultSet.next()) {
                         String realmId = resultSet.getString(1);
                         String privateKeyPem = resultSet.getString(2);
@@ -61,11 +58,7 @@ public class ExtractRealmKeysFromRealmTable extends CustomKeycloakTask {
                         statements.add(componentConfigStatement(componentId, "privateKey", privateKeyPem));
                         statements.add(componentConfigStatement(componentId, "certificate", certificatePem));
                     }
-                } finally {
-                    resultSet.close();
                 }
-            } finally {
-                statement.close();
             }
 
             confirmationMessage.append("Updated " + statements.size() + " records in USER_FEDERATION_PROVIDER table");

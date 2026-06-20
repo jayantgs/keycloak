@@ -262,7 +262,7 @@ public final class DefaultUserProfile implements UserProfile {
                 }
 
                 boolean isUnmanagedAttribute = metadata.getAttribute(name).isEmpty();
-                String value = isUnmanagedAttribute ? null : values.get(0);
+                String value = isUnmanagedAttribute ? null : values.getFirst();
 
                 if (UserModel.USERNAME.equals(name)) {
                     rep.setUsername(value);

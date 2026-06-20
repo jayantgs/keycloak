@@ -28,8 +28,8 @@ public class DefaultFreeMarkerProvider implements FreeMarkerProvider {
 
     @Override
     public String processTemplate(Object data, String templateName, Theme theme) throws FreeMarkerException {
-        if (data instanceof Map) {
-            ((Map)data).put("kcSanitize", kcSanitizeMethod);
+        if (data instanceof Map map) {
+            map.put("kcSanitize", kcSanitizeMethod);
         }
 
         try {

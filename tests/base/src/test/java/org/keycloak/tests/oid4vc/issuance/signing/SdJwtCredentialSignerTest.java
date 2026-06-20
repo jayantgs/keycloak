@@ -264,7 +264,7 @@ public class SdJwtCredentialSignerTest extends OID4VCIssuerTestBase {
                 if (keyWrapper.getCertificate() != null) {
                     try {
                         String expectedCert = Base64.getEncoder().encodeToString(keyWrapper.getCertificate().getEncoded());
-                        assertEquals(expectedCert, header.getX5c().get(0), "First certificate in x5c should match the signing key certificate");
+                        assertEquals(expectedCert, header.getX5c().getFirst(), "First certificate in x5c should match the signing key certificate");
                     } catch (CertificateEncodingException e) {
                         fail("Failed to encode certificate for comparison: " + e.getMessage());
                     }
@@ -367,7 +367,7 @@ public class SdJwtCredentialSignerTest extends OID4VCIssuerTestBase {
                         throw new RuntimeException(e);
                     }
                 })
-                .map(dl -> new DisclosedClaim((String) dl.get(0), (String) dl.get(1), dl.get(2)))
+                .map(dl -> new DisclosedClaim((String) dl.getFirst(), (String) dl.get(1), dl.get(2)))
                 .forEach(dc -> assertTrue(undisclosed.contains(dc.getHash()), "Every disclosure claim should be provided in the undisclosures."));
 
     }

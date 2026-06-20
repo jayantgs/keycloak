@@ -150,7 +150,7 @@ public class RealmDefaultConfigTest extends AbstractRealmTest {
 
         ClientRepresentation converted = managedRealm.admin().convertClientDescription(JsonSerialization.writeValueAsString(description));
         assertEquals("client-id", converted.getClientId());
-        assertEquals("http://localhost", converted.getRedirectUris().get(0));
+        assertEquals("http://localhost", converted.getRedirectUris().getFirst());
     }
 
     @Test
@@ -159,7 +159,7 @@ public class RealmDefaultConfigTest extends AbstractRealmTest {
 
         ClientRepresentation converted = managedRealm.admin().convertClientDescription(description);
         assertEquals(1, converted.getRedirectUris().size());
-        assertEquals("http://localhost", converted.getRedirectUris().get(0));
+        assertEquals("http://localhost", converted.getRedirectUris().getFirst());
     }
 
     @Test
@@ -169,7 +169,7 @@ public class RealmDefaultConfigTest extends AbstractRealmTest {
         ClientRepresentation converted = managedRealm.admin().convertClientDescription(description);
         assertEquals("loadbalancer-9.siroe.com", converted.getClientId());
         assertEquals(2, converted.getRedirectUris().size());
-        assertEquals("https://LoadBalancer-9.siroe.com:3443/federation/Consumer/metaAlias/sp", converted.getRedirectUris().get(0));
+        assertEquals("https://LoadBalancer-9.siroe.com:3443/federation/Consumer/metaAlias/sp", converted.getRedirectUris().getFirst());
         assertEquals("https://LoadBalancer-9.siroe.com:3443/federation/Consumer/metaAlias/sp", converted.getRedirectUris().get(1));
     }
 

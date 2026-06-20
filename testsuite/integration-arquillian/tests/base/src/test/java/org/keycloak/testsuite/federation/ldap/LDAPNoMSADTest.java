@@ -163,7 +163,7 @@ public class LDAPNoMSADTest extends AbstractLDAPTest {
         });
 
         // Update some user attributes not mapped to DN. DN won't be changed
-        String userId = managedRealm.admin().users().search("johnkeycloak3").get(0).getId();
+        String userId = managedRealm.admin().users().search("johnkeycloak3").getFirst().getId();
         UserResource user = managedRealm.admin().users().get(userId);
 
         UserRepresentation userRep = user.toRepresentation();
@@ -190,7 +190,7 @@ public class LDAPNoMSADTest extends AbstractLDAPTest {
     }
 
     private void assertFirstRDNEndsWith(UserRepresentation user, String expectedUsernameInDN, String expectedLastNameInDN) {
-        String currentDN = user.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN).get(0);
+        String currentDN = user.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN).getFirst();
         LDAPDn.RDN firstRDN = LDAPDn.fromString(currentDN).getFirstRdn();
 
         // Order is not guaranteed and can be dependent on LDAP server, so can't test simple string
@@ -198,7 +198,7 @@ public class LDAPNoMSADTest extends AbstractLDAPTest {
         Assertions.assertEquals(2, rdnKeys.size());
         Assertions.assertEquals(expectedLastNameInDN, firstRDN.getAttrValue("sn"));
         rdnKeys.remove("sn");
-        Assertions.assertEquals(expectedUsernameInDN, firstRDN.getAttrValue(rdnKeys.get(0)));
+        Assertions.assertEquals(expectedUsernameInDN, firstRDN.getAttrValue(rdnKeys.getFirst()));
     }
 
 

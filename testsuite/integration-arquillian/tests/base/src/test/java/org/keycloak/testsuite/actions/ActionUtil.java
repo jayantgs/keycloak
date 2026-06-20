@@ -41,7 +41,7 @@ public class ActionUtil {
     }
 
     public static UserRepresentation findUserWithAdminClient(Keycloak adminClient, String username) {
-        return adminClient.realm("test").users().search(username, null, null, null, 0, 1).get(0);
+        return adminClient.realm("test").users().search(username, null, null, null, 0, 1).getFirst();
     }
 
     public static void addRequiredActionForUser(RealmRepresentation testRealm, String userName, String action) {
@@ -53,7 +53,7 @@ public class ActionUtil {
         List<RequiredActionProviderRepresentation> requiredActions = testRealm.getRequiredActions();
         if (requiredActions == null) requiredActions = new LinkedList();
         
-        RequiredActionProviderRepresentation last = requiredActions.get(requiredActions.size() - 1);
+        RequiredActionProviderRepresentation last = requiredActions.getLast();
 
         RequiredActionProviderRepresentation action = new RequiredActionProviderRepresentation();
         action.setAlias(providerId);

@@ -59,12 +59,9 @@ public class ExecutionTest extends AbstractAuthenticationTest {
         // copy built-in flow so we get a new editable flow
         HashMap<String, Object> params = new HashMap<>();
         params.put("newName", "new-browser-flow");
-        Response response = authMgmtResource.copy("browser", params);
-        AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
-        try {
+        try (Response response = authMgmtResource.copy("browser", params)) {
+            AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
             Assertions.assertEquals(201, response.getStatus(), "Copy flow");
-        } finally {
-            response.close();
         }
 
         // create Conditional OTP Form execution
@@ -87,12 +84,8 @@ public class ExecutionTest extends AbstractAuthenticationTest {
         AuthenticatorConfigRepresentation authConfigRep = new AuthenticatorConfigRepresentation();
         authConfigRep.setAlias("conditional-otp-form-config-alias");
         authConfigRep.setConfig(config);
-        response = authMgmtResource.newExecutionConfig(exec.getId(), authConfigRep);
-
-        try {
+        try (Response response = authMgmtResource.newExecutionConfig(exec.getId(), authConfigRep)) {
             authConfigRep.setId(ApiUtil.getCreatedId(response));
-        } finally {
-            response.close();
         }
 
         // try to update the config adn check
@@ -129,12 +122,9 @@ public class ExecutionTest extends AbstractAuthenticationTest {
 
         // copy built-in flow so we get a new editable flow
         params.put("newName", "Copy-of-browser");
-        Response response = authMgmtResource.copy("browser", params);
-        AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
-        try {
+        try (Response response = authMgmtResource.copy("browser", params)) {
+            AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
             Assertions.assertEquals(201, response.getStatus(), "Copy flow");
-        } finally {
-            response.close();
         }
 
         // add execution using inexistent provider
@@ -184,30 +174,21 @@ public class ExecutionTest extends AbstractAuthenticationTest {
         rep.setRequirement(CONDITIONAL);
 
         // Should fail - missing parent flow
-        response = authMgmtResource.addExecution(rep);
-        try {
+        try (Response response = authMgmtResource.addExecution(rep)) {
             Assertions.assertEquals(400, response.getStatus(), "added execution missing parent flow");
-        } finally {
-            response.close();
         }
 
         // Should fail - not existent parent flow
         rep.setParentFlow("not-existent-id");
-        response = authMgmtResource.addExecution(rep);
-        try {
+        try (Response response = authMgmtResource.addExecution(rep)) {
             Assertions.assertEquals(400, response.getStatus(), "added execution missing parent flow");
-        } finally {
-            response.close();
         }
 
         // Should fail - add execution to builtin flow
         AuthenticationFlowRepresentation browserFlow = findFlowByAlias("browser", authMgmtResource.getFlows());
         rep.setParentFlow(browserFlow.getId());
-        response = authMgmtResource.addExecution(rep);
-        try {
+        try (Response response = authMgmtResource.addExecution(rep)) {
             Assertions.assertEquals(400, response.getStatus(), "added execution to builtin flow");
-        } finally {
-            response.close();
         }
 
         // get Copy-of-browser flow id, and set it on execution

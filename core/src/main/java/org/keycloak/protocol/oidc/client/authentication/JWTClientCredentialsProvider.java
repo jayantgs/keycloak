@@ -159,8 +159,8 @@ public class JWTClientCredentialsProvider implements ClientCredentialsProvider {
 
         if (cfgObj instanceof String) {
             return Integer.parseInt(cfgObj.toString());
-        } else if (cfgObj instanceof Number) {
-            return ((Number) cfgObj).intValue();
+        } else if (cfgObj instanceof Number number) {
+            return number.intValue();
         } else {
             throw new IllegalArgumentException("Can't parse " + cfgKey + " from the config. Value is " + cfgObj);
         }

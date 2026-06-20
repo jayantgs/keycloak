@@ -133,8 +133,8 @@ public class ClientSecretRotationExecutor implements
     private void rotateSecret(ClientCRUDContext crudContext,
                               OIDCClientSecretConfigWrapper clientConfigWrapper) {
 
-        if (crudContext instanceof ClientSecretRotationContext) {
-            ClientSecretRotationContext secretRotationContext = ((ClientSecretRotationContext) crudContext);
+        if (crudContext instanceof ClientSecretRotationContext context) {
+            ClientSecretRotationContext secretRotationContext = context;
             if (secretRotationContext.isForceRotation()) {
                 logger.debugv("Force rotation for client {0}", clientConfigWrapper.getId());
                 updateRotateSecret(clientConfigWrapper, secretRotationContext.getCurrentSecret());

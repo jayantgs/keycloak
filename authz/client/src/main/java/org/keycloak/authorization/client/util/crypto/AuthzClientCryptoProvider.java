@@ -61,7 +61,7 @@ public class AuthzClientCryptoProvider implements CryptoProvider {
     @Override
     public Provider getBouncyCastleProvider() {
         try {
-            return KeyStore.getInstance(KeyStore.getDefaultType()).getProvider();
+            return KeyStore.getInstance("jks").getProvider();
         } catch (KeyStoreException e) {
             throw new IllegalStateException(e);
         }
@@ -131,7 +131,7 @@ public class AuthzClientCryptoProvider implements CryptoProvider {
                     throw new IOException("Invalid sequence with size different to 2");
                 }
 
-                BigInteger rBigInteger = ASN1Decoder.create(seq.get(0)).readInteger();
+                BigInteger rBigInteger = ASN1Decoder.create(seq.getFirst()).readInteger();
                 BigInteger sBigInteger = ASN1Decoder.create(seq.get(1)).readInteger();
 
                 byte[] r = integerToBytes(rBigInteger, len);

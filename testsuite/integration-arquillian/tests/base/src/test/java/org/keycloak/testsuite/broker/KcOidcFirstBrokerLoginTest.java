@@ -182,7 +182,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
     @Test
     public void testLinkAccountByReauthenticationWithDifferentBroker() {
         KcSamlBrokerConfiguration samlBrokerConfig = KcSamlBrokerConfiguration.INSTANCE;
-        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().get(0);
+        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().getFirst();
         IdentityProviderRepresentation samlBroker = samlBrokerConfig.setUpIdentityProvider();
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
 
@@ -220,7 +220,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
             log.debug("Clicking social " + samlBrokerConfig.getIDPAlias());
             loginPage.clickSocial(samlBrokerConfig.getIDPAlias());
 
-            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).get(0).getId(), 2);
+            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).getFirst().getId(), 2);
         } finally {
             updateExecutions(AbstractBrokerTest::setUpMissingUpdateProfileOnFirstLogin);
             removeUserByUsername(consumerRealm, "consumer");
@@ -230,13 +230,13 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
     @Test
     public void testFilterMultipleBrokerWhenReauthenticating() {
         KcSamlBrokerConfiguration samlBrokerConfig = KcSamlBrokerConfiguration.INSTANCE;
-        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().get(0);
+        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().getFirst();
         IdentityProviderRepresentation samlBroker = samlBrokerConfig.setUpIdentityProvider();
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
 
         // create another oidc broker
         KcOidcBrokerConfiguration oidcBrokerConfig = KcOidcBrokerConfiguration.INSTANCE;
-        ClientRepresentation oidcClient = oidcBrokerConfig.createProviderClients().get(0);
+        ClientRepresentation oidcClient = oidcBrokerConfig.createProviderClients().getFirst();
         IdentityProviderRepresentation oidcBroker = oidcBrokerConfig.setUpIdentityProvider();
         oidcBroker.setAlias("kc-oidc-idp2");
         oidcBroker.setDisplayName("kc-oidc-idp2");
@@ -282,7 +282,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
             log.debug("Clicking social " + samlBrokerConfig.getIDPAlias());
             loginPage.clickSocial(samlBrokerConfig.getIDPAlias());
 
-            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).get(0).getId(), 2);
+            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).getFirst().getId(), 2);
         } finally {
             updateExecutions(AbstractBrokerTest::setUpMissingUpdateProfileOnFirstLogin);
             removeUserByUsername(consumerRealm, "consumer");
@@ -296,7 +296,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
     @Test
     public void testNestedFirstBrokerFlow() {
         KcSamlBrokerConfiguration samlBrokerConfig = KcSamlBrokerConfiguration.INSTANCE;
-        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().get(0);
+        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().getFirst();
         IdentityProviderRepresentation samlBroker = samlBrokerConfig.setUpIdentityProvider();
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
 
@@ -329,7 +329,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
             loginPage.clickSocial(samlBrokerConfig.getIDPAlias());
             assertEquals(String.format("The %s user %s is not linked to any known user.", samlBrokerConfig.getIDPAlias(), samlBrokerConfig.getUserLogin()), loginPage.getError());
 
-            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).get(0).getId(), 0);
+            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).getFirst().getId(), 0);
         } finally {
             updateExecutions(AbstractBrokerTest::setUpMissingUpdateProfileOnFirstLogin);
             removeUserByUsername(consumerRealm, "consumer");
@@ -342,7 +342,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
     @Test
     public void testLoginWithDifferentBrokerWhenUpdatingProfile() {
         KcSamlBrokerConfiguration samlBrokerConfig = KcSamlBrokerConfiguration.INSTANCE;
-        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().get(0);
+        ClientRepresentation samlClient = samlBrokerConfig.createProviderClients().getFirst();
         IdentityProviderRepresentation samlBroker = samlBrokerConfig.setUpIdentityProvider();
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
 
@@ -373,7 +373,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
             log.debug("Clicking social " + samlBrokerConfig.getIDPAlias());
             loginPage.clickSocial(samlBrokerConfig.getIDPAlias());
 
-            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).get(0).getId(), 1);
+            assertNumFederatedIdentities(consumerRealm.users().search(samlBrokerConfig.getUserLogin()).getFirst().getId(), 1);
         } finally {
             updateExecutions(AbstractBrokerTest::setUpMissingUpdateProfileOnFirstLogin);
             removeUserByUsername(consumerRealm, "consumer");
@@ -800,7 +800,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
         // the original username is preserved
         List<FederatedIdentityRepresentation> federatedIdentities = realm.users().get(userRepresentation.getId()).getFederatedIdentity();
         assertFalse(federatedIdentities.isEmpty());
-        FederatedIdentityRepresentation federatedIdentity = federatedIdentities.get(0);
+        FederatedIdentityRepresentation federatedIdentity = federatedIdentities.getFirst();
         assertEquals(expectedBrokeredUserName, federatedIdentity.getUserName());
     }
 
@@ -826,7 +826,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
         // the original username is preserved
         List<FederatedIdentityRepresentation> federatedIdentities = realm.users().get(userRepresentation.getId()).getFederatedIdentity();
         assertFalse(federatedIdentities.isEmpty());
-        FederatedIdentityRepresentation federatedIdentity = federatedIdentities.get(0);
+        FederatedIdentityRepresentation federatedIdentity = federatedIdentities.getFirst();
         assertEquals(expectedBrokeredUserName.toLowerCase(), federatedIdentity.getUserName());
     }
 
@@ -849,7 +849,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
 
         // to avoid update profile required action
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
-        UserRepresentation brokerUser = providerRealm.users().search(bc.getUserLogin()).get(0);
+        UserRepresentation brokerUser = providerRealm.users().search(bc.getUserLogin()).getFirst();
         brokerUser.setFirstName("f");
         brokerUser.setLastName("l");
         providerRealm.users().get(brokerUser.getId()).update(brokerUser);
@@ -903,7 +903,7 @@ public class KcOidcFirstBrokerLoginTest extends AbstractFirstBrokerLoginTest {
 
         // to avoid update profile required action
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
-        UserRepresentation brokerUser = providerRealm.users().search(bc.getUserLogin()).get(0);
+        UserRepresentation brokerUser = providerRealm.users().search(bc.getUserLogin()).getFirst();
         brokerUser.setFirstName("f");
         brokerUser.setLastName("l");
         providerRealm.users().get(brokerUser.getId()).update(brokerUser);

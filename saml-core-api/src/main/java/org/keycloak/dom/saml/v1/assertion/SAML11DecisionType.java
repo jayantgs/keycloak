@@ -26,5 +26,5 @@ package org.keycloak.dom.saml.v1.assertion;
  * @since Jun 22, 2011
  */
 public enum SAML11DecisionType {
-    Permit, Deny, Indeterminate;
+    Permit, Deny, Indeterminate
 }

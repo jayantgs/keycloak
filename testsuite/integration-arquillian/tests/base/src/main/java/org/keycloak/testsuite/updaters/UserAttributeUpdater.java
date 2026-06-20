@@ -45,7 +45,7 @@ public class UserAttributeUpdater extends ServerResourceUpdater<UserAttributeUpd
           .filter(ur -> userName.equalsIgnoreCase(ur.getUsername()))
           .collect(Collectors.toList());
         assertThat(foundUsers, hasSize(1));
-        UserResource userRes = users.get(foundUsers.get(0).getId());
+        UserResource userRes = users.get(foundUsers.getFirst().getId());
 
         return new UserAttributeUpdater(userRes, realm);
     }

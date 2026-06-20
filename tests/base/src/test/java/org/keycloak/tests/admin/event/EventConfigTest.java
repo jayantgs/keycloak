@@ -60,7 +60,7 @@ public class EventConfigTest {
 
         List<String> eventListeners = configRep.getEventsListeners();
         Assertions.assertEquals(1, eventListeners.size());
-        Assertions.assertEquals("jboss-logging", eventListeners.get(0));
+        Assertions.assertEquals("jboss-logging", eventListeners.getFirst());
     }
 
     @Test
@@ -81,7 +81,7 @@ public class EventConfigTest {
         configRep = configRealm.admin().getRealmEventsConfig();
         List<String> eventListeners = configRep.getEventsListeners();
         Assertions.assertEquals(1, eventListeners.size());
-        Assertions.assertEquals("email", eventListeners.get(0));
+        Assertions.assertEquals("email", eventListeners.getFirst());
     }
 
     @Test

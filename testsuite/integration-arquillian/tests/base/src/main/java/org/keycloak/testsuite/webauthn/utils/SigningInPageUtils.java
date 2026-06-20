@@ -106,7 +106,7 @@ public class SigningInPageUtils {
     public static SigningInPage.UserCredential getNewestUserCredential(UserResource userResource, SigningInPage.CredentialType credentialType) {
         List<CredentialRepresentation> credentials = userResource.credentials();
         SigningInPage.UserCredential userCredential =
-                credentialType.getUserCredential(credentials.get(credentials.size() - 1).getId());
+                credentialType.getUserCredential(credentials.getLast().getId());
 
         assertThat(userCredential.isPresent(), is(true));
         return userCredential;

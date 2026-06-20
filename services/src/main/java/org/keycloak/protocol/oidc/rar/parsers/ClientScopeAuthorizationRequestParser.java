@@ -79,8 +79,7 @@ public class ClientScopeAuthorizationRequestParser implements AuthorizationReque
             // Go through the parsed requested scopes and attempt to match them against the optional scopes list
             intermediaryScopeRepresentations = TokenManager.parseScopeParameter(scopeParam).collect(Collectors.toSet()).stream()
                     .map((String requestScope) -> getMatchingClientScope(requestScope, client.getClientScopes(false).values()))
-                    .filter(Optional::isPresent)
-                    .map(Optional::get)
+                    .flatMap(Optional::stream)
                     .collect(Collectors.toSet());
         }
 

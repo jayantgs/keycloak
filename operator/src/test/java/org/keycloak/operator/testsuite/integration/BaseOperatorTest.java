@@ -233,13 +233,13 @@ public enum OperatorDeployment {local_apiserver,local,remote}
   private static void createRBACresourcesAndOperatorDeployment() throws FileNotFoundException {
     Log.info("Creating RBAC and Deployment into Namespace " + namespace);
     K8sUtils.set(k8sclient, new FileInputStream(TARGET_KUBERNETES_GENERATED_YML_FOLDER + deploymentTarget + ".yml"), obj -> {
-        if (obj instanceof ClusterRoleBinding) {
-            ((ClusterRoleBinding)obj).getSubjects().forEach(s -> s.setNamespace(namespace));
+        if (obj instanceof ClusterRoleBinding binding) {
+            binding.getSubjects().forEach(s -> s.setNamespace(namespace));
         } else if (obj instanceof RoleBinding && "keycloak-operator-view".equals(obj.getMetadata().getName())) {
             return null; // exclude this role since it's not present in olm
-        } else if (obj instanceof Deployment) {
+        } else if (obj instanceof Deployment deployment) {
             // set values useful for testing - TODO: could drive this in some way from the test/resource/application.properties
-            ((Deployment)obj).getSpec().getTemplate().getSpec().getContainers().get(0).getEnv().add(new EnvVar("KC_OPERATOR_KEYCLOAK_UPDATE_POD_DEADLINE_SECONDS", "60", null));
+            deployment.getSpec().getTemplate().getSpec().getContainers().getFirst().getEnv().add(new EnvVar("KC_OPERATOR_KEYCLOAK_UPDATE_POD_DEADLINE_SECONDS", "60", null));
         }
         return obj;
     });
@@ -525,8 +525,8 @@ public enum OperatorDeployment {local_apiserver,local,remote}
 
       for (int i = 0; i < 50 && grouped.hasNext(); i++) {
           var entry = grouped.next();
-          Log.logf("Normal".equals(entry.getValue().get(0).getType()) ? Level.INFO : Level.WARN,
-                  "Event last seen %s repeated %s times - %s", getTime(entry.getValue().get(0)),
+          Log.logf("Normal".equals(entry.getValue().getFirst().getType()) ? Level.INFO : Level.WARN,
+                  "Event last seen %s repeated %s times - %s", getTime(entry.getValue().getFirst()),
                   entry.getValue().size(), String.join(" ", entry.getKey()));
       }
   }

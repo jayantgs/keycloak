@@ -115,7 +115,7 @@ public class JwtCredentialBuilder implements CredentialBuilder {
     private static List<String> getCredentialTypes(List<String> credentialTypes) {
         List<String> types = new ArrayList<>(Optional.ofNullable(credentialTypes).orElseGet(List::of));
         if (!types.contains(CredentialDefinition.VERIFIABLE_CREDENTIAL_TYPE)) {
-            types.add(0, CredentialDefinition.VERIFIABLE_CREDENTIAL_TYPE);
+            types.addFirst(CredentialDefinition.VERIFIABLE_CREDENTIAL_TYPE);
         }
         return types;
     }

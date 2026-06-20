@@ -92,22 +92,24 @@ public class KcRegCreateTest extends AbstractRegCliTest {
             Assertions.assertEquals(token, config.ensureRealmConfigData(oauth.AUTH_SERVER_ROOT, realm).getInitialToken(), "Config initial access token");
 
             // create configuration from file using stdin redirect ... output an object
-            String content = "{\n" +
-                    "        \"clientId\": \"my_client\",\n" +
-                    "        \"enabled\": true,\n" +
-                    "        \"redirectUris\": [\"http://localhost:8980/myapp/*\"],\n" +
-                    "        \"serviceAccountsEnabled\": true,\n" +
-                    "        \"name\": \"My Client App\",\n" +
-                    "        \"implicitFlowEnabled\": false,\n" +
-                    "        \"publicClient\": true,\n" +
-                    "        \"protocol\": \"openid-connect\",\n" +
-                    "        \"webOrigins\": [\"http://localhost:8980/myapp\"],\n" +
-                    "        \"consentRequired\": false,\n" +
-                    "        \"baseUrl\": \"http://localhost:8980/myapp\",\n" +
-                    "        \"rootUrl\": \"http://localhost:8980/myapp\",\n" +
-                    "        \"bearerOnly\": true,\n" +
-                    "        \"standardFlowEnabled\": true\n" +
-                    "}";
+            String content = """
+                    {
+                            "clientId": "my_client",
+                            "enabled": true,
+                            "redirectUris": ["http://localhost:8980/myapp/*"],
+                            "serviceAccountsEnabled": true,
+                            "name": "My Client App",
+                            "implicitFlowEnabled": false,
+                            "publicClient": true,
+                            "protocol": "openid-connect",
+                            "webOrigins": ["http://localhost:8980/myapp"],
+                            "consentRequired": false,
+                            "baseUrl": "http://localhost:8980/myapp",
+                            "rootUrl": "http://localhost:8980/myapp",
+                            "bearerOnly": true,
+                            "standardFlowEnabled": true
+                    }\
+                    """;
 
             try (TempFileResource tmpFile = new TempFileResource(initTempFile(".json", content))) {
 
@@ -163,14 +165,14 @@ public class KcRegCreateTest extends AbstractRegCliTest {
                 exe = execute("create --config '" + configFile.getName() + "' -o -f '" + tmpFile.getName() + "' -s client_id=my_client3");
 
                 assertExitCodeAndStreamSizes(exe, 1, 0, 1);
-                Assertions.assertEquals("Failed to set attribute 'client_id' on document type 'default'", exe.stderrLines().get(0));
+                Assertions.assertEquals("Failed to set attribute 'client_id' on document type 'default'", exe.stderrLines().getFirst());
             }
 
             // simple create, output an id
             exe = execute("create --insecure --config '" + configFile.getName() + "' -i -s clientId=my_client3");
 
             assertExitCodeAndStreamSizes(exe, 0, 1, 2);
-            Assertions.assertEquals("my_client3", exe.stdoutLines().get(0), "only clientId returned");
+            Assertions.assertEquals("my_client3", exe.stdoutLines().getFirst(), "only clientId returned");
 
             // simple create, default output
             exe = execute("create --insecure --config '" + configFile.getName() + "' -s clientId=my_client4");
@@ -181,13 +183,15 @@ public class KcRegCreateTest extends AbstractRegCliTest {
 
 
             // create using oidc endpoint - autodetect format
-            content = "        {\n" +
-                    "            \"redirect_uris\" : [ \"http://localhost:8980/myapp/*\" ],\n" +
-                    "            \"grant_types\" : [ \"authorization_code\", \"client_credentials\", \"refresh_token\" ],\n" +
-                    "            \"response_types\" : [ \"code\", \"none\" ],\n" +
-                    "            \"client_name\" : \"My Client App\",\n" +
-                    "            \"client_uri\" : \"http://localhost:8980/myapp\"\n" +
-                    "        }";
+            content = """
+                            {
+                                "redirect_uris" : [ "http://localhost:8980/myapp/*" ],
+                                "grant_types" : [ "authorization_code", "client_credentials", "refresh_token" ],
+                                "response_types" : [ "code", "none" ],
+                                "client_name" : "My Client App",
+                                "client_uri" : "http://localhost:8980/myapp"
+                            }\
+                    """;
 
             try (TempFileResource tmpFile = new TempFileResource(initTempFile(".json", content))) {
 
@@ -212,7 +216,7 @@ public class KcRegCreateTest extends AbstractRegCliTest {
                 exe = execute("create --config '" + configFile.getName() + "' -e default -f '" + tmpFile.getName() + "'");
 
                 assertExitCodeAndStreamSizes(exe, 1, 0, 1);
-                Assertions.assertEquals("Attribute 'redirect_uris' not supported on document type 'default'", exe.stderrLines().get(0), "Error message");
+                Assertions.assertEquals("Attribute 'redirect_uris' not supported on document type 'default'", exe.stderrLines().getFirst(), "Error message");
             }
 
             // TODO: SAML is not tested with FIPS enabled as it does not work. This needs to be revisited when SAML works with FIPS
@@ -262,7 +266,7 @@ public class KcRegCreateTest extends AbstractRegCliTest {
 
             RealmResource realm = adminClient.realm("test");
             ClientsResource clients = realm.clients();
-            ClientRepresentation clientRep = clients.findByClientId("authz-client").get(0);
+            ClientRepresentation clientRep = clients.findByClientId("authz-client").getFirst();
 
             ClientResource client = clients.get(clientRep.getId());
 
@@ -277,7 +281,7 @@ public class KcRegCreateTest extends AbstractRegCliTest {
             List<RoleRepresentation> roles = client.roles().list();
 
             Assertions.assertEquals(1, roles.size());
-            Assertions.assertEquals("uma_protection", roles.get(0).getName());
+            Assertions.assertEquals("uma_protection", roles.getFirst().getName());
 
             // create using oidc endpoint - autodetect format
             String content = "        {\n" +
@@ -318,9 +322,9 @@ public class KcRegCreateTest extends AbstractRegCliTest {
                 roles = client.roles().list();
 
                 Assertions.assertEquals(1, roles.size());
-                Assertions.assertEquals("uma_protection", roles.get(0).getName());
+                Assertions.assertEquals("uma_protection", roles.getFirst().getName());
 
-                UserRepresentation serviceAccount = realm.users().search(ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + clientRep.getClientId()).get(0);
+                UserRepresentation serviceAccount = realm.users().search(ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + clientRep.getClientId()).getFirst();
                 Assertions.assertNotNull(serviceAccount);
                 List<RoleRepresentation> serviceAccountRoles = realm.users().get(serviceAccount.getId()).roles().clientLevel(clientRep.getId()).listAll();
                 Assertions.assertTrue(serviceAccountRoles.stream().anyMatch(roleRepresentation -> "uma_protection".equals(roleRepresentation.getName())));

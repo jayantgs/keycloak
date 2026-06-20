@@ -290,7 +290,7 @@ public class UserCreateTest extends AbstractUserTest {
 
         UserRepresentation userRep = managedRealm.admin().users().get(userId).toRepresentation();
         Assertions.assertEquals(1, userRep.getRequiredActions().size());
-        Assertions.assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.toString(), userRep.getRequiredActions().get(0));
+        Assertions.assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.toString(), userRep.getRequiredActions().getFirst());
     }
 
     @Test

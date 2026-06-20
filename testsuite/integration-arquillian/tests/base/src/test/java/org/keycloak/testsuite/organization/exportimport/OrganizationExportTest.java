@@ -156,7 +156,7 @@ public class OrganizationExportTest extends AbstractOrganizationTest {
 
             // Add members to organization groups
             List<MemberRepresentation> orgMembers = organization.members().getAll();
-            organization.groups().group(deptId).addMember(orgMembers.get(0).getId());
+            organization.groups().group(deptId).addMember(orgMembers.getFirst().getId());
             organization.groups().group(teamId).addMember(orgMembers.get(1).getId());
             organization.groups().group(devId).addMember(orgMembers.get(2).getId());
         }
@@ -219,7 +219,7 @@ public class OrganizationExportTest extends AbstractOrganizationTest {
         }
 
         // make sure a managed user can authenticate through the broker associated with an org
-        String email = expectedManagedMembers.values().stream().findAny().get().get(0);
+        String email = expectedManagedMembers.values().stream().findAny().get().getFirst();
         openIdentityFirstLoginPage(email, true, null, false, false);
         // login to the organization identity provider and run the configured first broker login flow
         loginPage.login(email, bc.getUserPassword());
@@ -295,12 +295,12 @@ public class OrganizationExportTest extends AbstractOrganizationTest {
         // Validate via role mapping API
         List<RoleRepresentation> realmRoles = organization.groups().group(deptGroup.getId()).roles().realmLevel().listAll();
         assertThat(realmRoles, hasSize(1));
-        assertThat(realmRoles.get(0).getName(), equalTo("org-export-realm-role"));
+        assertThat(realmRoles.getFirst().getName(), equalTo("org-export-realm-role"));
 
         List<RoleRepresentation> clientRoles = organization.groups().group(deptGroup.getId()).roles()
-                .clientLevel(managedRealm.admin().clients().findByClientId("org-export-test-client").get(0).getId()).listAll();
+                .clientLevel(managedRealm.admin().clients().findByClientId("org-export-test-client").getFirst().getId()).listAll();
         assertThat(clientRoles, hasSize(1));
-        assertThat(clientRoles.get(0).getName(), equalTo("org-export-client-role"));
+        assertThat(clientRoles.getFirst().getName(), equalTo("org-export-client-role"));
 
         // Validate via group representation
         GroupRepresentation deptRep = organization.groups().group(deptGroup.getId()).toRepresentation(false);
@@ -341,7 +341,7 @@ public class OrganizationExportTest extends AbstractOrganizationTest {
 
         orgs = managedRealm.admin().organizations().list(-1, -1);
         assertEquals(1, orgs.size());
-        assertEquals("acme", orgs.get(0).getName());
+        assertEquals("acme", orgs.getFirst().getName());
     }
 
     private RealmRepresentation exportRemoveImportRealm(boolean file) {

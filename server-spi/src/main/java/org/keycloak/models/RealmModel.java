@@ -726,15 +726,15 @@ public interface RealmModel extends RoleContainerModel {
 
     default GroupModel createGroup(String name) {
         return createGroup(null, name, null);
-    };
+    }
 
     default GroupModel createGroup(String id, String name) {
         return createGroup(id, name, null);
-    };
+    }
 
     default GroupModel createGroup(String name, GroupModel toParent) {
         return createGroup(null, name, toParent);
-    };
+    }
 
     GroupModel createGroup(String id, String name, GroupModel toParent);
 

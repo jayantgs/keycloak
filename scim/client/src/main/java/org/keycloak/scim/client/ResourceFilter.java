@@ -41,32 +41,32 @@ public class ResourceFilter {
     }
 
     public ResourceFilter gt(String property, Object value) {
-        if (value instanceof String) {
-            value = quote((String) value);
+        if (value instanceof String string) {
+            value = quote(string);
         }
         append(property + " gt " + value);
         return this;
     }
 
     public ResourceFilter ge(String property, Object value) {
-        if (value instanceof String) {
-            value = quote((String) value);
+        if (value instanceof String string) {
+            value = quote(string);
         }
         append(property + " ge " + value);
         return this;
     }
 
     public ResourceFilter lt(String property, Object value) {
-        if (value instanceof String) {
-            value = quote((String) value);
+        if (value instanceof String string) {
+            value = quote(string);
         }
         append(property + " lt " + value);
         return this;
     }
 
     public ResourceFilter le(String property, Object value) {
-        if (value instanceof String) {
-            value = quote((String) value);
+        if (value instanceof String string) {
+            value = quote(string);
         }
         append(property + " le " + value);
         return this;

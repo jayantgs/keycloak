@@ -42,7 +42,7 @@ public class AuthenticatorConfiguredMethod implements TemplateMethodModelEx {
 
     @Override
     public Object exec(List list) throws TemplateModelException {
-        String providerId = list.get(0).toString();
+        String providerId = list.getFirst().toString();
         Authenticator authenticator = session.getProvider(Authenticator.class, providerId);
         return authenticator.configuredFor(session, realm, user);
     }

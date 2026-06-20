@@ -66,8 +66,7 @@ public abstract class AbstractStaxParser<T, E> implements StaxParser {
                 break;
             }
 
-            if (xmlEvent instanceof EndElement) {
-                EndElement endElement = (EndElement) xmlEvent;
+            if (xmlEvent instanceof EndElement endElement) {
                 final QName qName = endElement.getName();
 
                 // If leftover from processed subelement, just consume.

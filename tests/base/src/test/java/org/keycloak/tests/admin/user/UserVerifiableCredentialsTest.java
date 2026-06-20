@@ -242,9 +242,9 @@ public class UserVerifiableCredentialsTest extends AbstractUserTest {
 
         String originalRevision = created.getRevision();
         assertNotNull(created.getUserAttributes(), "Initial snapshot should have attributes");
-        assertEquals("John", created.getUserAttributes().get("firstName").get(0), "Initial firstName");
-        assertEquals("Doe", created.getUserAttributes().get("lastName").get(0), "Initial lastName");
-        assertEquals("john.doe@example.com", created.getUserAttributes().get("email").get(0), "Initial email");
+        assertEquals("John", created.getUserAttributes().get("firstName").getFirst(), "Initial firstName");
+        assertEquals("Doe", created.getUserAttributes().get("lastName").getFirst(), "Initial lastName");
+        assertEquals("john.doe@example.com", created.getUserAttributes().get("email").getFirst(), "Initial email");
 
 
         user = userResource.toRepresentation();
@@ -257,11 +257,11 @@ public class UserVerifiableCredentialsTest extends AbstractUserTest {
         assertNotNull(updated.getUserAttributes(), "Credential should have user attributes snapshot");
 
         assertAll("Credential snapshot should reflect current user attributes",
-                () -> assertEquals("Jane", updated.getUserAttributes().get("firstName").get(0),
+                () -> assertEquals("Jane", updated.getUserAttributes().get("firstName").getFirst(),
                                   "firstName should be updated to Jane in snapshot"),
-                () -> assertEquals("Doe", updated.getUserAttributes().get("lastName").get(0),
+                () -> assertEquals("Doe", updated.getUserAttributes().get("lastName").getFirst(),
                                   "lastName should remain Doe in snapshot"),
-                () -> assertEquals("jane.doe@example.com", updated.getUserAttributes().get("email").get(0),
+                () -> assertEquals("jane.doe@example.com", updated.getUserAttributes().get("email").getFirst(),
                                   "email should be updated in snapshot"),
                 () -> assertNotEquals(originalRevision, updated.getRevision(), "Revision should be updated"),
                 () -> assertNotEquals(updated.getCreatedDate(), updated.getUpdatedDate(), "Update Date should be different that of created date"),
@@ -277,8 +277,8 @@ public class UserVerifiableCredentialsTest extends AbstractUserTest {
                 .orElseThrow(() -> new AssertionError("Credential not found"));
 
         assertEquals(updated.getRevision(), retrieved.getRevision(), "Retrieved revision should match");
-        assertEquals("Jane", retrieved.getUserAttributes().get("firstName").get(0), "Retrieved snapshot should have updated firstName");
-        assertEquals("jane.doe@example.com", retrieved.getUserAttributes().get("email").get(0), "Retrieved snapshot should have updated email");
+        assertEquals("Jane", retrieved.getUserAttributes().get("firstName").getFirst(), "Retrieved snapshot should have updated firstName");
+        assertEquals("jane.doe@example.com", retrieved.getUserAttributes().get("email").getFirst(), "Retrieved snapshot should have updated email");
         assertEquals(updated.getCredentialConfigurationId(), retrieved.getCredentialConfigurationId(), "Retrieved credential configuration id should match");
     }
 
@@ -310,7 +310,7 @@ public class UserVerifiableCredentialsTest extends AbstractUserTest {
 
         // Verify snapshot contains admin-visible attributes
         assertNotNull(credential.getUserAttributes(), "Snapshot should have attributes");
-        assertEquals("adminValue", credential.getUserAttributes().get("adminOnlyAttr").get(0), "adminOnlyAttr should be in snapshot");
+        assertEquals("adminValue", credential.getUserAttributes().get("adminOnlyAttr").getFirst(), "adminOnlyAttr should be in snapshot");
         
         upConfig.addOrReplaceAttribute(new UPAttribute("adminOnlyAttr", new UPAttributePermissions(Set.of(ROLE_USER), Set.of(ROLE_USER))));
         managedRealm.admin().users().userProfile().update(upConfig);
@@ -318,7 +318,7 @@ public class UserVerifiableCredentialsTest extends AbstractUserTest {
 
         //attribute still in the snapshot
         credential = credResource.getCredentials().stream().filter(cred-> cred.getCredentialScopeName().equals(SCOPE_1_NAME)).findFirst().get();
-        assertEquals("adminValue", credential.getUserAttributes().get("adminOnlyAttr").get(0), "adminOnlyAttr should be in snapshot");
+        assertEquals("adminValue", credential.getUserAttributes().get("adminOnlyAttr").getFirst(), "adminOnlyAttr should be in snapshot");
 
         credResource.updateCredential(SCOPE_1_NAME);
 

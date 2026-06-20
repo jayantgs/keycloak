@@ -73,7 +73,7 @@ public class OrganizationAccountTest extends AbstractOrganizationTest {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
         assertBrokerRegistration(organization, bc.getUserLogin(), bc.getUserEmail());
         // reset password to obtain a token and access the account api
-        UserRepresentation user = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).get(0);
+        UserRepresentation user = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).getFirst();
         AdminApiUtil.resetUserPassword(realmsResouce().realm(bc.consumerRealmName()).users().get(user.getId()), bc.getUserPassword(), false);
 
         LinkedAccountRepresentation link = findLinkedAccount(bc.getIDPAlias());
@@ -123,7 +123,7 @@ public class OrganizationAccountTest extends AbstractOrganizationTest {
         // verify account API returns organization data when organizations are enabled
         List<OrganizationRepresentation> organizations = getOrganizations();
         Assertions.assertEquals(1, organizations.size());
-        Assertions.assertEquals(orgA.getId(), organizations.get(0).getId());
+        Assertions.assertEquals(orgA.getId(), organizations.getFirst().getId());
 
         // disable organizations on the realm
         try (RealmAttributeUpdater rau = new RealmAttributeUpdater(managedRealm.admin())
@@ -167,7 +167,7 @@ public class OrganizationAccountTest extends AbstractOrganizationTest {
                 .password(bc.getUserPassword())
                 .enabled(true)
                 .build()).close();
-        UserRepresentation member = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).get(0);
+        UserRepresentation member = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).getFirst();
         getCleanup().addUserId(member.getId());
         return member;
     }

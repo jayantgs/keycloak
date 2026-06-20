@@ -56,6 +56,6 @@ public class UserCreationWorkflowTest extends AbstractWorkflowTest {
         // assert that the workflow step ran and set the user attribute
         assertThat(representation.getAttributes(), notNullValue());
         assertThat(representation.getAttributes().get("attribute"), notNullValue());
-        assertThat(representation.getAttributes().get("attribute").get(0), is("attr1"));
+        assertThat(representation.getAttributes().get("attribute").getFirst(), is("attr1"));
     }
 }

@@ -153,9 +153,9 @@ public class NotificationStepTest extends AbstractWorkflowTest {
         runScheduledSteps(Duration.ofDays(5));
         List<WorkflowRepresentation> scheduledWorkflows = managedRealm.admin().workflows().getScheduledWorkflows(userId);
         assertThat(scheduledWorkflows, hasSize(1));
-        List<WorkflowStepRepresentation> steps = scheduledWorkflows.get(0).getSteps();
+        List<WorkflowStepRepresentation> steps = scheduledWorkflows.getFirst().getSteps();
         assertThat(steps, hasSize(2));
-        assertThat(steps.get(0).getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
+        assertThat(steps.getFirst().getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
         assertThat(steps.get(1).getExecutionStatus(), is(StepExecutionStatus.PENDING));
         // pending step should the disable step
         assertEquals(DisableUserStepProviderFactory.ID, steps.get(1).getUses());
@@ -221,15 +221,16 @@ public class NotificationStepTest extends AbstractWorkflowTest {
                 .onEvent(UserCreatedWorkflowEventFactory.ID)
                 .withSteps(
                         WorkflowStepRepresentation.create().of(NotifyUserStepProviderFactory.ID)
-                                .withConfig("message", "<p>Dear ${user.firstName} ${user.lastName}, </p>\n" +
-                                        "\n" +
-                                        "        <p>Welcome to ${realm.name}!</p>\n" +
-                                        "        <p>The next step is scheduled to ${workflow.daysUntilNextStep} days.</p>\n" +
-                                        "\n" +
-                                        "        <p>\n" +
-                                        "           Best regards,<br/>\n" +
-                                        "           ${realm.name} team\n" +
-                                        "        </p> ")
+                                .withConfig("message", """
+                                        <p>Dear ${user.firstName} ${user.lastName}, </p>
+                                        
+                                                <p>Welcome to ${realm.name}!</p>
+                                                <p>The next step is scheduled to ${workflow.daysUntilNextStep} days.</p>
+                                        
+                                                <p>
+                                                   Best regards,<br/>
+                                                   ${realm.name} team
+                                                </p> """)
                                 .withConfig("subject", "customComplianceSubject")
                                 .build(),
                         WorkflowStepRepresentation.create().of(DisableUserStepProviderFactory.ID)

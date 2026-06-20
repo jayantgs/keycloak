@@ -487,8 +487,7 @@ public class AssertionUtil {
         List<String> roles = new ArrayList<>();
         Set<StatementAbstractType> statements = assertion.getStatements();
         for (StatementAbstractType statement : statements) {
-            if (statement instanceof AttributeStatementType) {
-                AttributeStatementType attributeStatement = (AttributeStatementType) statement;
+            if (statement instanceof AttributeStatementType attributeStatement) {
                 List<ASTChoiceType> attList = attributeStatement.getAttributes();
                 for (ASTChoiceType obj : attList) {
                     AttributeType attr = obj.getAttribute();
@@ -499,13 +498,11 @@ public class AssertionUtil {
                     List<Object> attributeValues = attr.getAttributeValue();
                     if (attributeValues != null) {
                         for (Object attrValue : attributeValues) {
-                            if (attrValue instanceof String) {
-                                roles.add((String) attrValue);
-                            } else if (attrValue instanceof Node) {
-                                Node roleNode = (Node) attrValue;
-                                roles.add(roleNode.getFirstChild().getNodeValue());
-                            } else
-                                throw logger.unknownObjectType(attrValue);
+                            switch (attrValue) {
+                                case String string -> roles.add(string);
+                                case Node roleNode -> roles.add(roleNode.getFirstChild().getNodeValue());
+                                case null, default -> throw logger.unknownObjectType(attrValue);
+                            }
                         }
                     }
                 }
@@ -526,8 +523,7 @@ public class AssertionUtil {
         List<String> roles = new ArrayList<>();
         List<SAML11StatementAbstractType> statements = assertion.getStatements();
         for (SAML11StatementAbstractType statement : statements) {
-            if (statement instanceof SAML11AttributeStatementType) {
-                SAML11AttributeStatementType attributeStatement = (SAML11AttributeStatementType) statement;
+            if (statement instanceof SAML11AttributeStatementType attributeStatement) {
                 List<SAML11AttributeType> attributes = attributeStatement.get();
                 for (SAML11AttributeType attr : attributes) {
                     if (roleKeys != null && roleKeys.size() > 0) {
@@ -537,13 +533,11 @@ public class AssertionUtil {
                     List<Object> attributeValues = attr.get();
                     if (attributeValues != null) {
                         for (Object attrValue : attributeValues) {
-                            if (attrValue instanceof String) {
-                                roles.add((String) attrValue);
-                            } else if (attrValue instanceof Node) {
-                                Node roleNode = (Node) attrValue;
-                                roles.add(roleNode.getFirstChild().getNodeValue());
-                            } else
-                                throw logger.unknownObjectType(attrValue);
+                            switch (attrValue) {
+                                case String string -> roles.add(string);
+                                case Node roleNode -> roles.add(roleNode.getFirstChild().getNodeValue());
+                                case null, default -> throw logger.unknownObjectType(attrValue);
+                            }
                         }
                     }
                 }
@@ -559,7 +553,7 @@ public class AssertionUtil {
             throw new ProcessingException("No assertion from response.");
         }
 
-        ResponseType.RTChoiceType rtChoiceType = assertions.get(0);
+        ResponseType.RTChoiceType rtChoiceType = assertions.getFirst();
         EncryptedAssertionType encryptedAssertion = rtChoiceType.getEncryptedAssertion();
 
         if (encryptedAssertion != null) {
@@ -569,7 +563,7 @@ public class AssertionUtil {
             decryptAssertion(responseType, privateKey);
 
         }
-        return responseType.getAssertions().get(0).getAssertion();
+        return responseType.getAssertions().getFirst().getAssertion();
     }
 
     public static Element getAssertionElement(SAMLDocumentHolder holder) throws ProcessingException {
@@ -584,8 +578,7 @@ public class AssertionUtil {
         NodeList children = response.getChildNodes();
         for(int i = 0; i < children.getLength(); i++) {
             Node childNode = children.item(i);
-            if (childNode instanceof Element) {
-                Element childElement = (Element) childNode;
+            if (childNode instanceof Element childElement) {
                 if (JBossSAMLConstants.ASSERTION.getNsUri().get().equals(childElement.getNamespaceURI())
                         && JBossSAMLConstants.ASSERTION.get().equals(childElement.getLocalName())) {
                     return childElement;
@@ -603,7 +596,7 @@ public class AssertionUtil {
             throw new ProcessingException("No assertion from response.");
         }
 
-        ResponseType.RTChoiceType rtChoiceType = assertions.get(0);
+        ResponseType.RTChoiceType rtChoiceType = assertions.getFirst();
         return rtChoiceType.getEncryptedAssertion() != null;
     }
 
@@ -625,7 +618,7 @@ public class AssertionUtil {
             throw new ProcessingException("No encrypted assertion found.");
         }
 
-        ResponseType.RTChoiceType rtChoiceType = assertions.get(0);
+        ResponseType.RTChoiceType rtChoiceType = assertions.getFirst();
         if (rtChoiceType.getEncryptedAssertion() == null || rtChoiceType.getEncryptedAssertion().getEncryptedElement() == null) {
             throw new ProcessingException("No encrypted assertion found.");
         }
@@ -688,7 +681,7 @@ public class AssertionUtil {
         if (assertions.isEmpty()) {
             return null;
         }
-        final AssertionType assertion = assertions.get(0).getAssertion();
+        final AssertionType assertion = assertions.getFirst().getAssertion();
         if (assertion.getSubject() == null) {
             return null;
         }

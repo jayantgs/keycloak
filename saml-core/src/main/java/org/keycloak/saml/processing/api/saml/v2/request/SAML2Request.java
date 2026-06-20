@@ -307,12 +307,11 @@ public class SAML2Request {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
 
         SAMLRequestWriter writer = new SAMLRequestWriter(StaxUtil.getXMLStreamWriter(bos));
-        if (rat instanceof AuthnRequestType) {
-            writer.write((AuthnRequestType) rat);
-        } else if (rat instanceof LogoutRequestType) {
-            writer.write((LogoutRequestType) rat);
-        } else if (rat instanceof ArtifactResolveType) {
-            writer.write((ArtifactResolveType) rat);
+        switch (rat) {
+            case AuthnRequestType type2 -> writer.write(type2);
+            case LogoutRequestType type1 -> writer.write(type1);
+            case ArtifactResolveType type -> writer.write(type);
+            case null, default -> {}
         }
 
         return DocumentUtil.getDocument(new String(bos.toByteArray(), GeneralConstants.SAML_CHARSET));
@@ -348,12 +347,11 @@ public class SAML2Request {
      */
     public static void marshall(RequestAbstractType requestType, OutputStream os) throws ProcessingException {
         SAMLRequestWriter samlRequestWriter = new SAMLRequestWriter(StaxUtil.getXMLStreamWriter(os));
-        if (requestType instanceof AuthnRequestType) {
-            samlRequestWriter.write((AuthnRequestType) requestType);
-        } else if (requestType instanceof LogoutRequestType) {
-            samlRequestWriter.write((LogoutRequestType) requestType);
-        } else
-            throw logger.unsupportedType(requestType.getClass().getName());
+        switch (requestType) {
+            case AuthnRequestType type1 -> samlRequestWriter.write(type1);
+            case LogoutRequestType type -> samlRequestWriter.write(type);
+            case null, default -> throw logger.unsupportedType(requestType.getClass().getName());
+        }
     }
 
     /**
@@ -366,11 +364,10 @@ public class SAML2Request {
      */
     public static void marshall(RequestAbstractType requestType, Writer writer) throws ProcessingException {
         SAMLRequestWriter samlRequestWriter = new SAMLRequestWriter(StaxUtil.getXMLStreamWriter(writer));
-        if (requestType instanceof AuthnRequestType) {
-            samlRequestWriter.write((AuthnRequestType) requestType);
-        } else if (requestType instanceof LogoutRequestType) {
-            samlRequestWriter.write((LogoutRequestType) requestType);
-        } else
-            throw logger.unsupportedType(requestType.getClass().getName());
+        switch (requestType) {
+            case AuthnRequestType type1 -> samlRequestWriter.write(type1);
+            case LogoutRequestType type -> samlRequestWriter.write(type);
+            case null, default -> throw logger.unsupportedType(requestType.getClass().getName());
+        }
     }
 }

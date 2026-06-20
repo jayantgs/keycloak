@@ -3,7 +3,6 @@ package org.keycloak.guides.maven;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -40,10 +39,10 @@ public class GuideMojo extends AbstractMojo {
     public void execute() throws MojoFailureException {
         try {
             Log log = getLog();
-            Path src = Paths.get(sourceDir);
+            Path src = Path.of(sourceDir);
             for (Path srcDir : getSourceDirs(src)) {
                 String dirName = srcDir.getFileName().toString();
-                Path targetRoot = Paths.get(targetDir);
+                Path targetRoot = Path.of(targetDir);
                 Path targetDir = targetRoot.resolve("generated-guides").resolve(dirName);
                 Files.createDirectories(targetDir);
 
@@ -54,9 +53,9 @@ public class GuideMojo extends AbstractMojo {
                     log.info("Guide dir: " + srcDir);
                     log.info("Target dir: " + targetDir);
 
-                    Path docPath = docFile != null ? Paths.get(docFile) : null;
-                    Path cliExamplesPath = cliExamplesFile != null ? Paths.get(cliExamplesFile) : null;
-                    Path jsExamplesPath = jsExamplesFile != null ? Paths.get(jsExamplesFile) : null;
+                    Path docPath = docFile != null ? Path.of(docFile) : null;
+                    Path cliExamplesPath = cliExamplesFile != null ? Path.of(cliExamplesFile) : null;
+                    Path jsExamplesPath = jsExamplesFile != null ? Path.of(jsExamplesFile) : null;
                     GuideBuilder g = new GuideBuilder(srcDir, targetDir, log, project.getProperties(),
                             docPath, cliExamplesPath, jsExamplesPath);
                     g.build();

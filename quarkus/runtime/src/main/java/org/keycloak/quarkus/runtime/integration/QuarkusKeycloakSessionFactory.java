@@ -49,8 +49,8 @@ public final class QuarkusKeycloakSessionFactory extends DefaultKeycloakSessionF
                         factory = lookupProviderFactory(entry.getValue());
                     }
 
-                    if (factory instanceof QuarkusJarThemeProviderFactory) {
-                        ((QuarkusJarThemeProviderFactory) factory).setThemes(themes);
+                    if (factory instanceof QuarkusJarThemeProviderFactory providerFactory) {
+                        providerFactory.setThemes(themes);
                     }
 
                     Config.Scope scope = Config.scope(spi.getName(), factory.getId());

@@ -40,7 +40,7 @@ public class AdvancedMessageFormatterMethod implements TemplateMethodModelEx {
     @Override
     public Object exec(List list) throws TemplateModelException {
         if (list.size() >= 1) {
-            String key = list.get(0).toString();
+            String key = list.getFirst().toString();
             if (key.startsWith("${") && key.endsWith("}")) {
                 key = key.substring(2, key.length() - 1);
                 return new MessageFormat(messages.getProperty(key, key), locale).format(list.subList(1, list.size()).toArray());

@@ -122,8 +122,6 @@ public class XMLSignatureUtil {
         }
     }
 
-    ;
-
     private static final XMLSignatureFactory fac = getXMLSignatureFactory();
 
     /**
@@ -206,8 +204,8 @@ public class XMLSignatureUtil {
                 for (Reference ref : (List<Reference>) signature.getSignedInfo().getReferences()) {
                     try {
                         Data data = fac.getURIDereferencer().dereference(ref, valContext);
-                        if (data instanceof NodeSetData) {
-                            Iterator<Node> it = ((NodeSetData) data).iterator();
+                        if (data instanceof NodeSetData setData) {
+                            Iterator<Node> it = setData.iterator();
                             if (it.hasNext() && element.equals(it.next())) {
                                 return signatureElement;
                             }
@@ -558,8 +556,8 @@ public class XMLSignatureUtil {
             for (Reference ref : (List<Reference>) signature.getSignedInfo().getReferences()) {
                 try {
                     Data data = fac.getURIDereferencer().dereference(ref, valContext);
-                    if (data instanceof NodeSetData) {
-                        Iterator<Node> it = ((NodeSetData) data).iterator();
+                    if (data instanceof NodeSetData setData) {
+                        Iterator<Node> it = setData.iterator();
                         if (it.hasNext()) {
                             signedNodes.add(it.next()); // add the first referenced object as signed element
                         }
@@ -659,8 +657,7 @@ public class XMLSignatureUtil {
 
         for (int i = 0; i < length; i++) {
             Node node = nl.item(i);
-            if (node instanceof Element) {
-                Element childElement = (Element) node;
+            if (node instanceof Element childElement) {
                 String tag = childElement.getLocalName();
 
                 byte[] text = childElement.getTextContent().getBytes(GeneralConstants.SAML_CHARSET);
@@ -700,8 +697,7 @@ public class XMLSignatureUtil {
 
         for (int i = 0; i < length; i++) {
             Node node = nl.item(i);
-            if (node instanceof Element) {
-                Element childElement = (Element) node;
+            if (node instanceof Element childElement) {
                 String tag = childElement.getLocalName();
 
                 byte[] text = childElement.getTextContent().getBytes(GeneralConstants.SAML_CHARSET);
@@ -728,8 +724,7 @@ public class XMLSignatureUtil {
      *         key.
      */
     public static KeyValueType createKeyValue(PublicKey key) {
-        if (key instanceof RSAPublicKey) {
-            RSAPublicKey pubKey = (RSAPublicKey) key;
+        if (key instanceof RSAPublicKey pubKey) {
             byte[] modulus = pubKey.getModulus().toByteArray();
             byte[] exponent = pubKey.getPublicExponent().toByteArray();
 
@@ -737,8 +732,7 @@ public class XMLSignatureUtil {
             rsaKeyValue.setModulus(Base64.getEncoder().encodeToString(modulus).getBytes(GeneralConstants.SAML_CHARSET));
             rsaKeyValue.setExponent(Base64.getEncoder().encodeToString(exponent).getBytes(GeneralConstants.SAML_CHARSET));
             return rsaKeyValue;
-        } else if (key instanceof DSAPublicKey) {
-            DSAPublicKey pubKey = (DSAPublicKey) key;
+        } else if (key instanceof DSAPublicKey pubKey) {
             byte[] P = pubKey.getParams().getP().toByteArray();
             byte[] Q = pubKey.getParams().getQ().toByteArray();
             byte[] G = pubKey.getParams().getG().toByteArray();

@@ -31,7 +31,7 @@ public class KcRegTruststoreTest extends AbstractRegCliTest {
         KcRegExec exe = execute("config truststore --no-config '" + truststore.getAbsolutePath() + "'");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config truststore --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
         // only run the rest of this test if ssl protected keycloak server is available
@@ -101,12 +101,12 @@ public class KcRegTruststoreTest extends AbstractRegCliTest {
 
         exe = execute("config truststore --delete '" + truststore.getAbsolutePath() + "'");
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Option --delete is mutually exclusive with specifying a TRUSTSTORE", exe.stderrLines().get(0), "incompatible");
+        Assertions.assertEquals("Option --delete is mutually exclusive with specifying a TRUSTSTORE", exe.stderrLines().getFirst(), "incompatible");
         Assertions.assertEquals("Try '" + CMD + " config truststore --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
         exe = execute("config truststore --delete --trustpass secret");
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Options --trustpass and --delete are mutually exclusive", exe.stderrLines().get(0), "no truststore error");
+        Assertions.assertEquals("Options --trustpass and --delete are mutually exclusive", exe.stderrLines().getFirst(), "no truststore error");
         Assertions.assertEquals("Try '" + CMD + " config truststore --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
         FileConfigHandler cfghandler = new FileConfigHandler();

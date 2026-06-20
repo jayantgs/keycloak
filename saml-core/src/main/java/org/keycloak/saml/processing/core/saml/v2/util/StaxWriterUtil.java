@@ -61,37 +61,33 @@ public class StaxWriterUtil {
                 WSTrustConstants.XMLDSig.DSIG_NS);
         StaxUtil.writeNameSpace(writer, WSTrustConstants.XMLDSig.DSIG_PREFIX, WSTrustConstants.XMLDSig.DSIG_NS);
         // write the keyInfo content.
-        Object content = keyInfo.getContent().get(0);
+        Object content = keyInfo.getContent().getFirst();
         if (content instanceof Element) {
-            Element element = (Element) keyInfo.getContent().get(0);
+            Element element = (Element) keyInfo.getContent().getFirst();
             StaxUtil.writeDOMNode(writer, element);
-        } else if (content instanceof X509DataType) {
-            X509DataType type = (X509DataType) content;
+        } else if (content instanceof X509DataType type) {
             if (type.getDataObjects().size() == 0)
                 throw logger.writerNullValueError("X509Data");
             StaxUtil.writeStartElement(writer, WSTrustConstants.XMLDSig.DSIG_PREFIX, WSTrustConstants.XMLDSig.X509DATA,
                     WSTrustConstants.XMLDSig.DSIG_NS);
-            Object obj = type.getDataObjects().get(0);
-            if (obj instanceof Element) {
-                Element element = (Element) obj;
+            Object obj = type.getDataObjects().getFirst();
+            if (obj instanceof Element element) {
                 StaxUtil.writeDOMElement(writer, element);
-            } else if (obj instanceof X509CertificateType) {
-                X509CertificateType cert = (X509CertificateType) obj;
+            } else if (obj instanceof X509CertificateType cert) {
                 StaxUtil.writeStartElement(writer, WSTrustConstants.XMLDSig.DSIG_PREFIX, WSTrustConstants.XMLDSig.X509CERT,
                         WSTrustConstants.XMLDSig.DSIG_NS);
                 StaxUtil.writeCharacters(writer, new String(cert.getEncodedCertificate(), GeneralConstants.SAML_CHARSET));
                 StaxUtil.writeEndElement(writer);
             }
             StaxUtil.writeEndElement(writer);
-        } else if (content instanceof KeyValueType) {
-            KeyValueType keyvalueType = (KeyValueType) content;
+        } else if (content instanceof KeyValueType keyvalueType) {
             StaxUtil.writeStartElement(writer, WSTrustConstants.XMLDSig.DSIG_PREFIX, WSTrustConstants.XMLDSig.KEYVALUE,
                     WSTrustConstants.XMLDSig.DSIG_NS);
-            if (keyvalueType instanceof DSAKeyValueType) {
-                writeDSAKeyValueType(writer, (DSAKeyValueType) keyvalueType);
+            if (keyvalueType instanceof DSAKeyValueType type) {
+                writeDSAKeyValueType(writer, type);
             }
-            if (keyvalueType instanceof RSAKeyValueType) {
-                writeRSAKeyValueType(writer, (RSAKeyValueType) keyvalueType);
+            if (keyvalueType instanceof RSAKeyValueType type1) {
+                writeRSAKeyValueType(writer, type1);
             }
             StaxUtil.writeEndElement(writer);
         } else

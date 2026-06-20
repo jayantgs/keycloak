@@ -1,7 +1,6 @@
 package org.keycloak.testsuite.arquillian.containers;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.common.crypto.FipsMode;
 
@@ -32,7 +31,7 @@ public class KeycloakQuarkusConfiguration implements ContainerConfiguration {
     private String truststorePassword = System.getProperty("auth.server.truststore.password");
 
     private int debugPort = -1;
-    private Path providersPath = Paths.get(System.getProperty("auth.server.home"));
+    private Path providersPath = Path.of(System.getProperty("auth.server.home"));
     private int startupTimeoutInSeconds = 300;
     private String route;
     private String keycloakConfigPropertyOverrides;
@@ -141,7 +140,7 @@ public class KeycloakQuarkusConfiguration implements ContainerConfiguration {
 
     // https://github.com/keycloak/keycloak/issues/20455 Overloading fails time to time with a mismatch error, most probably an Arquillian class reflection bug.
     public void setProvidersPathString(String providersPath) {
-        this.providersPath = Paths.get(providersPath);
+        this.providersPath = Path.of(providersPath);
     }
 
     public int getStartupTimeoutInSeconds() {

@@ -78,7 +78,7 @@ public class KeycloakConfigurationServletListener implements ServletContextListe
         if (deploymentContext == null) {
             if (configResolverClass != null) {
                 try {
-                    SamlConfigResolver configResolver = (SamlConfigResolver) servletContext.getClassLoader().loadClass(configResolverClass).newInstance();
+                    SamlConfigResolver configResolver = (SamlConfigResolver) servletContext.getClassLoader().loadClass(configResolverClass).getDeclaredConstructor().newInstance();
                     deploymentContext = new SamlDeploymentContext(configResolver);
                     log.infov("Using {0} to resolve Keycloak configuration on a per-request basis.", configResolverClass);
                 } catch (Exception ex) {
@@ -173,8 +173,8 @@ public class KeycloakConfigurationServletListener implements ServletContextListe
                         clazz = InfinispanSessionCacheIdMapperUpdater.class.getName();  // exchange wildfly/undertow for elytron one
                     }
                     updater = invokeAddTokenStoreUpdaterMethod(clazz, servletContext, updater);
-                    if (updater instanceof AutoCloseable) {
-                        toClose.add((AutoCloseable) updater);
+                    if (updater instanceof AutoCloseable closeable) {
+                        toClose.add(closeable);
                     }
                 }
             }

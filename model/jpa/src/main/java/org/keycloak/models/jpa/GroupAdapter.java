@@ -142,8 +142,8 @@ public class GroupAdapter implements GroupModel , JpaModel<GroupEntity> {
     }
 
     public static GroupEntity toEntity(GroupModel model, EntityManager em) {
-        if (model instanceof GroupAdapter) {
-            return ((GroupAdapter)model).getEntity();
+        if (model instanceof GroupAdapter adapter) {
+            return adapter.getEntity();
         }
         return em.getReference(GroupEntity.class, model.getId());
     }

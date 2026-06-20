@@ -167,12 +167,12 @@ public class StripSecretsUtilsTest {
         assertEquals("componentId", rep.getId());
         assertEquals("componentName", rep.getName());
         assertEquals(2, rep.getConfig().get("secret").size());
-        assertEquals("**********", rep.getConfig().get("secret").get(0));
+        assertEquals("**********", rep.getConfig().get("secret").getFirst());
         assertEquals("**********", rep.getConfig().get("secret").get(1));
         assertEquals(1, rep.getConfig().get("secretWithoutValues").size());
-        assertEquals("**********", rep.getConfig().get("secretWithoutValues").get(0));
+        assertEquals("**********", rep.getConfig().get("secretWithoutValues").getFirst());
         assertEquals(2, rep.getConfig().get("nonSecret").size());
-        assertEquals("nonSecretValue1", rep.getConfig().get("nonSecret").get(0));
+        assertEquals("nonSecretValue1", rep.getConfig().get("nonSecret").getFirst());
         assertEquals("nonSecretValue2", rep.getConfig().get("nonSecret").get(1));
 
     }
@@ -247,37 +247,37 @@ public class StripSecretsUtilsTest {
         assertEquals("smtpUser", rep.getSmtpServer().get("user"));
 
         assertEquals(1, rep.getClients().size());
-        assertEquals("clientId", rep.getClients().get(0).getId());
-        assertEquals("**********", rep.getClients().get(0).getSecret());
-        assertEquals(2, rep.getClients().get(0).getAttributes().size());
-        assertEquals("clientAttr1Value", rep.getClients().get(0).getAttributes().get("clientAttr1"));
-        assertEquals("**********", rep.getClients().get(0).getAttributes().get("client.secret.rotated"));
+        assertEquals("clientId", rep.getClients().getFirst().getId());
+        assertEquals("**********", rep.getClients().getFirst().getSecret());
+        assertEquals(2, rep.getClients().getFirst().getAttributes().size());
+        assertEquals("clientAttr1Value", rep.getClients().getFirst().getAttributes().get("clientAttr1"));
+        assertEquals("**********", rep.getClients().getFirst().getAttributes().get("client.secret.rotated"));
 
         assertEquals(1, rep.getIdentityProviders().size());
-        assertEquals(2, rep.getIdentityProviders().get(0).getConfig().size());
-        assertEquals("idpConfig1Value", rep.getIdentityProviders().get(0).getConfig().get("idpConfig1"));
-        assertEquals("**********", rep.getIdentityProviders().get(0).getConfig().get("clientSecret"));
+        assertEquals(2, rep.getIdentityProviders().getFirst().getConfig().size());
+        assertEquals("idpConfig1Value", rep.getIdentityProviders().getFirst().getConfig().get("idpConfig1"));
+        assertEquals("**********", rep.getIdentityProviders().getFirst().getConfig().get("clientSecret"));
 
 
         assertEquals(1, rep.getUsers().size());
-        assertEquals("userId", rep.getUsers().get(0).getId());
-        assertNull(rep.getUsers().get(0).getCredentials());
+        assertEquals("userId", rep.getUsers().getFirst().getId());
+        assertNull(rep.getUsers().getFirst().getCredentials());
 
         assertEquals(1, rep.getFederatedUsers().size());
-        assertEquals("fedUserId", rep.getFederatedUsers().get(0).getId());
-        assertNull(rep.getFederatedUsers().get(0).getCredentials());
+        assertEquals("fedUserId", rep.getFederatedUsers().getFirst().getId());
+        assertNull(rep.getFederatedUsers().getFirst().getCredentials());
 
         assertEquals(1, rep.getComponents().size());
         assertEquals(1, rep.getComponents().get("componentExport").size());
-        MultivaluedHashMap<String, String> componentExportConfig = rep.getComponents().get("componentExport").get(0).getConfig();
+        MultivaluedHashMap<String, String> componentExportConfig = rep.getComponents().get("componentExport").getFirst().getConfig();
         assertNotNull(componentExportConfig);
         assertEquals(2, componentExportConfig.get("secret").size());
-        assertEquals("**********", componentExportConfig.get("secret").get(0));
+        assertEquals("**********", componentExportConfig.get("secret").getFirst());
         assertEquals("**********", componentExportConfig.get("secret").get(1));
         assertEquals(1, componentExportConfig.get("secretWithoutValues").size());
-        assertEquals("**********", componentExportConfig.get("secretWithoutValues").get(0));
+        assertEquals("**********", componentExportConfig.get("secretWithoutValues").getFirst());
         assertEquals(2, componentExportConfig.get("nonSecret").size());
-        assertEquals("nonSecret1", componentExportConfig.get("nonSecret").get(0));
+        assertEquals("nonSecret1", componentExportConfig.get("nonSecret").getFirst());
         assertEquals("nonSecret2", componentExportConfig.get("nonSecret").get(1));
     }
 

@@ -162,7 +162,7 @@ public class RequiredActionResetPasswordTest extends AbstractTestRealmKeycloakTe
         AccessTokenResponse at = oauth2.doAccessTokenRequest(os.getCode());
         EventAssertion.assertSuccess(events.poll()).type(EventType.CODE_TO_TOKEN)
                 .sessionId(offlineSession.getSessionId()).clientId(oauth2.getClientId());
-        String clientUuid = managedRealm.admin().clients().findByClientId(oauth2.getClientId()).get(0).getId();
+        String clientUuid = managedRealm.admin().clients().findByClientId(oauth2.getClientId()).getFirst().getId();
         assertEquals(1, testUser.getOfflineSessions(clientUuid).size());
 
         requireUpdatePassword();
@@ -195,7 +195,7 @@ public class RequiredActionResetPasswordTest extends AbstractTestRealmKeycloakTe
         List<UserSessionRepresentation> offlineSessions = testUser.getOfflineSessions(clientUuid);
         if (logoutOtherSessions) {
             assertEquals(1, regularSessions.size());
-            assertEquals(event2.getSessionId(), regularSessions.iterator().next().getId());
+            assertEquals(event2.getSessionId(), regularSessions.getFirst().getId());
             assertEquals(0, offlineSessions.size());
         } else {
             assertEquals(2, regularSessions.size());

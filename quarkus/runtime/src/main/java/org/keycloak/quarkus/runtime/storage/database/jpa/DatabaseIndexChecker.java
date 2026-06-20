@@ -141,8 +141,8 @@ public class DatabaseIndexChecker implements Runnable {
                 .flatMap(Collection::stream)
                 .forEach(change -> {
                     if (change instanceof CreateIndexChange cic && cic.getIndexName() != null) {
-                        var statement = cic instanceof CustomCreateIndexChange ?
-                                ((CustomCreateIndexChange) cic).generateOriginalStatement(database) :
+                        var statement = cic instanceof CustomCreateIndexChange ccic ?
+                                ccic.generateOriginalStatement(database) :
                                 cic.generateStatements(database);
                         var sql = Arrays.stream(statement)
                                 .map(sqlStatement -> sqlStatement.getFormattedStatement(database))
@@ -213,63 +213,70 @@ public class DatabaseIndexChecker implements Runnable {
      */
     private static void evaluate(Precondition p, Database database, HashMap<String, IndexInfo> expectedIndexes, HashSet<ChangesetInfo> changes, HashSet<TableInfo> tables)
             throws PreconditionFailedException, PreconditionErrorException {
-        if (p instanceof DBMSPrecondition dbmsPrecondition) {
-            dbmsPrecondition.check(database, null, null, null);
-        } else if (p instanceof AndPrecondition andCondition) {
-            boolean allPassed = true;
-            List<FailedPrecondition> failures = new ArrayList<>();
-            for (Precondition precondition : andCondition.getNestedPreconditions()) {
-                try {
-                    evaluate(precondition, database, expectedIndexes, changes, tables);
-                } catch (PreconditionFailedException e) {
-                    failures.addAll(e.getFailedPreconditions());
-                    allPassed = false;
-                    break;
+        switch (p) {
+            case DBMSPrecondition dbmsPrecondition -> dbmsPrecondition.check(database, null, null, null);
+            case AndPrecondition andCondition -> {
+                boolean allPassed = true;
+                List<FailedPrecondition> failures = new ArrayList<>();
+                for (Precondition precondition : andCondition.getNestedPreconditions()) {
+                    try {
+                        evaluate(precondition, database, expectedIndexes, changes, tables);
+                    } catch (PreconditionFailedException e) {
+                        failures.addAll(e.getFailedPreconditions());
+                        allPassed = false;
+                        break;
+                    }
+                }
+                if (!allPassed) {
+                    throw new PreconditionFailedException(failures);
                 }
             }
-            if (!allPassed) {
-                throw new PreconditionFailedException(failures);
-            }
-        } else if (p instanceof NotPrecondition notPrecondition) {
-            for (Precondition precondition : notPrecondition.getNestedPreconditions()) {
-                boolean threwException = false;
-                try {
-                    evaluate(precondition, database, expectedIndexes, changes, tables);
-                } catch (PreconditionFailedException e) {
-                    //that's what we want with a Not precondition
-                    threwException = true;
-                }
-                if (!threwException) {
-                    throw new PreconditionFailedException("Not precondition failed", null, notPrecondition);
+            case NotPrecondition notPrecondition -> {
+                for (Precondition precondition : notPrecondition.getNestedPreconditions()) {
+                    boolean threwException = false;
+                    try {
+                        evaluate(precondition, database, expectedIndexes, changes, tables);
+                    } catch (PreconditionFailedException e) {
+                        //that's what we want with a Not precondition
+                        threwException = true;
+                    }
+                    if (!threwException) {
+                        throw new PreconditionFailedException("Not precondition failed", null, notPrecondition);
+                    }
                 }
             }
-        } else if (p instanceof OrPrecondition orPrecondition) {
-            boolean onePassed = false;
-            List<FailedPrecondition> failures = new ArrayList<>();
-            for (Precondition precondition : orPrecondition.getNestedPreconditions()) {
-                try {
-                    evaluate(precondition, database, expectedIndexes, changes, tables);
-                    onePassed = true;
-                    break;
-                } catch (PreconditionFailedException e) {
-                    failures.addAll(e.getFailedPreconditions());
+            case OrPrecondition orPrecondition -> {
+                boolean onePassed = false;
+                List<FailedPrecondition> failures = new ArrayList<>();
+                for (Precondition precondition : orPrecondition.getNestedPreconditions()) {
+                    try {
+                        evaluate(precondition, database, expectedIndexes, changes, tables);
+                        onePassed = true;
+                        break;
+                    } catch (PreconditionFailedException e) {
+                        failures.addAll(e.getFailedPreconditions());
+                    }
+                }
+                if (!onePassed) {
+                    throw new PreconditionFailedException(failures);
                 }
             }
-            if (!onePassed) {
-                throw new PreconditionFailedException(failures);
+            case ChangeSetExecutedPrecondition changeSetExecutedPrecondition -> {
+                if (!changes.contains(new ChangesetInfo(changeSetExecutedPrecondition.getId(), changeSetExecutedPrecondition.getAuthor(), changeSetExecutedPrecondition.getChangeLogFile()))) {
+                    throw new PreconditionFailedException("Precondition failed", null, changeSetExecutedPrecondition);
+                }
             }
-        } else if (p instanceof ChangeSetExecutedPrecondition changeSetExecutedPrecondition) {
-            if (!changes.contains(new ChangesetInfo(changeSetExecutedPrecondition.getId(), changeSetExecutedPrecondition.getAuthor(), changeSetExecutedPrecondition.getChangeLogFile()))) {
-                throw new PreconditionFailedException("Precondition failed", null, changeSetExecutedPrecondition);
+            case IndexExistsPrecondition indexExistsPrecondition -> {
+                if (expectedIndexes.get(indexExistsPrecondition.getIndexName()) == null) {
+                    throw new PreconditionFailedException("Precondition failed", null, indexExistsPrecondition);
+                }
             }
-        } else if (p instanceof IndexExistsPrecondition indexExistsPrecondition) {
-            if (expectedIndexes.get(indexExistsPrecondition.getIndexName()) == null) {
-                throw new PreconditionFailedException("Precondition failed", null, indexExistsPrecondition);
+            case TableExistsPrecondition tableExistsPrecondition -> {
+                if (!tables.contains(new TableInfo(tableExistsPrecondition.getTableName()))) {
+                    throw new PreconditionFailedException("Precondition failed", null, tableExistsPrecondition);
+                }
             }
-        } else if (p instanceof TableExistsPrecondition tableExistsPrecondition) {
-            if (!tables.contains(new TableInfo(tableExistsPrecondition.getTableName()))) {
-                throw new PreconditionFailedException("Precondition failed", null, tableExistsPrecondition);
-            }
+            case null, default -> {}
         }
         // All other conditions default to true
     }

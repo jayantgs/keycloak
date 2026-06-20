@@ -95,7 +95,7 @@ public class SessionTest {
         List<UserSessionRepresentation> sessions = account.getUserSessions(0, 5);
         assertEquals(1, sessions.size());
 
-        UserSessionRepresentation rep = sessions.get(0);
+        UserSessionRepresentation rep = sessions.getFirst();
 
         UserRepresentation testUserRep = user.admin().toRepresentation();
         assertEquals(testUserRep.getId(), rep.getUserId());
@@ -124,7 +124,7 @@ public class SessionTest {
         List<UserSessionRepresentation> sessions = account.getUserSessions(0, 5);
         assertEquals(1, sessions.size());
 
-        UserSessionRepresentation rep = sessions.get(0);
+        UserSessionRepresentation rep = sessions.getFirst();
         assertTrue(rep.isRememberMe());
 
         AccountHelper.logout(managedRealm.admin(), user.getUsername());

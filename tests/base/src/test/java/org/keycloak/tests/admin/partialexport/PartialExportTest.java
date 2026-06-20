@@ -95,7 +95,7 @@ public class PartialExportTest {
         rep = adminClient.realm(EXPORT_TEST_REALM).partialExport(false, true);
         Assert.assertNotNull(rep.getUsers(), "The service account user should be exported");
         Assert.assertEquals(1, rep.getUsers().size(), "Only one client has a service account");
-        checkServiceAccountRoles(rep.getUsers().get(0), false); // export but without roles
+        checkServiceAccountRoles(rep.getUsers().getFirst(), false); // export but without roles
         Assert.assertNull(rep.getDefaultGroups(), "Default groups are empty");
         Assert.assertNull(rep.getGroups(), "Groups are empty");
 
@@ -112,7 +112,7 @@ public class PartialExportTest {
         // service accounts are only exported if roles/groups and clients are asked to be exported
         Assert.assertNotNull(rep.getUsers(), "The service accout user should be exported");
         Assert.assertEquals(1, rep.getUsers().size(), "Only one client has a service account");
-        checkServiceAccountRoles(rep.getUsers().get(0), true); // exported with roles
+        checkServiceAccountRoles(rep.getUsers().getFirst(), true); // exported with roles
         Assert.assertNull(rep.getDefaultGroups(), "Default groups are empty");
         Assert.assertNotNull(rep.getGroups(), "Groups not empty");
         checkGroups(rep.getGroups());

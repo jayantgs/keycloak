@@ -101,7 +101,7 @@ public class KeyResource {
                     base64Certificate = Base64.getEncoder().encodeToString(key.getCertificate().getEncoded());
                 }
                 else {
-                    base64Certificate = Base64.getEncoder().encodeToString(key.getCertificateChain().get(0).getEncoded());
+                    base64Certificate = Base64.getEncoder().encodeToString(key.getCertificateChain().getFirst().getEncoded());
                 }
                 r.setCertificate(base64Certificate);
             } catch (CertificateEncodingException e) {

@@ -28,7 +28,6 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -327,13 +326,13 @@ public final class RawKeycloakDistribution implements KeycloakDistribution {
                 }
                 return Path.of(dirName);
             }
-        };
+        }
         throw new RuntimeException(String.format("ZIP file '%s' doesn't contain any directories", distPath));
     }
 
     public Path prepareDistribution(boolean reCreate) {
         try {
-            Path distRootPath = Paths.get(System.getProperty("java.io.tmpdir")).resolve("kc-tests");
+            Path distRootPath = Path.of(System.getProperty("java.io.tmpdir")).resolve("kc-tests");
             distRootPath.toFile().mkdirs();
 
             File distFile;
@@ -605,7 +604,7 @@ public final class RawKeycloakDistribution implements KeycloakDistribution {
         } catch (URISyntaxException e) {
             throw new RuntimeException("Invalid package provider path", e);
         }
-        Path providerPackagePath = Paths.get(fileUri.getPath());
+        Path providerPackagePath = Path.of(fileUri.getPath());
         JavaArchive providerJar = ShrinkWrap.create(JavaArchive.class, provider.getName() + ".jar")
                 .addClasses(provider.getClasses())
                 .addAsManifestResource(EmptyAsset.INSTANCE, "beans.xml");

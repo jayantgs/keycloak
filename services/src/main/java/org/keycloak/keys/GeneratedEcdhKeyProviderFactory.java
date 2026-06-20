@@ -60,29 +60,21 @@ public class GeneratedEcdhKeyProviderFactory extends AbstractGeneratedEcKeyProvi
             .build();
 
     public static String convertECDomainParmNistRepToJWEAlgorithm(String ecInNistRep) {
-        switch(ecInNistRep) {
-            case "P-256" :
-                return Algorithm.ECDH_ES_A128KW;
-            case "P-384" :
-                return Algorithm.ECDH_ES_A192KW;
-            case "P-521" :
-                return Algorithm.ECDH_ES_A256KW;
-            default :
-                return null;
-        }
+        return switch(ecInNistRep) {
+            case "P-256"  -> Algorithm.ECDH_ES_A128KW;
+            case "P-384"  -> Algorithm.ECDH_ES_A192KW;
+            case "P-521"  -> Algorithm.ECDH_ES_A256KW;
+            default  -> null;
+        };
     }
 
     public static String convertJWEAlgorithmToECDomainParmNistRep(String algorithm) {
-        switch(algorithm) {
-            case Algorithm.ECDH_ES_A128KW :
-                return "P-256";
-            case Algorithm.ECDH_ES_A192KW :
-                return "P-384";
-            case Algorithm.ECDH_ES_A256KW :
-                return "P-521";
-            default :
-                return null;
-        }
+        return switch(algorithm) {
+            case Algorithm.ECDH_ES_A128KW  -> "P-256";
+            case Algorithm.ECDH_ES_A192KW  -> "P-384";
+            case Algorithm.ECDH_ES_A256KW  -> "P-521";
+            default  -> null;
+        };
     }
 
     @Override

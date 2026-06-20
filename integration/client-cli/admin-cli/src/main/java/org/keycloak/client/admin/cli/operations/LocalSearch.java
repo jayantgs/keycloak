@@ -55,6 +55,6 @@ public class LocalSearch {
             throw new RuntimeException("More than one match");
         }
 
-        return matched.get(0);
+        return matched.getFirst();
     }
 }

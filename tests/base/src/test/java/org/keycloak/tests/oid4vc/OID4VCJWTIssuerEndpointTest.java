@@ -295,7 +295,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
 
         String token = tokenResponse.getAccessToken();
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
         String credentialIssuerId = credentialIssuer.getCredentialIssuer();
 
@@ -456,7 +456,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertFalse(authDetailsResponse.isEmpty(), "authorization_details should not be empty");
 
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "credential_identifier should be present");
 
         String cNonce = getCNonce();
@@ -472,7 +472,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
 
         JsonWebToken jsonWebToken;
         try {
-            jsonWebToken = TokenVerifier.create((String) credentialResponseVO.getCredentials().get(0).getCredential(), JsonWebToken.class).getToken();
+            jsonWebToken = TokenVerifier.create((String) credentialResponseVO.getCredentials().getFirst().getCredential(), JsonWebToken.class).getToken();
         } catch (VerificationException e) {
             fail("Failed to verify JWT: " + e.getMessage());
             return;
@@ -519,7 +519,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertFalse(authDetailsResponse.isEmpty(), "authorization_details should not be empty");
 
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "Credential identifier should be present");
 
         // 1. Retrieving the credential-offer-uri
@@ -557,7 +557,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
 
         // 4. Get the openid-configuration
         OIDCConfigurationRepresentation openidConfig = oauth.wellknownRequest()
-                .url(credentialIssuer.getAuthorizationServers().get(0))
+                .url(credentialIssuer.getAuthorizationServers().getFirst())
                 .send()
                 .getOidcConfiguration();
 
@@ -581,7 +581,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
 
                     JsonWebToken jsonWebToken;
                     try {
-                        jsonWebToken = TokenVerifier.create((String) credentialResponseVO.getCredentials().get(0).getCredential(), JsonWebToken.class).getToken();
+                        jsonWebToken = TokenVerifier.create((String) credentialResponseVO.getCredentials().getFirst().getCredential(), JsonWebToken.class).getToken();
                     } catch (VerificationException e) {
                         throw new RuntimeException(e);
                     }
@@ -617,12 +617,12 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         assertNotNull(authDetailsResponse, "authorization_details should be present in the token response");
         assertFalse(authDetailsResponse.isEmpty(), "authorization_details should not be empty");
 
-        OID4VCAuthorizationDetail firstAuthorizationDetail = authDetailsResponse.get(0);
+        OID4VCAuthorizationDetail firstAuthorizationDetail = authDetailsResponse.getFirst();
         assertEquals(credentialConfigurationId, firstAuthorizationDetail.getCredentialConfigurationId(), "credential_configuration_id should match requested scope");
         assertNotNull(firstAuthorizationDetail.getCredentialIdentifiers(), "credential_identifiers should be present");
         assertFalse(firstAuthorizationDetail.getCredentialIdentifiers().isEmpty(), "credential_identifiers should not be empty");
 
-        String credentialIdentifier = firstAuthorizationDetail.getCredentialIdentifiers().get(0);
+        String credentialIdentifier = firstAuthorizationDetail.getCredentialIdentifiers().getFirst();
 
         String cNonce = getCNonce();
         Proofs proofs = jwtProofs(credentialIssuer.getCredentialIssuer(), cNonce);
@@ -721,7 +721,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
 
         String token = tokenResponse.getAccessToken();
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
 
         String cNonce = getCNonce();
 
@@ -791,7 +791,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -826,7 +826,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -860,7 +860,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -896,7 +896,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -931,7 +931,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -971,7 +971,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -1012,7 +1012,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -1053,7 +1053,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -1094,7 +1094,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -1129,7 +1129,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
-        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails().getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = getCNonce();
 
         String issuer = credentialIssuer.getCredentialIssuer();
@@ -1167,7 +1167,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         assertEquals(expectedCredentialsEndpoint, credentialIssuer.getCredentialEndpoint(), "The correct credentials endpoint should be included.");
         assertEquals(expectedNonceEndpoint, credentialIssuer.getNonceEndpoint(), "The correct nonce endpoint should be included.");
         assertEquals(1, credentialIssuer.getAuthorizationServers().size(), "Since the authorization server is equal to the issuer, just 1 should be returned.");
-        assertEquals(expectedAuthorizationServer, credentialIssuer.getAuthorizationServers().get(0), "The expected server should have been returned.");
+        assertEquals(expectedAuthorizationServer, credentialIssuer.getAuthorizationServers().getFirst(), "The expected server should have been returned.");
         assertTrue(credentialIssuer.getCredentialsSupported().containsKey(credentialConfigurationId), "The jwt_vc-credential should be supported.");
 
         SupportedCredentialConfiguration jwtVcConfig = credentialIssuer.getCredentialsSupported().get(credentialConfigurationId);
@@ -1179,15 +1179,15 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         assertEquals(8, jwtVcClaims.size());
 
         {
-            Claim claim = jwtVcClaims.get(0);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.id");
+            Claim claim = jwtVcClaims.getFirst();
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.id");
             assertEquals("id", claim.getPath().get(1), "credentialSubject.id mapped correctly");
             assertFalse(claim.isMandatory(), "credentialSubject.id is not mandatory");
             assertNull(claim.getDisplay(), "credentialSubject.id has no display");
         }
         {
             Claim claim = jwtVcClaims.get(1);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.given_name");
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.given_name");
             assertEquals("given_name", claim.getPath().get(1), "credentialSubject.given_name mapped correctly");
             assertFalse(claim.isMandatory(), "credentialSubject.given_name is not mandatory");
             assertNotNull(claim.getDisplay(), "credentialSubject.given_name has display");
@@ -1199,7 +1199,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         }
         {
             Claim claim = jwtVcClaims.get(2);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.family_name");
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.family_name");
             assertEquals("family_name", claim.getPath().get(1), "credentialSubject.family_name mapped correctly");
             assertFalse(claim.isMandatory(), "credentialSubject.family_name is not mandatory");
             assertNotNull(claim.getDisplay(), "credentialSubject.family_name has display");
@@ -1211,7 +1211,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         }
         {
             Claim claim = jwtVcClaims.get(3);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.birthdate");
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.birthdate");
             assertEquals("birthdate", claim.getPath().get(1), "credentialSubject.birthdate mapped correctly");
             assertFalse(claim.isMandatory(), "credentialSubject.birthdate is not mandatory");
             assertNotNull(claim.getDisplay(), "credentialSubject.birthdate has display");
@@ -1223,7 +1223,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         }
         {
             Claim claim = jwtVcClaims.get(4);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.email");
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.email");
             assertEquals("email", claim.getPath().get(1), "credentialSubject.email mapped correctly");
             assertFalse(claim.isMandatory(), "credentialSubject.email is not mandatory");
             assertNotNull(claim.getDisplay(), "credentialSubject.email has display");
@@ -1235,7 +1235,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         }
         {
             Claim claim = jwtVcClaims.get(5);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.address_locality");
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.address_locality");
             assertEquals("address", claim.getPath().get(1), "credentialSubject.address.locality mapped correctly (parent claim in path)");
             assertEquals("locality", claim.getPath().get(2), "credentialSubject.address.locality mapped correctly (nested claim in path)");
             assertFalse(claim.isMandatory(), "credentialSubject.address.locality is not mandatory");
@@ -1243,7 +1243,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         }
         {
             Claim claim = jwtVcClaims.get(6);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.address.street_address");
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.address.street_address");
             assertEquals("address", claim.getPath().get(1), "credentialSubject.address.street_address mapped correctly (parent claim in path)");
             assertEquals("street_address", claim.getPath().get(2), "credentialSubject.address.street_address mapped correctly (nested claim in path)");
             assertFalse(claim.isMandatory(), "credentialSubject.address.street_address is not mandatory");
@@ -1251,7 +1251,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         }
         {
             Claim claim = jwtVcClaims.get(7);
-            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().get(0), "Has credentialSubject.scope-name");
+            assertEquals(CREDENTIAL_SUBJECT, claim.getPath().getFirst(), "Has credentialSubject.scope-name");
             assertEquals("scope-name", claim.getPath().get(1), "credentialSubject.scope-name mapped correctly");
             assertFalse(claim.isMandatory(), "credentialSubject.scope-name is not mandatory");
             assertNull(claim.getDisplay(), "credentialSubject.scope-name has no display");
@@ -1275,7 +1275,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
                 "The jwt_vc-credential should support a proof of type jwt with signing algorithm RS256");
 
         String expectedDisplay = (jwtVcConfig.getCredentialMetadata() != null && jwtVcConfig.getCredentialMetadata().getDisplay() != null)
-                ? jwtVcConfig.getCredentialMetadata().getDisplay().get(0).getName()
+                ? jwtVcConfig.getCredentialMetadata().getDisplay().getFirst().getName()
                 : null;
         assertEquals(credentialConfigurationId, expectedDisplay, "The jwt_vc-credential should display as Test Credential");
     }
@@ -1309,7 +1309,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         // Server now requires credential_identifier when authorization_details are present,
         // so this request is treated as an invalid credential request.
         IllegalStateException ex = assertThrows(IllegalStateException.class, () -> oauth.oid4vc().credentialRequest()
-                .credentialConfigurationId(authDetails.get(0).getCredentialConfigurationId())
+                .credentialConfigurationId(authDetails.getFirst().getCredentialConfigurationId())
                 .bearerToken(tokenResponse.getAccessToken())
                 .send().getCredentialResponse());
         assertTrue(ex.getMessage().contains("Credential must be requested by credential identifier from authorization_details"), ex.getMessage());
@@ -1335,7 +1335,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertFalse(authDetailsResponse.isEmpty(), "authorization_details should not be empty");
 
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "credential_identifier should be present");
         String cNonce = getCNonce();
         String credentialIssuerId = credentialIssuer.getCredentialIssuer();
@@ -1383,7 +1383,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
 
         String token = tokenResponse.getAccessToken();
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
 
         try {
             // Test 1: Create a request with single proof field - should be converted to proofs array
@@ -1445,13 +1445,13 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         );
 
         optionalScope = registerOptionalClientScope(optionalScope);
-        ClientRepresentation testClient = testRealm.admin().clients().findByClientId(OID4VCI_CLIENT_ID).get(0);
+        ClientRepresentation testClient = testRealm.admin().clients().findByClientId(OID4VCI_CLIENT_ID).getFirst();
         testRealm.admin().clients().get(testClient.getId()).addOptionalClientScope(optionalScope.getId());
 
         // Add credential to user
         UserVerifiableCredentialRepresentation credRep = new UserVerifiableCredentialRepresentation();
         credRep.setCredentialScopeName("optional-jwt-credential");
-        String userId = testRealm.admin().users().search(TEST_USER).get(0).getId();
+        String userId = testRealm.admin().users().search(TEST_USER).getFirst().getId();
         testRealm.admin().users().get(userId).verifiableCredentials().createCredential(credRep);
 
         final String scopeName = optionalScope.getName();
@@ -1468,7 +1468,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
 
         String token = tokenResponse.getAccessToken();
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
 
         CredentialRequest credentialRequest = new CredentialRequest()
                 .setCredentialIdentifier(credentialIdentifier);
@@ -1499,7 +1499,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         );
 
         oid4vciScope = registerOptionalClientScope(oid4vciScope);
-        ClientRepresentation testClient = testRealm.admin().clients().findByClientId(OID4VCI_CLIENT_ID).get(0);
+        ClientRepresentation testClient = testRealm.admin().clients().findByClientId(OID4VCI_CLIENT_ID).getFirst();
         ClientResource clientResource = testRealm.admin().clients().get(testClient.getId());
 
         try {
@@ -1554,7 +1554,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
         testRealm.admin().update(realmRep);
 
         try {
-            ClientRepresentation testClient = testRealm.admin().clients().findByClientId(OID4VCI_CLIENT_ID).get(0);
+            ClientRepresentation testClient = testRealm.admin().clients().findByClientId(OID4VCI_CLIENT_ID).getFirst();
             ClientResource clientResource = testRealm.admin().clients().get(testClient.getId());
 
             try {
@@ -1722,7 +1722,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
                         assertEquals(200, response.getStatus());
                         CredentialResponse credentialResponse = JsonSerialization.readValue(response.readEntity(String.class),
                                 CredentialResponse.class);
-                        JWSHeader jwsHeader = TokenVerifier.create((String) credentialResponse.getCredentials().get(0).getCredential(),
+                        JWSHeader jwsHeader = TokenVerifier.create((String) credentialResponse.getCredentials().getFirst().getCredential(),
                                 JsonWebToken.class).getHeader();
 
                         if (kid != null) {
@@ -1801,7 +1801,7 @@ public class OID4VCJWTIssuerEndpointTest extends OID4VCIssuerEndpointTest {
                                 response.readEntity(String.class),
                                 CredentialResponse.class
                         );
-                        String credentialValue = (String) credentialResponse.getCredentials().get(0).getCredential();
+                        String credentialValue = (String) credentialResponse.getCredentials().getFirst().getCredential();
                         if (VCFormat.SD_JWT_VC.equals(expectedFormat)) {
                             credentialValue = credentialValue.split(SDJWT_DELIMITER)[0];
                         }

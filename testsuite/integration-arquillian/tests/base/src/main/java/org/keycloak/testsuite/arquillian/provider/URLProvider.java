@@ -84,7 +84,7 @@ public class URLProvider extends URLResourceProvider {
                 List<ContainerInfo> appServerBackendsInfo = testContext.get().getAppServerBackendsInfo();
                 if (appServerBackendsInfo.isEmpty()) throw new IllegalStateException("Both testContext's appServerInfo and appServerBackendsInfo not set.");
 
-                return appServerBackendsInfo.get(0).getContextRoot();
+                return appServerBackendsInfo.getFirst().getContextRoot();
             }
             if (AuthServerBrowserContext.class.isAssignableFrom(a.annotationType())) {
                 return suiteContext.get().getAuthServerInfo().getBrowserContextRoot();
@@ -98,7 +98,7 @@ public class URLProvider extends URLResourceProvider {
                 List<ContainerInfo> appServerBackendsInfo = testContext.get().getAppServerBackendsInfo();
                 if (appServerBackendsInfo.isEmpty()) throw new IllegalStateException("Both testContext's appServerInfo and appServerBackendsInfo not set.");
 
-                return appServerBackendsInfo.get(0).getBrowserContextRoot();
+                return appServerBackendsInfo.getFirst().getBrowserContextRoot();
             }
         }
 

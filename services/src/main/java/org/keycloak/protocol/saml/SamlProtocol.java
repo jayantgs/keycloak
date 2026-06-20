@@ -524,17 +524,17 @@ public class SamlProtocol implements LoginProtocol {
                     ProtocolMapperModel mapping = entry.getKey();
                     ProtocolMapper mapper = entry.getValue();
 
-                    if (mapper instanceof SAMLAttributeStatementMapper) {
-                        attributeStatementMappers.add(new ProtocolMapperProcessor<>((SAMLAttributeStatementMapper) mapper, mapping));
+                    if (mapper instanceof SAMLAttributeStatementMapper statementMapper) {
+                        attributeStatementMappers.add(new ProtocolMapperProcessor<>(statementMapper, mapping));
                     }
-                    if (mapper instanceof SAMLLoginResponseMapper) {
-                        loginResponseMappers.add(new ProtocolMapperProcessor<>((SAMLLoginResponseMapper) mapper, mapping));
+                    if (mapper instanceof SAMLLoginResponseMapper responseMapper) {
+                        loginResponseMappers.add(new ProtocolMapperProcessor<>(responseMapper, mapping));
                     }
-                    if (mapper instanceof SAMLRoleListMapper) {
-                        roleListMapper.set(new ProtocolMapperProcessor<>((SAMLRoleListMapper) mapper, mapping));
+                    if (mapper instanceof SAMLRoleListMapper listMapper) {
+                        roleListMapper.set(new ProtocolMapperProcessor<>(listMapper, mapping));
                     }
-                    if (mapper instanceof SAMLNameIdMapper) {
-                        samlNameIdMappers.add(new ProtocolMapperProcessor<>((SAMLNameIdMapper) mapper, mapping));
+                    if (mapper instanceof SAMLNameIdMapper idMapper) {
+                        samlNameIdMappers.add(new ProtocolMapperProcessor<>(idMapper, mapping));
                     }
                 });
 
@@ -570,7 +570,7 @@ public class SamlProtocol implements LoginProtocol {
 
             // SAML Spec 2.7.3 AttributeStatement must contain one or more Attribute or EncryptedAttribute
             if (attributeStatement.getAttributes().size() > 0) {
-                AssertionType assertion = samlModel.getAssertions().get(0).getAssertion();
+                AssertionType assertion = samlModel.getAssertions().getFirst().getAssertion();
                 assertion.addStatement(attributeStatement);
             }
 

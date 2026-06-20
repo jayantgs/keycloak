@@ -150,7 +150,7 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
         assertCreated(authorization, representation);
 
         ClientsResource clients = getRealm().clients();
-        ClientRepresentation client = clients.findByClientId("Client D").get(0);
+        ClientRepresentation client = clients.findByClientId("Client D").getFirst();
 
         clients.get(client.getId()).remove();
 
@@ -159,7 +159,7 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
         Assertions.assertEquals(2, representation.getClients().size());
         Assertions.assertFalse(representation.getClients().contains(client.getId()));
 
-        client = clients.findByClientId("Client E").get(0);
+        client = clients.findByClientId("Client E").getFirst();
         clients.get(client.getId()).remove();
 
         representation = authorization.policies().client().findById(representation.getId()).toRepresentation();
@@ -167,7 +167,7 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
         Assertions.assertEquals(1, representation.getClients().size());
         Assertions.assertFalse(representation.getClients().contains(client.getId()));
 
-        client = clients.findByClientId("Client F").get(0);
+        client = clients.findByClientId("Client F").getFirst();
         clients.get(client.getId()).remove();
 
         representation = authorization.policies().client().findById(representation.getId()).toRepresentation();
@@ -195,7 +195,7 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
             assertNotNull(genericConfig.getConfig());
             assertNotNull(genericConfig.getConfig().get("clients"));
 
-            ClientRepresentation user = getRealm().clients().findByClientId("Client A").get(0);
+            ClientRepresentation user = getRealm().clients().findByClientId("Client A").getFirst();
 
             assertTrue(genericConfig.getConfig().get("clients").contains(user.getId()));
         }
@@ -217,9 +217,9 @@ public class ClientPolicyManagementTest extends AbstractPolicyManagementTest {
         ClientPolicyRepresentation actual = permission.toRepresentation();
         assertRepresentation(representation, actual, () -> permission.resources(), () -> Collections.emptyList(), () -> permission.associatedPolicies());
         assertEquals(representation.getClients().size(), actual.getClients().size());
-        assertEquals(0, actual.getClients().stream().filter(clientId -> !representation.getClients().stream()
-                .filter(userName -> getClientName(clientId).equalsIgnoreCase(userName))
-                .findFirst().isPresent())
+        assertEquals(0, actual.getClients().stream().filter(clientId -> representation.getClients().stream()
+                        .filter(userName -> getClientName(clientId).equalsIgnoreCase(userName))
+                        .findFirst().isEmpty())
                 .count());
     }
 

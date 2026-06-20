@@ -251,10 +251,10 @@ public class SamlProtocolUtils {
 
     private static String getMessageSigningKeyId(SAML2Object doc) {
         final ExtensionsType extensions;
-        if (doc instanceof RequestAbstractType) {
-            extensions = ((RequestAbstractType) doc).getExtensions();
-        } else if (doc instanceof StatusResponseType) {
-            extensions = ((StatusResponseType) doc).getExtensions();
+        if (doc instanceof RequestAbstractType type1) {
+            extensions = type1.getExtensions();
+        } else if (doc instanceof StatusResponseType type) {
+            extensions = type.getExtensions();
         } else {
             return null;
         }
@@ -324,10 +324,10 @@ public class SamlProtocolUtils {
     public static ArtifactResponseType buildArtifactResponse(Document document) throws ParsingException, ProcessingException, ConfigurationException {
         SAML2Object samlObject = SAML2Request.getSAML2ObjectFromDocument(document).getSamlObject();
 
-        if (samlObject instanceof StatusResponseType) {
-            return buildArtifactResponse(samlObject, ((StatusResponseType)samlObject).getIssuer());
-        } else if (samlObject instanceof RequestAbstractType) {
-            return buildArtifactResponse(samlObject, ((RequestAbstractType)samlObject).getIssuer());
+        if (samlObject instanceof StatusResponseType type1) {
+            return buildArtifactResponse(samlObject, type1.getIssuer());
+        } else if (samlObject instanceof RequestAbstractType type) {
+            return buildArtifactResponse(samlObject, type.getIssuer());
         }
         
         throw new ProcessingException("SAMLObject was not StatusResponseType or LogoutRequestType");

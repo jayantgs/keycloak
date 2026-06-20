@@ -93,8 +93,7 @@ public class RoleAttributeEntity {
     public boolean equals(Object o) {
         boolean result = false;
 
-        if (o instanceof RoleAttributeEntity) {
-            RoleAttributeEntity otherRole = (RoleAttributeEntity) o;
+        if (o instanceof RoleAttributeEntity otherRole) {
             result = id.equals(otherRole.id);
         }
 

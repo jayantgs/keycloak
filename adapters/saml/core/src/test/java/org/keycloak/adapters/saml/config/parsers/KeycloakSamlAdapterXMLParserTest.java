@@ -96,7 +96,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-keepdomassertion.xml", KeycloakSamlAdapter.class);
         assertThat(config, Matchers.notNullValue());
         assertThat(config.getSps(), hasSize(1));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         assertThat(sp.isKeepDOMAssertion(), is(true));
     }
 
@@ -123,7 +123,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         assertThat(config, notNullValue());
         assertThat(config.getSps(), hasSize(1));
 
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         assertThat(sp.getEntityID(), is("sp"));
         assertThat(sp.getSslPolicy(), is("EXTERNAL"));
         assertThat(sp.getNameIDPolicyFormat(), is("format"));
@@ -133,7 +133,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         assertThat(sp.isKeepDOMAssertion(), is(false));
         assertThat(sp.getKeys(), hasSize(2));
 
-        Key signing = sp.getKeys().get(0);
+        Key signing = sp.getKeys().getFirst();
         assertThat(signing.isSigning(), is(true));
         Key.KeyStoreConfig keystore = signing.getKeystore();
         assertThat(keystore, notNullValue());
@@ -171,8 +171,8 @@ public class KeycloakSamlAdapterXMLParserTest {
         assertThat(idp.getSingleLogoutService().getRedirectBindingUrl(), is("redirecturl"));
 
         assertThat(idp.getKeys(), hasSize(1));
-        assertThat(idp.getKeys().get(0).isSigning(), is(true));
-        assertThat(idp.getKeys().get(0).getCertificatePem(), is("cert pem"));
+        assertThat(idp.getKeys().getFirst().isSigning(), is(true));
+        assertThat(idp.getKeys().getFirst().getCertificatePem(), is("cert pem"));
     }
 
     private <T> T parseKeycloakSamlAdapterConfig(String fileName, Class<T> targetClass) throws ParsingException, IOException {
@@ -188,7 +188,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-multiple-signing-keys.xml", KeycloakSamlAdapter.class);
         assertThat(config, notNullValue());
         assertThat(config.getSps(), hasSize(1));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         IDP idp = sp.getIdp();
 
         assertThat(idp.getKeys(), hasSize(4));
@@ -204,7 +204,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-wth-http-client-settings.xml", KeycloakSamlAdapter.class);
         assertThat(config, notNullValue());
         assertThat(config.getSps(), hasSize(1));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         IDP idp = sp.getIdp();
 
         assertThat(idp.getHttpClientConfig(), notNullValue());
@@ -226,7 +226,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-properties.xml", KeycloakSamlAdapter.class);
         assertThat(config, notNullValue());
         assertThat(config.getSps(), Matchers.contains(instanceOf(SP.class)));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         IDP idp = sp.getIdp();
 
         assertThat(sp.getEntityID(), is("sp"));
@@ -257,7 +257,7 @@ public class KeycloakSamlAdapterXMLParserTest {
             KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-properties.xml", KeycloakSamlAdapter.class);
             assertThat(config, notNullValue());
             assertThat(config.getSps(), Matchers.contains(instanceOf(SP.class)));
-            SP sp = config.getSps().get(0);
+            SP sp = config.getSps().getFirst();
             IDP idp = sp.getIdp();
 
             assertThat(sp.getEntityID(), is("meid"));
@@ -288,7 +288,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-with-metadata-url.xml", KeycloakSamlAdapter.class);
         assertThat(config, notNullValue());
         assertThat(config.getSps(), Matchers.contains(instanceOf(SP.class)));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         IDP idp = sp.getIdp();
         assertThat(idp.getMetadataUrl(), is("https:///example.com/metadata.xml"));
     }
@@ -298,7 +298,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-with-allowed-clock-skew-default-unit.xml", KeycloakSamlAdapter.class);
         assertThat(config, notNullValue());
         assertThat(config.getSps(), Matchers.contains(instanceOf(SP.class)));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         IDP idp = sp.getIdp();
         assertThat(idp.getAllowedClockSkew(), is(3));
         assertThat(idp.getAllowedClockSkewUnit(), is(TimeUnit.SECONDS));
@@ -309,7 +309,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-with-allowed-clock-skew-with-unit.xml", KeycloakSamlAdapter.class);
         assertThat(config, notNullValue());
         assertThat(config.getSps(), Matchers.contains(instanceOf(SP.class)));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         IDP idp = sp.getIdp();
         assertThat(idp.getAllowedClockSkew(), is(3500));
         assertThat(idp.getAllowedClockSkewUnit(), is (TimeUnit.MILLISECONDS));
@@ -320,7 +320,7 @@ public class KeycloakSamlAdapterXMLParserTest {
         KeycloakSamlAdapter config = parseKeycloakSamlAdapterConfig("keycloak-saml-with-role-mappings-provider.xml", KeycloakSamlAdapter.class);
         assertThat(config, notNullValue());
         assertThat(config.getSps(), Matchers.contains(instanceOf(SP.class)));
-        SP sp = config.getSps().get(0);
+        SP sp = config.getSps().getFirst();
         SP.RoleMappingsProviderConfig roleMapperConfig = sp.getRoleMappingsProviderConfig();
         assertThat(roleMapperConfig, notNullValue());
         assertThat(roleMapperConfig.getId(), is("properties-based-role-mapper"));

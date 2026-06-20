@@ -90,7 +90,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testCanViewUserByViewGroupMembers() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
 
         // my admin should NOT be able to see Alice
@@ -103,12 +103,12 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
         // my admin should be able to see Alice due to her membership and VIEW_MEMBERS permission
         search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
         assertEquals(1, search.size());
-        assertEquals(userAlice.getUsername(), search.get(0).getUsername());
+        assertEquals(userAlice.getUsername(), search.getFirst().getUsername());
     }
 
     @Test
     public void testCanViewUserByManageGroupMembers() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
 
         // my admin should NOT be able to see Alice
@@ -129,7 +129,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
         // my admin should be able to see Alice due to her membership and MANAGE_MEMBERS permission
         search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
         assertEquals(1, search.size());
-        assertEquals(userAlice.getUsername(), search.get(0).getUsername());
+        assertEquals(userAlice.getUsername(), search.getFirst().getUsername());
 
         // my admin should be able to update Alice due to her membership and MANAGE_MEMBERS permission
         realmAdminClient.realm(realm.getName()).users().get(userAlice.getId()).update(UserBuilder.create().email("email@test.com").build());
@@ -157,7 +157,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
         }
 
         //create all-groups permission for "myadmin" (so that myadmin can manage all groups in the realm)
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllGroupsPermission(policy, Set.of(VIEW, MANAGE));
 
         // creating group requires manage scope
@@ -200,7 +200,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
         }
 
         //create group permission for "myadmin" to manage the myGroup
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createGroupPermission(myGroup, Set.of(VIEW, MANAGE), policy);
 
         // myadmin shouldn't be able to update the topGroup
@@ -249,7 +249,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testViewGroups() {
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
 
         // should not see the groups
         List<GroupRepresentation> search = realmAdminClient.realm(realm.getName()).groups().groups();
@@ -271,7 +271,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
         // myadmin should be able to view only myGroup
         search = realmAdminClient.realm(realm.getName()).groups().groups();
         assertThat(search, hasSize(1));
-        assertThat(search.get(0).getName(), equalTo(myGroup.getName()));
+        assertThat(search.getFirst().getName(), equalTo(myGroup.getName()));
 
         // create view all groups permission for myadmin
         createAllGroupsPermission(policy, Set.of(VIEW));
@@ -292,7 +292,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
         }
 
         //create all-users permission for "myadmin" (so that myadmin can add users into a group)
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllUserPermission(policy, Set.of(MANAGE_GROUP_MEMBERSHIP));
 
         //create group permission to allow manage membership for the group
@@ -310,7 +310,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
     @Test
     public void testCreateGroupMembers() {
         //create group permission for "topGroup" to allow "myadmin" view, manage-members and manage-membership
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createGroupPermission(topGroup, Set.of(VIEW, MANAGE_MEMBERSHIP, MANAGE_MEMBERS), policy);
         
         //create new user as realm user should fail
@@ -328,7 +328,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testEvaluateAllResourcePermissionsForSpecificResourcePermission() {
-        UserRepresentation adminUser = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation adminUser = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin", adminUser.getId());
         ScopePermissionRepresentation allResourcesPermission = createAllPermission(adminPermissionsClient, GROUPS_RESOURCE_TYPE, allowPolicy, Set.of(MANAGE, MANAGE_MEMBERSHIP));
         // all resource permissions grants manage scope
@@ -380,7 +380,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testImpersonateMembers() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
 
         // my admin should not be able to manage yet
@@ -417,7 +417,7 @@ public class GroupResourceTypeEvaluationTest extends AbstractPermissionTest {
         assertTrue(userJdoe.admin().groups().stream().map(GroupRepresentation::getName).allMatch(subGroup.getName()::equals));
 
         // allow my admin to impersonate members of the group and its children
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         createGroupPermission(topGroup, Set.of(IMPERSONATE_MEMBERS), allowMyAdminPermission);
 

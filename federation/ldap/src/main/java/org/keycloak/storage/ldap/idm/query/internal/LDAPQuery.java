@@ -202,7 +202,7 @@ public class LDAPQuery implements AutoCloseable {
         if (results.isEmpty()) {
             return null;
         } else if (results.size() == 1) {
-            return results.get(0);
+            return results.getFirst();
         } else {
             throw new ModelDuplicateException("Error - multiple LDAP objects found but expected just one");
         }

@@ -45,7 +45,7 @@ public class SimilarityUtilTest {
 
         assertTrue("Should suggest token-exchange", suggestions.contains("token-exchange"));
         assertTrue("Should return at most 3 suggestions", suggestions.size() <= 3);
-        assertEquals("Best match should be first", "token-exchange", suggestions.get(0));
+        assertEquals("Best match should be first", "token-exchange", suggestions.getFirst());
     }
 
     @Test

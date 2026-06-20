@@ -96,7 +96,7 @@ public class OID4VCTestContext {
 
     public OID4VCAuthorizationDetail getAuthorizationDetail() {
         List<OID4VCAuthorizationDetail> tokenAuthDetails = getAuthorizationDetails();
-        return tokenAuthDetails.size() == 1 ? tokenAuthDetails.get(0) : null;
+        return tokenAuthDetails.size() == 1 ? tokenAuthDetails.getFirst() : null;
     }
 
     public List<String> getAuthorizedCredentialIdentifiers() {
@@ -108,7 +108,7 @@ public class OID4VCTestContext {
 
     public String getAuthorizedCredentialIdentifier() {
         List<String> authorizedIdentifiers = getAuthorizedCredentialIdentifiers();
-        return authorizedIdentifiers.size() == 1 ? authorizedIdentifiers.get(0) : null;
+        return authorizedIdentifiers.size() == 1 ? authorizedIdentifiers.getFirst() : null;
     }
 
     public String getAuthorizedCredentialConfigurationId() {

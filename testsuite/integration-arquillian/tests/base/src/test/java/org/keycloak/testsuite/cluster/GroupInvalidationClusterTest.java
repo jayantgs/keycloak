@@ -116,7 +116,7 @@ public class GroupInvalidationClusterTest extends AbstractInvalidationClusterTes
 
         // attributes - update 1
         group.getAttributes().get("attr1").set(0,
-                group.getAttributes().get("attr1").get(0) + " - updated");
+                group.getAttributes().get("attr1").getFirst() + " - updated");
         group = updateEntityOnCurrentFailNode(group, "attributes");
         verifyEntityUpdateDuringFailover(group, backendFailover);
 

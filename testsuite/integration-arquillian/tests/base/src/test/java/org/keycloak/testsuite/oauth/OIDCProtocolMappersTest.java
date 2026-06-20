@@ -465,7 +465,7 @@ public class OIDCProtocolMappersTest extends AbstractKeycloakTest {
 
             List<Map> jsonClaims = (List<Map>) idToken.getOtherClaims().get("claim-from-json-attribute-multi");
             assertEquals(2, jsonClaims.size());
-            assertThat(jsonClaims.get(0).get("a"), instanceOf(int.class));
+            assertThat(jsonClaims.getFirst().get("a"), instanceOf(int.class));
             assertThat(jsonClaims.get(1).get("c"), instanceOf(Collection.class));
             assertThat(jsonClaims.get(1).get("d"), instanceOf(Map.class));
 
@@ -591,8 +591,7 @@ public class OIDCProtocolMappersTest extends AbstractKeycloakTest {
         assertNotEquals(123L, accessToken.getIat().longValue()); // iat should not be modified
 
         // assert that tokens are also OK in the UserInfo response (hardcoded mappers in IDToken are in UserInfo)
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             Response userInfoResponse = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, response.getAccessToken());
             UserInfo userInfo = userInfoResponse.readEntity(UserInfo.class);
             assertEquals(user.firstAttribute("userid"), userInfo.getSubject());
@@ -603,8 +602,6 @@ public class OIDCProtocolMappersTest extends AbstractKeycloakTest {
             assertEquals("http://localhost", userInfo.getWebsite());
             assertNotNull(accessToken.getAudience());
             assertThat(Arrays.asList(accessToken.getAudience()), hasItems("test-app", "other"));
-        } finally {
-            client.close();
         }
 
         // logout
@@ -1897,15 +1894,12 @@ public class OIDCProtocolMappersTest extends AbstractKeycloakTest {
             checkClientAccessInOtherClaims(idToken.getOtherClaims(), "test-app", "hardcoded", null);
 
             // in the user info
-            Client client = AdminClientUtil.createResteasyClient();
-            try {
+            try (Client client = AdminClientUtil.createResteasyClient()) {
                 Response userInfoResponse = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, response.getAccessToken());
                 UserInfo userInfo = userInfoResponse.readEntity(UserInfo.class);
                 assertEquals("test-user@localhost", userInfo.getPreferredUsername());
                 checkRealmAccessInOtherClaims(userInfo.getOtherClaims(), "hardcoded", null);
                 checkClientAccessInOtherClaims(userInfo.getOtherClaims(), "test-app", "hardcoded", null);
-            } finally {
-                client.close();
             }
         } finally {
             // reset the roles client scopes
@@ -1955,15 +1949,12 @@ public class OIDCProtocolMappersTest extends AbstractKeycloakTest {
             checkClientAccessInOtherClaims(idToken.getOtherClaims(), "test-app", "test-app-user", "customer-user");
 
             // same in user info
-            Client client = AdminClientUtil.createResteasyClient();
-            try {
+            try (Client client = AdminClientUtil.createResteasyClient()) {
                 Response userInfoResponse = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, response.getAccessToken());
                 UserInfo userInfo = userInfoResponse.readEntity(UserInfo.class);
                 assertEquals("test-user@localhost", userInfo.getPreferredUsername());
                 checkRealmAccessInOtherClaims(userInfo.getOtherClaims(), "realm-user", "user");
                 checkClientAccessInOtherClaims(userInfo.getOtherClaims(), "test-app", "test-app-user", "customer-user");
-            } finally {
-                client.close();
             }
         } finally {
             // reset the roles client scopes

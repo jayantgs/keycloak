@@ -76,7 +76,7 @@ public class UserFederationLdapConnectionTest extends AbstractAdminTest {
         // Connection success with invalid credentials
         String ldapModelId = runOnServerAdminClientTest.fetchString(LdapHelper.createLDAPProvider(ldapRule.getConfig(), false)).replace("\"", "");
         getCleanup().addCleanup(() -> {
-            adminClient.realm(REALM_NAME).components().removeComponent(ldapModelId);;
+            adminClient.realm(REALM_NAME).components().removeComponent(ldapModelId);
         });
         response = realm.testLDAPConnection(new TestLdapConnectionRepresentation(LDAPServerCapabilitiesManager.TEST_CONNECTION, "ldap://localhost:10389", "invalid-db", ComponentRepresentation.SECRET_VALUE, "false", null, "false", LDAPConstants.AUTH_TYPE_SIMPLE, ldapModelId));
         assertStatus(response, 204);

@@ -79,7 +79,7 @@ public class OIDCClientRegistrationTest extends AbstractClientRegistrationTest {
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
         super.addTestRealms(testRealms);
-        RealmRepresentation testRealm = testRealms.get(0);
+        RealmRepresentation testRealm = testRealms.getFirst();
 
         ClientRepresentation samlApp = KeycloakModelUtils.createClient(testRealm, "saml-client");
         samlApp.setSecret("secret");
@@ -165,7 +165,7 @@ public class OIDCClientRegistrationTest extends AbstractClientRegistrationTest {
         assertEquals("RegistrationAccessTokenTest", response.getClientName());
         assertEquals("http://root", response.getClientUri());
         assertEquals(1, response.getRedirectUris().size());
-        assertEquals("http://redirect", response.getRedirectUris().get(0));
+        assertEquals("http://redirect", response.getRedirectUris().getFirst());
         assertEquals(Arrays.asList("code", "none"), response.getResponseTypes());
         assertEquals(Arrays.asList(OAuth2Constants.AUTHORIZATION_CODE, OAuth2Constants.REFRESH_TOKEN), response.getGrantTypes());
         assertEquals(OIDCLoginProtocol.CLIENT_SECRET_BASIC, response.getTokenEndpointAuthMethod());
@@ -230,7 +230,7 @@ public class OIDCClientRegistrationTest extends AbstractClientRegistrationTest {
         assertEquals("RegistrationAccessTokenTest", response.getClientName());
         assertEquals("http://root", response.getClientUri());
         assertEquals(1, response.getRedirectUris().size());
-        assertEquals("http://redirect", response.getRedirectUris().get(0));
+        assertEquals("http://redirect", response.getRedirectUris().getFirst());
         assertEquals(List.of("code", "none"), response.getResponseTypes());
         assertEquals(Arrays.asList(OAuth2Constants.AUTHORIZATION_CODE, OAuth2Constants.REFRESH_TOKEN), response.getGrantTypes());
         assertEquals(OIDCLoginProtocol.CLIENT_SECRET_BASIC, response.getTokenEndpointAuthMethod());
@@ -746,7 +746,7 @@ public class OIDCClientRegistrationTest extends AbstractClientRegistrationTest {
         reg.auth(Auth.token(response));
         assertNotNull(reg.oidc().get(response.getClientId()));
         ClientsResource clientsResource = adminClient.realm(TEST).clients();
-        ClientRepresentation client = clientsResource.findByClientId(response.getClientId()).get(0);
+        ClientRepresentation client = clientsResource.findByClientId(response.getClientId()).getFirst();
 
         // change client to saml
         client.setProtocol("saml");
@@ -933,7 +933,7 @@ public class OIDCClientRegistrationTest extends AbstractClientRegistrationTest {
         OIDCClientRepresentation clientRep = createRep();
         clientRep.setPostLogoutRedirectUris(Collections.singletonList("http://redirect/logout"));
         OIDCClientRepresentation response = reg.oidc().create(clientRep);
-        assertEquals("http://redirect/logout", response.getPostLogoutRedirectUris().get(0));
+        assertEquals("http://redirect/logout", response.getPostLogoutRedirectUris().getFirst());
     }
 
     @Test
@@ -941,14 +941,14 @@ public class OIDCClientRegistrationTest extends AbstractClientRegistrationTest {
         OIDCClientRepresentation clientRep = createRep();
         clientRep.setPostLogoutRedirectUris(Collections.singletonList("+"));
         OIDCClientRepresentation response = reg.oidc().create(clientRep);
-        assertEquals("http://redirect", response.getPostLogoutRedirectUris().get(0));
+        assertEquals("http://redirect", response.getPostLogoutRedirectUris().getFirst());
     }
 
     @Test
     public void testPostLogoutRedirectUriNull() throws Exception {
         OIDCClientRepresentation clientRep = createRep();
         OIDCClientRepresentation response = reg.oidc().create(clientRep);
-        assertEquals("http://redirect", response.getPostLogoutRedirectUris().get(0));
+        assertEquals("http://redirect", response.getPostLogoutRedirectUris().getFirst());
     }
 
     @Test
@@ -956,7 +956,7 @@ public class OIDCClientRegistrationTest extends AbstractClientRegistrationTest {
         OIDCClientRepresentation clientRep = createRep();
         clientRep.setPostLogoutRedirectUris(new ArrayList<String>());
         OIDCClientRepresentation response = reg.oidc().create(clientRep);
-        assertEquals("http://redirect", response.getPostLogoutRedirectUris().get(0));
+        assertEquals("http://redirect", response.getPostLogoutRedirectUris().getFirst());
     }
 
     @Test

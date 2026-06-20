@@ -159,9 +159,9 @@ class HttpUtil {
     }
 
     void close() throws ClientRegistrationException {
-        if (httpClient instanceof CloseableHttpClient) {
+        if (httpClient instanceof CloseableHttpClient client) {
             try {
-                ((CloseableHttpClient) httpClient).close();
+                client.close();
             } catch (IOException e) {
                 throw new ClientRegistrationException("Failed to close http client", e);
             }

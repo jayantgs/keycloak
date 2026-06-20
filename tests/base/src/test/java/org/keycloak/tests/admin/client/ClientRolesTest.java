@@ -269,10 +269,10 @@ public class ClientRolesTest {
         // pagination
         List<UserRepresentation> usersInRole1 = roleResource.getUserMembers(0, 5);
         assertEquals(createUsernames(0, 5), extractUsernames(usersInRole1));
-        Assertions.assertNotNull(usersInRole1.get(0).getNotBefore(), "Not in full representation");
+        Assertions.assertNotNull(usersInRole1.getFirst().getNotBefore(), "Not in full representation");
         List<UserRepresentation> usersInRole2 = roleResource.getUserMembers(true, 5, 10);
         assertEquals(createUsernames(5, 10), extractUsernames(usersInRole2));
-        Assert.assertNull(usersInRole2.get(0).getNotBefore(), "Not in brief representation");
+        Assert.assertNull(usersInRole2.getFirst().getNotBefore(), "Not in brief representation");
     }
 
     private static List<String> createUsernames(int startIndex, int endIndex) {

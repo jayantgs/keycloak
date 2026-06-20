@@ -183,7 +183,7 @@ public class PKCEEnforcerExecutor implements ClientPolicyExecutorProvider<PKCEEn
         String codeChallengeMethod = codeData.getCodeChallengeMethod();
 
         checkParamsForPkceEnforcedClient(codeVerifier, codeChallenge, codeChallengeMethod);
-    };
+    }
 
     private void checkParamsForPkceEnforcedClient(String codeVerifier, String codeChallenge, String codeChallengeMethod) throws ClientPolicyException {
         // check whether code verifier is specified

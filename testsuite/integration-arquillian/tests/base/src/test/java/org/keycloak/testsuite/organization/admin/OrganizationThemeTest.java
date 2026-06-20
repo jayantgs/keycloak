@@ -70,7 +70,7 @@ public class OrganizationThemeTest extends AbstractOrganizationTest {
     @Test
     public void testOrganizationOnRegularLogin() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization("myorg", "myorg.com").getId());
-        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().getFirst();
         broker.getConfig().remove(IdentityProviderRedirectMode.EMAIL_MATCH.getKey());
         managedRealm.admin().identityProviders().get(broker.getAlias()).update(broker);
         UserRepresentation user = UserBuilder.create().enabled(true)
@@ -96,7 +96,7 @@ public class OrganizationThemeTest extends AbstractOrganizationTest {
     @Test
     public void testOrganizationOnIdentityFirstLogin() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization("myorg", "myorg.com").getId());
-        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().getFirst();
         broker.getConfig().remove(IdentityProviderRedirectMode.EMAIL_MATCH.getKey());
         managedRealm.admin().identityProviders().get(broker.getAlias()).update(broker);
 
@@ -166,7 +166,7 @@ public class OrganizationThemeTest extends AbstractOrganizationTest {
     public void testOrganizationAttributes() {
         OrganizationRepresentation orgRep = createOrganization("myorg", "myorg.com");
         OrganizationResource organization = managedRealm.admin().organizations().get(orgRep.getId());
-        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().getFirst();
         broker.getConfig().remove(IdentityProviderRedirectMode.EMAIL_MATCH.getKey());
         managedRealm.admin().identityProviders().get(broker.getAlias()).update(broker);
 
@@ -200,7 +200,7 @@ public class OrganizationThemeTest extends AbstractOrganizationTest {
 
         OrganizationRepresentation orgRep = createOrganization("myorg", "myorg.com");
         OrganizationResource organization = managedRealm.admin().organizations().get(orgRep.getId());
-        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().getFirst();
         broker.getConfig().remove(IdentityProviderRedirectMode.EMAIL_MATCH.getKey());
         managedRealm.admin().identityProviders().get(broker.getAlias()).update(broker);
         organization.members().addMember(user.getId()).close();

@@ -218,7 +218,7 @@ public class GroupPolicyManagementTest extends AbstractPolicyManagementTest {
         assertCreated(authorization, representation);
 
         GroupsResource groups = getRealm().groups();
-        GroupRepresentation group = groups.groups("Group G", null, null).get(0);
+        GroupRepresentation group = groups.groups("Group G", null, null).getFirst();
 
         groups.group(group.getId()).remove();
 
@@ -238,9 +238,9 @@ public class GroupPolicyManagementTest extends AbstractPolicyManagementTest {
         GroupPolicyRepresentation actual = permission.toRepresentation();
         assertRepresentation(representation, actual, () -> permission.resources(), () -> Collections.emptyList(), () -> permission.associatedPolicies());
         assertEquals(representation.getGroups().size(), actual.getGroups().size());
-        assertEquals(0, actual.getGroups().stream().filter(actualDefinition -> !representation.getGroups().stream()
-                .filter(groupDefinition -> getGroupPath(actualDefinition.getId()).equals(getCanonicalGroupPath(groupDefinition.getPath())) && actualDefinition.isExtendChildren() == groupDefinition.isExtendChildren())
-                .findFirst().isPresent())
+        assertEquals(0, actual.getGroups().stream().filter(actualDefinition -> representation.getGroups().stream()
+                        .filter(groupDefinition -> getGroupPath(actualDefinition.getId()).equals(getCanonicalGroupPath(groupDefinition.getPath())) && actualDefinition.isExtendChildren() == groupDefinition.isExtendChildren())
+                        .findFirst().isEmpty())
                 .count());
     }
 

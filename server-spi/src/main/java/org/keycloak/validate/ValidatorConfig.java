@@ -97,8 +97,8 @@ public class ValidatorConfig {
 
     public String getStringOrDefault(String key, String defaultValue) {
         Object value = config.get(key);
-        if (value instanceof String && StringUtil.isNotBlank((String) value)) {
-            return (String) value;
+        if (value instanceof String string && StringUtil.isNotBlank(string)) {
+            return string;
         }
         return defaultValue;
     }
@@ -109,13 +109,13 @@ public class ValidatorConfig {
 
     public Integer getIntOrDefault(String key, Integer defaultValue) {
         Object value = config.get(key);
-        if (value instanceof Integer) {
-            return (Integer) value;
-        } else if (value instanceof Number) {
-            return ((Number) value).intValue();
-        } else if (value instanceof String) {
+        if (value instanceof Integer integer) {
+            return integer;
+        } else if (value instanceof Number number) {
+            return number.intValue();
+        } else if (value instanceof String string) {
             try {
-                return Integer.valueOf((String) value);
+                return Integer.valueOf(string);
             } catch (NumberFormatException e) {
                 return null;
             }
@@ -129,13 +129,13 @@ public class ValidatorConfig {
 
     public Long getLongOrDefault(String key, Long defaultValue) {
         Object value = config.get(key);
-        if (value instanceof Long) {
-            return (Long) value;
-        } else if (value instanceof Number) {
-            return ((Number) value).longValue();
-        } else if (value instanceof String) {
+        if (value instanceof Long long1) {
+            return long1;
+        } else if (value instanceof Number number) {
+            return number.longValue();
+        } else if (value instanceof String string) {
             try {
-                return Long.valueOf((String) value);
+                return Long.valueOf(string);
             } catch (NumberFormatException e) {
                 return null;
             }
@@ -149,13 +149,13 @@ public class ValidatorConfig {
 
     public Double getDoubleOrDefault(String key, Double defaultValue) {
         Object value = config.get(key);
-        if (value instanceof Double) {
-            return (Double) value;
-        } else if (value instanceof Number) {
-            return ((Number) value).doubleValue();
-        } else if (value instanceof String) {
+        if (value instanceof Double double1) {
+            return double1;
+        } else if (value instanceof Number number) {
+            return number.doubleValue();
+        } else if (value instanceof String string) {
             try {
-                return Double.parseDouble((String) value);
+                return Double.parseDouble(string);
             } catch (NumberFormatException e) {
                 return null;
             }
@@ -169,10 +169,10 @@ public class ValidatorConfig {
 
     public Boolean getBooleanOrDefault(String key, Boolean defaultValue) {
         Object value = config.get(key);
-        if (value instanceof Boolean) {
-            return (Boolean) value;
-        } else if (value instanceof String) {
-            return Boolean.parseBoolean((String) value);
+        if (value instanceof Boolean boolean1) {
+            return boolean1;
+        } else if (value instanceof String string) {
+            return Boolean.parseBoolean(string);
         }
         return defaultValue;
     }
@@ -213,10 +213,10 @@ public class ValidatorConfig {
 
     public Pattern getPatternOrDefault(String key, Pattern defaultValue) {
         Object value = config.get(key);
-        if (value instanceof Pattern) {
-            return (Pattern) value;
-        } else if (value instanceof String) {
-            return Pattern.compile((String) value);
+        if (value instanceof Pattern pattern) {
+            return pattern;
+        } else if (value instanceof String string) {
+            return Pattern.compile(string);
         }
         return defaultValue;
     }

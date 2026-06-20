@@ -77,7 +77,7 @@ public class TracingDeploymentTest extends BaseOperatorTest {
                 .list()
                 .getItems();
 
-        var envVars = pods.get(0).getSpec().getContainers().get(0).getEnv();
+        var envVars = pods.getFirst().getSpec().getContainers().getFirst().getEnv();
         assertThat(envVars).isNotNull();
         assertThat(envVars).isNotEmpty();
 
@@ -142,7 +142,7 @@ public class TracingDeploymentTest extends BaseOperatorTest {
         assertThat(pods).isNotNull();
         assertThat(pods).isNotEmpty();
 
-        var map = pods.get(0).getSpec().getContainers().get(0).getEnv().stream()
+        var map = pods.getFirst().getSpec().getContainers().getFirst().getEnv().stream()
                 .filter(Objects::nonNull)
                 .filter(f -> f.getName().startsWith("KC_TRACING_") || f.getName().startsWith("KC_TELEMETRY_"))
                 .collect(Collectors.toMap(EnvVar::getName, EnvVar::getValue));
@@ -239,7 +239,7 @@ public class TracingDeploymentTest extends BaseOperatorTest {
                 .list()
                 .getItems();
 
-        assertTrue(pods.get(0).getSpec().getContainers().get(0).getEnv().stream().anyMatch(
+        assertTrue(pods.getFirst().getSpec().getContainers().getFirst().getEnv().stream().anyMatch(
                 e -> e.getName().equals("KC_TRACING_HEADER_AUTHORIZATION") && e.getValueFrom() != null
                         && e.getValueFrom().getSecretKeyRef().getName().equals(secretName) && e.getValueFrom().getSecretKeyRef().getKey().equals(keyName)));
     }

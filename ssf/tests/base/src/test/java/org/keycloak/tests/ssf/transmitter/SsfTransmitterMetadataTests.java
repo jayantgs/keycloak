@@ -99,7 +99,7 @@ public class SsfTransmitterMetadataTests {
             Assertions.assertFalse(metadata.getAuthorizationSchemes().isEmpty(),
                     "authorization_schemes should contain at least one scheme");
             Assertions.assertEquals("urn:ietf:rfc:6749",
-                    metadata.getAuthorizationSchemes().get(0).get("spec_urn"),
+                    metadata.getAuthorizationSchemes().getFirst().get("spec_urn"),
                     "authorization_schemes should advertise OAuth 2.0 (RFC 6749)");
         }
     }

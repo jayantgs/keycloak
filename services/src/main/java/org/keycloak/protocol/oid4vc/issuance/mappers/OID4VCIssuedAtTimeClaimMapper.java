@@ -109,7 +109,7 @@ public class OID4VCIssuedAtTimeClaimMapper extends OID4VCMapper {
                          UserSessionModel userSessionModel) {
         // Set the value
         List<String> attributePath = getMetadataAttributePath();
-        String propertyName = attributePath.get(attributePath.size() - 1);
+        String propertyName = attributePath.getLast();
         if (propertyName == null) {
             log.errorf("Invalid configuration: missing config-property '%s' for mapper '%s' of type '%s'. Mapper is ignored.",
                       CLAIM_NAME,

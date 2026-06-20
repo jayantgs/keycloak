@@ -186,7 +186,7 @@ public class UserResourceTypeProvider extends AbstractScimResourceTypeProvider<U
             throw new ModelValidationException(ve.getMessage());
         }
 
-        Error firstError = errors.get(0);
+        Error firstError = errors.getFirst();
         ModelValidationException exception = new ModelValidationException(firstError.getMessage());
 
         exception.setParameters(firstError.getMessageParameters());

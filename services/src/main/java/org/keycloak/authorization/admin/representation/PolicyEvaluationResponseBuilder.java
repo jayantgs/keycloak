@@ -202,7 +202,7 @@ public class PolicyEvaluationResponseBuilder {
             if (!tickets.isEmpty()) {
                 KeycloakSession keycloakSession = authorization.getKeycloakSession();
                 RealmModel realm = authorization.getRealm();
-                PermissionTicket ticket = tickets.get(0);
+                PermissionTicket ticket = tickets.getFirst();
                 UserModel userOwner = keycloakSession.users().getUserById(realm, ticket.getOwner());
                 UserModel requester = keycloakSession.users().getUserById(realm, ticket.getRequester());
                 String resourceOwner;

@@ -72,7 +72,7 @@ public class OIDCClientRegistrationCorsTest {
 
     @Test
     public void testWithServiceAccount() throws IOException {
-        String realmManagementId = realm.admin().clients().findByClientId("realm-management").get(0).getId();
+        String realmManagementId = realm.admin().clients().findByClientId("realm-management").getFirst().getId();
         RoleRepresentation createClientRoleRep = realm.admin().clients().get(realmManagementId).roles().get("create-client").toRepresentation();
         Response response = realm.admin().clients().create(ClientBuilder.create().clientId("testWithServiceAccount").secret("secret").serviceAccountsEnabled(true).webOrigins("https://origin1").build());
         String clientUuid = CreatedResponseUtil.getCreatedId(response);
@@ -155,7 +155,7 @@ public class OIDCClientRegistrationCorsTest {
             Assertions.assertEquals(200, response.getStatus());
         }
 
-        Assertions.assertEquals("updated", realm.admin().clients().findByClientId(client.getClientId()).get(0).getName());
+        Assertions.assertEquals("updated", realm.admin().clients().findByClientId(client.getClientId()).getFirst().getName());
     }
 
     @Test
@@ -168,7 +168,7 @@ public class OIDCClientRegistrationCorsTest {
             Assertions.assertEquals(403, response.getStatus());
         }
 
-        Assertions.assertNotEquals("updated", realm.admin().clients().findByClientId(client.getClientId()).get(0).getName());
+        Assertions.assertNotEquals("updated", realm.admin().clients().findByClientId(client.getClientId()).getFirst().getName());
     }
 
     private OIDCClientRepresentation createClient(String name, String origin, boolean expectSuccess) throws IOException {

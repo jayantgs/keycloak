@@ -264,7 +264,7 @@ public class AdminClientTest {
     public void noClientSecretWithClientCredentialsAuthSuccess() {
         final String scopeName = "dummyScope";
         String scopeId = createScope(scopeName, KeycloakModelUtils.generateId());
-        testRealm.admin().clients().get(testRealm.admin().clients().findByClientId(X509_CLIENT_ID).get(0).getId()).addOptionalClientScope(scopeId);
+        testRealm.admin().clients().get(testRealm.admin().clients().findByClientId(X509_CLIENT_ID).getFirst().getId()).addOptionalClientScope(scopeId);
 
         // with scope and no client secret
         try (Keycloak adminClient = adminClientFactory.create().realm(testRealm.getName()).grantType(OAuth2Constants.CLIENT_CREDENTIALS).clientId(X509_CLIENT_ID).scope(scopeName).build()) {

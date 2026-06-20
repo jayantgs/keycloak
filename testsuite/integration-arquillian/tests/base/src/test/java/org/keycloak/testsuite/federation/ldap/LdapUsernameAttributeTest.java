@@ -80,7 +80,7 @@ public class LdapUsernameAttributeTest extends AbstractLDAPTest {
             LDAPObject johnLdap = ctx.getLdapProvider().loadLDAPUserByUsername(appRealm, "johndow");
             Assertions.assertNotNull(johnLdap);
             LDAPDn.RDN firstRdnEntry = johnLdap.getDn().getFirstRdn();
-            Assertions.assertEquals("johndow", firstRdnEntry.getAttrValue(firstRdnEntry.getAllKeys().get(0)));
+            Assertions.assertEquals("johndow", firstRdnEntry.getAttrValue(firstRdnEntry.getAllKeys().getFirst()));
         });
         // rename to johndow2
         testingClient.server().run(session -> {
@@ -107,7 +107,7 @@ public class LdapUsernameAttributeTest extends AbstractLDAPTest {
             LDAPObject johnLdap2 = ctx.getLdapProvider().loadLDAPUserByUsername(appRealm, "johndow2");
             Assertions.assertNotNull(johnLdap2);
             LDAPDn.RDN firstRdnEntry = johnLdap2.getDn().getFirstRdn();
-            Assertions.assertEquals("johndow2", firstRdnEntry.getAttrValue(firstRdnEntry.getAllKeys().get(0)));
+            Assertions.assertEquals("johndow2", firstRdnEntry.getAttrValue(firstRdnEntry.getAllKeys().getFirst()));
 
             session.users().removeUser(appRealm, john2);
             Assertions.assertNull(session.users().getUserByUsername(appRealm, "johndow2"));

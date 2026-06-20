@@ -48,7 +48,7 @@ public class ProfileBean {
             for (Map.Entry<String, List<String>> attr : modelAttrs.entrySet()) {
                 List<String> attrValue = attr.getValue();
                 if (attrValue != null && attrValue.size() > 0) {
-                    attributes.put(attr.getKey(), attrValue.get(0));
+                    attributes.put(attr.getKey(), attrValue.getFirst());
                 }
 
                 if (attrValue != null && attrValue.size() > 1) {

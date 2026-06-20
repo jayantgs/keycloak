@@ -118,6 +118,6 @@ public class AttestationProofValidator extends AbstractProofValidator {
             throw new VCIssuerException(ErrorType.INVALID_PROOF, "Multiple attestation proofs found; only one is allowed");
         }
 
-        return proofs.getAttestation().get(0);
+        return proofs.getAttestation().getFirst();
     }
 }

@@ -268,7 +268,7 @@ public class V1TokenExchangeProvider extends AbstractTokenExchangeProvider {
 
     @Override
     protected String getRequestedScope(AccessToken token, List<ClientModel> targetAudienceClients) {
-        ClientModel targetClient = targetAudienceClients.get(0);
+        ClientModel targetClient = targetAudienceClients.getFirst();
         // TODO Remove once more audiences are properly supported
         if (targetAudienceClients.size() > 1) {
             logger.warnf("Only one value of audience parameter currently supported for token exchange. Using audience '%s' and ignoring the other audiences provided", targetClient.getClientId());
@@ -310,7 +310,7 @@ public class V1TokenExchangeProvider extends AbstractTokenExchangeProvider {
 
     protected ClientModel getTargetClient(List<ClientModel> targetAudienceClients) {
         // Make just first client into consideration in V1
-        return targetAudienceClients.get(0);
+        return targetAudienceClients.getFirst();
     }
 
     @Override

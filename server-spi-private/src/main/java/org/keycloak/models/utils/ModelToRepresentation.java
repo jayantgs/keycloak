@@ -1043,8 +1043,8 @@ public class ModelToRepresentation {
 
         List<String> grantedClientScopes = new LinkedList<>();
         for (ClientScopeModel clientScope : model.getGrantedClientScopes()) {
-            if (clientScope instanceof ClientModel) {
-                grantedClientScopes.add(((ClientModel) clientScope).getClientId());
+            if (clientScope instanceof ClientModel clientModel) {
+                grantedClientScopes.add(clientModel.getClientId());
             } else if (ClientScopeModel.isParameterizedScope(clientScope)) {
                 model.getParameters(clientScope).stream().forEach(p ->
                         grantedClientScopes.add(clientScope.getName() + ClientScopeModel.VALUE_SEPARATOR + p));

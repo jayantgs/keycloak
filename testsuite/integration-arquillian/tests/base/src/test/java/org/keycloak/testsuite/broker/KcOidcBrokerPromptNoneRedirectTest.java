@@ -193,7 +193,7 @@ public class KcOidcBrokerPromptNoneRedirectTest extends AbstractInitializedBaseB
         RealmResource brokeredRealm = adminClient.realm(bc.providerRealmName());
         List<ClientRepresentation> clients = brokeredRealm.clients().findByClientId(CLIENT_ID);
         assertEquals(1, clients.size());
-        ClientRepresentation brokerApp = clients.get(0);
+        ClientRepresentation brokerApp = clients.getFirst();
         brokerApp.setConsentRequired(true);
         brokeredRealm.clients().get(brokerApp.getId()).update(brokerApp);
         /* verify that the interaction_required error is returned with sending auth request to the consumer realm with prompt=none. */

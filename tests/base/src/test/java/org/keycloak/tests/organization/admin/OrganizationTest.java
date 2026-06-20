@@ -198,7 +198,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
         long count = realm.admin().organizations().count("wayne-industries", true);
         assertThat(existing, hasSize(1));
         assertThat(existing, hasSize((int) count));
-        OrganizationRepresentation orgRep = existing.get(0);
+        OrganizationRepresentation orgRep = existing.getFirst();
         assertThat(orgRep.getName(), is(equalTo("wayne-industries")));
         assertThat(orgRep.isEnabled(), is(true));
         assertThat(orgRep.getDomains(), hasSize(2));
@@ -211,7 +211,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
 
         assertThat(existing, hasSize(1));
         assertThat(existing, hasSize((int) count));
-        orgRep = existing.get(0);
+        orgRep = existing.getFirst();
         assertThat(orgRep.getName(), is(equalTo("Gotham-Bank")));
         assertThat(orgRep.isEnabled(), is(true));
         assertThat(orgRep.getDomains(), hasSize(2));
@@ -224,7 +224,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
         realm.admin().organizations().get(orgRep.getId()).update(orgRep).close();
         existing = realm.admin().organizations().search("gtbank.net", true, 0, 10, false);
         assertThat(existing, hasSize(1));
-        orgRep = existing.get(0);
+        orgRep = existing.getFirst();
         assertThat(orgRep.getAttributes(), notNullValue());
         assertThat(2, is(orgRep.getAttributes().size()));
 
@@ -292,7 +292,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
         }
 
         // set attributes to the orgs.
-        OrganizationRepresentation orgRep = expected.get(0);
+        OrganizationRepresentation orgRep = expected.getFirst();
         orgRep.singleAttribute("attr1", "value1");
         try (Response response = realm.admin().organizations().get(orgRep.getId()).update(orgRep)) {
             assertThat(response.getStatus(), is(equalTo(Status.NO_CONTENT.getStatusCode())));
@@ -322,7 +322,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
         fetchedOrgs.sort(Comparator.comparing(OrganizationRepresentation::getName));
         assertThat(fetchedOrgs, hasSize(3));
         assertThat(fetchedOrgs, hasSize((int) count));
-        assertThat(fetchedOrgs.get(0).getName(), is(equalTo(expected.get(0).getName())));
+        assertThat(fetchedOrgs.getFirst().getName(), is(equalTo(expected.getFirst().getName())));
         assertThat(fetchedOrgs.get(1).getName(), is(equalTo(expected.get(1).getName())));
         assertThat(fetchedOrgs.get(2).getName(), is(equalTo(expected.get(2).getName())));
 
@@ -332,7 +332,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
         count = realm.admin().organizations().countByAttribute("attr2:value2");
         assertThat(fetchedOrgs, hasSize(2));
         assertThat(fetchedOrgs, hasSize((int) count));
-        assertThat(fetchedOrgs.get(0).getName(), is(equalTo(expected.get(1).getName())));
+        assertThat(fetchedOrgs.getFirst().getName(), is(equalTo(expected.get(1).getName())));
         assertThat(fetchedOrgs.get(1).getName(), is(equalTo(expected.get(3).getName())));
 
         // search for "attr3:value3" - should match only testorg.2
@@ -340,14 +340,14 @@ public class OrganizationTest extends AbstractOrganizationTest {
         count = realm.admin().organizations().countByAttribute("attr3:value3");
         assertThat(fetchedOrgs, hasSize(1));
         assertThat(fetchedOrgs, hasSize((int) count));
-        assertThat(fetchedOrgs.get(0).getName(), is(equalTo(expected.get(2).getName())));
+        assertThat(fetchedOrgs.getFirst().getName(), is(equalTo(expected.get(2).getName())));
 
         // search for both "attr1:value1 attr2:value2" - should match only testorg.1
         fetchedOrgs = realm.admin().organizations().searchByAttribute("attr1:value1 attr2:value2");
         count = realm.admin().organizations().countByAttribute("attr1:value1 attr2:value2");
         assertThat(fetchedOrgs, hasSize(1));
         assertThat(fetchedOrgs, hasSize((int) count));
-        assertThat(fetchedOrgs.get(0).getName(), is(equalTo(expected.get(1).getName())));
+        assertThat(fetchedOrgs.getFirst().getName(), is(equalTo(expected.get(1).getName())));
 
         // search for both "attr2:value2 attr3:value3" - not org has both of these attributes at the same time.
         fetchedOrgs = realm.admin().organizations().searchByAttribute("attr2:value2 attr3:value3");
@@ -678,7 +678,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
             try (Response response = realmRes.identityProviders().create(broker)) {
                 assertEquals(Status.CREATED.getStatusCode(), response.getStatus());
             }
-            try (Response response = realmRes.organizations().get(orgs.get(0).getId()).identityProviders().addIdentityProvider(broker.getAlias())) {
+            try (Response response = realmRes.organizations().get(orgs.getFirst().getId()).identityProviders().addIdentityProvider(broker.getAlias())) {
                 assertEquals(Status.NO_CONTENT.getStatusCode(), response.getStatus());
             }
         } finally {
@@ -698,7 +698,7 @@ public class OrganizationTest extends AbstractOrganizationTest {
                 .mapToObj(i -> createOrganization("kc.org." + i).getId())
                 .collect(Collectors.toList());
 
-        String firstOrgId = orgIds.get(0);
+        String firstOrgId = orgIds.getFirst();
         orgIds.remove(firstOrgId);
         runOnServer.run(session -> {
             OrganizationProvider orgProvider = session.getProvider(OrganizationProvider.class);

@@ -178,15 +178,15 @@ public class KcOidcBrokerJWETest extends AbstractBrokerTest {
         UsersResource users = realmsResouce().realm(bc.consumerRealmName()).users();
         List<UserRepresentation> usersRep = users.search(bc.getUserLogin(), true);
         assertFalse(usersRep.isEmpty());
-        UserRepresentation userRep = usersRep.get(0);
+        UserRepresentation userRep = usersRep.getFirst();
         List<String> expectedAttribute = ofNullable(userRep.getAttributes()).orElse(Map.of()).getOrDefault("user-info", List.of());
         assertFalse(expectedAttribute.isEmpty());
-        assertEquals("true", expectedAttribute.get(0));
+        assertEquals("true", expectedAttribute.getFirst());
     }
 
     private void configureUserInfoEndpointMappers() {
         RealmResource providerRealm = realmsResouce().realm(bc.providerRealmName());
-        ClientRepresentation client = providerRealm.clients().findByClientId(bc.getIDPClientIdInProviderRealm()).get(0);
+        ClientRepresentation client = providerRealm.clients().findByClientId(bc.getIDPClientIdInProviderRealm()).getFirst();
 
         ProtocolMapperRepresentation claimMapper = new ProtocolMapperRepresentation();
         claimMapper.setName("custom-claim-hardcoded-mapper");

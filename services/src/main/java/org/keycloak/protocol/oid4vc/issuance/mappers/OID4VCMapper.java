@@ -177,7 +177,7 @@ public abstract class OID4VCMapper implements ProtocolMapper, OID4VCEnvironmentP
         if (attributePath.isEmpty()) {
             return;
         }
-        String propertyName = attributePath.get(attributePath.size() - 1);
+        String propertyName = attributePath.getLast();
         if (claimsOrig.get(propertyName) != null) {
             Object claimValue = claimsOrig.get(propertyName);
             Map<String, Object> current = claimsWithPrefix;

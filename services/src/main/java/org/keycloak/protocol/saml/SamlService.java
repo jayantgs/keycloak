@@ -345,16 +345,13 @@ public class SamlService extends AuthorizationEndpointBase {
                 return error(session, null, Response.Status.BAD_REQUEST, Messages.INVALID_REQUEST);
             }
 
-            if (samlObject instanceof AuthnRequestType) {
-                // Get the SAML Request Message
-                AuthnRequestType authn = (AuthnRequestType) samlObject;
+            if (samlObject instanceof AuthnRequestType authn) {
                 Response response = triggerSamlEvent(new SamlAuthnRequestContext(authn, client, getBindingType()));
                 if (response != null) {
                     return response;
                 }
                 return loginRequest(relayState, authn, client);
-            } else if (samlObject instanceof LogoutRequestType) {
-                LogoutRequestType logout = (LogoutRequestType) samlObject;
+            } else if (samlObject instanceof LogoutRequestType logout) {
                 Response response = triggerSamlEvent(new SamlLogoutRequestContext(logout, client, getBindingType()));
                 if (response != null) {
                     return response;
@@ -518,8 +515,7 @@ public class SamlService extends AuthorizationEndpointBase {
                 SubjectType.STSubType subType = subject.getSubType();
                 if (subType != null) {
                     BaseIDAbstractType baseID = subject.getSubType().getBaseID();
-                    if (baseID instanceof NameIDType) {
-                        NameIDType nameID = (NameIDType) baseID;
+                    if (baseID instanceof NameIDType nameID) {
                         authSession.setClientNote(OIDCLoginProtocol.LOGIN_HINT_PARAM, nameID.getValue());
                     }
                 }
@@ -973,7 +969,7 @@ public class SamlService extends AuthorizationEndpointBase {
                     .collect(Collectors.toList());
 
             return IDPMetadataDescriptor.getIDPDescriptor(
-                keys.isEmpty()? null : keys.iterator().next(),
+                keys.isEmpty()? null : keys.getFirst(),
                 realm.getAttribute(SamlConfigAttributes.SAML_SIGNATURE_ALGORITHM, SignatureAlgorithm.class, null),
                 RealmsResource.protocolUrl(uriInfo).build(realm.getName(), SamlProtocol.LOGIN_PROTOCOL),
                 RealmsResource.protocolUrl(uriInfo).build(realm.getName(), SamlProtocol.LOGIN_PROTOCOL),
@@ -1207,8 +1203,10 @@ public class SamlService extends AuthorizationEndpointBase {
      * @throws ProcessingException
      */
     public Response artifactResolve(ArtifactResolveType artifactResolveMessage, SAMLDocumentHolder artifactResolveHolder) throws ParsingException, ConfigurationException, ProcessingException {
-        logger.debugf("Received artifactResolve message for artifact %s\n" +
-                "Message: \n%s", artifactResolveMessage.getArtifact(), DocumentUtil.getDocumentAsString(artifactResolveHolder.getSamlDocument()));
+        logger.debugf("""
+                Received artifactResolve message for artifact %s
+                Message:\s
+                %s""", artifactResolveMessage.getArtifact(), DocumentUtil.getDocumentAsString(artifactResolveHolder.getSamlDocument()));
 
         String artifact = artifactResolveMessage.getArtifact(); // Artifact from resolve request
         if (artifact == null) {

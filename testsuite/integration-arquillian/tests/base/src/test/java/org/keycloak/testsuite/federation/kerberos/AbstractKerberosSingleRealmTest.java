@@ -162,7 +162,7 @@ public abstract class AbstractKerberosSingleRealmTest extends AbstractKerberosTe
         Response spnegoResponse = spnegoLogin("jduke", "theduke");
         Assertions.assertEquals(302, spnegoResponse.getStatus());
         List<UserRepresentation> users = testRealmResource().users().search("jduke", 0, 1);
-        String userId = users.get(0).getId();
+        String userId = users.getFirst().getId();
         EventAssertion.expectLoginSuccess(events.poll())
                 .clientId("kerberos-app")
                 .userId(userId)

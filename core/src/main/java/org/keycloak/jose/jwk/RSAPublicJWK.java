@@ -93,15 +93,11 @@ public class RSAPublicJWK extends JWK {
     @JsonIgnore
     @Override
     public <T> T getOtherClaim(String claimName, Class<T> claimType) {
-        Object claim = null;
-        switch (claimName) {
-            case MODULUS:
-                claim = getModulus();
-                break;
-            case PUBLIC_EXPONENT:
-                claim = getPublicExponent();
-                break;
-        }
+        Object claim = switch (claimName) {
+            case MODULUS -> getModulus();
+            case PUBLIC_EXPONENT -> getPublicExponent();
+            default -> null;
+        };
         if (claim != null) {
             return claimType.cast(claim);
         } else {

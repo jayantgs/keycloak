@@ -38,8 +38,8 @@ public class ShortErrorMessageHandler implements IParameterExceptionHandler {
         String errorMessage = ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName();
 
         writer.println(cmd.getColorScheme().errorText(errorMessage));
-        if (ex instanceof ParameterException) {
-            UnmatchedArgumentException.printSuggestions((ParameterException)ex, writer);
+        if (ex instanceof ParameterException exception) {
+            UnmatchedArgumentException.printSuggestions(exception, writer);
         }
 
         if (ex instanceof ParameterException || ex instanceof IllegalArgumentException) {

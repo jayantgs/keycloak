@@ -280,7 +280,7 @@ public class SOAPBindingTest extends AbstractSamlTest {
 
         assertThat(samlObject, isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
         ResponseType loginResp1 = (ResponseType) samlObject;
-        AuthnStatementType sessionId = (AuthnStatementType) loginResp1.getAssertions().get(0).getAssertion().getStatements().iterator().next();
+        AuthnStatementType sessionId = (AuthnStatementType) loginResp1.getAssertions().getFirst().getAssertion().getStatements().iterator().next();
 
         String userSessionId = sessionId.getSessionIndex().split("::")[0];
 

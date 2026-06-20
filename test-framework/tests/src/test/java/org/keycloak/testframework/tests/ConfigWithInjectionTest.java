@@ -39,7 +39,7 @@ public class ConfigWithInjectionTest {
     @Test
     public void hello() {
         Assertions.assertEquals(keycloakUrls.getBase(), realm.admin().toRepresentation().getDisplayName());
-        Assertions.assertEquals(keycloakUrls.getAdmin(), client.admin().toRepresentation().getRedirectUris().get(0));
+        Assertions.assertEquals(keycloakUrls.getAdmin(), client.admin().toRepresentation().getRedirectUris().getFirst());
 
         UserRepresentation user = this.user.admin().toRepresentation();
         Assertions.assertEquals("realm-" + realm.getName(), user.getFirstName());

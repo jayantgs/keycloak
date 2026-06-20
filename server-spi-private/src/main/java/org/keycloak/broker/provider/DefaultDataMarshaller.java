@@ -30,8 +30,8 @@ public class DefaultDataMarshaller implements IdentityProviderDataMarshaller {
 
     @Override
     public String serialize(Object value) {
-        if (value instanceof String) {
-            return (String) value;
+        if (value instanceof String string) {
+            return string;
         } else {
             try {
                 byte[] bytes = JsonSerialization.writeValueAsBytes(value);

@@ -53,9 +53,9 @@ public class KeycloakLoginModule extends AbstractServerLoginModule {
         }
 
         Object credential = getCredential();
-        if (credential != null && (credential instanceof KeycloakAccount)) {
+        if (credential != null && credential instanceof KeycloakAccount) {
+            KeycloakAccount account = (KeycloakAccount) credential;
             log.debug("Found Account");
-            KeycloakAccount account = (KeycloakAccount)credential;
             roleSet = account.getRoles();
             identity = account.getPrincipal();
             sharedState.put("javax.security.auth.login.name", identity);

@@ -82,10 +82,12 @@ public class SamlXMLAttacksTest extends AbstractSamlTest {
 
     @Deployment(name = "DTD")
     protected static WebArchive employee() {
-        String attackerDtd = "<!ENTITY % file SYSTEM \"file:///etc/passwd\">\n" +
-                     "<!ENTITY % eval \"<!ENTITY &#x25; error SYSTEM 'file:///nonexistent/%file;'>\">\n" +
-                     "%eval;\n" +
-                     "%error;";
+        String attackerDtd = """
+                     <!ENTITY % file SYSTEM "file:///etc/passwd">
+                     <!ENTITY % eval "<!ENTITY &#x25; error SYSTEM 'file:///nonexistent/%file;'>">
+                     %eval;
+                     %error;\
+                     """;
 
         return ShrinkWrap.create(WebArchive.class, "dtd.war")
           .add(new StringAsset(attackerDtd), "/attacker.dtd");

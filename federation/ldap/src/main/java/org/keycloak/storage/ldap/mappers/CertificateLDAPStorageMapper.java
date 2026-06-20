@@ -23,9 +23,9 @@ public class CertificateLDAPStorageMapper extends UserAttributeLDAPStorageMapper
 
     if (isDerFormatted()) {
       for (Condition condition : query.getConditions()) {
-        if (condition instanceof EqualCondition &&
+        if (condition instanceof EqualCondition equalCondition1 &&
             condition.getParameterName().equalsIgnoreCase(ldapAttrName)) {
-          EqualCondition equalCondition = ((EqualCondition) condition);
+          EqualCondition equalCondition = equalCondition1;
           equalCondition.setValue(PemUtils.pemToDer(equalCondition.getValue().toString()));
         }
       }

@@ -49,35 +49,35 @@ public class ClientResourceTypePermissionTest extends AbstractPermissionTest {
 
     @Test
     public void testCreateResourceTypePermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation onlyMyAdminUserPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         ScopePermissionRepresentation expected = createAllPermission(adminPermissionsClient, AdminPermissionsSchema.CLIENTS_RESOURCE_TYPE, onlyMyAdminUserPolicy, AdminPermissionsSchema.CLIENTS.getScopes());
         List<ScopePermissionRepresentation> result = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, -1, -1);
         assertEquals(1, result.size());
-        ScopePermissionRepresentation permissionRep = result.get(0);
+        ScopePermissionRepresentation permissionRep = result.getFirst();
         ScopePermissionResource permission = getScopePermissionsResource(adminPermissionsClient).findById(permissionRep.getId());
         assertEquals(expected.getName(), permissionRep.getName());
         assertEquals(AdminPermissionsSchema.CLIENTS.getScopes().size(), permission.scopes().size());
         assertEquals(1, permission.associatedPolicies().size());
         assertEquals(1, permission.resources().size());
-        assertEquals(AdminPermissionsSchema.CLIENTS_RESOURCE_TYPE, permission.resources().get(0).getDisplayName());
+        assertEquals(AdminPermissionsSchema.CLIENTS_RESOURCE_TYPE, permission.resources().getFirst().getDisplayName());
     }
 
     @Test
     public void testCreateResourceObjectPermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation onlyMyAdminUserPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
-        ClientRepresentation client = realm.admin().clients().findAll().get(0);
+        ClientRepresentation client = realm.admin().clients().findAll().getFirst();
         ScopePermissionRepresentation expected = createPermission(adminPermissionsClient, client.getId(), AdminPermissionsSchema.CLIENTS_RESOURCE_TYPE, AdminPermissionsSchema.CLIENTS.getScopes(), onlyMyAdminUserPolicy);
         List<ScopePermissionRepresentation> result = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, -1, -1);
         assertEquals(1, result.size());
-        ScopePermissionRepresentation permissionRep = result.get(0);
+        ScopePermissionRepresentation permissionRep = result.getFirst();
         ScopePermissionResource permission = getScopePermissionsResource(adminPermissionsClient).findById(permissionRep.getId());
         assertEquals(expected.getName(), permissionRep.getName());
         assertEquals(AdminPermissionsSchema.CLIENTS.getScopes().size(), permission.scopes().size());
         assertEquals(1, permission.associatedPolicies().size());
         assertEquals(1, permission.resources().size());
-        assertEquals(client.getClientId(), permission.resources().get(0).getDisplayName());
+        assertEquals(client.getClientId(), permission.resources().getFirst().getDisplayName());
     }
 
     @Test
@@ -92,12 +92,12 @@ public class ClientResourceTypePermissionTest extends AbstractPermissionTest {
 
         List<PolicyRepresentation> policies = getPolicies().policies(null, "Only", "client", null, null, null, null, null, null, null);
         assertThat(policies, hasSize(2));
-        assertThat(policies.get(0).getConfig().get("clients"), containsString(testClient2.getId()));
+        assertThat(policies.getFirst().getConfig().get("clients"), containsString(testClient2.getId()));
         assertThat(policies.get(1).getConfig().get("clients"), containsString(testClient2.getId()));
 
         List<ScopePermissionRepresentation> permissions = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, null, null);
         assertThat(permissions, hasSize(2));
-        assertThat(getPolicies().policy(permissions.get(0).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(testClient2.getId()));
+        assertThat(getPolicies().policy(permissions.getFirst().getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(testClient2.getId()));
         assertThat(getPolicies().policy(permissions.get(1).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(testClient2.getId()));
 
         //remove client
@@ -115,7 +115,7 @@ public class ClientResourceTypePermissionTest extends AbstractPermissionTest {
         //there should be 1 permission left
         permissions = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, null, null);
         assertThat(permissions, hasSize(1));
-        assertThat(getPolicies().policy(permissions.get(0).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), not(hasItem(testClient2.getId())));
+        assertThat(getPolicies().policy(permissions.getFirst().getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), not(hasItem(testClient2.getId())));
     }
 
     private ScopePermissionRepresentation createClientPermission(ManagedClient... clients) {

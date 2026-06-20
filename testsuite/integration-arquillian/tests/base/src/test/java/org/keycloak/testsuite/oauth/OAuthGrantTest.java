@@ -182,8 +182,8 @@ public class OAuthGrantTest extends AbstractKeycloakTest {
         // Assert permissions granted on Account mgmt.
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(adminClient.realm(TEST), DEFAULT_USERNAME);
 
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("profile")));
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("email")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("profile")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("email")));
 
         // Open login form and assert grantPage not shown
         oauth.openLoginForm();
@@ -236,7 +236,7 @@ public class OAuthGrantTest extends AbstractKeycloakTest {
 
         // Assert new clientScope not yet in account mgmt
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(adminClient.realm(TEST), DEFAULT_USERNAME);
-        Assertions.assertFalse(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-scope")));
+        Assertions.assertFalse(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-scope")));
 
         // Show grant page another time. Just new clientScope is on the page
         oauth.openLoginForm();
@@ -251,7 +251,7 @@ public class OAuthGrantTest extends AbstractKeycloakTest {
 
         // Go to account mgmt. Everything is granted now
         userConsents = AccountHelper.getUserConsents(adminClient.realm(TEST), DEFAULT_USERNAME);
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-scope")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-scope")));
 
         // Revoke
         AccountHelper.revokeConsents(adminClient.realm(TEST), DEFAULT_USERNAME, THIRD_PARTY_APP);
@@ -355,8 +355,8 @@ public class OAuthGrantTest extends AbstractKeycloakTest {
         // Go to user's application screen
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(adminClient.realm(TEST), DEFAULT_USERNAME);
 
-        Assertions.assertEquals("third-party", userConsents.get(0).get("clientId"));
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-addr")));
+        Assertions.assertEquals("third-party", userConsents.getFirst().get("clientId"));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-addr")));
 
         // Login as admin and see the consent screen of particular user
         UserResource user = AdminApiUtil.findUserByUsernameId(appRealm, "test-user@localhost");
@@ -425,7 +425,7 @@ public class OAuthGrantTest extends AbstractKeycloakTest {
 
         grantPage.assertCurrent();
         List<String> displayedScopes = grantPage.getDisplayedGrants();
-        Assertions.assertEquals("Email address", displayedScopes.get(0));
+        Assertions.assertEquals("Email address", displayedScopes.getFirst());
         Assertions.assertEquals("User profile", displayedScopes.get(1));
         grantPage.accept();
 
@@ -441,7 +441,7 @@ public class OAuthGrantTest extends AbstractKeycloakTest {
         oauth.openLoginForm();
         grantPage.assertCurrent();
         displayedScopes = grantPage.getDisplayedGrants();
-        Assertions.assertEquals("User profile", displayedScopes.get(0));
+        Assertions.assertEquals("User profile", displayedScopes.getFirst());
         Assertions.assertEquals("Email address", displayedScopes.get(1));
     }
 

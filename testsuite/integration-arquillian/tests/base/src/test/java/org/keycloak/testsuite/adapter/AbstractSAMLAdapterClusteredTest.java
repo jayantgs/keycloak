@@ -200,7 +200,7 @@ public abstract class AbstractSAMLAdapterClusteredTest extends AbstractAdapterCl
     @Test
     public void testNodeRestartResiliency(@ArquillianResource
       @OperateOnDeployment(value = EmployeeServletDistributable.DEPLOYMENT_NAME) URL employeeUrl) throws Exception {
-        ContainerInfo containerInfo = testContext.getAppServerBackendsInfo().get(0);
+        ContainerInfo containerInfo = testContext.getAppServerBackendsInfo().getFirst();
 
         setPasswordFor(bburkeUser, CredentialRepresentation.PASSWORD);
 

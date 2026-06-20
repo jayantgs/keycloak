@@ -44,7 +44,7 @@ abstract class AbstractNewEntryMojoTest extends AbstractMojoTest {
         List<ChangeSet> targetChanges = new ArrayList<>(parent.changeSets());
         assertEquals(1, targetChanges.size());
 
-        ChangeSet sChange = targetChanges.get(0);
+        ChangeSet sChange = targetChanges.getFirst();
         assertEquals("test", sChange.id());
         assertEquals("keycloak", sChange.author());
         assertEquals("META-INF/jpa-changelog-1.xml", sChange.filename());
@@ -60,19 +60,19 @@ abstract class AbstractNewEntryMojoTest extends AbstractMojoTest {
         mapper.writeValue(unsupportedFile, new JsonParent(List.of(), List.of()));
 
         // Test ChangeSet is added to target file as expected
-        ChangeSet changeSet = changeLogParser.extractChangeSets("META-INF/jpa-changelog-1.xml").get(0);
+        ChangeSet changeSet = changeLogParser.extractChangeSets("META-INF/jpa-changelog-1.xml").getFirst();
         mojo.addChangeSet(classLoader, changeSet, getTargetFile(), getAlternateFile());
 
         JsonParent parent = mapper.readValue(getTargetFile(), new TypeReference<>() {});
         List<ChangeSet> targetChanges = new ArrayList<>(parent.changeSets());
         assertEquals(1, targetChanges.size());
-        ChangeSet sChange = targetChanges.get(0);
+        ChangeSet sChange = targetChanges.getFirst();
         assertEquals(changeSet.id(), sChange.id());
         assertEquals(changeSet.author(), sChange.author());
         assertEquals(changeSet.filename(), sChange.filename());
 
         // Test subsequent ChangeSets are added to already populated target file
-        changeSet = changeLogParser.extractChangeSets("META-INF/jpa-changelog-2.xml").get(0);
+        changeSet = changeLogParser.extractChangeSets("META-INF/jpa-changelog-2.xml").getFirst();
         mojo.addChangeSet(classLoader, changeSet, getTargetFile(), getAlternateFile());
 
         parent = mapper.readValue(getTargetFile(), new TypeReference<>() {});
@@ -102,7 +102,7 @@ abstract class AbstractNewEntryMojoTest extends AbstractMojoTest {
         List<ChangeSet> alternateChanges = new ChangeLogXMLParser(classLoader).extractChangeSets("META-INF/jpa-changelog-1.xml");
         assertEquals(1, alternateChanges.size());
 
-        ChangeSet changeSet = alternateChanges.get(0);
+        ChangeSet changeSet = alternateChanges.getFirst();
         mapper.writeValue(getAlternateFile(), new JsonParent(alternateChanges, List.of()));
 
         Exception e = assertThrows(
@@ -144,7 +144,7 @@ abstract class AbstractNewEntryMojoTest extends AbstractMojoTest {
         JsonParent parent = mapper.readValue(getTargetFile(), new TypeReference<>() {});
         List<Migration> supportedMigrations = new ArrayList<>(parent.migrations());
         assertEquals(1, supportedMigrations.size());
-        Migration sMigration = supportedMigrations.get(0);
+        Migration sMigration = supportedMigrations.getFirst();
         assertEquals(migration.clazz(), sMigration.clazz());
 
         // Test subsequent Migration is added to already populated target file

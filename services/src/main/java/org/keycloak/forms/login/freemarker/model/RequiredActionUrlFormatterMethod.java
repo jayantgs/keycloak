@@ -39,7 +39,7 @@ public class RequiredActionUrlFormatterMethod implements TemplateMethodModelEx {
 
     @Override
     public Object exec(List list) throws TemplateModelException {
-        String action = list.get(0).toString();
+        String action = list.getFirst().toString();
         String relativePath = list.get(1).toString();
         String url = Urls.requiredActionBase(baseUri).path(relativePath).build(realm, action).toString();
         return url;

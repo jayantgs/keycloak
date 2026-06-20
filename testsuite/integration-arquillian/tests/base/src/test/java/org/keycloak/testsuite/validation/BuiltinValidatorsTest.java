@@ -20,7 +20,6 @@
 package org.keycloak.testsuite.validation;
 
 import java.net.URI;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -208,7 +207,7 @@ public class BuiltinValidatorsTest extends AbstractKeycloakTest {
         valuesCollection.add(" ");
         Assertions.assertFalse(validator.validate(valuesCollection, "email").isValid());
 
-        valuesCollection.remove(valuesCollection.size() - 1);
+        valuesCollection.removeLast();
         valuesCollection.add("adminATexample.org");
         Assertions.assertFalse(validator.validate(valuesCollection, "email").isValid());
 
@@ -502,12 +501,12 @@ public class BuiltinValidatorsTest extends AbstractKeycloakTest {
         Assertions.assertTrue(validator.validate("http://localhost:3000/", "baseUrl").isValid());
         Assertions.assertTrue(validator.validate("https://localhost:3000/", "baseUrl").isValid());
         Assertions.assertTrue(validator.validate("https://localhost:3000/#someFragment", "baseUrl").isValid());
-        Assertions.assertTrue(validator.validate(new URL("https://localhost:3000/#someFragment"), "baseUrl").isValid());
+        Assertions.assertTrue(validator.validate(URI.create("https://localhost:3000/#someFragment").toURL(), "baseUrl").isValid());
 
         // Collections
         Assertions.assertTrue(validator.validate(Arrays.asList("https://localhost:3000/#someFragment", "https://localhost:3000"), "baseUrl").isValid());
         Assertions.assertTrue(validator.validate(Arrays.asList("https://localhost:3000/#someFragment"), "baseUrl").isValid());
-        Assertions.assertTrue(validator.validate(Arrays.asList(new URL("https://localhost:3000/#someFragment")), "baseUrl").isValid());
+        Assertions.assertTrue(validator.validate(Arrays.asList(URI.create("https://localhost:3000/#someFragment").toURL()), "baseUrl").isValid());
         Assertions.assertTrue(validator.validate(Arrays.asList(""), "baseUrl").isValid());
 
         Assertions.assertFalse(validator.validate(" ", "baseUrl").isValid());

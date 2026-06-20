@@ -113,8 +113,8 @@ public class SessionEntityWrapper<S extends SessionEntity> {
     }
 
     public ClientModel getClientIfNeeded(RealmModel realm) {
-        if (entity instanceof AuthenticatedClientSessionEntity) {
-            String clientId = ((AuthenticatedClientSessionEntity) entity).getClientId();
+        if (entity instanceof AuthenticatedClientSessionEntity sessionEntity) {
+            String clientId = sessionEntity.getClientId();
             if (clientId != null) {
                 return realm.getClientById(clientId);
             }

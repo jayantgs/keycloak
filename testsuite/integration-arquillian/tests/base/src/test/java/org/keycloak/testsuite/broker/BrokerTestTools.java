@@ -95,7 +95,7 @@ public class BrokerTestTools {
 
         ExpectedCondition<Boolean> condition = (WebDriver input) -> {
             List<WebElement> elements = input.findElements(By.name(elementName));
-            return (! elements.isEmpty()) && elements.get(0).isEnabled();
+            return (! elements.isEmpty()) && elements.getFirst().isEnabled();
         };
 
         wait.until(condition);

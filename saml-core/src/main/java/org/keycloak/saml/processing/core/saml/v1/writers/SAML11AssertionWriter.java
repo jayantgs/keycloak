@@ -101,8 +101,7 @@ public class SAML11AssertionWriter extends BaseSAML11Writer {
             List<SAML11ConditionAbstractType> typeOfConditions = conditions.get();
             if (typeOfConditions != null) {
                 for (SAML11ConditionAbstractType typeCondition : typeOfConditions) {
-                    if (typeCondition instanceof SAML11AudienceRestrictionCondition) {
-                        SAML11AudienceRestrictionCondition art = (SAML11AudienceRestrictionCondition) typeCondition;
+                    if (typeCondition instanceof SAML11AudienceRestrictionCondition art) {
                         StaxUtil.writeStartElement(writer, ASSERTION_PREFIX, SAML11Constants.AUDIENCE_RESTRICTION_CONDITION, ns);
                         List<URI> audiences = art.get();
                         if (audiences != null) {
@@ -128,16 +127,13 @@ public class SAML11AssertionWriter extends BaseSAML11Writer {
         List<SAML11StatementAbstractType> statements = assertion.getStatements();
         if (statements != null) {
             for (SAML11StatementAbstractType statement : statements) {
-                if (statement instanceof SAML11AuthenticationStatementType) {
-                    write((SAML11AuthenticationStatementType) statement);
-                } else if (statement instanceof SAML11AttributeStatementType) {
-                    write((SAML11AttributeStatementType) statement);
-                } else if (statement instanceof SAML11AuthorizationDecisionStatementType) {
-                    write((SAML11AuthorizationDecisionStatementType) statement);
-                } else if (statement instanceof SAML11SubjectStatementType) {
-                    write((SAML11SubjectStatementType) statement);
-                } else
-                    throw logger.writerUnknownTypeError(statement.getClass().getName());
+                switch (statement) {
+                    case SAML11AuthenticationStatementType type3 -> write(type3);
+                    case SAML11AttributeStatementType type2 -> write(type2);
+                    case SAML11AuthorizationDecisionStatementType type1 -> write(type1);
+                    case SAML11SubjectStatementType type -> write(type);
+                    case null, default -> throw logger.writerUnknownTypeError(statement.getClass().getName());
+                }
             }
         }
 
@@ -388,8 +384,8 @@ public class SAML11AssertionWriter extends BaseSAML11Writer {
         List<Object> attributeValues = attributeType.get();
         if (attributeValues != null) {
             for (Object attributeValue : attributeValues) {
-                if (attributeValue instanceof String) {
-                    writeStringAttributeValue((String) attributeValue);
+                if (attributeValue instanceof String string) {
+                    writeStringAttributeValue(string);
                 } else
                     throw logger.writerUnsupportedAttributeValueError(attributeValue.getClass().getName());
             }

@@ -105,9 +105,9 @@ public class JsonUtils {
                 if (values == null) {
                     jsonObject.put(component, attributeValue);
                 } else {
-                    Collection collectionValues = values instanceof Collection ? (Collection) values : Stream.of(values).collect(Collectors.toSet());
-                    if (attributeValue instanceof Collection) {
-                        ((Collection) attributeValue).stream().forEach(val -> {
+                    Collection collectionValues = values instanceof Collection c ? c : Stream.of(values).collect(Collectors.toSet());
+                    if (attributeValue instanceof Collection collection) {
+                        collection.stream().forEach(val -> {
                             if (!collectionValues.contains(val))
                                 collectionValues.add(val);
                         });

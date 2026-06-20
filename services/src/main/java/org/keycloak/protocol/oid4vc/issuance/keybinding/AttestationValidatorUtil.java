@@ -381,7 +381,7 @@ public class AttestationValidatorUtil {
             CertPath certPath = cf.generateCertPath(certChain);
 
             // Check if this is a self-signed certificate
-            X509Certificate firstCert = certChain.get(0);
+            X509Certificate firstCert = certChain.getFirst();
             boolean isSelfSigned = firstCert.getSubjectX500Principal().equals(firstCert.getIssuerX500Principal());
 
             if (isSelfSigned) {
@@ -397,7 +397,7 @@ public class AttestationValidatorUtil {
             validator.validate(certPath, params);
 
             // Get public key from first certificate
-            PublicKey publicKey = certChain.get(0).getPublicKey();
+            PublicKey publicKey = certChain.getFirst().getPublicKey();
             return convertPublicKeyToJWK(publicKey, alg, certChain);
 
         } catch (Exception e) {
@@ -415,8 +415,8 @@ public class AttestationValidatorUtil {
         Enumeration<String> aliases = trustStore.aliases();
         while (aliases.hasMoreElements()) {
             Certificate cert = trustStore.getCertificate(aliases.nextElement());
-            if (cert instanceof X509Certificate) {
-                anchors.add(new TrustAnchor((X509Certificate) cert, null));
+            if (cert instanceof X509Certificate certificate) {
+                anchors.add(new TrustAnchor(certificate, null));
             }
         }
         return anchors;

@@ -54,17 +54,17 @@ public class FineGrainedAdminRestTest extends AbstractFineGrainedAdminTest {
         runOnServer.run(FineGrainedAdminRestTest::setupPolices);
         runOnServer.run(FineGrainedAdminRestTest::setupUsers);
 
-        UserRepresentation user1 = managedRealm.admin().users().search("user1").get(0);
-        UserRepresentation anotherAdmin = managedRealm.admin().users().search("anotherAdmin").get(0);
-        UserRepresentation groupMember = managedRealm.admin().users().search("groupMember").get(0);
+        UserRepresentation user1 = managedRealm.admin().users().search("user1").getFirst();
+        UserRepresentation anotherAdmin = managedRealm.admin().users().search("anotherAdmin").getFirst();
+        UserRepresentation groupMember = managedRealm.admin().users().search("groupMember").getFirst();
         RoleRepresentation realmRole = managedRealm.admin().roles().get("realm-role").toRepresentation();
         List<RoleRepresentation> realmRoleSet = new LinkedList<>();
         realmRoleSet.add(realmRole);
         RoleRepresentation realmRole2 = managedRealm.admin().roles().get("realm-role2").toRepresentation();
         List<RoleRepresentation> realmRole2Set = new LinkedList<>();
         realmRole2Set.add(realmRole2);
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId(CLIENT_NAME).get(0);
-        ClientScopeRepresentation scope = managedRealm.admin().clientScopes().findAll().get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId(CLIENT_NAME).getFirst();
+        ClientScopeRepresentation scope = managedRealm.admin().clientScopes().findAll().getFirst();
         RoleRepresentation clientRole = managedRealm.admin().clients().get(client.getId()).roles().get("client-role").toRepresentation();
         List<RoleRepresentation> clientRoleSet = new LinkedList<>();
         clientRoleSet.add(clientRole);
@@ -257,7 +257,7 @@ public class FineGrainedAdminRestTest extends AbstractFineGrainedAdminTest {
                 // Should only return the list of users that belong to "top" group
                 List<UserRepresentation> queryUsers = realmClient.realm(REALM_NAME).users().list();
                 Assertions.assertEquals(queryUsers.size(), 1);
-                MatcherAssert.assertThat("groupmember", Matchers.equalTo(queryUsers.get(0).getUsername()));
+                MatcherAssert.assertThat("groupmember", Matchers.equalTo(queryUsers.getFirst().getUsername()));
                 for (UserRepresentation user : queryUsers) {
                     System.out.println(user.getUsername());
                 }

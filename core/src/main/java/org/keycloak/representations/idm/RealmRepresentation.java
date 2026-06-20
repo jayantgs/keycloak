@@ -1564,6 +1564,6 @@ public class RealmRepresentation {
     }
 
     public enum BruteForceStrategy {
-        LINEAR, MULTIPLE;
+        LINEAR, MULTIPLE
     }
 }

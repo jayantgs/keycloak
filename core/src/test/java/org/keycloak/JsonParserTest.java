@@ -121,7 +121,7 @@ public class JsonParserTest {
         Assert.assertTrue(clientRep.getRequireAuthTime());
         Assert.assertEquals(3600, clientRep.getDefaultMaxAge().intValue());
         Assert.assertEquals(1, clientRep.getRedirectUris().size());
-        Assert.assertEquals("https://op.certification.openid.net:60720/authz_cb", clientRep.getRedirectUris().get(0));
+        Assert.assertEquals("https://op.certification.openid.net:60720/authz_cb", clientRep.getRedirectUris().getFirst());
         Assert.assertNull(clientRep.getJwks());
     }
 
@@ -133,7 +133,7 @@ public class JsonParserTest {
         Assert.assertTrue(clientRep.getRequireAuthTime());
         Assert.assertEquals(3600, clientRep.getDefaultMaxAge().intValue());
         Assert.assertEquals(1, clientRep.getRedirectUris().size());
-        Assert.assertEquals("https://op.certification.openid.net:60720/authz_cb", clientRep.getRedirectUris().get(0));
+        Assert.assertEquals("https://op.certification.openid.net:60720/authz_cb", clientRep.getRedirectUris().getFirst());
         Assert.assertNull(clientRep.getJwks());
     }
 
@@ -180,11 +180,11 @@ public class JsonParserTest {
         ClientPoliciesRepresentation clientPolicies = JsonSerialization.readValue(is, ClientPoliciesRepresentation.class);
 
         Assert.assertEquals(clientPolicies.getPolicies().size(), 1);
-        ClientPolicyRepresentation clientPolicy = clientPolicies.getPolicies().get(0);
+        ClientPolicyRepresentation clientPolicy = clientPolicies.getPolicies().getFirst();
         Assert.assertEquals("some-policy", clientPolicy.getName());
         List<ClientPolicyConditionRepresentation> conditions = clientPolicy.getConditions();
         Assert.assertEquals(conditions.size(), 1);
-        ClientPolicyConditionRepresentation condition = conditions.get(0);
+        ClientPolicyConditionRepresentation condition = conditions.getFirst();
         Assert.assertEquals("some-condition", condition.getConditionProviderId());
 
         ClientPolicyConditionConfigurationRepresentation configRep = JsonSerialization.mapper.convertValue(condition.getConfiguration(), ClientPolicyConditionConfigurationRepresentation.class);

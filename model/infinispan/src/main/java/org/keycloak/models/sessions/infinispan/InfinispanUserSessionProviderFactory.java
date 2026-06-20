@@ -162,12 +162,10 @@ public class InfinispanUserSessionProviderFactory implements UserSessionProvider
             } else if (event instanceof UserModel.UserRemovedEvent userRemovedEvent) {
 
                 UserSessionProvider provider1 = userRemovedEvent.getKeycloakSession().getProvider(UserSessionProvider.class, getId());
-                if (provider1 instanceof InfinispanUserSessionProvider) {
-                    ((InfinispanUserSessionProvider) provider1).onUserRemoved(userRemovedEvent.getRealm(), userRemovedEvent.getUser());
-                } else if (provider1 instanceof PersistentUserSessionProvider) {
-                    ((PersistentUserSessionProvider) provider1).onUserRemoved(userRemovedEvent.getRealm(), userRemovedEvent.getUser());
-                } else {
-                    throw new IllegalStateException("Unknown provider type: " + provider1.getClass());
+                switch (provider1) {
+                    case InfinispanUserSessionProvider provider2 -> provider2.onUserRemoved(userRemovedEvent.getRealm(), userRemovedEvent.getUser());
+                    case PersistentUserSessionProvider provider -> provider.onUserRemoved(userRemovedEvent.getRealm(), userRemovedEvent.getUser());
+                    case null, default -> throw new IllegalStateException("Unknown provider type: " + provider1.getClass());
                 }
 
             } else if (event instanceof ResetTimeOffsetEvent) {
@@ -237,10 +235,10 @@ public class InfinispanUserSessionProviderFactory implements UserSessionProvider
 
             @Override
             protected void eventReceived(UserSessionProvider provider, RealmRemovedSessionEvent sessionEvent) {
-                if (provider instanceof InfinispanUserSessionProvider) {
-                    ((InfinispanUserSessionProvider) provider).onRealmRemovedEvent(sessionEvent.getRealmId());
-                } else if (provider instanceof PersistentUserSessionProvider) {
-                    ((PersistentUserSessionProvider) provider).onRealmRemovedEvent(sessionEvent.getRealmId());
+                if (provider instanceof InfinispanUserSessionProvider sessionProvider1) {
+                    sessionProvider1.onRealmRemovedEvent(sessionEvent.getRealmId());
+                } else if (provider instanceof PersistentUserSessionProvider sessionProvider) {
+                    sessionProvider.onRealmRemovedEvent(sessionEvent.getRealmId());
                 }
             }
 
@@ -251,10 +249,10 @@ public class InfinispanUserSessionProviderFactory implements UserSessionProvider
 
             @Override
             protected void eventReceived(UserSessionProvider provider, RemoveUserSessionsEvent sessionEvent) {
-                if (provider instanceof InfinispanUserSessionProvider) {
-                    ((InfinispanUserSessionProvider) provider).onRemoveUserSessionsEvent(sessionEvent.getRealmId());
-                } else if (provider instanceof PersistentUserSessionProvider) {
-                    ((PersistentUserSessionProvider) provider).onRemoveUserSessionsEvent(sessionEvent.getRealmId());
+                if (provider instanceof InfinispanUserSessionProvider sessionProvider1) {
+                    sessionProvider1.onRemoveUserSessionsEvent(sessionEvent.getRealmId());
+                } else if (provider instanceof PersistentUserSessionProvider sessionProvider) {
+                    sessionProvider.onRemoveUserSessionsEvent(sessionEvent.getRealmId());
                 }
             }
 

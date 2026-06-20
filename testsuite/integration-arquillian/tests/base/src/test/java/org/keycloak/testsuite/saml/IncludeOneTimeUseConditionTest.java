@@ -75,7 +75,7 @@ public class IncludeOneTimeUseConditionTest extends AbstractSamlTest
 
             ResponseType rt = (ResponseType) res.getSamlObject();
             assertThat(rt.getAssertions(), not(empty()));
-            final ConditionsType conditionsType = rt.getAssertions().get(0).getAssertion().getConditions();
+            final ConditionsType conditionsType = rt.getAssertions().getFirst().getAssertion().getConditions();
             assertThat(conditionsType, notNullValue());
             assertThat(conditionsType.getConditions(), not(empty()));
 

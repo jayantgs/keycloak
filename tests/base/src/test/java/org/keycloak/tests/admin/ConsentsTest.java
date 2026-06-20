@@ -174,20 +174,20 @@ public class ConsentsTest {
         users = providerRealm.admin().users().search(null, foundUser.getFirstName(), foundUser.getLastName(), null, 0, 1);
         Assertions.assertEquals(1, users.size(), "Same user should be in provider realm");
 
-        String userId = users.get(0).getId();
+        String userId = users.getFirst().getId();
         UserResource userResource = providerRealm.admin().users().get(userId);
 
         // list consents
         List<Map<String, Object>> consents = userResource.getConsents();
         Assertions.assertEquals(1, consents.size(), "There should be one consent");
 
-        Map<String, Object> consent = consents.get(0);
+        Map<String, Object> consent = consents.getFirst();
         Assertions.assertEquals(CLIENT_ID, consent.get("clientId"), "Consent should be given to " + CLIENT_ID);
 
         // list sessions. Single client should be in user session
         List<UserSessionRepresentation> sessions = userResource.getUserSessions();
         Assertions.assertEquals(1, sessions.size(), "There should be one active session");
-        Assertions.assertEquals(1, sessions.get(0).getClients().size(), "There should be one client in user session");
+        Assertions.assertEquals(1, sessions.getFirst().getClients().size(), "There should be one client in user session");
 
         // revoke consent
         userResource.revokeConsent(CLIENT_ID);
@@ -199,7 +199,7 @@ public class ConsentsTest {
         // list sessions
         sessions = userResource.getUserSessions();
         Assertions.assertEquals(1, sessions.size(), "There should be one active session");
-        Assertions.assertEquals(0, sessions.get(0).getClients().size(), "There should be no client in user session");
+        Assertions.assertEquals(0, sessions.getFirst().getClients().size(), "There should be no client in user session");
 
         AccountHelper.logout(providerRealm.admin(), userFromProviderRealm.getUsername());
     }
@@ -214,7 +214,7 @@ public class ConsentsTest {
         providerRealmRep.setAccountTheme("keycloak");
         providerRealm.admin().update(providerRealmRep);
 
-        ClientRepresentation providerAccountRep = providerRealm.admin().clients().findByClientId("test-app-provider").get(0);
+        ClientRepresentation providerAccountRep = providerRealm.admin().clients().findByClientId("test-app-provider").getFirst();
 
         // add offline_scope to default account-console client scope
         ClientScopeRepresentation offlineAccessScope = providerRealm.admin().getDefaultOptionalClientScopes().stream()
@@ -308,7 +308,7 @@ public class ConsentsTest {
         userRealm.updateWithCleanup(r -> r.enabledEventTypes("REFRESH_TOKEN_ERROR"));
         String sessionId = loginEvent.getSessionId();
 
-        ClientRepresentation clientRepresentation = userRealm.admin().clients().findByClientId("test-app-user").get(0);
+        ClientRepresentation clientRepresentation = userRealm.admin().clients().findByClientId("test-app-user").getFirst();
         try {
             clientRepresentation.setConsentRequired(true);
             userRealm.admin().clients().get(clientRepresentation.getId()).update(clientRepresentation);

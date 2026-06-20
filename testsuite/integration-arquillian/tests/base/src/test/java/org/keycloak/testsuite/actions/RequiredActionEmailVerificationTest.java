@@ -363,8 +363,8 @@ public class RequiredActionEmailVerificationTest extends AbstractTestRealmKeyclo
         Assertions.assertEquals(RequestType.AUTH_RESPONSE, appPage.getRequestType());
         driver.navigate().to(verificationLink1.trim());
         assertTrue(errorPage.getError().contains("You are already authenticated as different user"));
-        UserRepresentation user1 = managedRealm.admin().users().search(username1).get(0);
-        UserRepresentation user2 = managedRealm.admin().users().search(username2).get(0);
+        UserRepresentation user1 = managedRealm.admin().users().search(username1).getFirst();
+        UserRepresentation user2 = managedRealm.admin().users().search(username2).getFirst();
         assertFalse(user1.isEmailVerified());
         assertTrue(user2.isEmailVerified());
     }

@@ -61,8 +61,8 @@ public class RealmAdminAccessTest extends AbstractPermissionTest {
 
     @Test
     public void testRealmAdminAccess() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
-        ClientRepresentation realmManagement = realm.admin().clients().findByClientId("realm-management").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
+        ClientRepresentation realmManagement = realm.admin().clients().findByClientId("realm-management").getFirst();
         RoleRepresentation realmAdminRole = realm.admin().clients().get(realmManagement.getId()).roles().get(AdminRoles.REALM_ADMIN).toRepresentation();
         realm.admin().users().get(myadmin.getId()).roles().clientLevel(realmManagement.getId()).add(List.of(realmAdminRole));
 
@@ -98,7 +98,7 @@ public class RealmAdminAccessTest extends AbstractPermissionTest {
                 client.realms().create(myrealm);
 
                 assertThat(realmAdminClient.realms().findAll(), hasSize(1));
-                assertThat(realmAdminClient.realms().findAll().get(0).getRealm(), is(realm.getName()));
+                assertThat(realmAdminClient.realms().findAll().getFirst().getRealm(), is(realm.getName()));
 
                 try {
                     realmAdminClient.realm(myrealm.getRealm()).remove();
@@ -129,8 +129,8 @@ public class RealmAdminAccessTest extends AbstractPermissionTest {
         // server admin can access workflows
         serverAdminClient.realm(realm.getName()).workflows().list();
 
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
-        ClientRepresentation realmManagement = realm.admin().clients().findByClientId("realm-management").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
+        ClientRepresentation realmManagement = realm.admin().clients().findByClientId("realm-management").getFirst();
         RoleRepresentation realmAdminRole = realm.admin().clients().get(realmManagement.getId()).roles().get(AdminRoles.REALM_ADMIN).toRepresentation();
 
         // can access workflows with realm-admin role
@@ -157,7 +157,7 @@ public class RealmAdminAccessTest extends AbstractPermissionTest {
             masterUserRealmAdmin.setId(ApiUtil.getCreatedId(response));
         }
 
-        ClientRepresentation myRealmMasterClient = serverAdminClient.realm("master").clients().findByClientId(realm.getName() + "-realm").get(0);
+        ClientRepresentation myRealmMasterClient = serverAdminClient.realm("master").clients().findByClientId(realm.getName() + "-realm").getFirst();
         RoleRepresentation masterRealmAdminRole = serverAdminClient.realm("master").clients().get(myRealmMasterClient.getId())
                 .roles().get(AdminRoles.MANAGE_REALM).toRepresentation();
         serverAdminClient.realm("master").users().get(masterUserRealmAdmin.getId())

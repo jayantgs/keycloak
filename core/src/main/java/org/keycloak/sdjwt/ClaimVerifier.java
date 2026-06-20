@@ -461,8 +461,8 @@ public class ClaimVerifier {
             this.allowedMaxAge = Optional.ofNullable(allowedMaxAge).orElse(0);
             contentVerifiers.removeIf(verifier -> {
                 return verifier instanceof ClaimVerifier.IatLifetimeCheck ||
-                    (verifier instanceof ClaimVerifier.ClaimCheck
-                        && ((ClaimCheck) verifier).getClaimName().equalsIgnoreCase(OID4VCConstants.CLAIM_NAME_IAT));
+                    (verifier instanceof ClaimCheck cc
+                        && cc.getClaimName().equalsIgnoreCase(OID4VCConstants.CLAIM_NAME_IAT));
             });
             if (allowedMaxAge != null) {
                 contentVerifiers.add(new ClaimVerifier.IatLifetimeCheck(Optional.ofNullable(clockSkew).orElse(0),
@@ -480,8 +480,8 @@ public class ClaimVerifier {
         public Builder withNbfCheck(boolean isCheckOptional) {
             contentVerifiers.removeIf(verifier -> {
                 return verifier instanceof ClaimVerifier.NbfCheck ||
-                    (verifier instanceof ClaimVerifier.ClaimCheck
-                        && ((ClaimCheck) verifier).getClaimName().equalsIgnoreCase(OID4VCConstants.CLAIM_NAME_NBF));
+                    (verifier instanceof ClaimCheck cc
+                        && cc.getClaimName().equalsIgnoreCase(OID4VCConstants.CLAIM_NAME_NBF));
             });
             if (clockSkew != null) {
                 contentVerifiers.add(new ClaimVerifier.NbfCheck(clockSkew, isCheckOptional));
@@ -497,8 +497,8 @@ public class ClaimVerifier {
         public Builder withExpCheck(boolean isCheckOptional) {
             contentVerifiers.removeIf(verifier -> {
                 return verifier instanceof ClaimVerifier.ExpCheck ||
-                    (verifier instanceof ClaimVerifier.ClaimCheck
-                        && ((ClaimCheck) verifier).getClaimName().equalsIgnoreCase(OID4VCConstants.CLAIM_NAME_EXP));
+                    (verifier instanceof ClaimCheck cc
+                        && cc.getClaimName().equalsIgnoreCase(OID4VCConstants.CLAIM_NAME_EXP));
             });
             if (clockSkew != null) {
                 contentVerifiers.add(new ClaimVerifier.ExpCheck(clockSkew, isCheckOptional));
@@ -509,8 +509,8 @@ public class ClaimVerifier {
         public Builder withAudCheck(String expectedAud) {
             contentVerifiers.removeIf(verifier -> {
                 return verifier instanceof ClaimVerifier.AudienceCheck ||
-                    (verifier instanceof ClaimVerifier.ClaimCheck
-                        && ((ClaimCheck) verifier).getClaimName().equalsIgnoreCase(JsonWebToken.AUD));
+                    (verifier instanceof ClaimCheck cc
+                        && cc.getClaimName().equalsIgnoreCase(JsonWebToken.AUD));
             });
             if (expectedAud != null) {
                 contentVerifiers.add(new ClaimVerifier.AudienceCheck(expectedAud));
@@ -524,8 +524,8 @@ public class ClaimVerifier {
 
         public Builder withClaimCheck(String claimName, String expectedValue, boolean isOptionalCheck) {
             contentVerifiers.removeIf(verifier -> {
-                return verifier instanceof ClaimVerifier.ClaimCheck &&
-                    ((ClaimVerifier.ClaimCheck) verifier).getClaimName().equals(claimName);
+                return verifier instanceof ClaimVerifier.ClaimCheck cc &&
+                    cc.getClaimName().equals(claimName);
             });
             if (expectedValue != null) {
                 contentVerifiers.add(new ClaimVerifier.ClaimCheck(claimName, expectedValue, isOptionalCheck));

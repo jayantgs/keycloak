@@ -236,11 +236,8 @@ public class AssertAdminEvents implements TestRule {
                             }
                             Assertions.assertEquals(expectedRolesMap, actualRolesMap);
 
-                        } else if (expectedRep instanceof Map) {
+                        } else if (expectedRep instanceof Map<?, ?> expectedRepMap) {
                             Object actualRep = JsonSerialization.readValue(actual.getRepresentation(), Map.class);
-
-                            // Comparing of map representations. All of "expected" key-values must be available on "actual" map from the event
-                            Map<?, ?> expectedRepMap = (Map) expectedRep;
                             Map<?, ?> actualRepMap = (Map) actualRep;
 
                             for (Map.Entry entry : expectedRepMap.entrySet()) {

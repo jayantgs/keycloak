@@ -128,7 +128,7 @@ public class EventQueryTest extends KeycloakModelTest {
                     .getResultStream()
                     .collect(Collectors.toList());
             assertThat(eventsAsc.size(), is(2));
-            assertThat(eventsAsc.get(0).getUserId(), is("u1"));
+            assertThat(eventsAsc.getFirst().getUserId(), is("u1"));
             assertThat(eventsAsc.get(1).getUserId(), is("u2"));
 
             List<Event> eventsDesc = eventStore.createQuery()
@@ -137,7 +137,7 @@ public class EventQueryTest extends KeycloakModelTest {
                     .getResultStream()
                     .collect(Collectors.toList());
             assertThat(eventsDesc.size(), is(2));
-            assertThat(eventsDesc.get(0).getUserId(), is("u2"));
+            assertThat(eventsDesc.getFirst().getUserId(), is("u2"));
             assertThat(eventsDesc.get(1).getUserId(), is("u1"));
 
             return null;
@@ -166,7 +166,7 @@ public class EventQueryTest extends KeycloakModelTest {
         withRealm(realmId, (session, realm) -> {
             List<Event> events = session.getProvider(EventStoreProvider.class).createQuery().realm(realmId).getResultStream().collect(Collectors.toList());
             assertThat(events, hasSize(1));
-            Map<String, String> details = events.get(0).getDetails();
+            Map<String, String> details = events.getFirst().getDetails();
 
             assertThat(details.get("k1"), equalTo(v1));
             assertThat(details.get("k2"), equalTo(v2));

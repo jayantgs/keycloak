@@ -131,11 +131,11 @@ public class GroupAttributeSearchTest {
         List<GroupRepresentation> found = search.query(searchQuery);
 
         assertThat(found.size(), is(1));
-        assertThat(found.get(0).getName(), is(equalTo(PARENT_GROUP)));
+        assertThat(found.getFirst().getName(), is(equalTo(PARENT_GROUP)));
 
-        List<GroupRepresentation> subGroups = found.get(0).getSubGroups();
+        List<GroupRepresentation> subGroups = found.getFirst().getSubGroups();
         assertThat(subGroups.size(), is(1));
-        assertThat(subGroups.get(0).getName(), is(equalTo(CHILD_GROUP)));
+        assertThat(subGroups.getFirst().getName(), is(equalTo(CHILD_GROUP)));
     }
 
     @Test
@@ -154,9 +154,9 @@ public class GroupAttributeSearchTest {
         List<GroupRepresentation> found = search.query(searchQuery, false);
 
         assertThat(found.size(), is(1));
-        assertThat(found.get(0).getName(), is(equalTo(CHILD_GROUP)));
+        assertThat(found.getFirst().getName(), is(equalTo(CHILD_GROUP)));
 
-        String path = found.get(0).getPath();
+        String path = found.getFirst().getPath();
         assertThat(path, is(String.format("/%s/%s", PARENT_GROUP, CHILD_GROUP)));
     }
 
@@ -170,13 +170,13 @@ public class GroupAttributeSearchTest {
         List<GroupRepresentation> firstPage = managedRealm.admin().groups()
                 .query(searchQuery, true, 0, 1, true);
         assertThat(firstPage, hasSize(1));
-        GroupRepresentation firstGroup = firstPage.get(0);
+        GroupRepresentation firstGroup = firstPage.getFirst();
         assertThat(firstGroup.getName(), is(equalTo(GROUP1)));
 
         List<GroupRepresentation> secondPage = managedRealm.admin().groups()
                 .query(searchQuery, true, 1, 1, true);
         assertThat(secondPage, hasSize(1));
-        GroupRepresentation secondGroup = secondPage.get(0);
+        GroupRepresentation secondGroup = secondPage.getFirst();
         assertThat(secondGroup.getName(), is(equalTo(GROUP2)));
 
         List<GroupRepresentation> thirdPage = managedRealm.admin().groups()
@@ -191,7 +191,7 @@ public class GroupAttributeSearchTest {
                 .query(buildSearchQuery(ATTR_ORG_NAME, ATTR_ORG_VAL), true, 0, 100, false);
 
         assertThat(found, hasSize(1));
-        GroupRepresentation group = found.get(0);
+        GroupRepresentation group = found.getFirst();
         assertThat(group.getName(), is(equalTo(GROUP1)));
         // attributes are not contained in group representation, only in full representation
         assertThat(group.getAttributes(), is(equalTo(group1.getAttributes())));

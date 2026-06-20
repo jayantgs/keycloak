@@ -134,14 +134,14 @@ public class CustomRegistrationTemplateTest extends AbstractTestRealmKeycloakTes
             List<String> values = attributes.get(name);
             assertNotNull(values);
             assertFalse(values.isEmpty());
-            assertEquals(CUSTOM_ATTRIBUTES.get(name), values.get(0));
+            assertEquals(CUSTOM_ATTRIBUTES.get(name), values.getFirst());
         }
     }
 
     protected UserRepresentation getUser(String username) {
         List<UserRepresentation> users = managedRealm.admin().users().search(username);
         assertFalse(users.isEmpty());
-        return managedRealm.admin().users().get(users.get(0).getId()).toRepresentation();
+        return managedRealm.admin().users().get(users.getFirst().getId()).toRepresentation();
     }
 
     protected UserRepresentation register() {

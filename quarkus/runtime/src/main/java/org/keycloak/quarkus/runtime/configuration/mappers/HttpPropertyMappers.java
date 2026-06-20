@@ -3,7 +3,6 @@ package org.keycloak.quarkus.runtime.configuration.mappers;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
@@ -103,12 +102,12 @@ public final class HttpPropertyMappers implements PropertyMapperGrouping {
         if (end < 0) {
             return Optional.empty();
         }
-        return Optional.of(Paths.get(message.substring(start, end)));
+        return Optional.of(Path.of(message.substring(start, end)));
     }
 
     private static boolean pathsMatchConfiguredFile(Path path, String property) {
         return getOptionalValue(property)
-                .map(value -> pathsEqual(Paths.get(value), path))
+                .map(value -> pathsEqual(Path.of(value), path))
                 .orElse(false);
     }
 
@@ -306,7 +305,7 @@ public final class HttpPropertyMappers implements PropertyMapperGrouping {
     }
 
     private static File getDefaultKeystorePathValue() {
-        return Environment.getHomeDir().map(f -> Paths.get(f, "conf", "server.keystore").toFile()).filter(File::exists)
+        return Environment.getHomeDir().map(f -> Path.of(f, "conf", "server.keystore").toFile()).filter(File::exists)
                 .orElse(null);
     }
 

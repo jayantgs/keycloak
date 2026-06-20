@@ -78,7 +78,7 @@ public class WebAuthnTransportsTest extends AbstractWebAuthnVirtualTest {
         List<WebAuthnAuthenticatorsList.WebAuthnAuthenticatorItem> items = authenticatorsList.getItems();
         assertThat(items, notNullValue());
         assertThat(items.size(), is(1));
-        assertThat(items.get(0).getTransport(), is(transportName));
+        assertThat(items.getFirst().getTransport(), is(transportName));
     }
 
 }

@@ -102,7 +102,7 @@ public class UriValidator extends AbstractSimpleValidator implements ConfiguredP
     @Override
     protected void doValidate(Object input, String inputHint, ValidationContext context, ValidatorConfig config) {
     	
-    	if (input == null || (input instanceof String && ((String) input).isEmpty())) {
+    	if (input == null || (input instanceof String string && string.isEmpty())) {
             return;
     	}
 

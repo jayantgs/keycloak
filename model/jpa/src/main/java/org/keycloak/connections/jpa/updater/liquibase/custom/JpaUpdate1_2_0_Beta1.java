@@ -70,11 +70,9 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
 
         String realmSocialConfigTable = getTableName("REALM_SOCIAL_CONFIG");
         String realmTableName = getTableName("REALM");
-        PreparedStatement statement = jdbcConnection.prepareStatement("select RSC.NAME, VALUE, REALM_ID, UPDATE_PROFILE_ON_SOC_LOGIN from " + realmSocialConfigTable + " RSC," + realmTableName +
-                " REALM where RSC.REALM_ID = REALM.ID ORDER BY RSC.REALM_ID, RSC.NAME");
-        try {
-            ResultSet resultSet = statement.executeQuery();
-            try {
+        try (PreparedStatement statement = jdbcConnection.prepareStatement("select RSC.NAME, VALUE, REALM_ID, UPDATE_PROFILE_ON_SOC_LOGIN from " + realmSocialConfigTable + " RSC," + realmTableName +
+                " REALM where RSC.REALM_ID = REALM.ID ORDER BY RSC.REALM_ID, RSC.NAME")) {
+            try (ResultSet resultSet = statement.executeQuery()) {
                 boolean providerInProgress = false;
                 String socialProviderId = null;
                 String clientId = null;
@@ -136,20 +134,14 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
                 if (!first) {
                     confirmationMessage.append(". ");
                 }
-            } finally {
-                resultSet.close();
             }
-        } finally {
-            statement.close();
         }
     }
 
     protected void convertSocialToIdFedUsers() throws SQLException, DatabaseException {
         String federatedIdentityTableName = database.correctObjectName("FEDERATED_IDENTITY", Table.class);
-        PreparedStatement statement = jdbcConnection.prepareStatement("select REALM_ID, USER_ID, SOCIAL_PROVIDER, SOCIAL_USER_ID, SOCIAL_USERNAME from " + getTableName("USER_SOCIAL_LINK"));
-        try {
-            ResultSet resultSet = statement.executeQuery();
-            try {
+        try (PreparedStatement statement = jdbcConnection.prepareStatement("select REALM_ID, USER_ID, SOCIAL_PROVIDER, SOCIAL_USER_ID, SOCIAL_USERNAME from " + getTableName("USER_SOCIAL_LINK"))) {
+            try (ResultSet resultSet = statement.executeQuery()) {
                 int count = 0;
                 while (resultSet.next()) {
                     InsertStatement insert = new InsertStatement(null, null, federatedIdentityTableName)
@@ -163,11 +155,7 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
                 }
 
                 confirmationMessage.append("Updating " + count + " social links to federated identities. ");
-            } finally {
-                resultSet.close();
             }
-        } finally {
-            statement.close();
         }
     }
 
@@ -192,10 +180,8 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
         String adminRoleId = getAdminRoleId();
         String masterRealmId = Config.getAdminRealm();
 
-        PreparedStatement statement = jdbcConnection.prepareStatement("select NAME from " + getTableName("REALM"));
-        try {
-            ResultSet resultSet = statement.executeQuery();
-            try {
+        try (PreparedStatement statement = jdbcConnection.prepareStatement("select NAME from " + getTableName("REALM"))) {
+            try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
                     String realmName = resultSet.getString("NAME");
                     String masterAdminAppName = realmName + "-realm";
@@ -204,9 +190,8 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
                     statement2.setString(1, masterRealmId);
                     statement2.setString(2, masterAdminAppName);
 
-                    try {
-                        ResultSet resultSet2 = statement2.executeQuery();
-                        try {
+                    try (statement2) {
+                        try (ResultSet resultSet2 = statement2.executeQuery()) {
                             if (resultSet2.next()) {
                                 String masterAdminAppId = resultSet2.getString("ID");
 
@@ -215,18 +200,10 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
                             } else {
                                 throw new IllegalStateException("Couldn't find ID of '" + masterAdminAppName + "' application in 'master' realm. ");
                             }
-                        } finally {
-                            resultSet2.close();
                         }
-                    } finally {
-                        statement2.close();
                     }
                 }
-            } finally {
-                resultSet.close();
             }
-        } finally {
-            statement.close();
         }
     }
 
@@ -235,19 +212,14 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
         statement.setString(1, AdminRoles.ADMIN);
         statement.setString(2, Config.getAdminRealm());
 
-        try {
-            ResultSet resultSet = statement.executeQuery();
-            try {
+        try (statement) {
+            try (ResultSet resultSet = statement.executeQuery()) {
                 if (resultSet.next()) {
                     return resultSet.getString("ID");
                 } else {
                     throw new IllegalStateException("Couldn't find ID of 'admin' role in 'master' realm");
                 }
-            } finally {
-                resultSet.close();
             }
-        } finally {
-            statement.close();
         }
     }
 
@@ -257,9 +229,8 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
                 getTableName("CLIENT") + " CLIENT," + getTableName("KEYCLOAK_ROLE") + " KEYCLOAK_ROLE where KEYCLOAK_ROLE.APPLICATION = CLIENT.ID AND CLIENT.NAME = 'realm-management' AND KEYCLOAK_ROLE.NAME = ?");
         statement.setString(1, AdminRoles.REALM_ADMIN);
 
-        try {
-            ResultSet resultSet = statement.executeQuery();
-            try {
+        try (statement) {
+            try (ResultSet resultSet = statement.executeQuery()) {
 
                 while (resultSet.next()) {
                     String realmAdminAppId = resultSet.getString("REALM_ADMIN_APP_ID");
@@ -269,11 +240,7 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
                     addAdminRole(AdminRoles.VIEW_IDENTITY_PROVIDERS, realmId, realmAdminAppId, adminRoleId);
                     addAdminRole(AdminRoles.MANAGE_IDENTITY_PROVIDERS, realmId, realmAdminAppId, adminRoleId);
                 }
-            } finally {
-                resultSet.close();
             }
-        } finally {
-            statement.close();
         }
     }
 
@@ -303,11 +270,8 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
         String protocolMapperTableName = database.correctObjectName("PROTOCOL_MAPPER", Table.class);
         String protocolMapperCfgTableName = database.correctObjectName("PROTOCOL_MAPPER_CONFIG", Table.class);
 
-        PreparedStatement statement = jdbcConnection.prepareStatement("select ID, NAME, ALLOWED_CLAIMS_MASK from " + getTableName("CLIENT"));
-
-        try {
-            ResultSet resultSet = statement.executeQuery();
-            try {
+        try (PreparedStatement statement = jdbcConnection.prepareStatement("select ID, NAME, ALLOWED_CLAIMS_MASK from " + getTableName("CLIENT"))) {
+            try (ResultSet resultSet = statement.executeQuery()) {
                 boolean first = true;
                 while (resultSet.next()) {
                     if (first) {
@@ -350,11 +314,7 @@ public class JpaUpdate1_2_0_Beta1 extends CustomKeycloakTask {
                 if (!first) {
                     confirmationMessage.append(". ");
                 }
-            } finally {
-                resultSet.close();
             }
-        } finally {
-            statement.close();
         }
     }
 }

@@ -119,12 +119,12 @@ public class ClientPolicyProviderFactory implements PolicyProviderFactory<Client
     @Override
     public void postInit(KeycloakSessionFactory factory) {
         factory.register(event -> {
-            if (event instanceof ClientRemovedEvent) {
-                KeycloakSession keycloakSession = ((ClientRemovedEvent) event).getKeycloakSession();
+            if (event instanceof ClientRemovedEvent removedEvent) {
+                KeycloakSession keycloakSession = removedEvent.getKeycloakSession();
                 AuthorizationProvider provider = keycloakSession.getProvider(AuthorizationProvider.class);
                 StoreFactory storeFactory = provider.getStoreFactory();
                 PolicyStore policyStore = storeFactory.getPolicyStore();
-                ClientModel removedClient = ((ClientRemovedEvent) event).getClient();
+                ClientModel removedClient = removedEvent.getClient();
                 ResourceServerStore resourceServerStore = storeFactory.getResourceServerStore();
                 ResourceServer resourceServer = resourceServerStore.findByClient(removedClient);
 

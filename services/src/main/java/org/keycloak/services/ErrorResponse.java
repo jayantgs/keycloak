@@ -50,14 +50,14 @@ public class ErrorResponse {
     
     public static ErrorResponseException errors(List<ErrorRepresentation> s, Response.Status status, boolean shrinkSingleError) {
         if (shrinkSingleError && s.size() == 1) {
-            return new ErrorResponseException(Response.status(status).entity(s.get(0)).type(MediaType.APPLICATION_JSON).build());
+            return new ErrorResponseException(Response.status(status).entity(s.getFirst()).type(MediaType.APPLICATION_JSON).build());
         }
         ErrorRepresentation error = new ErrorRepresentation();
         error.setErrors(s);
         if(!shrinkSingleError && s.size() == 1) {
-            error.setErrorMessage(s.get(0).getErrorMessage());
-            error.setParams(s.get(0).getParams());
-            error.setField(s.get(0).getField());
+            error.setErrorMessage(s.getFirst().getErrorMessage());
+            error.setParams(s.getFirst().getParams());
+            error.setField(s.getFirst().getField());
         }
         return new ErrorResponseException(Response.status(status).entity(error).type(MediaType.APPLICATION_JSON).build());
     }

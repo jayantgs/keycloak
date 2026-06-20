@@ -76,7 +76,7 @@ public class ClientProtocolConditionFactory implements ClientPolicyConditionProv
                 .name("protocol")
                 .type(ProviderConfigProperty.LIST_TYPE)
                 .options(loginProtocols)
-                .defaultValue(loginProtocols.iterator().next())
+                .defaultValue(loginProtocols.getFirst())
                 .label("Client protocol")
                 .helpText("What client login protocol the condition will apply on.")
                 .add()

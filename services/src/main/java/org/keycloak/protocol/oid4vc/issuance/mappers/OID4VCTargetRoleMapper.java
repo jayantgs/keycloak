@@ -155,7 +155,7 @@ public class OID4VCTargetRoleMapper extends OID4VCMapper {
 		if (attributePath.isEmpty()) {
 			return;
 		}
-		String propertyName = attributePath.get(attributePath.size() - 1);
+		String propertyName = attributePath.getLast();
 		String client = mapperModel.getConfig().get(CLIENT_CONFIG_KEY);
 		ClientModel clientModel = userSessionModel.getRealm().getClientByClientId(client);
 		if (clientModel == null) {
@@ -184,23 +184,25 @@ public class OID4VCTargetRoleMapper extends OID4VCMapper {
 		});
 
 		Object existingProperty = claims.get(propertyName);
-		if (existingProperty == null) {
-			Set<Map<String, Object>> roles = new HashSet<>();
-			roles.add(modelMap);
-			claims.put(propertyName, roles);
-		} else if (existingProperty instanceof Set<?> rawSet) {
-			if (rawSet.stream().allMatch(item -> item instanceof Map<?, ?>)) {
-				@SuppressWarnings("unchecked")
-				Set<Map<String, Object>> rolesProperty = (Set<Map<String, Object>>) rawSet;
-				rolesProperty.add(modelMap);
-			} else {
-				LOGGER.warnf("Claim '%s' contains incompatible types. Expected Set<Map<String, Object>>, found '%s'. Skipping role assignment for client '%s'.",
-						propertyName, existingProperty.getClass().getSimpleName(), clientModel.getClientId());
-			}
-		} else {
-			LOGGER.warnf("Claim '%s' is of type '%s', expected Set. Skipping role assignment for client '%s'.",
-					propertyName, existingProperty.getClass().getSimpleName(), clientModel.getClientId());
-		}
+		switch (existingProperty) {
+            case null -> {
+                Set<Map<String, Object>> roles = new HashSet<>();
+                roles.add(modelMap);
+                claims.put(propertyName, roles);
+            }
+            case Set<?> rawSet -> {
+                if (rawSet.stream().allMatch(item -> item instanceof Map<?, ?>)) {
+                    @SuppressWarnings("unchecked")
+                    Set<Map<String, Object>> rolesProperty = (Set<Map<String, Object>>) rawSet;
+                    rolesProperty.add(modelMap);
+                } else {
+                    LOGGER.warnf("Claim '%s' contains incompatible types. Expected Set<Map<String, Object>>, found '%s'. Skipping role assignment for client '%s'.",
+                            propertyName, existingProperty.getClass().getSimpleName(), clientModel.getClientId());
+                }
+            }
+            default -> LOGGER.warnf("Claim '%s' is of type '%s', expected Set. Skipping role assignment for client '%s'.",
+                    propertyName, existingProperty.getClass().getSimpleName(), clientModel.getClientId());
+        }
 	}
 
 	private Role toRolesClaim(ClientRoleModel crm) {

@@ -207,6 +207,6 @@ public class UserExtensionModelSchema extends AbstractUserModelSchema {
                     }
 
                     subAttributes.put(attributeName, value);
-                }).build().get(0);
+                }).build().getFirst();
     }
 }

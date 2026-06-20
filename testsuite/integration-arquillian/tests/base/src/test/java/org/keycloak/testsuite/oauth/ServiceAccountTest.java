@@ -190,8 +190,8 @@ public class ServiceAccountTest extends AbstractKeycloakTest {
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userIdClRefreshOn = adminClient.realm("test").users().search(userName, true).get(0).getId();
-        userIdCl = adminClient.realm("test").users().search(ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + "service-account-cl", true).get(0).getId();
+        userIdClRefreshOn = adminClient.realm("test").users().search(userName, true).getFirst().getId();
+        userIdCl = adminClient.realm("test").users().search(ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + "service-account-cl", true).getFirst().getId();
     }
 
     @Test
@@ -205,7 +205,7 @@ public class ServiceAccountTest extends AbstractKeycloakTest {
         // older clients which use client-credentials grant may create a refresh-token and session, see KEYCLOAK-9551.
         List<Map<String, String>> clientSessionStats = getAdminClient().realm(oauth.getRealm()).getClientSessionStats();
         assertThat(clientSessionStats, hasSize(1));
-        Map<String, String> sessionStats = clientSessionStats.get(0);
+        Map<String, String> sessionStats = clientSessionStats.getFirst();
         assertEquals(sessionStats.get("clientId"), oauth.getClientId());
 
         // Refresh token is for backwards compatibility only. It won't be in client credentials by default

@@ -54,7 +54,7 @@ public class OrganizationSAMLProtocolMapperTest extends AbstractOrganizationTest
     @Test
     public void testAttribute() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().getFirst();
         organization.identityProviders().get(broker.getAlias()).delete().close();
         addMember(organization);
         String clientId = "saml-client";
@@ -84,6 +84,6 @@ public class OrganizationSAMLProtocolMapperTest extends AbstractOrganizationTest
         Assertions.assertNotNull(orgAttribute);
         List<Object> values = orgAttribute.getAttributeValue();
         Assertions.assertEquals(1, values.size());
-        Assertions.assertEquals(organizationName, values.get(0));
+        Assertions.assertEquals(organizationName, values.getFirst());
     }
 }

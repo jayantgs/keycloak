@@ -51,7 +51,7 @@ public class PartialImportProvidersTest extends AbstractPartialImportTest {
             if (ResourceType.IDP.equals(result.getResourceType())) {
                 String id = result.getId();
                 IdentityProviderResource idpRsc = managedRealm.admin().identityProviders().get(id);
-                IdentityProviderMapperRepresentation idpMap = idpRsc.getMappers().get(0);
+                IdentityProviderMapperRepresentation idpMap = idpRsc.getMappers().getFirst();
                 String alias = idpMap.getIdentityProviderAlias();
                 assertTrue(Arrays.asList(IDP_ALIASES).contains(alias));
                 assertEquals(alias + "_mapper", idpMap.getName());

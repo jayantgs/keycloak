@@ -170,9 +170,9 @@ public class ResourceOwnerPasswordCredentialsGrantTest extends AbstractKeycloakT
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userIdMultipleOTPs = adminClient.realm("test").users().search("direct-login-multiple-otps", true).get(0).getId();
-        userId = adminClient.realm("test").users().search("direct-login", true).get(0).getId();
-        userId2 = adminClient.realm("test").users().search("direct-login-otp", true).get(0).getId();
+        userIdMultipleOTPs = adminClient.realm("test").users().search("direct-login-multiple-otps", true).getFirst().getId();
+        userId = adminClient.realm("test").users().search("direct-login", true).getFirst().getId();
+        userId2 = adminClient.realm("test").users().search("direct-login-otp", true).getFirst().getId();
     }
 
     @Test
@@ -590,7 +590,7 @@ public class ResourceOwnerPasswordCredentialsGrantTest extends AbstractKeycloakT
         assertEquals(200, response.getStatusCode());
         assertNotNull(response.getAccessToken());
 
-        UserRepresentation user = realmResource.users().search("test-user@localhost", true).get(0);
+        UserRepresentation user = realmResource.users().search("test-user@localhost", true).getFirst();
         assertFalse(user.getRequiredActions().contains(UserModel.RequiredAction.VERIFY_EMAIL.name()));
 
         RealmManager.realm(realmResource).verifyEmail(false);

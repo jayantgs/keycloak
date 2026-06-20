@@ -66,12 +66,14 @@ public class KeycloakSpec {
     @JsonPropertyDescription("Secret(s) that might be used when pulling an image from a private container image registry or repository.")
     private List<LocalObjectReference> imagePullSecrets = new ArrayList<LocalObjectReference>();
 
-    @JsonPropertyDescription("Configuration of the Keycloak server.\n" +
-            "expressed as a keys (reference: https://www.keycloak.org/server/all-config) and values that can be either direct values or references to secrets.")
+    @JsonPropertyDescription("""
+            Configuration of the Keycloak server.
+            expressed as a keys (reference: https://www.keycloak.org/server/all-config) and values that can be either direct values or references to secrets.""")
     private List<ValueOrSecret> additionalOptions = new ArrayList<ValueOrSecret>(); // can't use Set due to a bug in Sundrio https://github.com/sundrio/sundrio/issues/316
 
-    @JsonPropertyDescription("Environment variables for the Keycloak server.\n" +
-            "Values can be either direct values or references to secrets. Use additionalOptions for first-class options rather than KC_ values here.")
+    @JsonPropertyDescription("""
+            Environment variables for the Keycloak server.
+            Values can be either direct values or references to secrets. Use additionalOptions for first-class options rather than KC_ values here.""")
     private List<ValueOrSecret> env = new ArrayList<ValueOrSecret>();
 
     @JsonProperty("http")
@@ -79,13 +81,15 @@ public class KeycloakSpec {
     private HttpSpec httpSpec;
 
     @JsonPropertyDescription(
-            "In this section you can configure podTemplate advanced features, not production-ready, and not supported settings.\n" +
-                    "Use at your own risk and open an issue with your use-case if you don't find an alternative way.")
+            """
+            In this section you can configure podTemplate advanced features, not production-ready, and not supported settings.
+            Use at your own risk and open an issue with your use-case if you don't find an alternative way.""")
     private UnsupportedSpec unsupported;
 
     @JsonProperty("ingress")
-    @JsonPropertyDescription("The deployment is, by default, exposed through a basic ingress.\n" +
-            "You can change this behaviour by setting the enabled property to false.")
+    @JsonPropertyDescription("""
+            The deployment is, by default, exposed through a basic ingress.
+            You can change this behaviour by setting the enabled property to false.""")
     private IngressSpec ingressSpec;
 
     @JsonProperty("features")

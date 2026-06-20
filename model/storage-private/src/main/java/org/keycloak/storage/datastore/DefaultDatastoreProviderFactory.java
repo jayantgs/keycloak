@@ -121,10 +121,9 @@ public class DefaultDatastoreProviderFactory implements DatastoreProviderFactory
 
     @Override
     public void onEvent(ProviderEvent event) {
-        if (event instanceof PostMigrationEvent) {
-            setupScheduledTasks(((PostMigrationEvent) event).getFactory());
-        } else if (event instanceof StoreMigrateRepresentationEvent) {
-            StoreMigrateRepresentationEvent ev = (StoreMigrateRepresentationEvent) event;
+        if (event instanceof PostMigrationEvent migrationEvent) {
+            setupScheduledTasks(migrationEvent.getFactory());
+        } else if (event instanceof StoreMigrateRepresentationEvent ev) {
             MigrationModelManager.migrateImport(ev.getSession(), ev.getRealm(), ev.getRep(), ev.isSkipUserDependent());
         }
     }

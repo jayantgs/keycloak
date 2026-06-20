@@ -65,10 +65,10 @@ public class ScheduledWorkflowExecutionTest extends AbstractWorkflowTest {
             List<Workflow> registeredWorkflows = provider.getWorkflows().toList();
             assertEquals(1, registeredWorkflows.size());
 
-            Workflow workflow = registeredWorkflows.get(0);
+            Workflow workflow = registeredWorkflows.getFirst();
             List<WorkflowStep> steps = workflow.getSteps().toList();
             assertEquals(2, steps.size());
-            WorkflowStep notifyStep = steps.get(0);
+            WorkflowStep notifyStep = steps.getFirst();
 
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());
@@ -90,7 +90,7 @@ public class ScheduledWorkflowExecutionTest extends AbstractWorkflowTest {
                 List<Workflow> registeredWorkflows = provider.getWorkflows().toList();
                 assertEquals(1, registeredWorkflows.size());
 
-                Workflow workflow = registeredWorkflows.get(0);
+                Workflow workflow = registeredWorkflows.getFirst();
                 // Verify that the next step was scheduled for the user
                 WorkflowStep disableStep = workflow.getSteps().toList().get(1);
                 WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());

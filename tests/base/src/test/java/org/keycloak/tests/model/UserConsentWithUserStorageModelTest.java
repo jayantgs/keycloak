@@ -228,11 +228,11 @@ public class UserConsentWithUserStorageModelTest {
             List<UserConsentModel> maryConsents = UserConsentManager.getConsentsStream(currentSession, realm, mary)
                     .collect(Collectors.toList());
             Assertions.assertEquals(2, maryConsents.size());
-            UserConsentModel maryConsent = maryConsents.get(0);
+            UserConsentModel maryConsent = maryConsents.getFirst();
             UserConsentModel maryHardcodedConsent = maryConsents.get(1);
-            if (maryConsents.get(0).getClient().getId().equals(hardcodedClient.getId())) {
+            if (maryConsents.getFirst().getClient().getId().equals(hardcodedClient.getId())) {
                 maryConsent = maryConsents.get(1);
-                maryHardcodedConsent = maryConsents.get(0);
+                maryHardcodedConsent = maryConsents.getFirst();
 
             }
             Assertions.assertEquals(maryConsent.getClient().getId(), fooClient.getId());

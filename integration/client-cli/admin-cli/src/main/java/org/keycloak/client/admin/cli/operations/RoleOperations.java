@@ -33,8 +33,8 @@ import static org.keycloak.client.cli.util.HttpUtil.doPostJSON;
  */
 public class RoleOperations {
 
-    public static class LIST_OF_ROLES extends ArrayList<RoleRepresentation>{};
-    public static class LIST_OF_NODES extends ArrayList<ObjectNode>{};
+    public static class LIST_OF_ROLES extends ArrayList<RoleRepresentation>{}
+    public static class LIST_OF_NODES extends ArrayList<ObjectNode>{}
 
     public static String getIdFromRoleName(String adminRoot, String realm, String auth, String rname) {
         return OperationUtils.getIdForType(adminRoot, realm, auth, "roles", "search", rname, "name");

@@ -52,7 +52,7 @@ abstract class OID4VCTimeNormalizationTestBase extends OID4VCIssuerEndpointTest 
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode, authDetail);
         String token = tokenResponse.getAccessToken();
         String credentialIdentifier = tokenResponse.getOID4VCAuthorizationDetails()
-                .get(0).getCredentialIdentifiers().get(0);
+                .getFirst().getCredentialIdentifiers().getFirst();
         String cNonce = oauth.oid4vc().nonceRequest().send().getNonce();
 
         return oauth.oid4vc()

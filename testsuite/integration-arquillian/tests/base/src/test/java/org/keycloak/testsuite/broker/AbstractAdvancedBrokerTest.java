@@ -230,7 +230,7 @@ public abstract class AbstractAdvancedBrokerTest extends AbstractBrokerTest {
         ClientRepresentation client = adminClient.realm(bc.providerRealmName())
                 .clients()
                 .findByClientId(bc.getIDPClientIdInProviderRealm())
-                .get(0);
+                .getFirst();
 
         adminClient.realm(bc.providerRealmName())
                 .clients()
@@ -378,7 +378,7 @@ public abstract class AbstractAdvancedBrokerTest extends AbstractBrokerTest {
         logInAsUserInIDPForFirstTime();
 
         UserResource consumerUserResource = adminClient.realm(bc.consumerRealmName()).users().get(
-                adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).get(0).getId());
+                adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).getFirst().getId());
         Set<String> currentRoles = consumerUserResource.roles().realmLevel().listAll().stream()
                 .map(RoleRepresentation::getName)
                 .collect(Collectors.toSet());
@@ -443,7 +443,7 @@ public abstract class AbstractAdvancedBrokerTest extends AbstractBrokerTest {
         String totpSecret = totpPage.getTotpSecret();
         totpPage.configure(totp.generateTOTP(totpSecret));
         RealmResource realm = adminClient.realm(bc.consumerRealmName());
-        assertNumFederatedIdentities(realm.users().search(bc.getUserLogin()).get(0).getId(), 1);
+        assertNumFederatedIdentities(realm.users().search(bc.getUserLogin()).getFirst().getId(), 1);
 
         AccountHelper.logout(adminClient.realm(bc.consumerRealmName()), bc.getUserLogin());
         AccountHelper.logout(adminClient.realm(bc.providerRealmName()), bc.getUserLogin());

@@ -315,7 +315,7 @@ public class LDAPSyncTest extends AbstractLDAPTest {
 
         users = managedRealm.admin().users().search("luser11");
         assertThat(1, is(users.size()));
-        UserRepresentation userToDelete = users.get(0);
+        UserRepresentation userToDelete = users.getFirst();
 
         testingClient.server().run(session -> {
             LDAPTestContext ctx = LDAPTestContext.init(session);
@@ -585,7 +585,7 @@ public class LDAPSyncTest extends AbstractLDAPTest {
             LDAPObject group1Loaded = groupMapper.loadLDAPGroupByName("group1");
 
             // update group name and description
-            group1Loaded.setSingleAttribute(group1Loaded.getRdnAttributeNames().get(0), "group5");
+            group1Loaded.setSingleAttribute(group1Loaded.getRdnAttributeNames().getFirst(), "group5");
             group1Loaded.setSingleAttribute(descriptionAttrName, "group5 - description");
             LDAPTestUtils.updateLDAPGroup(session, appRealm, ctx.getLdapModel(), group1Loaded);
 

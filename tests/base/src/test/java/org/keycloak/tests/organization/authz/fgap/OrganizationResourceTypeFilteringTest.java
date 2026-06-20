@@ -142,7 +142,7 @@ public class OrganizationResourceTypeFilteringTest {
         List<OrganizationRepresentation> result = realmAdminClient.realm(realm.getName()).organizations().search(null, null, -1, -1);
         assertThat(result, hasSize(3));
 
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation denyPolicy = PermissionTestUtils.createUserPolicy(Logic.NEGATIVE, realm, clientResource, "Deny Admin " + KeycloakModelUtils.generateId(), myadmin.getId());
         PermissionTestUtils.createPermission(clientResource, orgBId, ORGANIZATIONS_RESOURCE_TYPE, Set.of(VIEW), denyPolicy);
 
@@ -158,7 +158,7 @@ public class OrganizationResourceTypeFilteringTest {
 
         assertThat(realmAdminClient.realm(realm.getName()).organizations().count(null), equalTo(3L));
 
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation denyPolicy = PermissionTestUtils.createUserPolicy(Logic.NEGATIVE, realm, clientResource, "Deny Admin " + KeycloakModelUtils.generateId(), myadmin.getId());
         PermissionTestUtils.createPermission(clientResource, orgBId, ORGANIZATIONS_RESOURCE_TYPE, Set.of(VIEW), denyPolicy);
 
@@ -172,7 +172,7 @@ public class OrganizationResourceTypeFilteringTest {
 
         List<OrganizationRepresentation> result = realmAdminClient.realm(realm.getName()).organizations().search("orgA", true, -1, -1);
         assertThat(result, hasSize(1));
-        assertEquals("orgA", result.get(0).getName());
+        assertEquals("orgA", result.getFirst().getName());
 
         result = realmAdminClient.realm(realm.getName()).organizations().search("orgB", true, -1, -1);
         assertTrue(result.isEmpty());
@@ -242,7 +242,7 @@ public class OrganizationResourceTypeFilteringTest {
     }
 
     private UserPolicyRepresentation createAdminPolicy() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         return PermissionTestUtils.createUserPolicy(realm, clientResource, "Allow My Admin " + KeycloakModelUtils.generateId(), myadmin.getId());
     }
 }

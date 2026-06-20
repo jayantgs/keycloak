@@ -14,8 +14,8 @@ public class AuthenticationSelectionOption {
     public AuthenticationSelectionOption(KeycloakSession session, AuthenticationExecutionModel authExec) {
         this.authExec = authExec;
         Authenticator authenticator = session.getProvider(Authenticator.class, authExec.getAuthenticator());
-        if (authenticator instanceof CredentialValidator) {
-            CredentialProvider credentialProvider = ((CredentialValidator) authenticator).getCredentialProvider(session);
+        if (authenticator instanceof CredentialValidator validator) {
+            CredentialProvider credentialProvider = validator.getCredentialProvider(session);
 
             CredentialTypeMetadataContext ctx = CredentialTypeMetadataContext.builder()
                     .build(session);

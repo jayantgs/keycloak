@@ -334,10 +334,9 @@ public class SAMLEndpoint {
                 }
             }
 
-            if (requestAbstractType instanceof LogoutRequestType) {
+            if (requestAbstractType instanceof LogoutRequestType logout) {
                 logger.debug("** logout request");
                 event.event(EventType.LOGOUT);
-                LogoutRequestType logout = (LogoutRequestType) requestAbstractType;
                 return logoutRequest(logout, relayState);
 
             } else {
@@ -623,7 +622,7 @@ public class SAMLEndpoint {
                     }
                 }
 
-                AssertionType assertion = responseType.getAssertions().get(0).getAssertion();
+                AssertionType assertion = responseType.getAssertions().getFirst().getAssertion();
 
                 // Validate the assertion Issuer
                 final String assertionIssuer = assertion.getIssuer() != null ? assertion.getIssuer().getValue(): null;
@@ -692,8 +691,8 @@ public class SAMLEndpoint {
 
                 AuthnStatementType authn = null;
                 for (Object statement : assertion.getStatements()) {
-                    if (statement instanceof AuthnStatementType) {
-                        authn = (AuthnStatementType)statement;
+                    if (statement instanceof AuthnStatementType type) {
+                        authn = type;
                         identity.getContextData().put(SAML_AUTHN_STATEMENT, authn);
                         break;
                     }
@@ -738,7 +737,7 @@ public class SAMLEndpoint {
               .filter(ClientModel::isEnabled)
               .findFirst();
 
-            if (! oClient.isPresent()) {
+            if (oClient.isEmpty()) {
                 event.error(Errors.CLIENT_NOT_FOUND);
                 Response response = ErrorPage.error(session, null, Response.Status.BAD_REQUEST, Messages.CLIENT_NOT_FOUND);
                 throw new WebApplicationException(response);
@@ -799,8 +798,8 @@ public class SAMLEndpoint {
                     return ErrorPage.error(session, null, Response.Status.BAD_REQUEST, Messages.IDENTITY_PROVIDER_INVALID_SIGNATURE);
                 }
             }
-            if (statusResponse instanceof ResponseType) {
-                return handleLoginResponse(samlResponse, holder, (ResponseType)statusResponse, relayState, clientId);
+            if (statusResponse instanceof ResponseType type) {
+                return handleLoginResponse(samlResponse, holder, type, relayState, clientId);
 
             } else {
                 // todo need to check that it is actually a LogoutResponse
@@ -1077,7 +1076,7 @@ public class SAMLEndpoint {
         if (responseType.getAssertions().isEmpty())
             return true;
 
-        AssertionType assertion = responseType.getAssertions().get(0).getAssertion();
+        AssertionType assertion = responseType.getAssertions().getFirst().getAssertion();
         SubjectType subjectElement = assertion.getSubject();
         if (subjectElement != null) {
             if (subjectElement.getConfirmation() != null && !subjectElement.getConfirmation().isEmpty()) {

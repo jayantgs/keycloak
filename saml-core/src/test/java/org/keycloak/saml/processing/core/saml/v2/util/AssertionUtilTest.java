@@ -84,7 +84,7 @@ public class AssertionUtilTest {
         try (InputStream st = getEncryptedIdTestFileInputStream()) {
             ResponseType responseType = (ResponseType) SAMLParser.getInstance().parse(st);
 
-            STSubType subType = responseType.getAssertions().get(0).getAssertion().getSubject().getSubType();
+            STSubType subType = responseType.getAssertions().getFirst().getAssertion().getSubject().getSubType();
 
             assertNotNull(subType.getEncryptedID());
             assertNull(subType.getBaseID());

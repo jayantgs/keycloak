@@ -125,10 +125,10 @@ public class OrganizationPostBrokerLoginTest extends AbstractInitializedBaseBrok
         UsersResource usersApi = realmsResouce().realm(bc.consumerRealmName()).users();
         List<UserRepresentation> users = usersApi.search(bc.getUserLogin(), true);
         assertThat(1, equalTo(users.size()));
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         List<CredentialRepresentation> credentials = usersApi.get(user.getId()).credentials();
         assertThat("Expected exactly one credential after TOTP setup", credentials.size(), equalTo(1));
-        assertThat("Expected TOTP credential type after setup", credentials.get(0).getType(), equalTo(OTPCredentialModel.TYPE));
+        assertThat("Expected TOTP credential type after setup", credentials.getFirst().getType(), equalTo(OTPCredentialModel.TYPE));
 
         IdentityProviderRepresentation postTotpIdp = consumerRealm.identityProviders().get(idp.getAlias()).toRepresentation();
         postTotpIdp.getConfig().put(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE, orgDomain);

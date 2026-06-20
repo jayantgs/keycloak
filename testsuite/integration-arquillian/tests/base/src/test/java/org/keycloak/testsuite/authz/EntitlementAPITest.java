@@ -357,7 +357,7 @@ public class EntitlementAPITest extends AbstractAuthzTest {
         permissions = new ArrayList<>(rpt.getAuthorization().getPermissions());
 
         assertEquals(10, permissions.size());
-        assertEquals("Resource 16", permissions.get(0).getResourceName());
+        assertEquals("Resource 16", permissions.getFirst().getResourceName());
         assertEquals("Resource 17", permissions.get(1).getResourceName());
         assertEquals("Resource 18", permissions.get(2).getResourceName());
         assertEquals("Resource 11", permissions.get(3).getResourceName());
@@ -380,7 +380,7 @@ public class EntitlementAPITest extends AbstractAuthzTest {
         permissions = new ArrayList<>(rpt.getAuthorization().getPermissions());
 
         assertEquals(5, permissions.size());
-        assertEquals("Resource 16", permissions.get(0).getResourceName());
+        assertEquals("Resource 16", permissions.getFirst().getResourceName());
         assertEquals("Resource 17", permissions.get(1).getResourceName());
         assertEquals("Resource 18", permissions.get(2).getResourceName());
         assertEquals("Resource 11", permissions.get(3).getResourceName());
@@ -559,7 +559,7 @@ public class EntitlementAPITest extends AbstractAuthzTest {
 
         assertEquals(1, tickets.size());
 
-        PermissionTicketRepresentation ticket = tickets.get(0);
+        PermissionTicketRepresentation ticket = tickets.getFirst();
 
         ticket.setGranted(true);
 
@@ -590,7 +590,7 @@ public class EntitlementAPITest extends AbstractAuthzTest {
 
         assertEquals(1, tickets.size());
 
-        ticket = tickets.get(0);
+        ticket = tickets.getFirst();
 
         ticket.setGranted(true);
 
@@ -2491,8 +2491,8 @@ public class EntitlementAPITest extends AbstractAuthzTest {
         ResourceRepresentation finalResource = resource;
         List<Permission> permissions = rpt.getAuthorization().getPermissions().stream().filter(permission -> permission.getResourceId().equals(finalResource.getId())).collect(Collectors.toList());
         assertEquals(1, permissions.size());
-        assertEquals(1, permissions.get(0).getScopes().size());
-        assertEquals("scope1", permissions.get(0).getScopes().iterator().next());
+        assertEquals(1, permissions.getFirst().getScopes().size());
+        assertEquals("scope1", permissions.getFirst().getScopes().iterator().next());
 
         request = new AuthorizationRequest();
         request.addPermission(resource.getName());
@@ -2500,8 +2500,8 @@ public class EntitlementAPITest extends AbstractAuthzTest {
         rpt = toAccessToken(response.getToken());
         permissions = rpt.getAuthorization().getPermissions().stream().filter(permission -> permission.getResourceId().equals(finalResource.getId())).collect(Collectors.toList());
         assertEquals(1, permissions.size());
-        assertEquals(1, permissions.get(0).getScopes().size());
-        assertEquals("scope1", permissions.get(0).getScopes().iterator().next());
+        assertEquals(1, permissions.getFirst().getScopes().size());
+        assertEquals("scope1", permissions.getFirst().getScopes().iterator().next());
     }
 
     @Test
@@ -2522,7 +2522,7 @@ public class EntitlementAPITest extends AbstractAuthzTest {
                     resource.setName(resourceName);
                     authorization.resources().create(resource).close();
                 } else {
-                    authorization.resources().resource(test.get(0).getId()).remove();
+                    authorization.resources().resource(test.getFirst().getId()).remove();
                 }
             }
         }).start();

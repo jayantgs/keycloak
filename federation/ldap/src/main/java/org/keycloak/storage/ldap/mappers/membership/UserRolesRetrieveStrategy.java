@@ -84,9 +84,7 @@ public interface UserRolesRetrieveStrategy {
             return new LDAPQueryConditionsBuilder().equal(membershipAttr, userMembership);
         }
 
-    };
-
-    /**
+    }/**
      * Roles of user will be loaded from LDAP based on "memberOf" attribute of our user
      */
     class GetRolesFromUserMemberOfAttribute implements UserRolesRetrieveStrategy {
@@ -135,9 +133,7 @@ public interface UserRolesRetrieveStrategy {
             query.addReturningReadOnlyLdapAttribute(memberOfLdapAttrName);
         }
 
-    };
-
-    /**
+    }/**
      * Extension specific to Active Directory. Roles of user will be retrieved by sending LDAP query to retrieve all roles where "member" is our user.
      * The query will be able to retrieve memberships recursively with usage of AD specific extension LDAP_MATCHING_RULE_IN_CHAIN, so likely doesn't work on other LDAP servers
      */
@@ -148,6 +144,6 @@ public interface UserRolesRetrieveStrategy {
             return new LDAPQueryConditionsBuilder().equal(membershipAttr + LDAPConstants.LDAP_MATCHING_RULE_IN_CHAIN, userMembership);
         }
 
-    };
+    }
 
 }

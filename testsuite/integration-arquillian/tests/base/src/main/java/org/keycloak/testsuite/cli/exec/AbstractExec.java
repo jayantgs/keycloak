@@ -123,8 +123,8 @@ public abstract class AbstractExec {
     public void waitCompletion() {
 
         // This is necessary to make sure the process isn't stuck reading from stdin
-        if (stdin instanceof InteractiveInputStream) {
-            ((InteractiveInputStream) stdin).close();
+        if (stdin instanceof InteractiveInputStream stream) {
+            stream.close();
         }
         try {
             if (process.waitFor(waitTimeout, TimeUnit.MILLISECONDS)) {
@@ -243,8 +243,8 @@ public abstract class AbstractExec {
     }
 
     public void sendToStdin(String s) {
-        if (stdin instanceof InteractiveInputStream) {
-            ((InteractiveInputStream) stdin).pushBytes(s.getBytes());
+        if (stdin instanceof InteractiveInputStream stream) {
+            stream.pushBytes(s.getBytes());
         } else {
             throw new RuntimeException("Can't push to stdin - not interactive");
         }

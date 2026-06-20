@@ -30,9 +30,9 @@ public class ProviderConfigurationBuilderTest {
     List<ProviderConfigProperty> properties = builder.build();
 
     Assert.assertEquals(2, properties.size());
-    Assert.assertEquals("property1", properties.get(0).getName());
-    Assert.assertEquals("Property 1", properties.get(0).getLabel());
-    Assert.assertEquals("default1", properties.get(0).getDefaultValue());
+    Assert.assertEquals("property1", properties.getFirst().getName());
+    Assert.assertEquals("Property 1", properties.getFirst().getLabel());
+    Assert.assertEquals("default1", properties.getFirst().getDefaultValue());
 
     Assert.assertEquals("property2", properties.get(1).getName());
     Assert.assertEquals(10, properties.get(1).getDefaultValue());

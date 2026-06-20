@@ -196,7 +196,7 @@ public class User extends ResourceTypeRepresentation {
         if (emails == null || emails.isEmpty()) {
             return null;
         }
-        return emails.get(0).getValue();
+        return emails.getFirst().getValue();
     }
 
     public void setEmail(String email) {

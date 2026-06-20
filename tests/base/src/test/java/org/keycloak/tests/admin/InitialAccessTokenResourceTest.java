@@ -134,8 +134,8 @@ public class InitialAccessTokenResourceTest {
         List<ClientInitialAccessPresentation> list = resource.list();
         assertEquals(3, list.size());
 
-        assertEquals(9, list.get(0).getCount() + list.get(1).getCount() + list.get(2).getCount());
-        assertNull(list.get(0).getToken());
+        assertEquals(9, list.getFirst().getCount() + list.get(1).getCount() + list.get(2).getCount());
+        assertNull(list.getFirst().getToken());
 
         // Delete last and assert it was deleted
         resource.delete(lastId);
@@ -143,7 +143,7 @@ public class InitialAccessTokenResourceTest {
 
         list = resource.list();
         assertEquals(2, list.size());
-        assertEquals(5, list.get(0).getCount() + list.get(1).getCount());
+        assertEquals(5, list.getFirst().getCount() + list.get(1).getCount());
     }
 
     @Test
@@ -250,7 +250,7 @@ public class InitialAccessTokenResourceTest {
 
         list = resource.list();
         assertEquals(1, list.size());
-        Assertions.assertEquals(list.get(0).getId(), response4.getId());
+        Assertions.assertEquals(list.getFirst().getId(), response4.getId());
 
         // Cleanup
         managedRealm.admin().clientInitialAccess().delete(response4.getId());

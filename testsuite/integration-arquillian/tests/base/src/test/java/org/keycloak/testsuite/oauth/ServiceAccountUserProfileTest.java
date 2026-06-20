@@ -123,7 +123,7 @@ public class ServiceAccountUserProfileTest extends AbstractKeycloakTest {
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userId = adminClient.realm("test").users().search(userName, true).get(0).getId();
+        userId = adminClient.realm("test").users().search(userName, true).getFirst().getId();
     }
 
     @Test
@@ -162,7 +162,7 @@ public class ServiceAccountUserProfileTest extends AbstractKeycloakTest {
 
         representation = serviceAccount.toRepresentation();
         assertFalse(representation.getAttributes().isEmpty());
-        assertEquals("attr-1-value", representation.getAttributes().get("attr-1").get(0));
+        assertEquals("attr-1-value", representation.getAttributes().get("attr-1").getFirst());
 
         Map<String, List<String>> unmanagedAttributes = test.users().get(userId).getUnmanagedAttributes();
 

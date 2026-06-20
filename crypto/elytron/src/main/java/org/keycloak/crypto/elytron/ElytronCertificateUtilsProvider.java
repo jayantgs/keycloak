@@ -276,7 +276,7 @@ public class ElytronCertificateUtilsProvider implements CertificateUtilsProvider
                 case 0x86: // Decode CRLDistributionPoint FullName
                    der.decodeImplicit(0x86);
                    distPointUrls.add(der.decodeOctetStringAsString());
-                   log.debug("Adding Dist point name: " + distPointUrls.get(distPointUrls.size()-1));
+                   log.debug("Adding Dist point name: " + distPointUrls.getLast());
                    break;
                 default:
                    der.skipElement();

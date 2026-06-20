@@ -208,19 +208,18 @@ public class ServerInfoAdminResource {
                 if (ServerInfoAwareProviderFactory.class.isAssignableFrom(pi.getClass())) {
                     provider.setOperationalInfo(((ServerInfoAwareProviderFactory) pi).getOperationalInfo());
                 }
-                if (pi instanceof ConfiguredProvider) {
+                if (pi instanceof ConfiguredProvider configured) {
                     ComponentTypeRepresentation rep = new ComponentTypeRepresentation();
                     rep.setId(pi.getId());
-                    ConfiguredProvider configured = (ConfiguredProvider)pi;
                     rep.setHelpText(configured.getHelpText());
                     List<ProviderConfigProperty> configProperties = configured.getConfigProperties();
                     if (configProperties == null) configProperties = Collections.EMPTY_LIST;
                     rep.setProperties(ModelToRepresentation.toRepresentation(configProperties));
-                    if (pi instanceof ComponentFactory) {
-                        rep.setMetadata(((ComponentFactory)pi).getTypeMetadata());
+                    if (pi instanceof ComponentFactory factory) {
+                        rep.setMetadata(factory.getTypeMetadata());
                     }
-                    if (pi instanceof ConfiguredPerClientProvider) {
-                        List<ProviderConfigProperty> configClientProperties = ((ConfiguredPerClientProvider) pi).getConfigPropertiesPerClient();
+                    if (pi instanceof ConfiguredPerClientProvider clientProvider) {
+                        List<ProviderConfigProperty> configClientProperties = clientProvider.getConfigPropertiesPerClient();
                         rep.setClientProperties(ModelToRepresentation.toRepresentation(configClientProperties));
                     }
                     List<ComponentTypeRepresentation> reps = info.getComponentTypes().get(spi.getProviderClass().getName());

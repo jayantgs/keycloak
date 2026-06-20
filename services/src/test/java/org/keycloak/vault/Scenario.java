@@ -1,7 +1,6 @@
 package org.keycloak.vault;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 /**
  * A small helper class to navigate to proper vault directory.
@@ -16,7 +15,7 @@ enum Scenario {
     Path path;
 
     Scenario(String path) {
-        this.path = Paths.get(path);
+        this.path = Path.of(path);
     }
 
     public Path getPath() {

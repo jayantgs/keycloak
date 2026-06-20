@@ -185,7 +185,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
     public void testOrganizationNotAddedByGroupMapper() throws Exception {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
         addMember(organization);
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId("direct-grant").get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId("direct-grant").getFirst();
         ClientResource clientResource = managedRealm.admin().clients().get(client.getId());
         clientResource.getProtocolMappers().createMapper(createGroupMapper()).close();
 
@@ -1164,10 +1164,10 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         loginOrgIdp(bc.getUserEmail(), bc.getUserEmail(),true, true);
 
         assertIsMember(bc.getUserEmail(), organization);
-        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail()).get(0);
+        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail()).getFirst();
         List<FederatedIdentityRepresentation> federatedIdentities = managedRealm.admin().users().get(user.getId()).getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        assertEquals(bc.getIDPAlias(), federatedIdentities.get(0).getIdentityProvider());
+        assertEquals(bc.getIDPAlias(), federatedIdentities.getFirst().getIdentityProvider());
     }
 
     @Test
@@ -1249,7 +1249,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         MemberRepresentation member = addMember(managedRealm.admin().organizations().get(orgA.getId()), "member@" + orgA.getDomains().iterator().next().getName());
         OrganizationRepresentation orgB = createOrganization("orgb", true);
         managedRealm.admin().organizations().get(orgB.getId()).members().addMember(member.getId()).close();
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").getFirst();
         client.setId(null);
         client.setClientId("broker-app2");
         managedRealm.admin().clients().create(client).close();
@@ -1289,7 +1289,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
     public void testReAuthenticationUserMemberOfSingleOrganizationUsingDifferentClient() {
         OrganizationRepresentation orgA = createOrganization("orga", true);
         MemberRepresentation member = addMember(managedRealm.admin().organizations().get(orgA.getId()), "member@" + orgA.getDomains().iterator().next().getName());
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").getFirst();
         client.setId(null);
         client.setClientId("broker-app2");
         managedRealm.admin().clients().create(client).close();
@@ -1320,7 +1320,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         OrganizationRepresentation orgA = createOrganization("orga", true);
         MemberRepresentation member = addMember(managedRealm.admin().organizations().get(orgA.getId()), "member@" + orgA.getDomains().iterator().next().getName());
         managedRealm.admin().organizations().get(orgA.getId()).members().member(member.getId()).delete().close();
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").getFirst();
         client.setId(null);
         client.setClientId("broker-app2");
         managedRealm.admin().clients().create(client).close();
@@ -1422,7 +1422,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         orgScope.setName("org");
         String createdId = ApiUtil.getCreatedId(managedRealm.admin().clientScopes().create(orgScope));
         managedRealm.admin().addDefaultDefaultClientScope(createdId);
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").getFirst();
         managedRealm.admin().clients().get(client.getId()).addDefaultClientScope(createdId);
         getCleanup().addCleanup(() -> managedRealm.admin().clientScopes().get(createdId).remove());
 
@@ -1466,7 +1466,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         orgScope.setName("org");
         String createdId = ApiUtil.getCreatedId(managedRealm.admin().clientScopes().create(orgScope));
         managedRealm.admin().addDefaultDefaultClientScope(createdId);
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId("broker-app").getFirst();
         managedRealm.admin().clients().get(client.getId()).addDefaultClientScope(createdId);
         getCleanup().addCleanup(() -> managedRealm.admin().clientScopes().get(createdId).remove());
 
@@ -1520,7 +1520,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         orgScope.setName("org");
         String createdId = ApiUtil.getCreatedId(managedRealm.admin().clientScopes().create(orgScope));
         managedRealm.admin().addDefaultDefaultClientScope(createdId);
-        ClientRepresentation testApp = managedRealm.admin().clients().findByClientId("test-app").get(0);
+        ClientRepresentation testApp = managedRealm.admin().clients().findByClientId("test-app").getFirst();
         managedRealm.admin().clients().get(testApp.getId()).addDefaultClientScope(createdId);
         getCleanup().addCleanup(() -> managedRealm.admin().clientScopes().get(createdId).remove());
 
@@ -1555,7 +1555,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         MemberRepresentation member = addMember(orgA, "member@" + orgARep.getDomains().iterator().next().getName());
         orgA.members().member(member.getId()).delete().close();
 
-        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("broker-app").get(0);
+        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("broker-app").getFirst();
         ClientResource client = managedRealm.admin().clients().get(clientRep.getId());
         ClientScopeRepresentation orgScopeRep = client.getOptionalClientScopes().stream().filter(scope -> "organization".equals(scope.getName())).findAny().orElse(null);
         client.removeOptionalClientScope(orgScopeRep.getId());
@@ -1602,7 +1602,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
         OrganizationRepresentation orgB = createOrganization("orgb", true);
         managedRealm.admin().organizations().get(orgB.getId()).members().addMember(member.getId()).close();
 
-        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("broker-app").get(0);
+        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("broker-app").getFirst();
         ClientResource client = managedRealm.admin().clients().get(clientRep.getId());
         ClientScopeRepresentation orgScopeRep = client.getOptionalClientScopes().stream().filter(scope -> "organization".equals(scope.getName())).findAny().orElse(null);
         orgScopeRep.setAttributes(Map.of(ClientScopeModel.INCLUDE_IN_TOKEN_SCOPE, "false"));
@@ -1826,7 +1826,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
 
         // Add a hardcoded-claim mapper that emits an "organization" claim whose value is not a real org alias.
         // This simulates a customer using their own "organization" attribute unrelated to Keycloak Organizations.
-        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("direct-grant").get(0);
+        ClientRepresentation clientRep = managedRealm.admin().clients().findByClientId("direct-grant").getFirst();
         ClientResource clientResource = managedRealm.admin().clients().get(clientRep.getId());
 
         createMapperAndAddCleanup(clientResource, createHardcodedClaim(
@@ -1922,7 +1922,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
                 .serviceAccountsEnabled(true)
                 .build();
         managedRealm.admin().clients().create(serviceClient).close();
-        ClientRepresentation createdClient = managedRealm.admin().clients().findByClientId("service-account-org-test").get(0);
+        ClientRepresentation createdClient = managedRealm.admin().clients().findByClientId("service-account-org-test").getFirst();
         getCleanup().addCleanup(() -> managedRealm.admin().clients().get(createdClient.getId()).remove());
 
         // add the organization scope as optional client scope to the service account client
@@ -2025,7 +2025,7 @@ public class OrganizationOIDCProtocolMapperTest extends AbstractOrganizationTest
                 .directAccessGrantsEnabled()
                 .build();
         managedRealm.admin().clients().create(testClient).close();
-        ClientRepresentation createdClient = managedRealm.admin().clients().findByClientId("org-scope-test").get(0);
+        ClientRepresentation createdClient = managedRealm.admin().clients().findByClientId("org-scope-test").getFirst();
         getCleanup().addCleanup(() -> managedRealm.admin().clients().get(createdClient.getId()).remove());
 
         ClientScopeRepresentation orgScope = managedRealm.admin().clientScopes().findAll().stream()

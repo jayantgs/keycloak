@@ -125,7 +125,7 @@ public class AggregatePolicyManagementTest extends AbstractPolicyManagementTest 
         AuthorizationResource authorization = getClient().authorization();
 
         UsersResource users = getRealm().users();
-        UserRepresentation user = users.search("AggregatePolicyManagementTestUser").get(0);
+        UserRepresentation user = users.search("AggregatePolicyManagementTestUser").getFirst();
 
         UserPolicyRepresentation userPolicyRepresentation = new UserPolicyRepresentation();
         userPolicyRepresentation.setName("AggregatePolicyManagementTestUser Only");
@@ -188,9 +188,9 @@ public class AggregatePolicyManagementTest extends AbstractPolicyManagementTest 
         UserPolicyRepresentation actual = permission.toRepresentation();
         assertRepresentation(representation, actual, () -> permission.resources(), () -> Collections.emptyList(), () -> permission.associatedPolicies());
         assertEquals(representation.getUsers().size(), actual.getUsers().size());
-        assertEquals(0, actual.getUsers().stream().filter(userId -> !representation.getUsers().stream()
+        assertEquals(0, actual.getUsers().stream().filter(userId -> representation.getUsers().stream()
                         .filter(userName -> getRealm().users().get(userId).toRepresentation().getUsername().equalsIgnoreCase(userName))
-                        .findFirst().isPresent())
+                        .findFirst().isEmpty())
                 .count());
     }
 

@@ -43,7 +43,7 @@ public class InternalClientManagementTest extends AbstractAdminRBACTest {
 
         runAs(masterRealm.getName(), masterUser.getUsername(), client -> {
             ClientRepresentation realmMgmt = client.realm("myrealm").clients()
-                    .findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+                    .findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
             ClientResource realmMgmtResource = client.realm("myrealm").clients().get(realmMgmt.getId());
             RoleRepresentation realmAdminRole = realmMgmtResource.roles()
                     .get(AdminRoles.REALM_ADMIN).toRepresentation();
@@ -63,7 +63,7 @@ public class InternalClientManagementTest extends AbstractAdminRBACTest {
         runAs(masterRealm.getName(), masterUser.getUsername(), client -> {
             // "myrealm-realm" is the admin container for "myrealm", living in the master realm
             ClientRepresentation realmAdminContainer = client.realm(masterRealm.getName()).clients()
-                    .findByClientId("myrealm-realm").get(0);
+                    .findByClientId("myrealm-realm").getFirst();
             ClientResource realmAdminContainerResource = client.realm(masterRealm.getName()).clients()
                     .get(realmAdminContainer.getId());
             RoleRepresentation manageRealmRole = realmAdminContainerResource.roles()

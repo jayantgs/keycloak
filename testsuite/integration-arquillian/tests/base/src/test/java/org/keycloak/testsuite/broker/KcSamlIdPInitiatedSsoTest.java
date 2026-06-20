@@ -245,9 +245,9 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
         assertThat(a.getConditions(), notNullValue());
         assertThat(a.getConditions().getConditions(), notNullValue());
         assertThat(a.getConditions().getConditions(), hasSize(greaterThan(0)));
-        assertThat(a.getConditions().getConditions().get(0), instanceOf(AudienceRestrictionType.class));
+        assertThat(a.getConditions().getConditions().getFirst(), instanceOf(AudienceRestrictionType.class));
 
-        AudienceRestrictionType ar = (AudienceRestrictionType) a.getConditions().getConditions().get(0);
+        AudienceRestrictionType ar = (AudienceRestrictionType) a.getConditions().getConditions().getFirst();
         assertThat(ar.getAudience(), contains(URI.create(expectedAudience)));
     }
 
@@ -407,7 +407,7 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
               assertThat(resp.getDestination(), is(getSamlBrokerIdpInitiatedUrl(REALM_CONS_NAME, "sales")));
               assertAudience(resp, getSamlBrokerIdpInitiatedUrl(REALM_CONS_NAME, "sales"));
 
-              Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+              Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
               AttributeStatementType attributeType = (AttributeStatementType) statements.stream()
                       .filter(statement -> statement instanceof AttributeStatementType)
@@ -417,7 +417,7 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
               attr.addAttributeValue(PROVIDER_REALM_USER_NAME);
 
               attributeType.addAttribute(new AttributeStatementType.ASTChoiceType(attr));
-              resp.getAssertions().get(0).getAssertion().addStatement(attributeType);
+              resp.getAssertions().getFirst().getAssertion().addStatement(attributeType);
 
               return ob;
           })
@@ -435,8 +435,8 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
         assertAudience(resp, urlRealmConsumer + "/app/auth");
 
         UsersResource users = adminClient.realm(REALM_CONS_NAME).users();
-        String id = users.search(CONSUMER_CHOSEN_USERNAME).get(0).getId();
-        FederatedIdentityRepresentation fed = users.get(id).getFederatedIdentity().get(0);
+        String id = users.search(CONSUMER_CHOSEN_USERNAME).getFirst().getId();
+        FederatedIdentityRepresentation fed = users.get(id).getFederatedIdentity().getFirst();
         assertThat(fed.getUserId(), is(PROVIDER_REALM_USER_NAME));
         assertThat(fed.getUserName(), is(PROVIDER_REALM_USER_NAME));
     }
@@ -466,9 +466,9 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
                 NameIDType nameId = new NameIDType();
                 nameId.setFormat(URI.create(JBossSAMLURIConstants.NAMEID_FORMAT_TRANSIENT.get()));
                 nameId.setValue("subjectId1" );
-                resp.getAssertions().get(0).getAssertion().getSubject().getSubType().addBaseID(nameId);
+                resp.getAssertions().getFirst().getAssertion().getSubject().getSubType().addBaseID(nameId);
 
-                Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+                Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
                 AttributeStatementType attributeType = (AttributeStatementType) statements.stream()
                     .filter(statement -> statement instanceof AttributeStatementType).findFirst()
@@ -478,7 +478,7 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
                 attr.addAttributeValue(PROVIDER_REALM_USER_NAME);
 
                 attributeType.addAttribute(new AttributeStatementType.ASTChoiceType(attr));
-                resp.getAssertions().get(0).getAssertion().addStatement(attributeType);
+                resp.getAssertions().getFirst().getAssertion().addStatement(attributeType);
 
                 return ob;
             })
@@ -500,9 +500,9 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
               NameIDType nameId = new NameIDType();
               nameId.setFormat(URI.create(JBossSAMLURIConstants.NAMEID_FORMAT_TRANSIENT.get()));
               nameId.setValue("subjectId2" );
-              resp.getAssertions().get(0).getAssertion().getSubject().getSubType().addBaseID(nameId);
+              resp.getAssertions().getFirst().getAssertion().getSubject().getSubType().addBaseID(nameId);
 
-              Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+              Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
               AttributeStatementType attributeType = (AttributeStatementType) statements.stream()
                   .filter(statement -> statement instanceof AttributeStatementType).findFirst()
@@ -512,7 +512,7 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
               attr.addAttributeValue(PROVIDER_REALM_USER_NAME);
 
               attributeType.addAttribute(new AttributeStatementType.ASTChoiceType(attr));
-              resp.getAssertions().get(0).getAssertion().addStatement(attributeType);
+              resp.getAssertions().getFirst().getAssertion().addStatement(attributeType);
 
               return ob;
           })
@@ -532,8 +532,8 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
         UsersResource users = adminClient.realm(REALM_CONS_NAME).users();
         List<UserRepresentation> userList= users.search(CONSUMER_CHOSEN_USERNAME);
         assertEquals(1, userList.size());
-        String id = userList.get(0).getId();
-        FederatedIdentityRepresentation fed = users.get(id).getFederatedIdentity().get(0);
+        String id = userList.getFirst().getId();
+        FederatedIdentityRepresentation fed = users.get(id).getFederatedIdentity().getFirst();
         assertThat(fed.getUserId(), is(PROVIDER_REALM_USER_NAME));
         assertThat(fed.getUserName(), is(PROVIDER_REALM_USER_NAME));
 
@@ -554,7 +554,7 @@ public class KcSamlIdPInitiatedSsoTest extends AbstractKeycloakTest {
 
         List<UserSessionRepresentation> userSessions = users.get(userRepresentation.getId()).getUserSessions();
         assertThat(userSessions, hasSize(1));
-        Map<String, String> clientSessions = userSessions.get(0).getClients();
+        Map<String, String> clientSessions = userSessions.getFirst().getClients();
 
         Set<String> clientIds = clientSessions.values().stream()
           .flatMap(c -> clients.findByClientId(c).stream())

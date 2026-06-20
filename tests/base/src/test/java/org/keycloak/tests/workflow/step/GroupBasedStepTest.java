@@ -102,7 +102,7 @@ public class GroupBasedStepTest extends AbstractWorkflowTest {
                                 .build()
                 ).build());
 
-        user.leaveGroup(managedRealm.admin().groups().groups("c", true, null, null, true).get(0).getId());
+        user.leaveGroup(managedRealm.admin().groups().groups("c", true, null, null, true).getFirst().getId());
 
         Awaitility.await()
                 .timeout(Duration.ofSeconds(30))
@@ -132,7 +132,7 @@ public class GroupBasedStepTest extends AbstractWorkflowTest {
 
             if (parts.length == 1) {
                 GroupsResource groupsResource = admin.groups();
-                GroupRepresentation group = groupsResource.groups(parts[0], true, null, null, true).get(0);
+                GroupRepresentation group = groupsResource.groups(parts[0], true, null, null, true).getFirst();
                 user.joinGroup(group.getId());
             } else {
                 GroupsResource groupsResource = admin.groups();
@@ -143,9 +143,9 @@ public class GroupBasedStepTest extends AbstractWorkflowTest {
                         continue;
                     }
                     if (group == null) {
-                        group = groupsResource.groups(part, true, null, null, true).get(0);
+                        group = groupsResource.groups(part, true, null, null, true).getFirst();
                     } else {
-                        group = groupsResource.group(group.getId()).getSubGroups(part, true, null, null, true).get(0);
+                        group = groupsResource.group(group.getId()).getSubGroups(part, true, null, null, true).getFirst();
                     }
                 }
 

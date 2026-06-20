@@ -76,7 +76,7 @@ public class KeycloakRealmImportJobDependentResource extends KubernetesDependent
         String secretName = KeycloakRealmImportSecretDependentResource.getSecretName(primary);
         String volumeName = KubernetesResourceUtil.sanitizeName(secretName + "-volume");
 
-        buildKeycloakJobContainer(keycloakPodTemplate.getSpec().getContainers().get(0), primary, volumeName, config);
+        buildKeycloakJobContainer(keycloakPodTemplate.getSpec().getContainers().getFirst(), primary, volumeName, config);
         keycloakPodTemplate.getSpec().getVolumes().add(buildSecretVolume(volumeName, secretName));
 
         var labels = keycloakPodTemplate.getMetadata().getLabels();
@@ -90,7 +90,7 @@ public class KeycloakRealmImportJobDependentResource extends KubernetesDependent
         var envvars = keycloakPodTemplate
                 .getSpec()
                 .getContainers()
-                .get(0)
+                .getFirst()
                 .getEnv();
 
         var cacheEnvVarName = getKeycloakOptionEnvVarName("cache");

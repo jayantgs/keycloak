@@ -211,7 +211,7 @@ public class UserAdapter implements CachedUserModel {
     @Override
     public void setAttribute(String name, List<String> values) {
         if (UserModel.USERNAME.equals(name) || UserModel.EMAIL.equals(name)) {
-            String lowerCasedFirstValue = KeycloakModelUtils.toLowerCaseSafe((values != null && values.size() > 0) ? values.get(0) : null);
+            String lowerCasedFirstValue = KeycloakModelUtils.toLowerCaseSafe((values != null && values.size() > 0) ? values.getFirst() : null);
             if (lowerCasedFirstValue != null) values = Collections.singletonList(lowerCasedFirstValue);
         }
         if (updated == null) {

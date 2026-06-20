@@ -52,18 +52,17 @@ public class CloseSessionFilter implements ContainerResponseFilter, org.keycloak
             throws IOException {
         Object entity = responseContext.getEntity();
 
-        if (entity instanceof Stream) {
-            Stream entityStream = (Stream) entity;
+        if (entity instanceof Stream entityStream) {
             entityStream.onClose(this::closeSession);
             return;
         }
 
-        if (entity instanceof StreamingOutput) {
+        if (entity instanceof StreamingOutput streamingOutput) {
             responseContext.setEntity(new StreamingOutput() {
                 @Override
                 public void write(OutputStream output) throws IOException, WebApplicationException {
                     try {
-                        ((StreamingOutput) entity).write(output);
+                        streamingOutput.write(output);
                     } finally {
                         closeSession();
                     }

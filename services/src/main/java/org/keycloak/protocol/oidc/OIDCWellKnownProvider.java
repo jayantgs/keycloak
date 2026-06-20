@@ -183,7 +183,7 @@ public class OIDCWellKnownProvider implements WellKnownProvider {
                     .map(ClientScopeModel::getName)
                     .collect(Collectors.toList());
             if (!scopeNames.contains(OAuth2Constants.SCOPE_OPENID)) {
-                scopeNames.add(0, OAuth2Constants.SCOPE_OPENID);
+                scopeNames.addFirst(OAuth2Constants.SCOPE_OPENID);
             }
             config.setScopesSupported(scopeNames);
         }

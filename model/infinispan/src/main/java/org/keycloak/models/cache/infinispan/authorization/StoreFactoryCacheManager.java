@@ -47,10 +47,10 @@ public class StoreFactoryCacheManager extends CacheManager {
 
     @Override
     protected void addInvalidationsFromEvent(InvalidationEvent event, Set<String> invalidations) {
-        if (event instanceof AuthorizationCacheInvalidationEvent) {
+        if (event instanceof AuthorizationCacheInvalidationEvent invalidationEvent) {
             invalidations.add(event.getId());
 
-            ((AuthorizationCacheInvalidationEvent) event).addInvalidations(this, invalidations);
+            invalidationEvent.addInvalidations(this, invalidations);
         }
     }
 

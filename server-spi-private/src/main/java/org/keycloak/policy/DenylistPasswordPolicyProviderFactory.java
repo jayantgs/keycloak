@@ -26,7 +26,6 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.util.List;
 import java.util.Locale;
@@ -523,12 +522,12 @@ public class DenylistPasswordPolicyProviderFactory implements PasswordPolicyProv
 
             String pathFromSysProperty = System.getProperty(SYSTEM_PROPERTY);
             if (pathFromSysProperty != null) {
-                return ensureExists(Paths.get(pathFromSysProperty));
+                return ensureExists(Path.of(pathFromSysProperty));
             }
 
             String pathFromSpiConfig = config.get(BLACKLISTS_PATH_PROPERTY);
             if (pathFromSpiConfig != null) {
-                return ensureExists(Paths.get(pathFromSpiConfig));
+                return ensureExists(Path.of(pathFromSpiConfig));
             }
 
             String pathFromJbossDataPath = defaultPathSupplier.get();
@@ -536,12 +535,12 @@ public class DenylistPasswordPolicyProviderFactory implements PasswordPolicyProv
                 throw new IllegalStateException("Default path for the blacklist folder was null");
             }
 
-            if (!Files.exists(Paths.get(pathFromJbossDataPath))) {
-                if (!Paths.get(pathFromJbossDataPath).toFile().mkdirs()) {
+            if (!Files.exists(Path.of(pathFromJbossDataPath))) {
+                if (!Path.of(pathFromJbossDataPath).toFile().mkdirs()) {
                     LOG.errorf("Could not create folder for password denylists: %s", pathFromJbossDataPath);
                 }
             }
-            return ensureExists(Paths.get(pathFromJbossDataPath));
+            return ensureExists(Path.of(pathFromJbossDataPath));
         }
 
         private static Path ensureExists(Path path) {

@@ -108,8 +108,8 @@ public class ConfigUtil {
 
     public static void setupInMemoryHandler(ConfigData config) {
         InMemoryConfigHandler memhandler = null;
-        if (handler instanceof InMemoryConfigHandler) {
-            memhandler = (InMemoryConfigHandler) handler;
+        if (handler instanceof InMemoryConfigHandler configHandler) {
+            memhandler = configHandler;
         } else {
             memhandler = new InMemoryConfigHandler();
             handler = memhandler;

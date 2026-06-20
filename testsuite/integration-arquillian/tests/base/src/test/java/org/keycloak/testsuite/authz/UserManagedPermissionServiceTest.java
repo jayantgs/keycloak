@@ -610,7 +610,7 @@ public class UserManagedPermissionServiceTest extends AbstractResourceServerTest
         assertNotNull(authzResponse);
 
         UsersResource users = realmsResouce().realm(REALM_NAME).users();
-        UserRepresentation marta = users.search("marta").get(0);
+        UserRepresentation marta = users.search("marta").getFirst();
 
         users.delete(marta.getId()).close();
 
@@ -666,7 +666,7 @@ public class UserManagedPermissionServiceTest extends AbstractResourceServerTest
 
         assertEquals(1, tickets.size());
 
-        PermissionTicketRepresentation ticket = tickets.get(0);
+        PermissionTicketRepresentation ticket = tickets.getFirst();
 
         ticket.setGranted(true);
 
@@ -889,7 +889,7 @@ public class UserManagedPermissionServiceTest extends AbstractResourceServerTest
         List<UmaPermissionRepresentation> byId = policy.find("Custom User-Managed Policy 8", null, null, null);
 
         assertEquals(1, byId.size());
-        assertEquals(byId.get(0).getId(), policy.findById(byId.get(0).getId()).getId());
+        assertEquals(byId.getFirst().getId(), policy.findById(byId.getFirst().getId()).getId());
         assertEquals(10, policy.find(null, "Scope A", null, null).size());
         assertEquals(5, policy.find(null, null, -1, 5).size());
         assertEquals(2, policy.find(null, null, -1, 2).size());
@@ -1055,7 +1055,7 @@ public class UserManagedPermissionServiceTest extends AbstractResourceServerTest
                 .find(resourceServer, filters, null, null);
         assertEquals(1, policies.size());
 
-        Policy policy = policies.get(0);
+        Policy policy = policies.getFirst();
         assertFalse(policy.getResources().isEmpty());
 
         Resource resource = policy.getResources().iterator().next();

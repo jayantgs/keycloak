@@ -169,7 +169,7 @@ public abstract class AbstractWebAuthnVirtualTest extends AbstractChangeImported
     protected void postAfterAbstractKeycloak() {
         List<UserRepresentation> defaultUser = managedRealm.admin().users().search(USERNAME, true);
         if (defaultUser != null && !defaultUser.isEmpty()) {
-            Response response = managedRealm.admin().users().delete(defaultUser.get(0).getId());
+            Response response = managedRealm.admin().users().delete(defaultUser.getFirst().getId());
             assertThat(response, notNullValue());
             assertThat(response.getStatus(), is(204));
         }

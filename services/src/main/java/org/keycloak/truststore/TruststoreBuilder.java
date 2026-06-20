@@ -261,8 +261,7 @@ public class TruststoreBuilder {
 
     private static void setCertificateEntry(KeyStore truststore, Certificate cert) throws KeyStoreException {
         String alias = null;
-        if (cert instanceof X509Certificate) {
-            X509Certificate x509Cert = (X509Certificate)cert;
+        if (cert instanceof X509Certificate x509Cert) {
             // use an alias that should be unique, yet deterministic
             alias = x509Cert.getSubjectX500Principal().getName() + "_" + x509Cert.getSerialNumber().toString(16);
         } else {

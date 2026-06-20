@@ -304,5 +304,5 @@ public class DefaultEvaluation implements Evaluation {
         this.decision.onDecision(this);
     }
 
-    private Predicate<RoleModel> isNotClientRole = ((Predicate<RoleModel>) RoleModel::isClientRole).negate();
+    private Predicate<RoleModel> isNotClientRole = Predicate.not(RoleModel::isClientRole);
 }

@@ -134,7 +134,7 @@ public interface InterfaceOIDCIdentityProviderStoreTokenTest extends InterfaceId
         Assertions.assertTrue(internalTokens.isSuccess());
 
         //set created user password
-        String userid = realm.admin().users().search("testuser", true).get(0).getId();
+        String userid = realm.admin().users().search("testuser", true).getFirst().getId();
         CredentialRepresentation cred = new CredentialRepresentation();
         cred.setType(CredentialRepresentation.PASSWORD);
         cred.setValue("password");

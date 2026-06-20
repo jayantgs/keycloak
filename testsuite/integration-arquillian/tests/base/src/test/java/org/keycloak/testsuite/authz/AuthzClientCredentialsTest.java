@@ -112,7 +112,7 @@ public class AuthzClientCredentialsTest extends AbstractAuthzTest {
         testContext.getTestRealmReps().forEach(realmRepresentation -> {
             Keycloak adminClient = getAdminClient();
             ClientsResource clients = adminClient.realm(realmRepresentation.getRealm()).clients();
-            ClientRepresentation client = clients.findByClientId("resource-server-test").get(0);
+            ClientRepresentation client = clients.findByClientId("resource-server-test").getFirst();
 
             client.setAuthorizationServicesEnabled(false);
 
@@ -190,7 +190,7 @@ public class AuthzClientCredentialsTest extends AbstractAuthzTest {
         List<Permission> permissions = new ArrayList<>(authorization.getPermissions());
 
         assertFalse(permissions.isEmpty());
-        assertEquals(TEST_RESOURCE, permissions.get(0).getResourceName());
+        assertEquals(TEST_RESOURCE, permissions.getFirst().getResourceName());
     }
 
     @Test
@@ -258,7 +258,7 @@ public class AuthzClientCredentialsTest extends AbstractAuthzTest {
 
     private void testReusingAccessAndRefreshTokens(int expectedUserSessionsCount) throws Exception {
         ClientsResource clients = getAdminClient().realm("authz-test-session").clients();
-        ClientRepresentation clientRepresentation = clients.findByClientId("resource-server-test").get(0);
+        ClientRepresentation clientRepresentation = clients.findByClientId("resource-server-test").getFirst();
         List<UserSessionRepresentation> userSessions = clients.get(clientRepresentation.getId()).getUserSessions(-1, -1);
 
         assertEquals(0, userSessions.size());
@@ -282,7 +282,7 @@ public class AuthzClientCredentialsTest extends AbstractAuthzTest {
     @Test
     public void testPermissionWhenResourceServerIsCurrentUser() throws Exception {
         ClientsResource clients = getAdminClient().realm("authz-test-session").clients();
-        ClientRepresentation clientRepresentation = clients.findByClientId("resource-server-test").get(0);
+        ClientRepresentation clientRepresentation = clients.findByClientId("resource-server-test").getFirst();
         List<UserSessionRepresentation> userSessions = clients.get(clientRepresentation.getId()).getUserSessions(-1, -1);
 
         assertEquals(0, userSessions.size());
@@ -299,7 +299,7 @@ public class AuthzClientCredentialsTest extends AbstractAuthzTest {
     @Test
     public void testSingleSessionPerUser() throws Exception {
         ClientsResource clients = getAdminClient().realm("authz-test-session").clients();
-        ClientRepresentation clientRepresentation = clients.findByClientId("resource-server-test").get(0);
+        ClientRepresentation clientRepresentation = clients.findByClientId("resource-server-test").getFirst();
         List<UserSessionRepresentation> userSessions = clients.get(clientRepresentation.getId()).getUserSessions(-1, -1);
 
         assertEquals(0, userSessions.size());

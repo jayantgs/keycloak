@@ -93,7 +93,7 @@ public class OIDCParameterizedScopeTest extends OIDCScopeTest {
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userId = adminClient.realm("test").users().search("john", true).get(0).getId();
+        userId = adminClient.realm("test").users().search("john", true).getFirst().getId();
     }
 
     @Before

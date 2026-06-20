@@ -482,7 +482,7 @@ public class UserTest extends AbstractScimTest {
                 .add("emails[type eq \"work\"].primary", "false")
                 .build());
         actual = client.users().get(expected.getId());
-        assertTrue(actual.getEmails().get(0).getPrimary());
+        assertTrue(actual.getEmails().getFirst().getPrimary());
         assertRootAttributes(actual, expected);
 
         // patch a simple attribute by providing only the value as a JSON object without a path.
@@ -1277,7 +1277,7 @@ public class UserTest extends AbstractScimTest {
         String filter = ResourceFilter.filter().eq("userName", user.getUserName()).build();
         ListResponse<User> response = client.users().getAll(filter);
         assertFalse(response.getResources().isEmpty());
-        User listed = response.getResources().get(0);
+        User listed = response.getResources().getFirst();
         assertNotNull(listed.getMeta());
         assertTrue(listed.getMeta().getLocation().endsWith("/Users/" + id),
                 "List location should end with /Users/" + id + " but was: " + listed.getMeta().getLocation());

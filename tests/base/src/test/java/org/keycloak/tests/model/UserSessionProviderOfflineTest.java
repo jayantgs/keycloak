@@ -126,8 +126,8 @@ public class UserSessionProviderOfflineTest {
             List<UserSessionModel> thirdpartySessions = currentSession.sessions().readOnlyStreamOfflineUserSessions(realm, thirdparty, 0, 10)
                     .toList();
             Assertions.assertEquals(1, thirdpartySessions.size());
-            Assertions.assertEquals("127.0.0.1", thirdpartySessions.get(0).getIpAddress());
-            Assertions.assertEquals("user1", thirdpartySessions.get(0).getUser().getUsername());
+            Assertions.assertEquals("127.0.0.1", thirdpartySessions.getFirst().getIpAddress());
+            Assertions.assertEquals("user1", thirdpartySessions.getFirst().getUser().getUsername());
 
             UserModel user1 = currentSession.users().getUserByUsername(realm, "user1");
             UserModel user2 = currentSession.users().getUserByUsername(realm, "user2");
@@ -159,8 +159,8 @@ public class UserSessionProviderOfflineTest {
                     .toList();
 
             Assertions.assertEquals(1, testAppSessions.size());
-            Assertions.assertEquals("127.0.0.3", testAppSessions.get(0).getIpAddress());
-            Assertions.assertEquals("user2", testAppSessions.get(0).getUser().getUsername());
+            Assertions.assertEquals("127.0.0.3", testAppSessions.getFirst().getIpAddress());
+            Assertions.assertEquals("user2", testAppSessions.getFirst().getUser().getUsername());
 
             UserModel user1 = currentSession.users().getUserByUsername(realm, "user1");
 

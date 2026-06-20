@@ -102,7 +102,7 @@ public class UserProfileAdminTest {
         }
 
         UPAttribute firstName = config.getAttribute(UserModel.FIRST_NAME);
-        firstName.setGroup(config.getGroups().get(0).getName());
+        firstName.setGroup(config.getGroups().getFirst().getName());
         UserProfileResource userProfile = realm.admin().users().userProfile();
         userProfile.update(config);
 
@@ -123,6 +123,6 @@ public class UserProfileAdminTest {
                 Assertions.assertEquals(group.getAnnotations().size(), mGroup.getAnnotations().size());
             }
         }
-        Assertions.assertEquals(config.getGroups().get(0).getName(), metadata.getAttributeMetadata(UserModel.FIRST_NAME).getGroup());
+        Assertions.assertEquals(config.getGroups().getFirst().getName(), metadata.getAttributeMetadata(UserModel.FIRST_NAME).getGroup());
     }
 }

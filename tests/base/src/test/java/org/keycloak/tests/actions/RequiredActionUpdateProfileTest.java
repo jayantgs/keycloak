@@ -511,7 +511,7 @@ public class RequiredActionUpdateProfileTest {
                 oauth.openLoginForm();
                 assertThat(IntStream.range(0, 5).mapToObj(value -> updateProfilePage.getAttribute(attribute + "-" + value)).collect(Collectors.toSet()), Matchers.equalTo(valuesSet));
 
-                final String lastValue = values.get(values.size() - 1);
+                final String lastValue = values.getLast();
 
                 // remove multiple values, only the last value should be kept as you can't remove the last one
                 for (String value : values) {
@@ -527,7 +527,7 @@ public class RequiredActionUpdateProfileTest {
                 driver.waiting().waitForOAuthCallback();
                 userRep = johnDohUser.admin().toRepresentation();
                 assertThat(userRep.getAttributes().get(attribute), Matchers.hasSize(1));
-                assertThat(userRep.getAttributes().get(attribute).get(0), Matchers.in(values));
+                assertThat(userRep.getAttributes().get(attribute).getFirst(), Matchers.in(values));
 
                 // make sure adding/removing within the same context works
                 userRep.setRequiredActions(List.of(UserModel.RequiredAction.UPDATE_PROFILE.name()));
@@ -558,7 +558,7 @@ public class RequiredActionUpdateProfileTest {
                 driver.waiting().waitForOAuthCallback();
                 userRep = johnDohUser.admin().toRepresentation();
                 assertThat(userRep.getAttributes().get(attribute), Matchers.hasSize(1));
-                assertThat(userRep.getAttributes().get(attribute).get(0), Matchers.in(values));
+                assertThat(userRep.getAttributes().get(attribute).getFirst(), Matchers.in(values));
 
                 // at the end the attribute is set with multiple values
                 userRep.setRequiredActions(List.of(UserModel.RequiredAction.UPDATE_PROFILE.name()));

@@ -173,7 +173,7 @@ public class PermissionClaimTest extends AbstractAuthzTest {
 
         assertEquals(1, permissions.size());
 
-        assertTrue(permissions.get(0).getClaims().get("claim-a").containsAll(Arrays.asList("claim-a", "claim-a1")));
+        assertTrue(permissions.getFirst().getClaims().get("claim-a").containsAll(Arrays.asList("claim-a", "claim-a1")));
     }
 
     @Test
@@ -209,7 +209,7 @@ public class PermissionClaimTest extends AbstractAuthzTest {
 
         assertEquals(1, permissions.size());
 
-        Map<String, Set<String>> claims = permissions.get(0).getClaims();
+        Map<String, Set<String>> claims = permissions.getFirst().getClaims();
 
         assertTrue(claims.containsKey("claim-a"));
         assertTrue(claims.containsKey("claim-b"));

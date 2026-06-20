@@ -110,7 +110,7 @@ public class DefaultActionToken extends DefaultActionTokenKey implements SingleU
     @Override
     public String getNote(String name) {
         Object res = getOtherClaims().get(name);
-        return res instanceof String ? (String) res : null;
+        return res instanceof String s ? s : null;
     }
 
     /**
@@ -121,7 +121,7 @@ public class DefaultActionToken extends DefaultActionTokenKey implements SingleU
         Object res = value == null
           ? getOtherClaims().remove(name)
           : getOtherClaims().put(name, value);
-        return res instanceof String ? (String) res : null;
+        return res instanceof String s ? s : null;
     }
 
     /**
@@ -130,7 +130,7 @@ public class DefaultActionToken extends DefaultActionTokenKey implements SingleU
      */
     public final String removeNote(String name) {
         Object res = getOtherClaims().remove(name);
-        return res instanceof String ? (String) res : null;
+        return res instanceof String s ? s : null;
     }
 
     public void setEmail(String email) {

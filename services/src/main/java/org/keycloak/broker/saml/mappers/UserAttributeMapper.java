@@ -174,18 +174,18 @@ public class UserAttributeMapper extends AbstractIdentityProviderMapper implemen
 
     private void setIfNotEmpty(Consumer<String> consumer, List<String> values) {
         if (values != null && !values.isEmpty()) {
-            consumer.accept(values.get(0));
+            consumer.accept(values.getFirst());
         }
     }
 
     private void setIfNotEmptyAndDifferent(Consumer<String> consumer, Supplier<String> currentValueSupplier, List<String> values) {
-        if (values != null && !values.isEmpty() && !values.get(0).equals(currentValueSupplier.get())) {
-            consumer.accept(values.get(0));
+        if (values != null && !values.isEmpty() && !values.getFirst().equals(currentValueSupplier.get())) {
+            consumer.accept(values.getFirst());
         }
     }
 
     private void setIfDifferent(Consumer<String> consumer, Supplier<String> currentValueSupplier, List<String> values) {
-        String newValue = (values == null || values.isEmpty()) ? null : values.get(0);
+        String newValue = (values == null || values.isEmpty()) ? null : values.getFirst();
         if (!Objects.equals(newValue, currentValueSupplier.get())) {
             consumer.accept(newValue);
         }

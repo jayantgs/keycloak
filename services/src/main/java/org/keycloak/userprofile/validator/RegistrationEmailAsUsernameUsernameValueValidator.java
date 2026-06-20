@@ -58,7 +58,7 @@ public class RegistrationEmailAsUsernameUsernameValueValidator implements Simple
             return context;
         }
 
-        String value = values.get(0);
+        String value = values.getFirst();
 
         if (value != null && Validation.isBlank(value)) {
             context.addError(new ValidationError(ID, inputHint, Messages.MISSING_USERNAME));

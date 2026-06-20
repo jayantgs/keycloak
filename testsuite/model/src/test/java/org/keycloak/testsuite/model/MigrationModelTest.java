@@ -75,11 +75,11 @@ public class MigrationModelTest extends KeycloakModelTest {
 
             List<MigrationModelEntity> entities = getMigrationEntities(em);
             assertThat(entities.size(), is(1));
-            assertMigrationModelEntity(entities.get(0), currentVersion);
+            assertMigrationModelEntity(entities.getFirst(), currentVersion);
 
             MigrationModel m = session.getProvider(DeploymentStateProvider.class).getMigrationModel();
             assertThat(m.getStoredVersion(), is(currentVersion));
-            assertThat(entities.get(0).getId(), is(m.getResourcesTag()));
+            assertThat(entities.getFirst().getId(), is(m.getResourcesTag()));
 
             setTimeOffset(-60000);
 
@@ -95,12 +95,12 @@ public class MigrationModelTest extends KeycloakModelTest {
                 logger.info("MigrationModelEntity entries: ");
                 entities.forEach(entity -> log.infof("--id: %s; %s; %s", entity.getId(), entity.getVersion(), entity.getUpdateTime()));
 
-                assertMigrationModelEntity(entities.get(0), currentVersion);
+                assertMigrationModelEntity(entities.getFirst(), currentVersion);
                 assertMigrationModelEntity(entities.get(1), "6.0.0");
 
                 m = session.getProvider(DeploymentStateProvider.class).getMigrationModel();
                 assertThat(m.getStoredVersion(), is(currentVersion));
-                assertThat(entities.get(0).getId(), is(m.getResourcesTag()));
+                assertThat(entities.getFirst().getId(), is(m.getResourcesTag()));
             } finally {
                 em.remove(entities.get(1));
             }
@@ -117,11 +117,11 @@ public class MigrationModelTest extends KeycloakModelTest {
 
             List<MigrationModelEntity> entities = getMigrationEntities(em);
             assertThat(entities.size(), is(1));
-            assertMigrationModelEntity(entities.get(0), currentVersion);
+            assertMigrationModelEntity(entities.getFirst(), currentVersion);
 
             MigrationModel m = session.getProvider(DeploymentStateProvider.class).getMigrationModel();
             assertThat(m.getStoredVersion(), is(currentVersion));
-            assertThat(entities.get(0).getId(), is(m.getResourcesTag()));
+            assertThat(entities.getFirst().getId(), is(m.getResourcesTag()));
 
             try {
                 setTimeOffset(-60000);
@@ -140,7 +140,7 @@ public class MigrationModelTest extends KeycloakModelTest {
                 logger.info("MigrationModelEntity entries: ");
                 entities.forEach(entity -> log.infof("--id: %s; %s; %s", entity.getId(), entity.getVersion(), entity.getUpdateTime()));
 
-                assertMigrationModelEntity(entities.get(0), currentVersion);
+                assertMigrationModelEntity(entities.getFirst(), currentVersion);
                 assertMigrationModelEntity(entities.get(1), "26.2.5");
                 assertMigrationModelEntity(entities.get(2), "26.2.4");
 
@@ -152,7 +152,7 @@ public class MigrationModelTest extends KeycloakModelTest {
                 assertThat(entities.size(), is(3));
 
                 assertThat(m.getStoredVersion(), is(currentVersion));
-                assertThat(entities.get(0).getId(), is(m.getResourcesTag()));
+                assertThat(entities.getFirst().getId(), is(m.getResourcesTag()));
             } finally {
                 em.remove(entities.get(1));
                 em.remove(entities.get(2));
@@ -170,11 +170,11 @@ public class MigrationModelTest extends KeycloakModelTest {
 
             List<MigrationModelEntity> entities = getMigrationEntities(em);
             assertThat(entities.size(), is(1));
-            assertMigrationModelEntity(entities.get(0), currentVersion);
+            assertMigrationModelEntity(entities.getFirst(), currentVersion);
 
             MigrationModel m = session.getProvider(DeploymentStateProvider.class).getMigrationModel();
             assertThat(m.getStoredVersion(), is(currentVersion));
-            assertThat(entities.get(0).getId(), is(m.getResourcesTag()));
+            assertThat(entities.getFirst().getId(), is(m.getResourcesTag()));
 
             try {
                 MigrationModelEntity mm1 = new MigrationModelEntity();

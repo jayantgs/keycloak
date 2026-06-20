@@ -1459,8 +1459,7 @@ public class IdentityBrokerService implements UserAuthenticationIdentityProvider
 
         fireErrorEvent(message, throwable);
 
-        if (throwable instanceof WebApplicationException) {
-            WebApplicationException webEx = (WebApplicationException) throwable;
+        if (throwable instanceof WebApplicationException webEx) {
             return webEx.getResponse();
         }
 

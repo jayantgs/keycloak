@@ -150,7 +150,7 @@ class RunWorkflowTask extends WorkflowTransactionalTask {
 
     private void completeWorkflowExecution(KeycloakSession session, DefaultWorkflowExecutionContext context) {
         // workflow execution completed - log message and fire event after removing the entre from the workflow state table
-        KeycloakModelUtils.runJobInTransaction(session.getKeycloakSessionFactory(), session.getContext(), s -> {;
+        KeycloakModelUtils.runJobInTransaction(session.getKeycloakSessionFactory(), session.getContext(), s -> {
             WorkflowStateProvider stateProvider = s.getProvider(WorkflowStateProvider.class);
             stateProvider.remove(context.getExecutionId());
         });

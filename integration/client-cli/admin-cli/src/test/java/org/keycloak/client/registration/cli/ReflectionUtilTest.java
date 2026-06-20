@@ -62,8 +62,8 @@ public class ReflectionUtilTest {
                 System.out.printf("%s, where object is:\n", ts);
             }
             t = ((ParameterizedType) t).getActualTypeArguments()[0];
-            if (t instanceof Class) {
-                items = ReflectionUtil.getAttributeListWithJSonTypes((Class) t, null);
+            if (t instanceof Class class1) {
+                items = ReflectionUtil.getAttributeListWithJSonTypes(class1, null);
                 for (Map.Entry<String, String> item: items.entrySet()) {
                     System.out.printf("   %-37s %s\n", item.getKey(), item.getValue());
                 }
@@ -120,8 +120,8 @@ public class ReflectionUtilTest {
         Data nested = data.getNested();
         Assert.assertEquals("nested.strAttr", null, nested.getStrAttr());
         Assert.assertEquals("nested.strList", Arrays.asList("1", "3", "4"), nested.getStrList());
-        Assert.assertEquals("nested.dataList[0].baseAttr", "item1", nested.getDataList().get(0).getBaseAttr());
-        Assert.assertEquals("nested.dataList[0].strList", Arrays.asList("confidential", "public"), nested.getDataList().get(0).getStrList());
+        Assert.assertEquals("nested.dataList[0].baseAttr", "item1", nested.getDataList().getFirst().getBaseAttr());
+        Assert.assertEquals("nested.dataList[0].strList", Arrays.asList("confidential", "public"), nested.getDataList().getFirst().getStrList());
         Assert.assertEquals("nested.dataList[1].baseAttr", "changed item2", nested.getDataList().get(1).getBaseAttr());
         Assert.assertEquals("nested.dataList[1].strList", Arrays.asList("external"), nested.getDataList().get(1).getStrList());
 

@@ -57,7 +57,7 @@ public class UserGroupTest extends AbstractUserTest {
         List<GroupRepresentation> userGroups = user.groups(0, 100, false);
 
         assertFalse(userGroups.isEmpty());
-        assertTrue(userGroups.get(0).getAttributes().containsKey("attribute1"));
+        assertTrue(userGroups.getFirst().getAttributes().containsKey("attribute1"));
     }
 
     @Test
@@ -165,7 +165,7 @@ public class UserGroupTest extends AbstractUserTest {
 
         //then
         assertEquals(1, obtainedGroups.size());
-        assertEquals(groupToBeAdded, obtainedGroups.get(0).getName());
+        assertEquals(groupToBeAdded, obtainedGroups.getFirst().getName());
     }
 
     /**
@@ -195,7 +195,7 @@ public class UserGroupTest extends AbstractUserTest {
 
         //then
         assertEquals(1, obtainedGroups.size());
-        assertEquals(subGroupName, obtainedGroups.get(0).getName());
+        assertEquals(subGroupName, obtainedGroups.getFirst().getName());
 
         //when
         user.joinGroup(parentGroupId);
@@ -203,7 +203,7 @@ public class UserGroupTest extends AbstractUserTest {
 
         //then
         assertEquals(2, obtainedGroups.size());
-        assertEquals(parentGroupName, obtainedGroups.get(0).getName());
+        assertEquals(parentGroupName, obtainedGroups.getFirst().getName());
         assertEquals(subGroupName, obtainedGroups.get(1).getName());
     }
 
@@ -229,7 +229,7 @@ public class UserGroupTest extends AbstractUserTest {
 
         //then
         assertEquals(1, obtainedGroups.size());
-        assertEquals(parentGroupName, obtainedGroups.get(0).getName());
+        assertEquals(parentGroupName, obtainedGroups.getFirst().getName());
 
         //when
         user.joinGroup(subGroupId);
@@ -237,7 +237,7 @@ public class UserGroupTest extends AbstractUserTest {
 
         //then
         assertEquals(2, obtainedGroups.size());
-        assertEquals(parentGroupName, obtainedGroups.get(0).getName());
+        assertEquals(parentGroupName, obtainedGroups.getFirst().getName());
         assertEquals(subGroupName, obtainedGroups.get(1).getName());
     }
 

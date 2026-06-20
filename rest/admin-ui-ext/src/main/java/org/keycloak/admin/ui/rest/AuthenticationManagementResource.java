@@ -98,7 +98,7 @@ public class AuthenticationManagementResource extends RoleMappingResource {
             @QueryParam("max") @DefaultValue("10") int max, @QueryParam("search") @DefaultValue("") String search) {
         auth.realm().requireViewAuthenticationFlows();
 
-        final AuthenticationFlowModel flow = realm.getAuthenticationFlowsStream().filter(f -> id.equals(f.getId())).toList().get(0);
+        final AuthenticationFlowModel flow = realm.getAuthenticationFlowsStream().filter(f -> id.equals(f.getId())).toList().getFirst();
 
         if ("clients".equals(type)) {
             final Stream<ClientModel> clients = realm.getClientsStream();

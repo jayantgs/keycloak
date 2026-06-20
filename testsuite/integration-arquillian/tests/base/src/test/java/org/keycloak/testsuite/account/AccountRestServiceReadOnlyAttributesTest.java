@@ -164,12 +164,12 @@ public class AccountRestServiceReadOnlyAttributesTest extends AbstractRestServic
         adminUserResource.update(adminUserRep);
         adminUserResource = AdminApiUtil.findUserByUsernameId(managedRealm.admin(), user.getUsername());
         adminUserRep = adminUserResource.toRepresentation();
-        assertEquals("foo", adminUserRep.getAttributes().get("deniedFoo").get(0));
+        assertEquals("foo", adminUserRep.getAttributes().get("deniedFoo").getFirst());
         assertNull(user.getAttributes());
         updateAndGet(user);
         adminUserResource = AdminApiUtil.findUserByUsernameId(managedRealm.admin(), user.getUsername());
         adminUserRep = adminUserResource.toRepresentation();
-        assertEquals("foo", adminUserRep.getAttributes().get("deniedFoo").get(0));
+        assertEquals("foo", adminUserRep.getAttributes().get("deniedFoo").getFirst());
     }
 
     private void testAccountUpdateAttributeExpectFailure(String attrName) throws IOException {
@@ -205,7 +205,7 @@ public class AccountRestServiceReadOnlyAttributesTest extends AbstractRestServic
 
         // Update attribute of the user with account REST to the same value (Case when we are updating existing attribute) - should be fine as our attribute is not changed
         user = SimpleHttpDefault.doGet(getAccountUrl(null), httpClient).auth(tokenUtil.getToken()).asJson(UserRepresentation.class);
-        Assertions.assertEquals("foo", user.getAttributes().get(attrName).get(0));
+        Assertions.assertEquals("foo", user.getAttributes().get(attrName).getFirst());
         user.singleAttribute("someOtherAttr", "foo");
         user = updateAndGet(user);
 
@@ -236,7 +236,7 @@ public class AccountRestServiceReadOnlyAttributesTest extends AbstractRestServic
 
         // Update attribute of the user with account REST to the same value (Case when we are updating existing attribute) - should be fine as our attribute is not changed
         user = SimpleHttpDefault.doGet(getAccountUrl(null), httpClient).auth(tokenUtil.getToken()).asJson(UserRepresentation.class);
-        Assertions.assertEquals("foo", user.getAttributes().get(attrName).get(0));
+        Assertions.assertEquals("foo", user.getAttributes().get(attrName).getFirst());
         user.singleAttribute("someOtherAttr", "foo");
         user = updateAndGet(user);
 

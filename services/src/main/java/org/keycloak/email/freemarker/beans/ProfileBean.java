@@ -57,7 +57,7 @@ public class ProfileBean {
             for (Map.Entry<String, List<String>> attr : user.getAttributes().entrySet()) {
                 List<String> attrValue = attr.getValue();
                 if (attrValue != null && attrValue.size() > 0) {
-                    attributes.put(attr.getKey(), attrValue.get(0));
+                    attributes.put(attr.getKey(), attrValue.getFirst());
                 }
 
                 UPAttribute attribute = configuration.getAttribute(attr.getKey());

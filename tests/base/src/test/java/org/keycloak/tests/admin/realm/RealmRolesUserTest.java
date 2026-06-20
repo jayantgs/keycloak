@@ -45,7 +45,7 @@ public class RealmRolesUserTest extends AbstractRealmRolesTest {
 
         List<UserRepresentation> users = managedRealm.admin().users().search("test-role-member");
         assertEquals(1, users.size());
-        UserResource user = managedRealm.admin().users().get(users.get(0).getId());
+        UserResource user = managedRealm.admin().users().get(users.getFirst().getId());
         UserRepresentation userRep = user.toRepresentation();
 
         RoleResource roleResource = managedRealm.admin().roles().get(role.toRepresentation().getName());
@@ -78,7 +78,7 @@ public class RealmRolesUserTest extends AbstractRealmRolesTest {
 
         List<UserRepresentation> users = managedRealm.admin().users().search("test-role-member", null, null, null, null, null);
         assertEquals(1, users.size());
-        UserResource user = managedRealm.admin().users().get(users.get(0).getId());
+        UserResource user = managedRealm.admin().users().get(users.getFirst().getId());
         UserRepresentation userRep = user.toRepresentation();
 
         RoleResource roleResource = managedRealm.admin().roles().get(role.toRepresentation().getName());
@@ -125,12 +125,12 @@ public class RealmRolesUserTest extends AbstractRealmRolesTest {
 
         List<UserRepresentation> roleUserMembers = roleResource.getUserMembers(0, 1);
         assertEquals(Collections.singletonList("test-role-member"), extractUsernames(roleUserMembers));
-        Assertions.assertNotNull(roleUserMembers.get(0).getNotBefore(), "Not in full representation");
+        Assertions.assertNotNull(roleUserMembers.getFirst().getNotBefore(), "Not in full representation");
 
         roleUserMembers = roleResource.getUserMembers(true, 1, 1);
         assertThat(roleUserMembers, hasSize(1));
         assertEquals(Collections.singletonList("test-role-member2"), extractUsernames(roleUserMembers));
-        Assertions.assertNull(roleUserMembers.get(0).getNotBefore(), "Not in brief representation");
+        Assertions.assertNull(roleUserMembers.getFirst().getNotBefore(), "Not in brief representation");
 
         roleUserMembers = roleResource.getUserMembers(true, 2, 1);
         assertThat(roleUserMembers, is(empty()));
@@ -178,9 +178,9 @@ public class RealmRolesUserTest extends AbstractRealmRolesTest {
                     .filter(u -> userName.equals(u.getUsername()))
                     .toList();
             assertEquals(1, members.size());
-            assertNull(members.get(0).getEmail());
-            assertNull(members.get(0).getFirstName());
-            assertNull(members.get(0).getUserProfileMetadata());
+            assertNull(members.getFirst().getEmail());
+            assertNull(members.getFirst().getFirstName());
+            assertNull(members.getFirst().getUserProfileMetadata());
 
             // Brief representation: same attribute filtering must apply
             for (Boolean briefRep : List.of(Boolean.TRUE, Boolean.FALSE)) {
@@ -188,9 +188,9 @@ public class RealmRolesUserTest extends AbstractRealmRolesTest {
                         .filter(u -> userName.equals(u.getUsername()))
                         .toList();
                 assertEquals(1, briefMembers.size());
-                assertNull(briefMembers.get(0).getEmail());
-                assertNull(briefMembers.get(0).getFirstName());
-                assertNull(briefMembers.get(0).getUserProfileMetadata());
+                assertNull(briefMembers.getFirst().getEmail());
+                assertNull(briefMembers.getFirst().getFirstName());
+                assertNull(briefMembers.getFirst().getUserProfileMetadata());
             }
         } finally {
             upResource.update(originalCfg);

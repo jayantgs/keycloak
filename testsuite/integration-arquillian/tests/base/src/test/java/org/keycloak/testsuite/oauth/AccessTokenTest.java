@@ -324,7 +324,7 @@ public class AccessTokenTest extends AbstractKeycloakTest {
     @Test
     public void testTokenResponseUsingLowerCaseType() throws Exception {
         ClientsResource clients = realmsResouce().realm("test").clients();
-        ClientRepresentation client = clients.findByClientId(oauth.getClientId()).get(0);
+        ClientRepresentation client = clients.findByClientId(oauth.getClientId()).getFirst();
 
         OIDCAdvancedConfigWrapper.fromClientRepresentation(client).setUseLowerCaseInTokenResponse(true);
 
@@ -346,7 +346,7 @@ public class AccessTokenTest extends AbstractKeycloakTest {
     @Test
     public void testTokenResponseUsingRfc9068HeaderType() throws Exception {
         ClientsResource clients = realmsResouce().realm("test").clients();
-        ClientRepresentation client = clients.findByClientId(oauth.getClientId()).get(0);
+        ClientRepresentation client = clients.findByClientId(oauth.getClientId()).getFirst();
 
         OIDCAdvancedConfigWrapper.fromClientRepresentation(client).setUseRfc9068AccessTokenHeaderType(true);
         clients.get(client.getId()).update(client);
@@ -553,8 +553,7 @@ public class AccessTokenTest extends AbstractKeycloakTest {
         Assertions.assertEquals(200, response.getStatusCode());
         String accessToken = response.getAccessToken();
 
-        Client jaxrsClient = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client jaxrsClient = AdminClientUtil.createResteasyClient()) {
             // Check that userInfo can be invoked
             Response userInfoResponse = UserInfoClientUtil.executeUserInfoRequest_getMethod(jaxrsClient, accessToken);
             UserInfoClientUtil.testSuccessfulUserInfoResponse(userInfoResponse, "test-user@localhost", "test-user@localhost");
@@ -592,8 +591,6 @@ public class AccessTokenTest extends AbstractKeycloakTest {
             events.clear();
 
             RealmManager.realm(adminClient.realm("test")).accessCodeLifeSpan(60);
-        } finally {
-            jaxrsClient.close();
         }
     }
 
@@ -920,7 +917,7 @@ public class AccessTokenTest extends AbstractKeycloakTest {
 
         List<UserRepresentation> users = realm.users().search("test-user@localhost", -1, -1);
         assertEquals(1, users.size());
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
 
         List<RoleRepresentation> addRoles = new LinkedList<>();
         addRoles.add(realmRole);

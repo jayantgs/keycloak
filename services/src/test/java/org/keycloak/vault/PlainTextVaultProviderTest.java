@@ -5,7 +5,6 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -234,7 +233,7 @@ public class PlainTextVaultProviderTest {
     @Test
     public void shouldNotValidateWithInvalidPath() {
         // given
-        Path vaultPath = Paths.get("/vault");
+        Path vaultPath = Path.of("/vault");
         FilesPlainTextVaultProvider provider = new FilesPlainTextVaultProvider(vaultPath, "test_realm",
                 Arrays.asList(AbstractVaultProviderFactory.AvailableResolvers.REALM_FILESEPARATOR_KEY.getVaultKeyResolver()));
         VaultKeyResolver resolver = AbstractVaultProviderFactory.AvailableResolvers.REALM_FILESEPARATOR_KEY.getVaultKeyResolver();
@@ -251,7 +250,7 @@ public class PlainTextVaultProviderTest {
     @Test
     public void shouldValidateWithDifferentResolver() {
         // given
-        Path vaultPath = Paths.get("/vault");
+        Path vaultPath = Path.of("/vault");
         FilesPlainTextVaultProvider provider = new FilesPlainTextVaultProvider(vaultPath, "test_realm",
                 Arrays.asList(AbstractVaultProviderFactory.AvailableResolvers.KEY_ONLY.getVaultKeyResolver()));
         VaultKeyResolver resolver = AbstractVaultProviderFactory.AvailableResolvers.KEY_ONLY.getVaultKeyResolver();

@@ -80,7 +80,7 @@ public class PaginationTest extends AbstractScimTest {
         assertThat(response.getItemsPerPage(), is(1));
         assertThat(response.getStartIndex(), is(10));
 
-        assertThat(response.getResources().get(0).getUserName(), is("user-9"));
+        assertThat(response.getResources().getFirst().getUserName(), is("user-9"));
     }
 
     @Test
@@ -124,7 +124,7 @@ public class PaginationTest extends AbstractScimTest {
         assertThat(response.getStartIndex(), is(9));
 
         // last page should have users 8, 9
-        assertThat(response.getResources().get(0).getUserName(), is("user-8"));
+        assertThat(response.getResources().getFirst().getUserName(), is("user-8"));
         assertThat(response.getResources().get(1).getUserName(), is("user-9"));
     }
 

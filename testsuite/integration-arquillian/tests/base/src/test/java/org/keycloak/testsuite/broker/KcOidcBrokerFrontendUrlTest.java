@@ -50,7 +50,7 @@ public final class KcOidcBrokerFrontendUrlTest extends AbstractBrokerTest {
 
                 redirectUris.add(proxy.getUrl() + "/realms/" + REALM_CONS_NAME + "/broker/" + IDP_OIDC_ALIAS + "/endpoint/*");
 
-                clients.get(0).setRedirectUris(redirectUris);
+                clients.getFirst().setRedirectUris(redirectUris);
                 
                 return clients;
             }

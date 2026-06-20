@@ -686,7 +686,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
 
             assertNotNull(attestedKeys, "Attested keys should not be null");
             assertEquals(1, attestedKeys.size(), "Should contain exactly one attested key");
-            assertEquals(proofKey.getKid(), attestedKeys.get(0).getKeyId(),
+            assertEquals(proofKey.getKid(), attestedKeys.getFirst().getKeyId(),
                     "Attested key ID should match proof key ID");
         } catch (Exception e) {
             LOGGER.error("Validation failed with valid resistance levels", e);
@@ -724,7 +724,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
 
         assertNotNull(attestedKeys, "Attested keys should not be null");
         assertEquals(1, attestedKeys.size(), "Should contain exactly one attested key");
-        assertEquals(proofKey.getKid(), attestedKeys.get(0).getKeyId(),
+        assertEquals(proofKey.getKid(), attestedKeys.getFirst().getKeyId(),
                 "Attested key ID should match proof key ID");
     }
 
@@ -802,7 +802,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
         List<JWK> validatedKeys = validator.validateProof(vcIssuanceContext);
         assertNotNull(validatedKeys);
         assertEquals(1, validatedKeys.size());
-        assertEquals(proofKey.getKid(), validatedKeys.get(0).getKeyId());
+        assertEquals(proofKey.getKid(), validatedKeys.getFirst().getKeyId());
     }
 
     private static void runValidJwtProofWithKidOnlyTest(KeycloakSession session, String cNonce) {
@@ -829,7 +829,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
             List<JWK> validatedKeys = validator.validateProof(vcIssuanceContext);
             assertNotNull(validatedKeys);
             assertEquals(1, validatedKeys.size());
-            assertEquals(walletKey.getKid(), validatedKeys.get(0).getKeyId());
+            assertEquals(walletKey.getKid(), validatedKeys.getFirst().getKeyId());
         } catch (Exception e) {
             throw new RuntimeException("Kid-only JWT proof with realm trusted_keys failed", e);
         } finally {
@@ -1192,7 +1192,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
 
             assertNotNull(attestedKeys, "Attested keys should not be null");
             assertEquals(1, attestedKeys.size(), "Should contain exactly one attested key");
-            assertEquals(proofKey.getKid(), attestedKeys.get(0).getKeyId(),
+            assertEquals(proofKey.getKid(), attestedKeys.getFirst().getKeyId(),
                     "Attested key ID should match proof key ID");
         } catch (Exception e) {
             throw new RuntimeException("x5c key attestation trusted chain test failed", e);
@@ -1298,7 +1298,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
 
             assertNotNull(attestedKeys);
             assertEquals(1, attestedKeys.size());
-            assertEquals(proofKey.getKid(), attestedKeys.get(0).getKeyId());
+            assertEquals(proofKey.getKid(), attestedKeys.getFirst().getKeyId());
         } catch (Exception e) {
             throw new RuntimeException("Legacy typ attestation proof should be accepted", e);
         } finally {
@@ -1336,7 +1336,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
 
             assertNotNull(attestedKeys);
             assertEquals(1, attestedKeys.size());
-            assertEquals(proofKey.getKid(), attestedKeys.get(0).getKeyId());
+            assertEquals(proofKey.getKid(), attestedKeys.getFirst().getKeyId());
         } catch (Exception e) {
             throw new RuntimeException("Attestation proof with realm trusted keys failed", e);
         } finally {
@@ -1412,7 +1412,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
 
             assertNotNull(attestedKeys);
             assertEquals(1, attestedKeys.size());
-            assertEquals(proofKey.getKid(), attestedKeys.get(0).getKeyId());
+            assertEquals(proofKey.getKid(), attestedKeys.getFirst().getKeyId());
         } catch (Exception e) {
             throw new RuntimeException("Attested keys should be extracted from payload", e);
         } finally {
@@ -1454,7 +1454,7 @@ public class OID4VCKeyAttestationTest extends OID4VCIssuerTestBase {
 
             assertNotNull(attestedKeys);
             assertEquals(1, attestedKeys.size());
-            assertEquals(proofKey.getKid(), attestedKeys.get(0).getKeyId());
+            assertEquals(proofKey.getKid(), attestedKeys.getFirst().getKeyId());
         } catch (Exception e) {
             throw new RuntimeException("Attestation should validate with multiple trusted keys configured", e);
         } finally {

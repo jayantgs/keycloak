@@ -163,8 +163,7 @@ public class AdminClientUtil {
         protected ClientHttpEngine createEngine(final HttpClientConnectionManager cm, final RequestConfig.Builder rcBuilder,
                 final HttpHost defaultProxy, final int responseBufferSize, final HostnameVerifier verifier, final SSLContext theContext) {
             final ClientHttpEngine engine;
-            if (cm instanceof PoolingHttpClientConnectionManager) {
-                PoolingHttpClientConnectionManager pcm = (PoolingHttpClientConnectionManager) cm;
+            if (cm instanceof PoolingHttpClientConnectionManager pcm) {
                 pcm.setValidateAfterInactivity(validateAfterInactivity);
                 engine = super.createEngine(pcm, rcBuilder, defaultProxy, responseBufferSize, verifier, theContext);
             } else {

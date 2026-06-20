@@ -35,7 +35,7 @@ public class DockerAuthenticator extends HttpBasicAuthenticator {
     @Override
     protected void nullUserAction(final AuthenticationFlowContext context, final RealmModel realm, final String userId) {
         final String localeString = Optional.ofNullable(realm.getDefaultLocale()).orElse(Locale.ENGLISH.toString());
-        invalidUserAction(context, realm, userId, new Locale(localeString));
+        invalidUserAction(context, realm, userId, Locale.of(localeString));
     }
 
     @Override

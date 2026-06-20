@@ -296,13 +296,8 @@ public abstract class AbstractX509AuthenticationTest extends AbstractTestRealmKe
         rep.setRequirement(requirement);
         rep.setParentFlow(flow.getId());
 
-        Response response = authMgmtResource.addExecution(rep);
-        // TODO the following statement asserts, the actual value is null?
-        //assertAdminEvents.assertEvent(REALM_NAME, OperationType.CREATE, AssertAdminEvents.isExpectedPrefixFollowedByUuid(AdminEventPaths.authMgmtBasePath() + "/executions"), rep);
-        try {
+        try (Response response = authMgmtResource.addExecution(rep)) {
             Assertions.assertEquals(201, response.getStatus(), "added execution");
-        } finally {
-            response.close();
         }
         List<AuthenticationExecutionInfoRepresentation> executionReps = authMgmtResource.getExecutions(flow.getAlias());
         return findExecution(providerId, executionReps);
@@ -337,7 +332,7 @@ public abstract class AbstractX509AuthenticationTest extends AbstractTestRealmKe
                 .build();
 
         ClientRepresentation client = findTestApp(testRealm);
-        URI baseUri = URI.create(client.getRedirectUris().get(0));
+        URI baseUri = URI.create(client.getRedirectUris().getFirst());
         URI redir = URI.create("https://localhost:" + System.getProperty("auth.server.https.port", "8543") + baseUri.getRawPath());
         client.getRedirectUris().add(redir.toString());
 
@@ -352,16 +347,12 @@ public abstract class AbstractX509AuthenticationTest extends AbstractTestRealmKe
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userId2 = adminClient.realm("test").users().search("keycloak", true).get(0).getId();
+        userId2 = adminClient.realm("test").users().search("keycloak", true).getFirst().getId();
     }
 
     AuthenticationFlowRepresentation createFlow(AuthenticationFlowRepresentation flowRep) {
-        Response response = authMgmtResource.createFlow(flowRep);
-        try {
+        try (Response response = authMgmtResource.createFlow(flowRep)) {
             Assertions.assertEquals(201, response.getStatus());
-        }
-        finally {
-            response.close();
         }
         assertAdminEvents.assertEvent(realmId, OperationType.CREATE, AssertAdminEvents.isExpectedPrefixFollowedByUuid(AdminEventPaths.authFlowsPath()), flowRep, ResourceType.AUTH_FLOW);
 
@@ -379,10 +370,8 @@ public abstract class AbstractX509AuthenticationTest extends AbstractTestRealmKe
         params.put("newName", newFlow);
         Response response = authMgmtResource.copy(existingFlow, params);
         assertAdminEvents.assertEvent(realmId, OperationType.CREATE, Encode.decode(AdminEventPaths.authCopyFlowPath(existingFlow)), params, ResourceType.AUTH_FLOW);
-        try {
+        try (response) {
             Assertions.assertEquals(201, response.getStatus(), "Copy flow");
-        } finally {
-            response.close();
         }
         for (AuthenticationFlowRepresentation flow : authMgmtResource.getFlows()) {
             if (flow.getAlias().equalsIgnoreCase(newFlow)) {
@@ -435,11 +424,8 @@ public abstract class AbstractX509AuthenticationTest extends AbstractTestRealmKe
 
     protected String createConfig(String executionId, AuthenticatorConfigRepresentation cfg) {
         Response resp = authMgmtResource.newExecutionConfig(executionId, cfg);
-        try {
+        try (resp) {
             Assertions.assertEquals(201, resp.getStatus());
-        }
-        finally {
-            resp.close();
         }
         return ApiUtil.getCreatedId(resp);
     }

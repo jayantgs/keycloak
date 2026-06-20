@@ -118,7 +118,7 @@ public class OID4VCAuthorizationDetailsProcessor implements AuthorizationDetails
         // If authorization_servers is present, locations must be set to issuer identifier
         if (authorizationServers != null && !authorizationServers.isEmpty()) {
             List<String> locations = requestAuthDetail.getLocations();
-            if (locations == null || locations.size() != 1 || !issuerIdentifier.equals(locations.get(0))) {
+            if (locations == null || locations.size() != 1 || !issuerIdentifier.equals(locations.getFirst())) {
                 logger.warnf("Invalid locations field in authorization_details: %s, expected: %s", locations, issuerIdentifier);
                 throw getInvalidRequestException("locations=" + locations + ", expected=" + issuerIdentifier);
             }

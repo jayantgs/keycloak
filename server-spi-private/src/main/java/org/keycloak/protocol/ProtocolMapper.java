@@ -52,9 +52,7 @@ public interface ProtocolMapper extends Provider, ProviderFactory<ProtocolMapper
      * @throws ProtocolMapperConfigException if configuration provided in mapperModel is not valid
      */
     default void validateConfig(KeycloakSession session, RealmModel realm, ProtocolMapperContainerModel client, ProtocolMapperModel mapperModel) throws ProtocolMapperConfigException {
-    };
-
-    /**
+    }/**
      * Get effective configuration of protocol mapper. Effective configuration takes "default values" of the options into consideration
      * and hence it is the configuration, which would be actually used when processing this protocolMapper during issuing tokens/assertions.
      *

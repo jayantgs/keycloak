@@ -88,7 +88,7 @@ public class RealmAdminMasterRealmTest extends AbstractAdminRBACTest {
                     .close();
             List<UserRepresentation> users = realmApi.users().search(newUserName);
             assertFalse(users.isEmpty());
-            UserRepresentation user = users.get(0);
+            UserRepresentation user = users.getFirst();
 
             // master realm user not allowed to grant manage-events role in the new realm via realm-management client
             assertForbidden("Should not be able to grant role the user does not have",

@@ -212,12 +212,12 @@ public abstract class OID4VCAuthorizationDetailsFlowTestBase extends OID4VCIssue
             assertNotNull(authDetailsResponse, "authorization_details should be present");
             assertEquals(1, authDetailsResponse.size(), "Should have authorization_details");
 
-            OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.get(0);
+            OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.getFirst();
             assertEquals(ctx.getCredentialConfigurationId(), authDetailResponse.getCredentialConfigurationId());
 
             assertNotNull(authDetailResponse.getCredentialIdentifiers(), "Credential identifiers should be present");
             assertEquals(1, authDetailResponse.getCredentialIdentifiers().size());
-            assertEquals(expCredentialIdentifier, authDetailResponse.getCredentialIdentifiers().get(0));
+            assertEquals(expCredentialIdentifier, authDetailResponse.getCredentialIdentifiers().getFirst());
 
             CredentialRequest credRequest = credentialRequestSupplier.get();
             CredentialResponse credResponse = oauth.oid4vc()
@@ -229,7 +229,7 @@ public abstract class OID4VCAuthorizationDetailsFlowTestBase extends OID4VCIssue
             assertNotNull(credResponse.getCredentials(), "Credentials should be present");
             assertEquals(1, credResponse.getCredentials().size(), "Should have exactly one credential");
 
-            CredentialResponse.Credential credentialWrapper = credResponse.getCredentials().get(0);
+            CredentialResponse.Credential credentialWrapper = credResponse.getCredentials().getFirst();
             assertNotNull(credentialWrapper, "Credential wrapper should not be null");
 
             Object credentialObj = credentialWrapper.getCredential();

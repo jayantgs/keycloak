@@ -62,8 +62,8 @@ public class WorkflowDefinitionTest {
         List<WorkflowStepRepresentation> expectedSteps = expected.getSteps().stream().sorted(Comparator.comparing(WorkflowStepRepresentation::getUses)).collect(Collectors.toList());
 
         assertEquals(expectedSteps.size(), actualSteps.size());
-        assertEquals(expectedSteps.get(0).getUses(), actualSteps.get(0).getUses());
-        assertEquals(expectedSteps.get(0).getConfig().get("key1"), actualSteps.get(0).getConfig().get("key1"));
+        assertEquals(expectedSteps.getFirst().getUses(), actualSteps.getFirst().getUses());
+        assertEquals(expectedSteps.getFirst().getConfig().get("key1"), actualSteps.getFirst().getConfig().get("key1"));
         assertEquals(expectedSteps.get(1).getConfig().get("key1"), actualSteps.get(1).getConfig().get("key1"));
         assertEquals(expectedSteps.get(2).getConfig().get("key1"), actualSteps.get(2).getConfig().get("key1"));
 

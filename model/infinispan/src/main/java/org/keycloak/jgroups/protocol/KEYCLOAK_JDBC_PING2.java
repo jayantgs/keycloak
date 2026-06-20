@@ -93,7 +93,7 @@ public class KEYCLOAK_JDBC_PING2 extends JDBC_PING2 {
         try(PreparedStatement ps=connection.prepareStatement(insert_single_sql)) {
             Address address=data.getAddress();
             String addr= Util.addressToString(address);
-            String name=address instanceof SiteUUID ? ((SiteUUID)address).getName() : NameCache.get(address);
+            String name=address instanceof SiteUUID suuid ? suuid.getName() : NameCache.get(address);
             PhysicalAddress ip_addr=data.getPhysicalAddr();
             String ip=ip_addr.toString();
             ps.setString(1, addr);

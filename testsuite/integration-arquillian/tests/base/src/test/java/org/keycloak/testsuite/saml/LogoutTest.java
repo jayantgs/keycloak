@@ -103,9 +103,9 @@ public class LogoutTest extends AbstractSamlTest {
 
     @Before
     public void setup() {
-        salesRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST).get(0);
-        sales2Rep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST2).get(0);
-        salesSigRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST_SIG).get(0);
+        salesRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST).getFirst();
+        sales2Rep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST2).getFirst();
+        salesSigRep = adminClient.realm(REALM_NAME).clients().findByClientId(SAML_CLIENT_ID_SALES_POST_SIG).getFirst();
 
         adminClient.realm(REALM_NAME)
           .clients().get(salesRep.getId())
@@ -236,7 +236,7 @@ public class LogoutTest extends AbstractSamlTest {
                      .setAttribute(SamlConfigAttributes.SAML_SERVER_SIGNATURE, "true") // sign logout requests
                      .setAttribute(SamlConfigAttributes.SAML_FORCE_NAME_ID_FORMAT_ATTRIBUTE, "true") // Force NameID to username
                      .setAttribute(SamlConfigAttributes.SAML_NAME_ID_FORMAT_ATTRIBUTE, "username") // Force NameID to username
-                     .update();
+                     .update()
         ) {
 
             SAMLDocumentHolder samlResponse = prepareLogIntoTwoApps()
@@ -274,7 +274,7 @@ public class LogoutTest extends AbstractSamlTest {
                      .setAttribute(SamlConfigAttributes.SAML_SERVER_SIGNATURE, "true") // sign logout requests
                      .setAttribute(SamlConfigAttributes.SAML_FORCE_NAME_ID_FORMAT_ATTRIBUTE, "true") // Force NameID to username
                      .setAttribute(SamlConfigAttributes.SAML_NAME_ID_FORMAT_ATTRIBUTE, "username") // Force NameID to username
-                     .update();
+                     .update()
         ) {
 
             SAMLDocumentHolder samlResponse = prepareLogIntoTwoAppsSig()
@@ -300,7 +300,7 @@ public class LogoutTest extends AbstractSamlTest {
                         .setFrontchannelLogout(false)
                         .setAttribute(SamlConfigAttributes.SAML_FORCE_NAME_ID_FORMAT_ATTRIBUTE, "true") // Force NameID to username
                         .setAttribute(SamlConfigAttributes.SAML_NAME_ID_FORMAT_ATTRIBUTE, "username") // Force NameID to username
-                        .update();
+                        .update()
         ) {
 
             SAMLDocumentHolder samlLogoutResponse = prepareLogIntoTwoAppsSig()
@@ -329,7 +329,7 @@ public class LogoutTest extends AbstractSamlTest {
                         .setFrontchannelLogout(false)
                         .setAttribute(SamlConfigAttributes.SAML_FORCE_NAME_ID_FORMAT_ATTRIBUTE, "true") // Force NameID to username
                         .setAttribute(SamlConfigAttributes.SAML_NAME_ID_FORMAT_ATTRIBUTE, "username") // Force NameID to username
-                        .update();
+                        .update()
         ) {
 
             try {
@@ -522,7 +522,7 @@ public class LogoutTest extends AbstractSamlTest {
         assertFalse(logoutEvents.isEmpty());
         assertEquals(1, logoutEvents.size());
 
-        EventRepresentation logoutEvent = logoutEvents.get(0);
+        EventRepresentation logoutEvent = logoutEvents.getFirst();
 
         assertEquals("http://url", logoutEvent.getDetails().get(Details.REDIRECT_URI));
         assertEquals(bburkeUser.getUsername(), logoutEvent.getDetails().get(Details.USERNAME));
@@ -538,7 +538,7 @@ public class LogoutTest extends AbstractSamlTest {
         assertFalse(logoutEvents.isEmpty());
         assertEquals(1, logoutEvents.size());
 
-        EventRepresentation logoutEvent = logoutEvents.get(0);
+        EventRepresentation logoutEvent = logoutEvents.getFirst();
 
         assertEquals(bburkeUser.getUsername(), logoutEvent.getDetails().get(Details.USERNAME));
         assertEquals(SamlProtocol.SAML_SOAP_BINDING, logoutEvent.getDetails().get(Details.RESPONSE_MODE));
@@ -585,7 +585,7 @@ public class LogoutTest extends AbstractSamlTest {
               .sessionIndex("idp:" + UUID.randomUUID())
               .buildModel();
 
-            NameIDType nameId = (NameIDType) res.getAssertions().get(0).getAssertion().getSubject().getSubType().getBaseID();
+            NameIDType nameId = (NameIDType) res.getAssertions().getFirst().getAssertion().getSubject().getSubType().getBaseID();
             nameId.setNameQualifier(NAME_QUALIFIER);
             nameId.setSPNameQualifier(SP_NAME_QUALIFIER);
             nameId.setSPProvidedID(SP_PROVIDED_ID);

@@ -69,7 +69,7 @@ public class OrganizationGroupRoleMappingTest extends AbstractOrganizationTest {
         // Verify role mapping exists
         List<RoleRepresentation> mappedRoles = realmRoles.listAll();
         assertThat(mappedRoles, hasSize(1));
-        assertThat(mappedRoles.get(0).getName(), is("test-org-role"));
+        assertThat(mappedRoles.getFirst().getName(), is("test-org-role"));
     }
 
     @Test
@@ -103,7 +103,7 @@ public class OrganizationGroupRoleMappingTest extends AbstractOrganizationTest {
         // Verify client role mapping exists
         List<RoleRepresentation> mappedRoles = clientRoles.listAll();
         assertThat(mappedRoles, hasSize(1));
-        assertThat(mappedRoles.get(0).getName(), is("client-org-role"));
+        assertThat(mappedRoles.getFirst().getName(), is("client-org-role"));
     }
 
     @Test
@@ -125,7 +125,7 @@ public class OrganizationGroupRoleMappingTest extends AbstractOrganizationTest {
         RoleMappingResource roleMappings = orgResource.groups().group(groupId).roles();
         MappingsRepresentation allMappings = roleMappings.getAll();
         assertThat(allMappings.getRealmMappings(), hasSize(1));
-        assertThat(allMappings.getRealmMappings().get(0).getName(), is("list-test-role"));
+        assertThat(allMappings.getRealmMappings().getFirst().getName(), is("list-test-role"));
     }
 
     @Test
@@ -229,13 +229,13 @@ public class OrganizationGroupRoleMappingTest extends AbstractOrganizationTest {
         GroupRepresentation retrieved = orgResource.groups().group(groupId).toRepresentation(false);
         assertThat(retrieved.getRealmRoles(), notNullValue());
         assertThat(retrieved.getRealmRoles(), hasSize(1));
-        assertThat(retrieved.getRealmRoles().get(0), is("rep-test-role"));
+        assertThat(retrieved.getRealmRoles().getFirst(), is("rep-test-role"));
 
         assertThat(retrieved.getClientRoles(), notNullValue());
         Map<String, List<String>> clientRoles = retrieved.getClientRoles();
         assertThat(clientRoles.containsKey("rep-test-client"), is(true));
         assertThat(clientRoles.get("rep-test-client"), hasSize(1));
-        assertThat(clientRoles.get("rep-test-client").get(0), is("rep-client-role"));
+        assertThat(clientRoles.get("rep-test-client").getFirst(), is("rep-client-role"));
     }
 
     @Test

@@ -480,10 +480,10 @@ public class CustomAuthFlowOTPTest extends AbstractCustomAccountManagementTest {
         RoleRepresentation role  = getOrCreateOTPRole();
         testRealmResource().groups().add(group);
         // obtain id
-        GroupRepresentation groupRep = testRealmResource().groups().groups("otp_group",0,1).get(0);
+        GroupRepresentation groupRep = testRealmResource().groups().groups("otp_group",0,1).getFirst();
         testRealmResource().groups().group(groupRep.getId()).roles().realmLevel().add(Arrays.asList(role));
         // reread
-        return testRealmResource().groups().groups("otp_group",0,1).get(0);
+        return testRealmResource().groups().groups("otp_group",0,1).getFirst();
     }
 
     @Test

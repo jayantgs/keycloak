@@ -3,6 +3,7 @@ package org.keycloak.testframework.remote.runonserver;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.Set;
@@ -35,7 +36,7 @@ public class TestClassServerTest {
         TestClassServer server = new TestClassServer(SERVER);
         server.addPermittedPackages(Set.of("org.keycloak.representations.idm"));
 
-        URLClassLoader urlClassLoader = new URLClassLoader(new URL[] { new URL("http://localhost:8500/test-classes/") }, null);
+        URLClassLoader urlClassLoader = new URLClassLoader(new URL[] { URI.create("http://localhost:8500/test-classes/").toURL() }, null);
         Assertions.assertNotNull(urlClassLoader.loadClass(RealmRepresentation.class.getName()));
 
         server.close();
@@ -45,7 +46,7 @@ public class TestClassServerTest {
     public void testInvalidPackage() throws MalformedURLException {
         TestClassServer server = new TestClassServer(SERVER);
 
-        URLClassLoader urlClassLoader = new URLClassLoader(new URL[] { new URL("http://localhost:8500/test-classes/") }, null);
+        URLClassLoader urlClassLoader = new URLClassLoader(new URL[] { URI.create("http://localhost:8500/test-classes/").toURL() }, null);
         Assertions.assertThrows(ClassNotFoundException.class, () -> urlClassLoader.loadClass(RealmRepresentation.class.getName()));
 
         server.close();

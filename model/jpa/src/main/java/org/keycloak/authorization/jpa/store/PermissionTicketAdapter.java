@@ -143,8 +143,8 @@ public class PermissionTicketAdapter implements PermissionTicket, JpaModel<Permi
     }
 
     public static PermissionTicketEntity toEntity(EntityManager em, PermissionTicket permission) {
-        if (permission instanceof PermissionTicketAdapter) {
-            return ((PermissionTicketAdapter)permission).getEntity();
+        if (permission instanceof PermissionTicketAdapter adapter) {
+            return adapter.getEntity();
         } else {
             return em.getReference(PermissionTicketEntity.class, permission.getId());
         }

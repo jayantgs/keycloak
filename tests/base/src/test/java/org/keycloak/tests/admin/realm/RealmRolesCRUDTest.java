@@ -163,7 +163,7 @@ public class RealmRolesCRUDTest extends AbstractRealmRolesTest {
     public void testDefaultRoles() {
         RoleResource defaultRole = managedRealm.admin().roles().get(Constants.DEFAULT_ROLES_ROLE_PREFIX + "-" + managedRealm.getName());
 
-        UserRepresentation user = managedRealm.admin().users().search("test-role-member").get(0);
+        UserRepresentation user = managedRealm.admin().users().search("test-role-member").getFirst();
 
         UserResource userResource = managedRealm.admin().users().get(user.getId());
         assertThat(convertRolesToNames(userResource.roles().realmLevel().listAll()), hasItem(Constants.DEFAULT_ROLES_ROLE_PREFIX + "-" + managedRealm.getName()));

@@ -363,9 +363,7 @@ public class DefaultAttributes extends HashMap<String, List<String>> implements 
         String providerId = user.getFederationLink();
         UserProvider userProvider = session.users();
 
-        if (userProvider instanceof UserProfileDecorator) {
-            // query the user provider from the source user storage provider for additional attribute metadata
-            UserProfileDecorator decorator = (UserProfileDecorator) userProvider;
+        if (userProvider instanceof UserProfileDecorator decorator) {
             return decorator.decorateUserProfile(providerId, profileMetadata).stream()
                     .collect(Collectors.toMap(AttributeMetadata::getName, Function.identity()));
         }
@@ -475,8 +473,8 @@ public class DefaultAttributes extends HashMap<String, List<String>> implements 
     protected List<String> normalizeAttributeValues(String name, Object value) {
         List<String> values;
 
-        if (value instanceof String) {
-            values = Collections.singletonList((String) value);
+        if (value instanceof String string) {
+            values = Collections.singletonList(string);
         } else {
             values = value == null ? EMPTY_VALUE : (List<String>) value;
         }

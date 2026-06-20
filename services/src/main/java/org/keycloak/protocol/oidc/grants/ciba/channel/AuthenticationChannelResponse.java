@@ -33,7 +33,7 @@ public class AuthenticationChannelResponse {
     public enum Status {
         SUCCEED,
         UNAUTHORIZED,
-        CANCELLED;
+        CANCELLED
     }
 
     private Status status;

@@ -52,7 +52,7 @@ public class UserManagedPermissionUtil {
             List<PermissionTicket> tickets = storeFactory.getPermissionTicketStore().find(resourceServer, filter, null, null);
 
             if (!tickets.isEmpty()) {
-                policy = tickets.iterator().next().getPolicy();
+                policy = tickets.getFirst().getPolicy();
             }
         }
 

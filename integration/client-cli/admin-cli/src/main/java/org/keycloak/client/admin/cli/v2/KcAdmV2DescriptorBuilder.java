@@ -355,12 +355,12 @@ public class KcAdmV2DescriptorBuilder {
         if (isArrayType(schema)) {
             if (schema.getItems() != null && schema.getItems().getType() != null
                     && !schema.getItems().getType().isEmpty()) {
-                return schema.getItems().getType().get(0).name().toLowerCase();
+                return schema.getItems().getType().getFirst().name().toLowerCase();
             }
             return OptionDescriptor.TYPE_STRING;
         }
         if (schema.getType() != null && !schema.getType().isEmpty()) {
-            return schema.getType().get(0).name().toLowerCase();
+            return schema.getType().getFirst().name().toLowerCase();
         }
         if (schema.getRef() != null) {
             return "object";

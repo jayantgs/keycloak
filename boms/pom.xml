@@ -46,6 +46,8 @@
 
     <properties>
         <central.publishing.plugin.version>0.7.0</central.publishing.plugin.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <nexus3.staging.plugin.version>1.0.7</nexus3.staging.plugin.version>
         <spotless-plugin.version>3.0.0</spotless-plugin.version>
     </properties>

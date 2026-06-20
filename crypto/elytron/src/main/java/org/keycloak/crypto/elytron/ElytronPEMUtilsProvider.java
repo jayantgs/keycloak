@@ -38,13 +38,13 @@ public class ElytronPEMUtilsProvider extends PemUtilsProvider {
     @Override
     protected String encode(Object obj) {
         String encoded = null;
-        if(obj instanceof Key ) {
-            byte[] b = ((Key)obj).getEncoded();
+        if(obj instanceof Key key ) {
+            byte[] b = key.getEncoded();
             encoded = Base64.getEncoder().encodeToString(b);
-        } else if(obj instanceof Certificate) {
+        } else if(obj instanceof Certificate certificate) {
             byte[] c;
             try {
-                c = ((Certificate)obj).getEncoded();
+                c = certificate.getEncoded();
                 encoded = Base64.getEncoder().encodeToString(c);
             } catch (CertificateEncodingException e) {
                 log.warn("Failed to encoded certificate.", e);

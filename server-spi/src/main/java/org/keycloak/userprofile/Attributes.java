@@ -76,7 +76,7 @@ public interface Attributes {
             return null;
         }
 
-        return values.get(0);
+        return values.getFirst();
     }
 
     /**

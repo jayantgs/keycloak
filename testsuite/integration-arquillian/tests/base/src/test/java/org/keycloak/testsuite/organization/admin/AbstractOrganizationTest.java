@@ -264,7 +264,7 @@ public abstract class AbstractOrganizationTest extends AbstractAdminTest  {
         List<UserRepresentation> users = realmsResouce().realm(bc.consumerRealmName()).users().search(username, Boolean.TRUE);
         if (!users.isEmpty()) {
             assertThat(users, Matchers.hasSize(1));
-            getCleanup(bc.consumerRealmName()).addUserId(users.get(0).getId());
+            getCleanup(bc.consumerRealmName()).addUserId(users.getFirst().getId());
         }
     }
 
@@ -283,7 +283,7 @@ public abstract class AbstractOrganizationTest extends AbstractAdminTest  {
         List<UserRepresentation> reps = users.searchByEmail(userEmail, true);
         assertFalse(reps.isEmpty());
         Assertions.assertEquals(1, reps.size());
-        return reps.get(0);
+        return reps.getFirst();
     }
 
     protected GroupRepresentation createGroup(RealmResource realm, String name) {

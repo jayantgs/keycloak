@@ -104,9 +104,8 @@ public class SAML11ParserUtil {
             if (xmlEvent == null)
                 break;
 
-            if (xmlEvent instanceof EndElement) {
+            if (xmlEvent instanceof EndElement endElement) {
                 xmlEvent = StaxParserUtil.getNextEvent(xmlEventReader);
-                EndElement endElement = (EndElement) xmlEvent;
                 String endElementTag = StaxParserUtil.getElementName(endElement);
                 if (endElementTag.equals(SAML11Constants.AUTHENTICATION_STATEMENT))
                     break;
@@ -115,8 +114,8 @@ public class SAML11ParserUtil {
             }
             startElement = null;
 
-            if (xmlEvent instanceof StartElement) {
-                startElement = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement element) {
+                startElement = element;
             } else {
                 startElement = StaxParserUtil.peekNextStartElement(xmlEventReader);
             }
@@ -197,8 +196,8 @@ public class SAML11ParserUtil {
                 break;
             }
 
-            if (xmlEvent instanceof StartElement) {
-                startElement = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement element) {
+                startElement = element;
 
                 String startTag = StaxParserUtil.getElementName(startElement);
 
@@ -544,8 +543,8 @@ public class SAML11ParserUtil {
 
         while (xmlEventReader.hasNext()) {
             xmlEvent = StaxParserUtil.peek(xmlEventReader);
-            if (xmlEvent instanceof EndElement) {
-                tag = StaxParserUtil.getElementName((EndElement) xmlEvent);
+            if (xmlEvent instanceof EndElement element) {
+                tag = StaxParserUtil.getElementName(element);
                 if (tag.equals(WSTrustConstants.XMLDSig.KEYINFO)) {
                     StaxParserUtil.getNextEndElement(xmlEventReader);
                     break;
@@ -605,8 +604,8 @@ public class SAML11ParserUtil {
 
         while (xmlEventReader.hasNext()) {
             xmlEvent = StaxParserUtil.peek(xmlEventReader);
-            if (xmlEvent instanceof EndElement) {
-                tag = StaxParserUtil.getElementName((EndElement) xmlEvent);
+            if (xmlEvent instanceof EndElement element) {
+                tag = StaxParserUtil.getElementName(element);
                 if (tag.equals(WSTrustConstants.XMLDSig.RSA_KEYVALUE)) {
                     StaxParserUtil.getNextEndElement(xmlEventReader);
                     break;
@@ -654,8 +653,7 @@ public class SAML11ParserUtil {
 
         for (int i = 0; i < length; i++) {
             Node node = nl.item(i);
-            if (node instanceof Element) {
-                Element childElement = (Element) node;
+            if (node instanceof Element childElement) {
                 String tag = childElement.getLocalName();
 
                 byte[] text = childElement.getTextContent().getBytes(GeneralConstants.SAML_CHARSET);
@@ -702,8 +700,8 @@ public class SAML11ParserUtil {
                     throw logger.parserUnknownEndElement(StaxParserUtil.getElementName(endElement), xmlEvent.getLocation());
             }
 
-            if (xmlEvent instanceof StartElement) {
-                startElement = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement element) {
+                startElement = element;
 
                 String startTag = StaxParserUtil.getElementName(startElement);
 
@@ -743,8 +741,8 @@ public class SAML11ParserUtil {
                     throw logger.parserUnknownEndElement(StaxParserUtil.getElementName(endElement), xmlEvent.getLocation());
             }
 
-            if (xmlEvent instanceof StartElement) {
-                startElement = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement element) {
+                startElement = element;
 
                 String startTag = StaxParserUtil.getElementName(startElement);
 
@@ -784,8 +782,8 @@ public class SAML11ParserUtil {
                     throw logger.parserUnknownEndElement(StaxParserUtil.getElementName(endElement), xmlEvent.getLocation());
             }
 
-            if (xmlEvent instanceof StartElement) {
-                startElement = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement element) {
+                startElement = element;
 
                 String startTag = StaxParserUtil.getElementName(startElement);
 

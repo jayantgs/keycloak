@@ -44,7 +44,7 @@ public class ScimClientSupplier implements Supplier<ScimClient, InjectScimClient
                     .build())) {
                 String id = ApiUtil.getCreatedId(response);
                 UserRepresentation serviceAccountUser = managedRealm.admin().clients().get(id).getServiceAccountUser();
-                ClientRepresentation realmMgmtClient = managedRealm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+                ClientRepresentation realmMgmtClient = managedRealm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
                 RoleResource manageUsersRole = managedRealm.admin().clients().get(realmMgmtClient.getId()).roles().get(AdminRoles.MANAGE_USERS);
                 RoleResource viewRealmRole = managedRealm.admin().clients().get(realmMgmtClient.getId()).roles().get(AdminRoles.VIEW_REALM);
                 managedRealm.admin().users().get(serviceAccountUser.getId()).roles()

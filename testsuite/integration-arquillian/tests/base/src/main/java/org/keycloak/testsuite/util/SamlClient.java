@@ -538,12 +538,12 @@ public class SamlClient {
 
                 try {
                     Object artifactResponseContent = art.getAny();
-                    if (artifactResponseContent instanceof ResponseType) {
-                        Document doc = SAML2Request.convert((ResponseType) artifactResponseContent);
-                        return new SAMLDocumentHolder((ResponseType) artifactResponseContent, doc);
-                    } else if (artifactResponseContent instanceof RequestAbstractType) {
+                    if (artifactResponseContent instanceof ResponseType type1) {
+                        Document doc = SAML2Request.convert(type1);
+                        return new SAMLDocumentHolder(type1, doc);
+                    } else if (artifactResponseContent instanceof RequestAbstractType type) {
                         Document doc = SAML2Request.convert((RequestAbstractType) art.getAny());
-                        return new SAMLDocumentHolder((RequestAbstractType) artifactResponseContent, doc);
+                        return new SAMLDocumentHolder(type, doc);
                     } else {
                         throw new RuntimeException("Can not recognise message contained in ArtifactResponse");
                     }
@@ -816,22 +816,22 @@ public class SamlClient {
 
                 LOG.infof("Executing HTTP request to %s", request.getURI());
                 
-                if (s instanceof StepWithCheckers) {
-                    Runnable beforeChecker = ((StepWithCheckers) s).getBeforeStepChecker();
+                if (s instanceof StepWithCheckers checkers) {
+                    Runnable beforeChecker = checkers.getBeforeStepChecker();
                     if (beforeChecker != null) beforeChecker.run();
                 }
 
                 currentResponse = client.execute(request, context);
 
-                if (s instanceof StepWithCheckers) {
-                    Runnable afterChecker = ((StepWithCheckers) s).getAfterStepChecker();
+                if (s instanceof StepWithCheckers checkers1) {
+                    Runnable afterChecker = checkers1.getAfterStepChecker();
                     if (afterChecker != null) afterChecker.run();
                 }
 
                 currentUri = request.getURI();
                 List<URI> locations = context.getRedirectLocations();
                 if (locations != null && ! locations.isEmpty()) {
-                    currentUri = locations.get(locations.size() - 1);
+                    currentUri = locations.getLast();
                 }
 
                 LOG.infof("Landed to %s", currentUri);

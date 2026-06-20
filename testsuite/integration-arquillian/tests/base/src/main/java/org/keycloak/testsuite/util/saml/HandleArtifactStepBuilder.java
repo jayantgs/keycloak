@@ -195,8 +195,7 @@ public class HandleArtifactStepBuilder extends SamlDocumentStepBuilder<ArtifactR
 
         if (transformed == null) return null;
 
-        if (beforeStepChecker != null && beforeStepChecker instanceof SessionStateChecker) {
-            SessionStateChecker sessionStateChecker = (SessionStateChecker) beforeStepChecker;
+        if (beforeStepChecker != null && beforeStepChecker instanceof SessionStateChecker sessionStateChecker) {
             sessionStateChecker.setUserSessionProvider(session -> session.singleUseObjects().get(artifact).get(SamlProtocol.USER_SESSION_ID));
             sessionStateChecker.setClientSessionProvider(session -> session.singleUseObjects().get(artifact).get(SamlProtocol.CLIENT_SESSION_ID));
         }

@@ -38,7 +38,7 @@ abstract public class AllowedClockSkew {
                     .setValidator(new IntRangeValidator(1, Integer.MAX_VALUE, true, true))
                     .build();
 
-    static private enum AllowedClockSkewUnits {MINUTES, SECONDS, MILLISECONDS, MICROSECONDS, NANOSECONDS};
+    static private enum AllowedClockSkewUnits {MINUTES, SECONDS, MILLISECONDS, MICROSECONDS, NANOSECONDS}
 
     static final SimpleAttributeDefinition ALLOWED_CLOCK_SKEW_UNIT =
             new SimpleAttributeDefinitionBuilder(Constants.Model.ALLOWED_CLOCK_SKEW_UNIT, ModelType.STRING, true)

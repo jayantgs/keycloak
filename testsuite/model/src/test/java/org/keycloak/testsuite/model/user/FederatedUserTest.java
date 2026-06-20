@@ -109,7 +109,7 @@ public class FederatedUserTest extends KeycloakModelTest {
         s.realms().removeRealm(realmId);
     }
 
-    private record TestContext (KeycloakSession session, RealmModel realm, String previousUserId, String previousLdapId) {};
+    private record TestContext (KeycloakSession session, RealmModel realm, String previousUserId, String previousLdapId) {}
 
     private void assertAttributeDifferentThanExternalStorage(Consumer<TestContext> assertion) {
         // create user1 in LDAP

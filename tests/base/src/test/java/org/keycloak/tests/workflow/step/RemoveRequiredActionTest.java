@@ -48,7 +48,7 @@ public class RemoveRequiredActionTest extends AbstractWorkflowTest {
                 .untilAsserted(() -> {
                     var users = managedRealm.admin().users().search("testuser_remove");
                     assertThat(users, hasSize(1));
-                    var userRepresentation = users.get(0);
+                    var userRepresentation = users.getFirst();
                     Assertions.assertTrue(userRepresentation.getRequiredActions() == null || userRepresentation.getRequiredActions().isEmpty());
                 });
     }

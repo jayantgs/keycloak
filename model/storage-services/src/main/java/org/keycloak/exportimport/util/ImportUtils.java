@@ -138,8 +138,7 @@ public class ImportUtils {
         Map<String, RealmRepresentation> result = new HashMap<String, RealmRepresentation>();
 
         JsonFactory factory = mapper.getFactory();
-        JsonParser parser = factory.createParser(is);
-        try {
+        try (JsonParser parser = factory.createParser(is)) {
             parser.nextToken();
 
             if (parser.getCurrentToken() == JsonToken.START_ARRAY) {
@@ -156,8 +155,6 @@ public class ImportUtils {
                 RealmRepresentation realmRep = parser.readValueAs(RealmRepresentation.class);
                 result.put(realmRep.getRealm(), realmRep);
             }
-        } finally {
-            parser.close();
         }
 
         return result;

@@ -289,7 +289,7 @@ public class OID4VCIssuerWellKnownProvider implements WellKnownProvider {
         }
 
         // Prefer RS256 if available, otherwise use the first supported asymmetric algorithm
-        return supportedAlgorithms.contains(RS256) ? RS256 : supportedAlgorithms.get(0);
+        return supportedAlgorithms.contains(RS256) ? RS256 : supportedAlgorithms.getFirst();
     }
 
     private JsonWebToken createMetadataJwt(CredentialIssuer metadata, RealmModel realm) {

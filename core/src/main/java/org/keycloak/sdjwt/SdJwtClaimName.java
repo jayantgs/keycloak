@@ -50,8 +50,8 @@ public class SdJwtClaimName {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof SdJwtClaimName) {
-            return claimName.equals(((SdJwtClaimName) obj).claimName);
+        if (obj instanceof SdJwtClaimName name) {
+            return claimName.equals(name.claimName);
         }
         return false;
     }

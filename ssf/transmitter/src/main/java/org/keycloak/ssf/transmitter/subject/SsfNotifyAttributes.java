@@ -227,7 +227,7 @@ public final class SsfNotifyAttributes {
         if (values == null || values.isEmpty()) {
             return null;
         }
-        String raw = values.get(0);
+        String raw = values.getFirst();
         if (raw == null || raw.isBlank()) {
             return null;
         }

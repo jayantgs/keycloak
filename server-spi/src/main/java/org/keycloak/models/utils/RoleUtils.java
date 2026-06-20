@@ -196,8 +196,8 @@ public class RoleUtils {
         // who receive roles through group membership.
         // GroupModel has no parent-group role inheritance at this level, so a plain
         // composite expansion of its direct mappings is sufficient.
-        if (roleMapper instanceof UserModel) {
-            return getDeepUserRoleMappings((UserModel) roleMapper);
+        if (roleMapper instanceof UserModel model) {
+            return getDeepUserRoleMappings(model);
         }
         return expandCompositeRoles(roleMapper.getRoleMappingsStream().collect(Collectors.toSet()));
     }
@@ -233,8 +233,7 @@ public class RoleUtils {
 
     public static boolean isClientRole(RoleModel r, ClientModel c) {
         RoleContainerModel container = r.getContainer();
-        if (container instanceof ClientModel) {
-            ClientModel appModel = (ClientModel) container;
+        if (container instanceof ClientModel appModel) {
             if (Objects.equals(appModel.getId(), c.getId())) {
                 return true;
             }

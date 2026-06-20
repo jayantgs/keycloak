@@ -110,7 +110,7 @@ public class Rfc9440ClientCertificateLookup implements X509ClientCertificateLook
             throw new Rfc9440ViolationException("2.2", "client cert header must occur at most once");
         }
 
-        return parseCertificateFromHttpByteSequence(headerValues.get(0));
+        return parseCertificateFromHttpByteSequence(headerValues.getFirst());
     }
 
     /**

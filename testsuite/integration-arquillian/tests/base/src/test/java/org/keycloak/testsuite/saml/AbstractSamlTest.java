@@ -150,7 +150,7 @@ public abstract class AbstractSamlTest extends AbstractAuthTest {
     protected SAML2Object extractNameIdAndSessionIndexAndTerminate(SAML2Object so) {
         assertThat(so, isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
         ResponseType loginResp1 = (ResponseType) so;
-        final AssertionType firstAssertion = loginResp1.getAssertions().get(0).getAssertion();
+        final AssertionType firstAssertion = loginResp1.getAssertions().getFirst().getAssertion();
         assertThat(firstAssertion, org.hamcrest.Matchers.notNullValue());
         assertThat(firstAssertion.getSubject().getSubType().getBaseID(), instanceOf(NameIDType.class));
 

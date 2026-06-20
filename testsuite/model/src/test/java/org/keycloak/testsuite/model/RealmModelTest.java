@@ -159,8 +159,8 @@ public class RealmModelTest extends KeycloakModelTest {
         try {
             List<GroupModel.GroupPathChangeEvent> groupPathChangeEvents = new ArrayList<>();
             providerEventListener = event -> {
-                if (event instanceof GroupModel.GroupPathChangeEvent) {
-                    groupPathChangeEvents.add((GroupModel.GroupPathChangeEvent) event);
+                if (event instanceof GroupModel.GroupPathChangeEvent changeEvent) {
+                    groupPathChangeEvents.add(changeEvent);
                 }
             };
             getFactory().register(providerEventListener);
@@ -178,7 +178,7 @@ public class RealmModelTest extends KeycloakModelTest {
                 assertThat(KeycloakModelUtils.buildGroupPath(groupA), equalTo(expectedNewPath));
 
                 assertThat(groupPathChangeEvents, hasSize(1));
-                GroupModel.GroupPathChangeEvent groupPathChangeEvent = groupPathChangeEvents.get(0);
+                GroupModel.GroupPathChangeEvent groupPathChangeEvent = groupPathChangeEvents.getFirst();
                 assertThat(groupPathChangeEvent.getPreviousPath(), equalTo(previousPath));
                 assertThat(groupPathChangeEvent.getNewPath(), equalTo(expectedNewPath));
 

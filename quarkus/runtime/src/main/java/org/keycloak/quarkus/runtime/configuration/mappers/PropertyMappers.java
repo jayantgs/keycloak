@@ -163,8 +163,8 @@ public final class PropertyMappers {
 
         return switch (mappers.size()) {
             case 0 -> null;
-            case 1 -> mappers.get(0);
-            default -> mappers.stream().filter(mapper -> !mapper.getOption().isSynthetic()).findFirst().orElse(mappers.get(0));
+            case 1 -> mappers.getFirst();
+            default -> mappers.stream().filter(mapper -> !mapper.getOption().isSynthetic()).findFirst().orElse(mappers.getFirst());
         };
     }
     

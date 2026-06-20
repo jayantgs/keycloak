@@ -105,7 +105,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
         if (testRealmReps == null) {
             testRealmReps = testContext.getTestRealmReps();
         }
-        RealmRepresentation realm = testRealmReps.get(0); // test realm
+        RealmRepresentation realm = testRealmReps.getFirst(); // test realm
         if (realmUpdater != null) {
             realmUpdater.accept(realm);
         }
@@ -197,10 +197,10 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
         Assertions.assertTrue(oneTimeCodePage.isOtpLabelPresent());
         loginTotpPage.assertCurrent();
         loginTotpPage.assertOtpCredentialSelectorAvailability(true);
-        loginTotpPage.selectOtpCredential(orderedCredentials.get(0));
+        loginTotpPage.selectOtpCredential(orderedCredentials.getFirst());
 
         // Check that preferred credential is selected
-        Assertions.assertEquals(orderedCredentials.get(0), loginTotpPage.getSelectedOtpCredential());
+        Assertions.assertEquals(orderedCredentials.getFirst(), loginTotpPage.getSelectedOtpCredential());
         // Check credentials order
         List<String> creds = loginTotpPage.getAvailableOtpCredentials();
         Assertions.assertEquals(2, creds.size());
@@ -436,7 +436,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
     public void testConditionalRoleAuthenticatorWithClientRoleIncludedInCompositeClientRole() {
 
         String clientName = "test-app";
-        ClientRepresentation testClient = managedRealm.admin().clients().findByClientId(clientName).get(0);
+        ClientRepresentation testClient = managedRealm.admin().clients().findByClientId(clientName).getFirst();
 
         // Create composite-client-role-1
         String compositeClientRoleName = "composite-client-role-1";
@@ -717,7 +717,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
 
             loginTotpPage.login(getOtpCode(USER_WITH_ONE_OTP_OTP_SECRET));
             Assertions.assertFalse(loginTotpPage.isCurrent());
-            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").get(0).getId())
+            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").getFirst().getId())
                     .details(Details.USERNAME, "user-with-one-configured-otp");
 
         } finally {
@@ -768,7 +768,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
         configureBrowserFlowWithConditionalFlowWithMultipleConditionalAuthenticators(newFlowAlias);
 
         try {
-            String userId = managedRealm.admin().users().search("user-with-two-configured-otp").get(0).getId();
+            String userId = managedRealm.admin().users().search("user-with-two-configured-otp").getFirst().getId();
             provideUsernamePassword("user-with-two-configured-otp");
             EventAssertion.expectLoginError(events.poll()).userId(userId)
                     .sessionId(null)
@@ -800,7 +800,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
         configureBrowserFlowWithConditionalFlowWithMultipleConditionalAuthenticators(newFlowAlias);
 
         try {
-            String userId = managedRealm.admin().users().search("user-with-one-configured-otp").get(0).getId();
+            String userId = managedRealm.admin().users().search("user-with-one-configured-otp").getFirst().getId();
             provideUsernamePassword("user-with-one-configured-otp");
             EventAssertion.expectLoginError(events.poll()).userId(userId).sessionId(null)
                     .error("invalid_user_credentials")
@@ -914,7 +914,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
 
     public void testLoginWithWithNoOTPCredential(){
         String newFlowAlias = "browser - copy 1";
-        configureBrowserFlowWithRequiredOTP(newFlowAlias);;
+        configureBrowserFlowWithRequiredOTP(newFlowAlias);
         try {
             provideUsernamePassword("test-user@localhost");
 
@@ -923,7 +923,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
 
         } finally {
             revertFlows("browser - copy 1");
-            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             user.setRequiredActions(Collections.emptyList());
             managedRealm.admin().users().get(user.getId()).update(user);
         }
@@ -989,7 +989,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
             Assertions.assertTrue(driver.getCurrentUrl().contains("required-action?execution=" + WebAuthnRegisterFactory.PROVIDER_ID));
         } finally {
             revertFlows("browser - copy 1");
-            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").get(0);
+            UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").getFirst();
             user.setRequiredActions(Collections.emptyList());
             managedRealm.admin().users().get(user.getId()).update(user);
         }
@@ -1042,7 +1042,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
      */
     @Test
     public void testLoginWithWrongCredentialsMessage() {
-        UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").get(0);
+        UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").getFirst();
         Assertions.assertNotNull(user);
 
         oauth.openLoginForm();
@@ -1067,7 +1067,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
     @Test
 
     public void testLoginMultiFactorWithWrongCredentialsMessage() {
-        UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").get(0);
+        UserRepresentation user = managedRealm.admin().users().search("test-user@localhost").getFirst();
         Assertions.assertNotNull(user);
 
         MultiFactorAuthenticationTest.configureBrowserFlowWithAlternativeCredentials(testingClient);
@@ -1190,7 +1190,7 @@ public class BrowserFlowTest extends AbstractChangeImportedUserPasswordsTest {
 
             Assertions.assertFalse(loginPage.isCurrent());
             Assertions.assertFalse(oneTimeCodePage.isOtpLabelPresent());
-            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").get(0).getId())
+            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").getFirst().getId())
                     .details(Details.USERNAME, "user-with-one-configured-otp");
         } finally {
             revertFlows(newFlowAlias);

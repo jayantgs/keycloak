@@ -194,27 +194,27 @@ public class DefaultThemeManager implements ThemeManager {
 
         @Override
         public String getName() {
-            return themes.get(0).getName();
+            return themes.getFirst().getName();
         }
 
         @Override
         public String getParentName() {
-            return themes.get(0).getParentName();
+            return themes.getFirst().getParentName();
         }
 
         @Override
         public String getImportName() {
-            return themes.get(0).getImportName();
+            return themes.getFirst().getImportName();
         }
 
         @Override
         public Type getType() {
-            return themes.get(0).getType();
+            return themes.getFirst().getType();
         }
 
         @Override
         public boolean isAbstract() throws IOException {
-            return themes.get(0).isAbstract();
+            return themes.getFirst().isAbstract();
         }
 
         @Override

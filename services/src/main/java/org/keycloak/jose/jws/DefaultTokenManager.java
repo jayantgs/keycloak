@@ -155,9 +155,9 @@ public class DefaultTokenManager implements TokenManager {
                 try {
                     JOSE jws = JOSEParser.parse(new String(content));
 
-                    if (jws instanceof JWSInput) {
+                    if (jws instanceof JWSInput input) {
                         jwtValidator.accept(jws, client);
-                        return verifyJWS(client, clazz, (JWSInput) jws, allowNoneAlgorithm);
+                        return verifyJWS(client, clazz, input, allowNoneAlgorithm);
                     }
                 } catch (Exception ignore) {
                     // try to decrypt content as is
@@ -319,20 +319,14 @@ public class DefaultTokenManager implements TokenManager {
     @Override
     public String encryptAlgorithm(TokenCategory category) {
         if (category == null) return null;
-        switch (category) {
-            case ID:
-                return getEncryptAlgorithm(OIDCConfigAttributes.ID_TOKEN_ENCRYPTED_RESPONSE_ENC, JWEConstants.A128CBC_HS256);
-            case INTERNAL:
-                return JWEConstants.A128CBC_HS256;
-            case LOGOUT:
-                return getEncryptAlgorithm(OIDCConfigAttributes.ID_TOKEN_ENCRYPTED_RESPONSE_ENC);
-            case AUTHORIZATION_RESPONSE:
-                return getEncryptAlgorithm(OIDCConfigAttributes.AUTHORIZATION_ENCRYPTED_RESPONSE_ENC);
-            case USERINFO:
-                return getEncryptAlgorithm(OIDCConfigAttributes.USER_INFO_ENCRYPTED_RESPONSE_ENC, JWEConstants.A128CBC_HS256);
-            default:
-                return null;
-        }
+        return switch (category) {
+            case ID -> getEncryptAlgorithm(OIDCConfigAttributes.ID_TOKEN_ENCRYPTED_RESPONSE_ENC, JWEConstants.A128CBC_HS256);
+            case INTERNAL -> JWEConstants.A128CBC_HS256;
+            case LOGOUT -> getEncryptAlgorithm(OIDCConfigAttributes.ID_TOKEN_ENCRYPTED_RESPONSE_ENC);
+            case AUTHORIZATION_RESPONSE -> getEncryptAlgorithm(OIDCConfigAttributes.AUTHORIZATION_ENCRYPTED_RESPONSE_ENC);
+            case USERINFO -> getEncryptAlgorithm(OIDCConfigAttributes.USER_INFO_ENCRYPTED_RESPONSE_ENC, JWEConstants.A128CBC_HS256);
+            default -> null;
+        };
     }
 
     private String getEncryptAlgorithm(String clientAttribute) {

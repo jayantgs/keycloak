@@ -125,10 +125,10 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         List<WorkflowRepresentation> actualWorkflows = workflows.list();
         assertThat(actualWorkflows, hasSize(1));
 
-        assertThat(actualWorkflows.get(0).getSteps(), hasSize(2));
-        assertThat(actualWorkflows.get(0).getSteps().get(0).getUses(), is(NotifyUserStepProviderFactory.ID));
-        assertThat(actualWorkflows.get(0).getSteps().get(1).getUses(), is(DisableUserStepProviderFactory.ID));
-        assertThat(actualWorkflows.get(0).getState(), is(nullValue()));
+        assertThat(actualWorkflows.getFirst().getSteps(), hasSize(2));
+        assertThat(actualWorkflows.getFirst().getSteps().getFirst().getUses(), is(NotifyUserStepProviderFactory.ID));
+        assertThat(actualWorkflows.getFirst().getSteps().get(1).getUses(), is(DisableUserStepProviderFactory.ID));
+        assertThat(actualWorkflows.getFirst().getState(), is(nullValue()));
     }
 
     @Test
@@ -166,7 +166,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
                         new TypeReference<>() {
                         });
                 assertFalse(workflows.isEmpty());
-                expected = workflows.get(0);
+                expected = workflows.getFirst();
             }
 
             try (Response response = workflowsApi.path(workflowId).request()
@@ -203,9 +203,9 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
 
         List<WorkflowRepresentation> workflows = managedRealm.admin().workflows().list();
         assertThat(workflows, hasSize(1));
-        WorkflowRepresentation workflow = workflows.get(0);
+        WorkflowRepresentation workflow = workflows.getFirst();
         assertThat(workflow.getSteps(), hasSize(2));
-        assertThat(workflow.getSteps().get(0).getUses(), is(NotifyUserStepProviderFactory.ID));
+        assertThat(workflow.getSteps().getFirst().getUses(), is(NotifyUserStepProviderFactory.ID));
         assertThat(workflow.getSteps().get(1).getUses(), is(DisableUserStepProviderFactory.ID));
     }
 
@@ -312,14 +312,14 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
             WorkflowStateProvider stateProvider = session.getKeycloakSessionFactory().getProviderFactory(WorkflowStateProvider.class).create(session);
             List<ScheduledStep> steps = stateProvider.getScheduledStepsByWorkflow(workflowId).toList();
             assertThat(steps, hasSize(1));
-            assertThat(steps.get(0).resourceId(), is(userId));
+            assertThat(steps.getFirst().resourceId(), is(userId));
         });
 
         // delete the first workflow - should also delete all scheduled steps
         workflows.workflow(workflowId).delete().close();
         List<WorkflowRepresentation> availableWorkflows = workflows.list();
         assertThat(availableWorkflows, hasSize(1));
-        assertThat(availableWorkflows.get(0).getName(), equalTo("another-workflow"));
+        assertThat(availableWorkflows.getFirst().getName(), equalTo("another-workflow"));
 
         runOnServer.run((RunOnServer) session -> {
             // the workflow state table should have no scheduled steps for the deleted workflow
@@ -349,7 +349,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
 
         List<WorkflowRepresentation> actualWorkflows = workflows.list();
         assertThat(actualWorkflows, hasSize(1));
-        WorkflowRepresentation workflow = actualWorkflows.get(0);
+        WorkflowRepresentation workflow = actualWorkflows.getFirst();
         assertThat(workflow.getName(), is("test-workflow"));
 
         // while the workflow has no scheduled steps - i.e. no resource is currently going through the workflow - we can update any property
@@ -368,14 +368,14 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
                 .after(Duration.ofDays(10))
                 .build();
         workflow.getSteps().remove(1); // remove the disable step
-        workflow.getSteps().get(0).getConfig().putSingle("custom_message", "Your account will be disabled"); // change the notify step config
+        workflow.getSteps().getFirst().getConfig().putSingle("custom_message", "Your account will be disabled"); // change the notify step config
         workflow.getSteps().add(newStep);  // add a new delete step
 
         managedRealm.admin().workflows().workflow(workflow.getId()).update(workflow).close();
         workflow = workflows.workflow(workflow.getId()).toRepresentation();
         assertThat(workflow.getSteps(), hasSize(2));
-        assertThat(workflow.getSteps().get(0).getUses(), is(NotifyUserStepProviderFactory.ID));
-        assertThat(workflow.getSteps().get(0).getConfig().getFirst("custom_message"), is("Your account will be disabled"));
+        assertThat(workflow.getSteps().getFirst().getUses(), is(NotifyUserStepProviderFactory.ID));
+        assertThat(workflow.getSteps().getFirst().getConfig().getFirst("custom_message"), is("Your account will be disabled"));
         assertThat(workflow.getSteps().get(1).getUses(), is(DeleteUserStepProviderFactory.ID));
     }
 
@@ -406,13 +406,13 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         WorkflowRepresentation workflow = managedRealm.admin().workflows().workflow(workflowId).toRepresentation();
         workflow.setName("changed");
         workflow.setConditions(IdentityProviderWorkflowConditionFactory.ID + "(someidp)");
-        workflow.getSteps().get(0).getConfig().putSingle("custom_message", "Your account will be disabled"); // modify one of the steps config
+        workflow.getSteps().getFirst().getConfig().putSingle("custom_message", "Your account will be disabled"); // modify one of the steps config
 
         managedRealm.admin().workflows().workflow(workflow.getId()).update(workflow).close();
         workflow = workflows.workflow(workflow.getId()).toRepresentation();
         assertThat(workflow.getName(), is("changed"));
         assertThat(workflow.getConditions(), is(IdentityProviderWorkflowConditionFactory.ID + "(someidp)"));
-        assertThat(workflow.getSteps().get(0).getConfig().getFirst("custom_message"), is("Your account will be disabled"));
+        assertThat(workflow.getSteps().getFirst().getConfig().getFirst("custom_message"), is("Your account will be disabled"));
 
         // now let's try to update the 'on' event - should fail
         workflow.setOn("user-logged-in");
@@ -428,13 +428,13 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         }
 
         // restore the step, but invert the order of the steps
-        workflow.getSteps().add(0, removedStep);
+        workflow.getSteps().addFirst(removedStep);
         try (Response response = workflows.workflow(workflow.getId()).update(workflow)) {
             assertThat(response.getStatus(), is(Response.Status.BAD_REQUEST.getStatusCode()));
         }
 
         // restore the original order, but try changing the 'uses' of one step (i.e. replace it with something else)
-        workflow.getSteps().remove(0); // this will put notify back as the first step.
+        workflow.getSteps().removeFirst(); // this will put notify back as the first step.
         WorkflowStepRepresentation newStep = WorkflowStepRepresentation.create().of(DeleteUserStepProviderFactory.ID)
                 .after(Duration.ofDays(10))
                 .build();
@@ -526,13 +526,13 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         WorkflowsResource workflows = managedRealm.admin().workflows();
         List<WorkflowRepresentation> representations = workflows.list("alpha", false, null, null);
         assertThat(representations, hasSize(1));
-        assertThat(representations.get(0).getName(), is("alpha-workflow"));
+        assertThat(representations.getFirst().getName(), is("alpha-workflow"));
 
         representations = workflows.list("workflow", false, null, null);
         assertThat(representations, hasSize(4));
         representations = workflows.list("beta-workflow", true, null, null);
         assertThat(representations, hasSize(1));
-        assertThat(representations.get(0).getName(), is("beta-workflow"));
+        assertThat(representations.getFirst().getName(), is("beta-workflow"));
         representations = workflows.list("nonexistent", false, null, null);
         assertThat(representations, hasSize(0));
 
@@ -540,12 +540,12 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         representations = workflows.list(null, null, 1, 2);
         assertThat(representations, hasSize(2));
         // returned workflows should be ordered by name
-        assertThat(representations.get(0).getName(), is("beta-workflow"));
+        assertThat(representations.getFirst().getName(), is("beta-workflow"));
         assertThat(representations.get(1).getName(), is("delta-workflow"));
 
         representations = workflows.list("gamma", false, 0, 10);
         assertThat(representations, hasSize(1));
-        assertThat(representations.get(0).getName(), is("gamma-workflow"));
+        assertThat(representations.getFirst().getName(), is("gamma-workflow"));
     }
 
     @Test
@@ -587,9 +587,9 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         // assert that all workflows have the scheduledAt set to a positive value, and that the first and second steps are scheduled for the same time
         for (WorkflowRepresentation workflow : scheduledWorkflows) {
             assertThat(workflow.getSteps(), hasSize(3));
-            assertThat(workflow.getSteps().get(0).getScheduledAt(), greaterThan(0L));
+            assertThat(workflow.getSteps().getFirst().getScheduledAt(), greaterThan(0L));
             assertThat(workflow.getSteps().get(1).getScheduledAt(), greaterThan(0L));
-            assertThat(workflow.getSteps().get(0).getScheduledAt(), equalTo(workflow.getSteps().get(1).getScheduledAt()));
+            assertThat(workflow.getSteps().getFirst().getScheduledAt(), equalTo(workflow.getSteps().get(1).getScheduledAt()));
             // the third step have a scheduledAt higher than the previous two
             assertThat(workflow.getSteps().get(2).getScheduledAt(), greaterThan(workflow.getSteps().get(1).getScheduledAt()));
             // it should be precisely 15 days after the second step
@@ -609,7 +609,7 @@ public class WorkflowManagementTest extends AbstractWorkflowTest {
         // now all first and second steps should be executed, while the third should be pending
         for (WorkflowRepresentation workflow : scheduledWorkflows) {
             assertThat(workflow.getSteps(), hasSize(3));
-            assertThat(workflow.getSteps().get(0).getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
+            assertThat(workflow.getSteps().getFirst().getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
             assertThat(workflow.getSteps().get(1).getExecutionStatus(), is(StepExecutionStatus.COMPLETED));
             assertThat(workflow.getSteps().get(2).getExecutionStatus(), is(StepExecutionStatus.PENDING));
         }

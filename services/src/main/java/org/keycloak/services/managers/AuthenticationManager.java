@@ -1397,7 +1397,7 @@ public class AuthenticationManager {
             firstApplicableRequiredAction = null;
             logger.debugv("Did not find applicable required action");
         } else {
-            firstApplicableRequiredAction = applicableRequiredActionsSorted.iterator().next();
+            firstApplicableRequiredAction = applicableRequiredActionsSorted.getFirst();
             logger.debugv("first applicable required action: {0}", firstApplicableRequiredAction.getAlias());
         }
 

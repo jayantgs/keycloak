@@ -156,7 +156,7 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
         ctx.credentialIssuer = issuerMetadataResponse.getMetadata();
 
         OpenIDProviderConfigurationResponse openIDProviderConfigurationResponse = oauth.wellknownRequest()
-                .url(ctx.credentialIssuer.getAuthorizationServers().get(0))
+                .url(ctx.credentialIssuer.getAuthorizationServers().getFirst())
                 .send();
         assertEquals(HttpStatus.SC_OK, openIDProviderConfigurationResponse.getStatusCode());
         ctx.openidConfig = openIDProviderConfigurationResponse.getOidcConfiguration();
@@ -194,12 +194,12 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertEquals(1, authDetailsResponse.size());
-        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.get(0);
+        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.getFirst();
         assertEquals(OPENID_CREDENTIAL, authDetailResponse.getType());
         assertEquals(getCredentialClientScope().getAttributes().get(CredentialScopeModel.VC_CONFIGURATION_ID), authDetailResponse.getCredentialConfigurationId());
         assertNotNull(authDetailResponse.getCredentialIdentifiers());
         assertEquals(1, authDetailResponse.getCredentialIdentifiers().size());
-        String firstIdentifier = authDetailResponse.getCredentialIdentifiers().get(0);
+        String firstIdentifier = authDetailResponse.getCredentialIdentifiers().getFirst();
         assertNotNull(firstIdentifier, "Identifier should not be null");
         assertFalse(firstIdentifier.isEmpty(), "Identifier should not be empty");
     }
@@ -242,12 +242,12 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertEquals(1, authDetailsResponse.size());
-        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.get(0);
+        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.getFirst();
         assertEquals(OPENID_CREDENTIAL, authDetailResponse.getType());
         assertEquals(getCredentialClientScope().getAttributes().get(CredentialScopeModel.VC_CONFIGURATION_ID), authDetailResponse.getCredentialConfigurationId());
         assertNotNull(authDetailResponse.getClaims());
         assertEquals(1, authDetailResponse.getClaims().size());
-        ClaimsDescription responseClaim = authDetailResponse.getClaims().get(0);
+        ClaimsDescription responseClaim = authDetailResponse.getClaims().getFirst();
 
         List<Object> expectedClaimPath;
         if ("sd_jwt_vc".equals(getCredentialFormat())) {
@@ -469,7 +469,7 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
             assertNotNull(authDetailResponse.getCredentialIdentifiers(), "Credential identifiers should be present");
             assertEquals(1, authDetailResponse.getCredentialIdentifiers().size(), "Should have exactly one credential identifier");
 
-            String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().get(0);
+            String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().getFirst();
             assertNotNull(credentialIdentifier, "Identifier should not be null");
             assertFalse(credentialIdentifier.isEmpty(), "Identifier should not be empty");
         }
@@ -499,11 +499,11 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
                 "Should have authorization_details for each credential configuration in the offer");
 
         // Use the first authorization detail for credential request
-        authDetailResponse = authDetailsResponse.get(0);
+        authDetailResponse = authDetailsResponse.getFirst();
         assertNotNull(authDetailResponse.getCredentialIdentifiers(), "Credential identifiers should be present");
         assertEquals(1, authDetailResponse.getCredentialIdentifiers().size());
 
-        credentialIdentifier = authDetailResponse.getCredentialIdentifiers().get(0);
+        credentialIdentifier = authDetailResponse.getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "Credential identifier should not be null");
 
         credentialConfigurationId = authDetailResponse.getCredentialConfigurationId();
@@ -547,7 +547,7 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
             assertEquals(1, parsedResponse.getCredentials().size(), "Should have exactly one credential");
 
             // Step 3: Verify that the issued credential structure is valid
-            CredentialResponse.Credential credentialWrapper = parsedResponse.getCredentials().get(0);
+            CredentialResponse.Credential credentialWrapper = parsedResponse.getCredentials().getFirst();
             assertNotNull(credentialWrapper, "Credential wrapper should not be null");
 
             // The credential is stored as Object, so we need to cast it
@@ -578,7 +578,7 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
         assertNotNull(authDetailsResponse, "authorization_details should be present");
         assertFalse(authDetailsResponse.isEmpty(), "authorization_details should not be empty");
 
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "Credential identifier should be present");
 
         // Step 2: Verify token works at credential endpoint (should succeed)
@@ -675,7 +675,7 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
                     "Should have exactly one credential identifier per configuration");
 
             // Verify identifier format
-            String credentialIdentifier = authDetail.getCredentialIdentifiers().get(0);
+            String credentialIdentifier = authDetail.getCredentialIdentifiers().getFirst();
             assertNotNull(credentialIdentifier, "Credential identifier should not be null");
             assertFalse(credentialIdentifier.isEmpty(), "Credential identifier should not be empty");
         }
@@ -755,11 +755,11 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertEquals(1, authDetailsResponse.size());
 
-        authDetailResponse = authDetailsResponse.get(0);
+        authDetailResponse = authDetailsResponse.getFirst();
         assertNotNull(authDetailResponse.getCredentialIdentifiers(), "Credential identifiers should be present");
         assertEquals(1, authDetailResponse.getCredentialIdentifiers().size());
 
-        credentialIdentifier = authDetailResponse.getCredentialIdentifiers().get(0);
+        credentialIdentifier = authDetailResponse.getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "Credential identifier should not be null");
 
         credentialConfigurationId = authDetailResponse.getCredentialConfigurationId();
@@ -772,9 +772,9 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
 
     private void assertSuccessfulCredentialRequest(AccessTokenResponse tokenResponse) {
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.get(0);
+        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.getFirst();
         String credentialConfigurationId = authDetailResponse.getCredentialConfigurationId();
-        String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().getFirst();
         String credentialIssuer = getCredentialIssuerFromAuthDetails(tokenResponse);
         String cNonce = oauth.oid4vc().nonceRequest().send().getNonce();
         events.clear();
@@ -803,7 +803,7 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
         assertEquals(1, parsedResponse.getCredentials().size(), "Should have exactly one credential");
 
         // Step 3: Verify that the issued credential contains the requested claims AND may contain additional claims
-        CredentialResponse.Credential credentialWrapper = parsedResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialWrapper = parsedResponse.getCredentials().getFirst();
         assertNotNull(credentialWrapper, "Credential wrapper should not be null");
 
         // The credential is stored as Object, so we need to cast it
@@ -816,8 +816,8 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
 
     private void assertFailedCredentialRequest(AccessTokenResponse tokenResponse) {
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.get(0);
-        String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().get(0);
+        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.getFirst();
+        String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().getFirst();
         String credentialIssuer = getCredentialIssuerFromAuthDetails(tokenResponse);
         String cNonce = oauth.oid4vc().nonceRequest().send().getNonce();
         events.clear();
@@ -908,9 +908,9 @@ public abstract class OID4VCAuthorizationDetailsFlowPreAuthTestBase extends OID4
     private String getCredentialIssuerFromAuthDetails(AccessTokenResponse tokenResponse) {
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
         if (authDetailsResponse != null && !authDetailsResponse.isEmpty()) {
-            List<String> locations = authDetailsResponse.get(0).getLocations();
-            if (locations != null && !locations.isEmpty() && locations.get(0) != null && !locations.get(0).isBlank()) {
-                return locations.get(0);
+            List<String> locations = authDetailsResponse.getFirst().getLocations();
+            if (locations != null && !locations.isEmpty() && locations.getFirst() != null && !locations.getFirst().isBlank()) {
+                return locations.getFirst();
             }
         }
         return oauth.oid4vc().issuerMetadataRequest().send().getMetadata().getCredentialIssuer();

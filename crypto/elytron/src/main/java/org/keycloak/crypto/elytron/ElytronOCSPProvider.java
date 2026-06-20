@@ -95,7 +95,7 @@ public class ElytronOCSPProvider extends OCSPProvider {
 
             PKIXParameters params = new PKIXBuilderParameters(trustStore, certSelector);
 
-            rc.setOcspResponder(responderURIs.get(0));
+            rc.setOcspResponder(responderURIs.getFirst());
             rc.setOcspResponderCert(responderCert);
             rc.setOptions(EnumSet.noneOf(PKIXRevocationChecker.Option.class));
             params.setRevocationEnabled(false);

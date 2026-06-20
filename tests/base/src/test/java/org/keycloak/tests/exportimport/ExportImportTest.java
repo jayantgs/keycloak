@@ -302,7 +302,7 @@ public class ExportImportTest {
         List<ComponentRepresentation> userProfileComponents = realmRes.components().query(managedRealm.getName(), "org.keycloak.userprofile.UserProfileProvider");
         assertThat(userProfileComponents, notNullValue());
         assertThat(userProfileComponents, hasSize(1));
-        MultivaluedHashMap<String, String> config = userProfileComponents.get(0).getConfig();
+        MultivaluedHashMap<String, String> config = userProfileComponents.getFirst().getConfig();
         assertThat(config, notNullValue());
         assertThat(config.size(), equalTo(1));
         JsonTestUtils.assertJsonEquals(config.getFirst(DeclarativeUserProfileProvider.UP_COMPONENT_CONFIG_KEY), JsonSerialization.writeValueAsString(persistedConfig), UPConfig.class);
@@ -434,10 +434,10 @@ public class ExportImportTest {
         assertAuthenticated("user-requiredWebAuthn", "password");
 
         RealmResource testRealmRealm = adminClient.realm(managedRealm.getName());
-        assertTrue(testRealmRealm.users().search("user-requiredOTP").get(0)
-                .getRequiredActions().get(0).equals(UserModel.RequiredAction.CONFIGURE_TOTP.name()));
-        assertTrue(testRealmRealm.users().search("user-requiredWebAuthn").get(0)
-                .getRequiredActions().get(0).equals(WebAuthnRegisterFactory.PROVIDER_ID));
+        assertTrue(testRealmRealm.users().search("user-requiredOTP").getFirst()
+                .getRequiredActions().getFirst().equals(UserModel.RequiredAction.CONFIGURE_TOTP.name()));
+        assertTrue(testRealmRealm.users().search("user-requiredWebAuthn").getFirst()
+                .getRequiredActions().getFirst().equals(WebAuthnRegisterFactory.PROVIDER_ID));
 
         // KEYCLOAK-6050 Check SMTP password is exported/imported
         String smtpPassword = runOnServerMaster.fetchString(session -> {
@@ -470,9 +470,9 @@ public class ExportImportTest {
         KeysMetadataRepresentation keyMetadata = adminClient.realm(managedRealm.getName()).keys().getKeyMetadata();
         String sampleRealmRoleId = adminClient.realm(managedRealm.getName()).roles().get("sample-realm-role").toRepresentation().getId();
         Map<String, List<String>> roleAttributes = adminClient.realm(managedRealm.getName()).roles().get("attribute-role").toRepresentation().getAttributes();
-        String testAppId = adminClient.realm(managedRealm.getName()).clients().findByClientId("test-app").get(0).getId();
+        String testAppId = adminClient.realm(managedRealm.getName()).clients().findByClientId("test-app").getFirst().getId();
         String sampleClientRoleId = adminClient.realm(managedRealm.getName()).clients().get(testAppId).roles().get("sample-client-role").toRepresentation().getId();
-        String sampleClientRoleAttribute = adminClient.realm(managedRealm.getName()).clients().get(testAppId).roles().get("sample-client-role").toRepresentation().getAttributes().get("sample-client-role-attribute").get(0);
+        String sampleClientRoleAttribute = adminClient.realm(managedRealm.getName()).clients().get(testAppId).roles().get("sample-client-role").toRepresentation().getAttributes().get("sample-client-role-attribute").getFirst();
 
         // Delete some realm (and some data in admin realm)
         adminClient.realm(managedRealm.getName()).remove();
@@ -502,10 +502,10 @@ public class ExportImportTest {
         assertAuthenticated("user-requiredWebAuthn", "password");
 
         RealmResource testRealmRealm = adminClient.realm(managedRealm.getName());
-        assertTrue(testRealmRealm.users().search("user-requiredOTP").get(0)
-                .getRequiredActions().get(0).equals(UserModel.RequiredAction.CONFIGURE_TOTP.name()));
-        assertTrue(testRealmRealm.users().search("user-requiredWebAuthn").get(0)
-                .getRequiredActions().get(0).equals(WebAuthnRegisterFactory.PROVIDER_ID));
+        assertTrue(testRealmRealm.users().search("user-requiredOTP").getFirst()
+                .getRequiredActions().getFirst().equals(UserModel.RequiredAction.CONFIGURE_TOTP.name()));
+        assertTrue(testRealmRealm.users().search("user-requiredWebAuthn").getFirst()
+                .getRequiredActions().getFirst().equals(WebAuthnRegisterFactory.PROVIDER_ID));
 
         String[] authFlowObjectIdsAfterImport = getSomeAuthenticationFlowsObjectIds();
         // Test that IDs of authentication-flows (both top level and nested) and authenticationConfiguration was preserved
@@ -526,7 +526,7 @@ public class ExportImportTest {
         String importedSampleClientRoleId = adminClient.realm(managedRealm.getName()).clients().get(testAppId).roles().get("sample-client-role").toRepresentation().getId();
         assertEquals(sampleClientRoleId, importedSampleClientRoleId);
 
-        String importedSampleClientRoleAttribute = adminClient.realm(managedRealm.getName()).clients().get(testAppId).roles().get("sample-client-role").toRepresentation().getAttributes().get("sample-client-role-attribute").get(0);
+        String importedSampleClientRoleAttribute = adminClient.realm(managedRealm.getName()).clients().get(testAppId).roles().get("sample-client-role").toRepresentation().getAttributes().get("sample-client-role-attribute").getFirst();
         assertEquals(sampleClientRoleAttribute, importedSampleClientRoleAttribute);
 
         checkEventsConfig(adminClient.realm(managedRealm.getName()).getRealmEventsConfig());
@@ -577,9 +577,9 @@ public class ExportImportTest {
                 .findFirst().get().getId();
 
         List<AuthenticationExecutionInfoRepresentation> authExecutions = adminClient.realm(managedRealm.getName()).flows().getExecutions("User creation or linking");
-        Assertions.assertEquals("idp-create-user-if-unique", authExecutions.get(0).getProviderId());
+        Assertions.assertEquals("idp-create-user-if-unique", authExecutions.getFirst().getProviderId());
 
-        String authConfigId = authExecutions.get(0).getAuthenticationConfig();
+        String authConfigId = authExecutions.getFirst().getAuthenticationConfig();
         Assertions.assertEquals("create unique user config", adminClient.realm(managedRealm.getName()).flows().getAuthenticatorConfig(authConfigId).getAlias());
 
         String handleExistingAccountSubflowId = authExecutions.get(1).getFlowId();

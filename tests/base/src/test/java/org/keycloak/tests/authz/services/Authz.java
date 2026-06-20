@@ -56,7 +56,7 @@ public final class Authz {
 
         assertEquals(1, resources.size());
 
-        return resources.get(0);
+        return resources.getFirst();
     }
 
     public static ResourcePermissionRepresentation create(ManagedClient resourceServer, ResourcePermissionRepresentation expected) {

@@ -47,7 +47,7 @@ public class DefaultAlternativeLookupProvider implements AlternativeLookupProvid
                 .toList();
         IdentityProviderModel idp = null;
         if (idps.size() == 1) {
-            idp = idps.get(0);
+            idp = idps.getFirst();
             if (idp.getAlias() != null) {
                 lookupCache.put(alternativeKey, CachedValue.ofId(idp.getAlias()));
             }
@@ -87,7 +87,7 @@ public class DefaultAlternativeLookupProvider implements AlternativeLookupProvid
                 .limit(2)
                 .toList();
         if (clients.size() == 1) {
-            client = clients.get(0);
+            client = clients.getFirst();
             lookupCache.put(alternativeKey, CachedValue.ofId(client.getClientId()));
         } else if (clients.size() > 1) {
             throw new RuntimeException("Multiple clients matches attributes");

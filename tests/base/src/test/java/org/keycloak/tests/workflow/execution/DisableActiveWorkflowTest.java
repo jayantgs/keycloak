@@ -67,7 +67,7 @@ public class DisableActiveWorkflowTest extends AbstractWorkflowTest {
         WorkflowsResource workflows = managedRealm.admin().workflows();
         List<WorkflowRepresentation> actualWorkflows = workflows.list();
         assertThat(actualWorkflows, hasSize(1));
-        WorkflowRepresentation workflow = actualWorkflows.get(0);
+        WorkflowRepresentation workflow = actualWorkflows.getFirst();
         assertThat(workflow.getName(), is("test-workflow"));
 
         // create a new user - should bind the user to the workflow and setup the first step
@@ -107,11 +107,11 @@ public class DisableActiveWorkflowTest extends AbstractWorkflowTest {
             List<Workflow> registeredWorkflow = provider.getWorkflows().toList();
             assertEquals(1, registeredWorkflow.size());
             WorkflowStateProvider stateProvider = session.getKeycloakSessionFactory().getProviderFactory(WorkflowStateProvider.class).create(session);
-            List<WorkflowStateProvider.ScheduledStep> scheduledSteps = stateProvider.getScheduledStepsByWorkflow(registeredWorkflow.get(0).getId()).toList();
+            List<WorkflowStateProvider.ScheduledStep> scheduledSteps = stateProvider.getScheduledStepsByWorkflow(registeredWorkflow.getFirst().getId()).toList();
 
             // verify that there's only one scheduled step, for the first user
             assertEquals(1, scheduledSteps.size());
-            UserModel scheduledStepUser = session.users().getUserById(realm, scheduledSteps.get(0).resourceId());
+            UserModel scheduledStepUser = session.users().getUserById(realm, scheduledSteps.getFirst().resourceId());
             assertNotNull(scheduledStepUser);
             assertTrue(scheduledStepUser.getUsername().startsWith("testuser"));
 

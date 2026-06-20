@@ -327,7 +327,7 @@ public class AccountRestServiceWithUserProfileTest extends AbstractRestServiceTe
 
         user.singleAttribute(UserModel.LOCALE, "pt_BR");
         user = updateAndGet(user, token);
-        Assertions.assertEquals("pt_BR", user.getAttributes().get(UserModel.LOCALE).get(0));
+        Assertions.assertEquals("pt_BR", user.getAttributes().get(UserModel.LOCALE).getFirst());
 
         user.getAttributes().remove(UserModel.LOCALE);
         user = updateAndGet(user, token);

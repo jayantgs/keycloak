@@ -188,7 +188,7 @@ public class UserAdapter implements UserModel, JpaModel<UserEntity> {
 
     @Override
     public void setAttribute(String name, List<String> values) {
-        String valueToSet = (values != null && !values.isEmpty()) ? values.get(0) : null;
+        String valueToSet = (values != null && !values.isEmpty()) ? values.getFirst() : null;
         if (UserModel.FIRST_NAME.equals(name)) {
             user.setFirstName(valueToSet);
             return;

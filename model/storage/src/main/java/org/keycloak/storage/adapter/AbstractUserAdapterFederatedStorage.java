@@ -329,7 +329,7 @@ public abstract class AbstractUserAdapterFederatedStorage extends UserModelDefau
     @Override
     public void setAttribute(String name, List<String> values) {
         if (UserModel.USERNAME.equals(name)) {
-            setUsername((values != null && !values.isEmpty()) ? values.get(0) : null);
+            setUsername((values != null && !values.isEmpty()) ? values.getFirst() : null);
         } else {
             getFederatedStorage().setAttribute(realm, this.getId(), mapAttribute(name), values);
         }
@@ -350,11 +350,11 @@ public abstract class AbstractUserAdapterFederatedStorage extends UserModelDefau
             attributes = new MultivaluedHashMap<>();
         }
         List<String> firstName = attributes.remove(FIRST_NAME_ATTRIBUTE);
-        attributes.add(UserModel.FIRST_NAME, firstName != null && firstName.size() >= 1 ? firstName.get(0) : null);
+        attributes.add(UserModel.FIRST_NAME, firstName != null && firstName.size() >= 1 ? firstName.getFirst() : null);
         List<String> lastName = attributes.remove(LAST_NAME_ATTRIBUTE);
-        attributes.add(UserModel.LAST_NAME, lastName != null && lastName.size() >= 1 ? lastName.get(0) : null);
+        attributes.add(UserModel.LAST_NAME, lastName != null && lastName.size() >= 1 ? lastName.getFirst() : null);
         List<String> email = attributes.remove(EMAIL_ATTRIBUTE);
-        attributes.add(UserModel.EMAIL, email != null && email.size() >= 1 ? email.get(0) : null);
+        attributes.add(UserModel.EMAIL, email != null && email.size() >= 1 ? email.getFirst() : null);
         attributes.add(UserModel.USERNAME, getUsername());
         return attributes;
     }

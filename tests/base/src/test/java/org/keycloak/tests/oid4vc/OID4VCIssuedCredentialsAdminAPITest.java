@@ -33,7 +33,7 @@ public class OID4VCIssuedCredentialsAdminAPITest extends OID4VCIssuerEndpointTes
 
     @BeforeEach
     void beforeEach() {
-        userId = testRealm.admin().users().search("john").get(0).getId();
+        userId = testRealm.admin().users().search("john").getFirst().getId();
         testRealm.admin().users().get(userId).logout();
     }
 
@@ -58,7 +58,7 @@ public class OID4VCIssuedCredentialsAdminAPITest extends OID4VCIssuerEndpointTes
 
         String token = tokenResponse.getAccessToken();
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
 
         String cNonce = oauth.oid4vc().nonceRequest().send().getNonce();
         Proofs proofs = jwtProofs(credentialIssuer.getCredentialIssuer(), cNonce);
@@ -79,7 +79,7 @@ public class OID4VCIssuedCredentialsAdminAPITest extends OID4VCIssuerEndpointTes
 
         assertEquals(1, issuedCreds.size(), "Exactly one issued credential should be stored");
 
-        IssuedVerifiableCredentialRepresentation issuedCred = issuedCreds.get(0);
+        IssuedVerifiableCredentialRepresentation issuedCred = issuedCreds.getFirst();
 
         assertAll(
                 () -> assertNotNull(issuedCred.getId(), "Issued credential should have an ID"),
@@ -113,7 +113,7 @@ public class OID4VCIssuedCredentialsAdminAPITest extends OID4VCIssuerEndpointTes
         List<IssuedVerifiableCredentialRepresentation> issuedCreds2 = testRealm.admin().users().get(userId).verifiableCredentials().getIssuedCredentials();
 
         assertEquals(1, issuedCreds2.size(), "Single issued credential should be stored");
-        IssuedVerifiableCredentialRepresentation issuedCred2 = issuedCreds2.get(0);
+        IssuedVerifiableCredentialRepresentation issuedCred2 = issuedCreds2.getFirst();
 
         // Verify issuedAt and expiresAt did not change for the stored issued-credential
         assertEquals(issuedCred.getIssuedAt(), issuedCred2.getIssuedAt());
@@ -122,7 +122,7 @@ public class OID4VCIssuedCredentialsAdminAPITest extends OID4VCIssuerEndpointTes
 
         // Verify ID from access-token authorization_details matches with ID of issued-credential
         assertEquals(issuedCred.getId(), issuedCred2.getId());
-        assertEquals(authDetailsResponse.get(0).getIssuedCredentialId(), issuedCred.getId());
+        assertEquals(authDetailsResponse.getFirst().getIssuedCredentialId(), issuedCred.getId());
     }
 
     @Test
@@ -132,13 +132,13 @@ public class OID4VCIssuedCredentialsAdminAPITest extends OID4VCIssuerEndpointTes
         String authCode = getAuthorizationCode(oauth, client, "john", scopeName);
         AccessTokenResponse tokenResponse = getBearerToken(oauth, authCode);
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
 
         // Right now, the single issued-verifiable credential should exists
         UserVerifiableCredentialResource vcResource = testRealm.admin().users().get(userId).verifiableCredentials();
         List<IssuedVerifiableCredentialRepresentation> issuedCreds = vcResource.getIssuedCredentials();
         assertEquals(1, issuedCreds.size(), "Exactly one issued credential should be stored");
-        IssuedVerifiableCredentialRepresentation issuedCred = issuedCreds.get(0);
+        IssuedVerifiableCredentialRepresentation issuedCred = issuedCreds.getFirst();
 
         // Revoke issued credential and assert not present anymore
         vcResource.revokeIssuedCredential(issuedCred.getId());

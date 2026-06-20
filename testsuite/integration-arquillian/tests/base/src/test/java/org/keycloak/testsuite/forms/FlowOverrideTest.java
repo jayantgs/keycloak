@@ -337,7 +337,7 @@ public class FlowOverrideTest extends AbstractFlowTest {
     public void testRestInterface() throws Exception {
         ClientsResource clients = adminClient.realm("test").clients();
         List<ClientRepresentation> query = clients.findByClientId(TEST_APP_DIRECT_OVERRIDE);
-        ClientRepresentation clientRep = query.get(0);
+        ClientRepresentation clientRep = query.getFirst();
         String directGrantFlowId = clientRep.getAuthenticationFlowBindingOverrides().get(AuthenticationFlowBindings.DIRECT_GRANT_BINDING);
         Assertions.assertNotNull(directGrantFlowId);
         clientRep.getAuthenticationFlowBindingOverrides().put(AuthenticationFlowBindings.DIRECT_GRANT_BINDING, "");
@@ -348,7 +348,7 @@ public class FlowOverrideTest extends AbstractFlowTest {
         testGrantAccessTokenWithClientOverride();
 
         query = clients.findByClientId(TEST_APP_FLOW);
-        clientRep = query.get(0);
+        clientRep = query.getFirst();
         String browserFlowId = clientRep.getAuthenticationFlowBindingOverrides().get(AuthenticationFlowBindings.BROWSER_BINDING);
         Assertions.assertNotNull(browserFlowId);
         clientRep.getAuthenticationFlowBindingOverrides().put(AuthenticationFlowBindings.BROWSER_BINDING, "");
@@ -364,7 +364,7 @@ public class FlowOverrideTest extends AbstractFlowTest {
     public void testRestInterfaceWithBadId() throws Exception {
         ClientsResource clients = adminClient.realm("test").clients();
         List<ClientRepresentation> query = clients.findByClientId(TEST_APP_FLOW);
-        ClientRepresentation clientRep = query.get(0);
+        ClientRepresentation clientRep = query.getFirst();
         String browserFlowId = clientRep.getAuthenticationFlowBindingOverrides().get(AuthenticationFlowBindings.BROWSER_BINDING);
 
         clientRep.getAuthenticationFlowBindingOverrides().put(AuthenticationFlowBindings.BROWSER_BINDING, "bad-id");
@@ -375,7 +375,7 @@ public class FlowOverrideTest extends AbstractFlowTest {
 
         }
         query = clients.findByClientId(TEST_APP_FLOW);
-        clientRep = query.get(0);
+        clientRep = query.getFirst();
         Assertions.assertEquals(browserFlowId, clientRep.getAuthenticationFlowBindingOverrides().get(AuthenticationFlowBindings.BROWSER_BINDING));
 
     }

@@ -171,8 +171,8 @@ public class SAMLParserTest {
 
         assertThat(resp.getExtensions(), not(nullValue()));
         assertThat(resp.getExtensions().getAny().size(), is(1));
-        assertThat(resp.getExtensions().getAny().get(0), instanceOf(Element.class));
-        Element el = (Element) resp.getExtensions().getAny().get(0);
+        assertThat(resp.getExtensions().getAny().getFirst(), instanceOf(Element.class));
+        Element el = (Element) resp.getExtensions().getAny().getFirst();
         assertThat(el.getLocalName(), is("KeyInfo"));
         assertThat(el.getNamespaceURI(), is("urn:keycloak:ext:key:1.0"));
         assertThat(el.hasAttribute("MessageSigningKeyId"), is(true));
@@ -180,7 +180,7 @@ public class SAMLParserTest {
 
         assertThat(resp.getAssertions(), not(nullValue()));
         assertThat(resp.getAssertions().size(), is(1));
-        final EncryptedAssertionType ea = resp.getAssertions().get(0).getEncryptedAssertion();
+        final EncryptedAssertionType ea = resp.getAssertions().getFirst().getEncryptedAssertion();
         assertThat(ea, notNullValue());
         assertThat(ea.getEncryptedElement(), notNullValue());
         assertThat(ea.getEncryptedElement().getLocalName(), is("EncryptedAssertion"));
@@ -202,9 +202,9 @@ public class SAMLParserTest {
         assertThat(rt, notNullValue());
         assertThat(rt.getAssertions(), notNullValue());
         assertThat(rt.getAssertions().size(), is(1));
-        assertThat(rt.getAssertions().get(0).getAssertion().getSubject(), notNullValue());
-        assertThat(rt.getAssertions().get(0).getAssertion().getSubject().getSubType(), notNullValue());
-        assertThat(rt.getAssertions().get(0).getAssertion().getSubject().getSubType().getEncryptedID(), notNullValue());
+        assertThat(rt.getAssertions().getFirst().getAssertion().getSubject(), notNullValue());
+        assertThat(rt.getAssertions().getFirst().getAssertion().getSubject().getSubType(), notNullValue());
+        assertThat(rt.getAssertions().getFirst().getAssertion().getSubject().getSubType().getEncryptedID(), notNullValue());
     }
 
     @Test
@@ -214,14 +214,14 @@ public class SAMLParserTest {
         ResponseType resp = (ResponseType) holder.getSamlObject();
         assertThat(resp.getAssertions().size(), is(1));
 
-        ResponseType.RTChoiceType rtChoiceType = resp.getAssertions().get(0);
+        ResponseType.RTChoiceType rtChoiceType = resp.getAssertions().getFirst();
         assertNull(rtChoiceType.getAssertion());
         assertNotNull(rtChoiceType.getEncryptedAssertion());
 
         PrivateKey privateKey = DerUtils.decodePrivateKey(Base64.getMimeDecoder().decode(PRIVATE_KEY));
         AssertionUtil.decryptAssertion(resp, privateKey);
 
-        rtChoiceType = resp.getAssertions().get(0);
+        rtChoiceType = resp.getAssertions().getFirst();
         assertNotNull(rtChoiceType.getAssertion());
         assertNull(rtChoiceType.getEncryptedAssertion());
     }
@@ -238,8 +238,8 @@ public class SAMLParserTest {
 
         assertThat(resp.getExtensions(), not(nullValue()));
         assertThat(resp.getExtensions().getAny().size(), is(2));
-        assertThat(resp.getExtensions().getAny().get(0), instanceOf(Element.class));
-        el = (Element) resp.getExtensions().getAny().get(0);
+        assertThat(resp.getExtensions().getAny().getFirst(), instanceOf(Element.class));
+        el = (Element) resp.getExtensions().getAny().getFirst();
         assertThat(el.getLocalName(), is("KeyInfo"));
         assertThat(el.getNamespaceURI(), is("urn:keycloak:ext:key:1.0"));
         assertThat(el.hasAttribute("MessageSigningKeyId"), is(true));
@@ -260,32 +260,32 @@ public class SAMLParserTest {
         ResponseType rt = assertParsed("KEYCLOAK-3971-utf-8-no-header-authnresponse.xml", ResponseType.class);
 
         assertThat(rt.getAssertions().size(), is(1));
-        final AssertionType assertion = rt.getAssertions().get(0).getAssertion();
+        final AssertionType assertion = rt.getAssertions().getFirst().getAssertion();
         assertThat(assertion.getSubject().getSubType().getBaseID(), instanceOf(NameIDType.class));
 
         NameIDType nameId = (NameIDType) assertion.getSubject().getSubType().getBaseID();
         assertThat(nameId.getValue(), is("roàåאבčéèíñòøöùüßåäöü汉字"));
 
         assertThat(assertion.getSubject().getConfirmation(), hasSize(1));
-        assertThat(assertion.getSubject().getConfirmation().get(0).getSubjectConfirmationData(), notNullValue());
-        assertThat(assertion.getSubject().getConfirmation().get(0).getSubjectConfirmationData().getAnyType(), instanceOf(KeyInfoType.class));
+        assertThat(assertion.getSubject().getConfirmation().getFirst().getSubjectConfirmationData(), notNullValue());
+        assertThat(assertion.getSubject().getConfirmation().getFirst().getSubjectConfirmationData().getAnyType(), instanceOf(KeyInfoType.class));
 
-        KeyInfoType kit = (KeyInfoType) assertion.getSubject().getConfirmation().get(0).getSubjectConfirmationData().getAnyType();
+        KeyInfoType kit = (KeyInfoType) assertion.getSubject().getConfirmation().getFirst().getSubjectConfirmationData().getAnyType();
         assertThat(kit.getContent(), hasItem(instanceOf(X509DataType.class)));
-        X509DataType rsaKit = (X509DataType) kit.getContent().get(0);
+        X509DataType rsaKit = (X509DataType) kit.getContent().getFirst();
         assertThat(rsaKit.getDataObjects(), hasSize(1));
-        assertThat(rsaKit.getDataObjects().get(0), instanceOf(X509CertificateType.class));
+        assertThat(rsaKit.getDataObjects().getFirst(), instanceOf(X509CertificateType.class));
     }
 
     @Test
     public void testSaml20AuthnResponseNonAsciiNameDefaultLatin2() throws Exception {
         ResponseType rt = assertParsed("KEYCLOAK-3971-8859-2-in-header-authnresponse.xml", ResponseType.class);
         assertThat(rt.getAssertions().size(), is(1));
-        final AssertionType assertion = rt.getAssertions().get(0).getAssertion();
+        final AssertionType assertion = rt.getAssertions().getFirst().getAssertion();
         final SubjectType subject = assertion.getSubject();
 
         assertThat(subject.getConfirmation(), hasSize(1));
-        SubjectConfirmationType confirmation = subject.getConfirmation().get(0);
+        SubjectConfirmationType confirmation = subject.getConfirmation().getFirst();
         assertThat(confirmation.getMethod(), is(JBossSAMLURIConstants.SUBJECT_CONFIRMATION_BEARER.get()));
         assertThat(confirmation.getSubjectConfirmationData(), notNullValue());
         assertThat(confirmation.getSubjectConfirmationData().getInResponseTo(), is("ID_cc0ff6f7-b481-4c98-9a79-481d50958290"));
@@ -319,7 +319,7 @@ public class SAMLParserTest {
         assertThat(descriptors, hasSize(2));
 
         // IDPSSO descriptor
-        IDPSSODescriptorType idpDescriptor = descriptors.get(0).getDescriptors().get(0).getIdpDescriptor();
+        IDPSSODescriptorType idpDescriptor = descriptors.getFirst().getDescriptors().getFirst().getIdpDescriptor();
         assertThat(idpDescriptor, is(notNullValue()));
         assertThat(idpDescriptor.isWantAuthnRequestsSigned(), is(true));
         assertThat(idpDescriptor.getProtocolSupportEnumeration(), contains("urn:oasis:names:tc:SAML:2.0:protocol"));
@@ -328,14 +328,14 @@ public class SAMLParserTest {
         List<KeyDescriptorType> keyDescriptors = idpDescriptor.getKeyDescriptor();
         assertThat(keyDescriptors, hasSize(1));
 
-        KeyDescriptorType signingKey = keyDescriptors.get(0);
+        KeyDescriptorType signingKey = keyDescriptors.getFirst();
         assertThat(signingKey.getUse(), is(KeyTypes.SIGNING));
         assertThat(signingKey.getEncryptionMethod(), is(emptyCollectionOf(EncryptionMethodType.class)));
         assertThat(signingKey.getKeyInfo().getElementsByTagName("ds:KeyName").item(0).getTextContent(), is("IdentityProvider.com SSO Key"));
 
         // Single logout services
         assertThat(idpDescriptor.getSingleLogoutService(), hasSize(2));
-        EndpointType singleLS1 = idpDescriptor.getSingleLogoutService().get(0);
+        EndpointType singleLS1 = idpDescriptor.getSingleLogoutService().getFirst();
         assertThat(singleLS1.getBinding(), is(URI.create("urn:oasis:names:tc:SAML:2.0:bindings:SOAP")));
         assertThat(singleLS1.getLocation(), is(URI.create("https://IdentityProvider.com/SAML/SLO/SOAP")));
         assertThat(singleLS1.getResponseLocation(), is(nullValue()));
@@ -359,7 +359,7 @@ public class SAMLParserTest {
         // Single sign on services
         assertThat(idpDescriptor.getSingleSignOnService(), hasSize(2));
 
-        EndpointType singleSO1 = idpDescriptor.getSingleSignOnService().get(0);
+        EndpointType singleSO1 = idpDescriptor.getSingleSignOnService().getFirst();
         assertThat(singleSO1.getBinding(), is(URI.create("urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect")));
         assertThat(singleSO1.getLocation(), is(URI.create("https://IdentityProvider.com/SAML/SSO/Browser")));
         assertThat(singleSO1.getResponseLocation(), is(nullValue()));
@@ -376,7 +376,7 @@ public class SAMLParserTest {
         // Attributes
         assertThat(idpDescriptor.getAttribute(), hasSize(2));
 
-        AttributeType attr1 = idpDescriptor.getAttribute().get(0);
+        AttributeType attr1 = idpDescriptor.getAttribute().getFirst();
         assertThat(attr1.getNameFormat(), is("urn:oasis:names:tc:SAML:2.0:attrname-format:uri"));
         assertThat(attr1.getName(), is("urn:oid:1.3.6.1.4.1.5923.1.1.1.6"));
         assertThat(attr1.getFriendlyName(), is("eduPersonPrincipalName"));
@@ -392,17 +392,17 @@ public class SAMLParserTest {
 
         // Organization
         assertThat(entityDescriptor.getOrganization().getOrganizationName(), hasSize(1));
-        LocalizedNameType orgName = entityDescriptor.getOrganization().getOrganizationName().get(0);
+        LocalizedNameType orgName = entityDescriptor.getOrganization().getOrganizationName().getFirst();
         assertThat(orgName.getLang(), is("en"));
         assertThat(orgName.getValue(), is("Identity Providers R\n            US"));
 
         assertThat(entityDescriptor.getOrganization().getOrganizationDisplayName(), hasSize(1));
-        LocalizedNameType orgDispName = entityDescriptor.getOrganization().getOrganizationDisplayName().get(0);
+        LocalizedNameType orgDispName = entityDescriptor.getOrganization().getOrganizationDisplayName().getFirst();
         assertThat(orgDispName.getLang(), is("en"));
         assertThat(orgDispName.getValue(), is("Identity Providers R US, a Division of Lerxst Corp."));
 
         assertThat(entityDescriptor.getOrganization().getOrganizationURL(), hasSize(1));
-        LocalizedURIType orgURL = entityDescriptor.getOrganization().getOrganizationURL().get(0);
+        LocalizedURIType orgURL = entityDescriptor.getOrganization().getOrganizationURL().getFirst();
         assertThat(orgURL.getLang(), is("en"));
         assertThat(orgURL.getValue(), is(URI.create("https://IdentityProvider.com")));
     }
@@ -414,7 +414,7 @@ public class SAMLParserTest {
         List<EntityDescriptorType.EDTChoiceType> descriptors = entityDescriptor.getChoiceType();
         assertThat(descriptors, hasSize(2));
 
-        AttributeAuthorityDescriptorType aaDescriptor = descriptors.get(1).getDescriptors().get(0).getAttribDescriptor();
+        AttributeAuthorityDescriptorType aaDescriptor = descriptors.get(1).getDescriptors().getFirst().getAttribDescriptor();
         assertThat(aaDescriptor, is(notNullValue()));
         assertThat(aaDescriptor.getProtocolSupportEnumeration(), contains("urn:oasis:names:tc:SAML:2.0:protocol"));
 
@@ -422,14 +422,14 @@ public class SAMLParserTest {
         List<KeyDescriptorType> keyDescriptors = aaDescriptor.getKeyDescriptor();
         assertThat(keyDescriptors, hasSize(1));
 
-        KeyDescriptorType signingKey = keyDescriptors.get(0);
+        KeyDescriptorType signingKey = keyDescriptors.getFirst();
         assertThat(signingKey.getUse(), is(KeyTypes.SIGNING));
         assertThat(signingKey.getEncryptionMethod(), is(emptyCollectionOf(EncryptionMethodType.class)));
         assertThat(signingKey.getKeyInfo().getElementsByTagName("ds:KeyName").item(0).getTextContent(), is("IdentityProvider.com AA Key"));
 
         // Attribute service
         assertThat(aaDescriptor.getAttributeService(), hasSize(1));
-        EndpointType attrServ = aaDescriptor.getAttributeService().get(0);
+        EndpointType attrServ = aaDescriptor.getAttributeService().getFirst();
         assertThat(attrServ.getBinding(), is(URI.create("urn:oasis:names:tc:SAML:2.0:bindings:SOAP")));
         assertThat(attrServ.getLocation(), is(URI.create("https://IdentityProvider.com/SAML/AA/SOAP")));
         assertThat(attrServ.getResponseLocation(), is(nullValue()));
@@ -438,7 +438,7 @@ public class SAMLParserTest {
 
         // AssertionIDRequestService
         assertThat(aaDescriptor.getAssertionIDRequestService(), hasSize(1));
-        EndpointType assertIDRServ = aaDescriptor.getAssertionIDRequestService().get(0);
+        EndpointType assertIDRServ = aaDescriptor.getAssertionIDRequestService().getFirst();
         assertThat(assertIDRServ.getBinding(), is(URI.create("urn:oasis:names:tc:SAML:2.0:bindings:URI")));
         assertThat(assertIDRServ.getLocation(), is(URI.create("https://IdentityProvider.com/SAML/AA/URI")));
         assertThat(assertIDRServ.getResponseLocation(), is(nullValue()));
@@ -454,7 +454,7 @@ public class SAMLParserTest {
 
         assertThat(aaDescriptor.getAttribute(), hasSize(2));
 
-        AttributeType attr1 = aaDescriptor.getAttribute().get(0);
+        AttributeType attr1 = aaDescriptor.getAttribute().getFirst();
         assertThat(attr1.getNameFormat(), is("urn:oasis:names:tc:SAML:2.0:attrname-format:uri"));
         assertThat(attr1.getName(), is("urn:oid:1.3.6.1.4.1.5923.1.1.1.6"));
         assertThat(attr1.getFriendlyName(), is("eduPersonPrincipalName"));
@@ -484,7 +484,7 @@ public class SAMLParserTest {
         assertThat(descriptors, hasSize(1));
 
         // SP Descriptor
-        SPSSODescriptorType spDescriptor = descriptors.get(0).getDescriptors().get(0).getSpDescriptor();
+        SPSSODescriptorType spDescriptor = descriptors.getFirst().getDescriptors().getFirst().getSpDescriptor();
         assertThat(spDescriptor, is(notNullValue()));
 
         assertThat(spDescriptor.isAuthnRequestsSigned(), is(true));
@@ -495,7 +495,7 @@ public class SAMLParserTest {
         List<KeyDescriptorType> keyDescriptors = spDescriptor.getKeyDescriptor();
         assertThat(keyDescriptors, hasSize(2));
 
-        KeyDescriptorType signingKey = keyDescriptors.get(0);
+        KeyDescriptorType signingKey = keyDescriptors.getFirst();
         assertThat(signingKey.getUse(), is(KeyTypes.SIGNING));
         assertThat(signingKey.getEncryptionMethod(), is(emptyCollectionOf(EncryptionMethodType.class)));
         assertThat(signingKey.getKeyInfo().getElementsByTagName("ds:KeyName").item(0).getTextContent(), is("ServiceProvider.com SSO Key"));
@@ -506,12 +506,12 @@ public class SAMLParserTest {
 
         List<EncryptionMethodType> encryptionMethods = encryptionKey.getEncryptionMethod();
         assertThat(encryptionMethods, Matchers.<EncryptionMethodType>hasSize(1));
-        assertThat(encryptionMethods.get(0).getAlgorithm(), is("http://www.w3.org/2001/04/xmlenc#rsa-1_5"));
-        assertThat(encryptionMethods.get(0).getEncryptionMethod(), is(nullValue()));
+        assertThat(encryptionMethods.getFirst().getAlgorithm(), is("http://www.w3.org/2001/04/xmlenc#rsa-1_5"));
+        assertThat(encryptionMethods.getFirst().getEncryptionMethod(), is(nullValue()));
 
         // Single logout services
         assertThat(spDescriptor.getSingleLogoutService(), hasSize(2));
-        EndpointType singleLS1 = spDescriptor.getSingleLogoutService().get(0);
+        EndpointType singleLS1 = spDescriptor.getSingleLogoutService().getFirst();
         assertThat(singleLS1.getBinding(), is(URI.create("urn:oasis:names:tc:SAML:2.0:bindings:SOAP")));
         assertThat(singleLS1.getLocation(), is(URI.create("https://ServiceProvider.com/SAML/SLO/SOAP")));
         assertThat(singleLS1.getResponseLocation(), is(nullValue()));
@@ -532,7 +532,7 @@ public class SAMLParserTest {
         List<IndexedEndpointType> assertionConsumerServices = spDescriptor.getAssertionConsumerService();
         assertThat(assertionConsumerServices, hasSize(2));
 
-        IndexedEndpointType assertionCS1 = assertionConsumerServices.get(0);
+        IndexedEndpointType assertionCS1 = assertionConsumerServices.getFirst();
         assertThat(assertionCS1.getIndex(), is(0));
         assertThat(assertionCS1.isIsDefault(), is(true));
         assertThat(assertionCS1.getBinding(), is(URI.create("urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Artifact")));
@@ -552,10 +552,10 @@ public class SAMLParserTest {
         List<AttributeConsumingServiceType> attributeConsumingServices = spDescriptor.getAttributeConsumingService();
         assertThat(attributeConsumingServices, hasSize(1));
 
-        AttributeConsumingServiceType attributeConsumingService = attributeConsumingServices.get(0);
+        AttributeConsumingServiceType attributeConsumingService = attributeConsumingServices.getFirst();
         assertThat(attributeConsumingService.getIndex(), is(0));
         assertThat(attributeConsumingService.getServiceName(), hasSize(1));
-        LocalizedNameType servName = attributeConsumingService.getServiceName().get(0);
+        LocalizedNameType servName = attributeConsumingService.getServiceName().getFirst();
         assertThat(servName.getLang(), is("en"));
         assertThat(servName.getValue(), is("Academic Journals R US"));
         assertThat(attributeConsumingService.getServiceDescription(), is(emptyCollectionOf(LocalizedNameType.class)));
@@ -564,29 +564,29 @@ public class SAMLParserTest {
         assertThat(requestedAttributes, hasSize(1));
 
         // Requested attribute
-        RequestedAttributeType requestedAttribute = requestedAttributes.get(0);
+        RequestedAttributeType requestedAttribute = requestedAttributes.getFirst();
         assertThat(requestedAttribute.getNameFormat(), is("urn:oasis:names:tc:SAML:2.0:attrname-format:uri"));
         assertThat(requestedAttribute.getName(), is("urn:oid:1.3.6.1.4.1.5923.1.1.1.7"));
         assertThat(requestedAttribute.getFriendlyName(), is("eduPersonEntitlement"));
 
         assertThat(requestedAttribute.getAttributeValue(), hasSize(1));
-        assertThat((String) requestedAttribute.getAttributeValue().get(0), is("https://ServiceProvider.com/entitlements/123456789"));
+        assertThat((String) requestedAttribute.getAttributeValue().getFirst(), is("https://ServiceProvider.com/entitlements/123456789"));
 
         assertThat(requestedAttribute.getOtherAttributes(), is(Collections.<QName, String>emptyMap()));
 
         // Organization
         assertThat(entityDescriptor.getOrganization().getOrganizationName(), hasSize(1));
-        LocalizedNameType orgName = entityDescriptor.getOrganization().getOrganizationName().get(0);
+        LocalizedNameType orgName = entityDescriptor.getOrganization().getOrganizationName().getFirst();
         assertThat(orgName.getLang(), is("en"));
         assertThat(orgName.getValue(), is("Academic Journals R\n            US"));
 
         assertThat(entityDescriptor.getOrganization().getOrganizationDisplayName(), hasSize(1));
-        LocalizedNameType orgDispName = entityDescriptor.getOrganization().getOrganizationDisplayName().get(0);
+        LocalizedNameType orgDispName = entityDescriptor.getOrganization().getOrganizationDisplayName().getFirst();
         assertThat(orgDispName.getLang(), is("en"));
         assertThat(orgDispName.getValue(), is("Academic Journals R US, a Division of Dirk Corp."));
 
         assertThat(entityDescriptor.getOrganization().getOrganizationURL(), hasSize(1));
-        LocalizedURIType orgURL = entityDescriptor.getOrganization().getOrganizationURL().get(0);
+        LocalizedURIType orgURL = entityDescriptor.getOrganization().getOrganizationURL().getFirst();
         assertThat(orgURL.getLang(), is("en"));
         assertThat(orgURL.getValue(), is(URI.create("https://ServiceProvider.com")));
     }
@@ -596,16 +596,16 @@ public class SAMLParserTest {
         EntityDescriptorType descriptor = assertParsed("saml20-entity-descriptor-pdp.xml", EntityDescriptorType.class);
 
         assertThat(descriptor.getChoiceType(), Matchers.<EntityDescriptorType.EDTChoiceType>hasSize(1));
-        assertThat(descriptor.getChoiceType().get(0).getDescriptors().get(0).getPdpDescriptor(), is(notNullValue()));
+        assertThat(descriptor.getChoiceType().getFirst().getDescriptors().getFirst().getPdpDescriptor(), is(notNullValue()));
 
-        PDPDescriptorType pdpDescriptor = descriptor.getChoiceType().get(0).getDescriptors().get(0).getPdpDescriptor();
+        PDPDescriptorType pdpDescriptor = descriptor.getChoiceType().getFirst().getDescriptors().getFirst().getPdpDescriptor();
 
         assertThat(pdpDescriptor.getKeyDescriptor(), Matchers.<KeyDescriptorType>hasSize(1));
 
-        KeyDescriptorType keyDescriptorType = pdpDescriptor.getKeyDescriptor().get(0);
+        KeyDescriptorType keyDescriptorType = pdpDescriptor.getKeyDescriptor().getFirst();
         assertThat(keyDescriptorType.getEncryptionMethod(), Matchers.<EncryptionMethodType>hasSize(1));
 
-        EncryptionMethodType encryptionMethodType = keyDescriptorType.getEncryptionMethod().get(0);
+        EncryptionMethodType encryptionMethodType = keyDescriptorType.getEncryptionMethod().getFirst();
         assertThat(encryptionMethodType.getAlgorithm(), is("http://www.example.com/"));
 
         EncryptionMethodType.EncryptionMethod encryptionMethod = encryptionMethodType.getEncryptionMethod();
@@ -622,9 +622,9 @@ public class SAMLParserTest {
         EntityDescriptorType descriptor = assertParsed("saml20-entity-descriptor-authn-authority.xml", EntityDescriptorType.class);
 
         assertThat(descriptor.getChoiceType(), Matchers.<EntityDescriptorType.EDTChoiceType>hasSize(1));
-        assertThat(descriptor.getChoiceType().get(0).getDescriptors().get(0).getAuthnDescriptor(), is(notNullValue()));
+        assertThat(descriptor.getChoiceType().getFirst().getDescriptors().getFirst().getAuthnDescriptor(), is(notNullValue()));
 
-        AuthnAuthorityDescriptorType authnDescriptor = descriptor.getChoiceType().get(0).getDescriptors().get(0).getAuthnDescriptor();
+        AuthnAuthorityDescriptorType authnDescriptor = descriptor.getChoiceType().getFirst().getDescriptors().getFirst().getAuthnDescriptor();
 
         assertThat(authnDescriptor.getAssertionIDRequestService(), hasSize(1));
         assertThat(authnDescriptor.getAuthnQueryService(),  hasSize(1));
@@ -642,7 +642,7 @@ public class SAMLParserTest {
         assertThat(entities.getSignature(), is(nullValue()));
         assertThat(entities.getValidUntil(), is(nullValue()));
         assertThat(entities.getEntityDescriptor(), hasSize(3));
-        assertThat(entities.getEntityDescriptor().get(0), instanceOf(EntityDescriptorType.class));
+        assertThat(entities.getEntityDescriptor().getFirst(), instanceOf(EntityDescriptorType.class));
         assertThat(entities.getEntityDescriptor().get(1), instanceOf(EntityDescriptorType.class));
         assertThat(entities.getEntityDescriptor().get(2), instanceOf(EntitiesDescriptorType.class));
 
@@ -665,7 +665,7 @@ public class SAMLParserTest {
         ResponseType resp = assertParsed("KEYCLOAK-4790-Empty-attribute-value.xml", ResponseType.class);
 
         assertThat(resp.getAssertions(), hasSize(1));
-        final AssertionType a = resp.getAssertions().get(0).getAssertion();
+        final AssertionType a = resp.getAssertions().getFirst().getAssertion();
         assertThat(a, notNullValue());
 
         assertThat(a.getAttributeStatements(), hasSize(1));
@@ -673,24 +673,24 @@ public class SAMLParserTest {
         assertThat(attributes, hasSize(3));
         assertThat(attributes, everyItem(notNullValue(ASTChoiceType.class)));
 
-        final AttributeType attr0 = attributes.get(0).getAttribute();
+        final AttributeType attr0 = attributes.getFirst().getAttribute();
         final AttributeType attr1 = attributes.get(1).getAttribute();
         final AttributeType attr2 = attributes.get(2).getAttribute();
 
         assertThat(attr0.getName(), is("urn:oid:0.9.2342.19200300.100.1.2"));
         assertThat(attr0.getAttributeValue(), hasSize(1));
-        assertThat(attr0.getAttributeValue().get(0), instanceOf(String.class));
-        assertThat((String) attr0.getAttributeValue().get(0), is(""));
+        assertThat(attr0.getAttributeValue().getFirst(), instanceOf(String.class));
+        assertThat((String) attr0.getAttributeValue().getFirst(), is(""));
 
         assertThat(attr1.getName(), is("urn:oid:0.9.2342.19200300.100.1.3"));
         assertThat(attr1.getAttributeValue(), hasSize(1));
-        assertThat(attr1.getAttributeValue().get(0), instanceOf(String.class));
-        assertThat((String) attr1.getAttributeValue().get(0), is("aa"));
+        assertThat(attr1.getAttributeValue().getFirst(), instanceOf(String.class));
+        assertThat((String) attr1.getAttributeValue().getFirst(), is("aa"));
 
         assertThat(attr2.getName(), is("urn:oid:0.9.2342.19200300.100.1.4"));
         assertThat(attr2.getAttributeValue(), hasSize(1));
-        assertThat(attr2.getAttributeValue().get(0), instanceOf(String.class));
-        assertThat((String) attr2.getAttributeValue().get(0), is(""));
+        assertThat(attr2.getAttributeValue().getFirst(), instanceOf(String.class));
+        assertThat((String) attr2.getAttributeValue().getFirst(), is(""));
     }
 
     @Test
@@ -935,19 +935,18 @@ public class SAMLParserTest {
         AssertionType a = assertParsed("saml20-assertion-example.xml", AssertionType.class);
 
         assertThat(a.getSubject().getConfirmation(), hasSize(1));
-        assertThat(a.getSubject().getConfirmation().get(0).getSubjectConfirmationData(), notNullValue());
-        assertThat(a.getSubject().getConfirmation().get(0).getSubjectConfirmationData().getAnyType(), instanceOf(KeyInfoType.class));
+        assertThat(a.getSubject().getConfirmation().getFirst().getSubjectConfirmationData(), notNullValue());
+        assertThat(a.getSubject().getConfirmation().getFirst().getSubjectConfirmationData().getAnyType(), instanceOf(KeyInfoType.class));
 
-        KeyInfoType kit = (KeyInfoType) a.getSubject().getConfirmation().get(0).getSubjectConfirmationData().getAnyType();
+        KeyInfoType kit = (KeyInfoType) a.getSubject().getConfirmation().getFirst().getSubjectConfirmationData().getAnyType();
         assertThat(kit.getContent(), hasItem(instanceOf(RSAKeyValueType.class)));
-        RSAKeyValueType rsaKit = (RSAKeyValueType) kit.getContent().get(0);
+        RSAKeyValueType rsaKit = (RSAKeyValueType) kit.getContent().getFirst();
         assertThat(rsaKit.getModulus(), notNullValue());
         assertThat(rsaKit.getExponent(), notNullValue());
 
         assertThat(a.getStatements(), containsInAnyOrder(instanceOf(AuthnStatementType.class), instanceOf(AttributeStatementType.class)));
         for (StatementAbstractType statement : a.getStatements()) {
-            if (statement instanceof AuthnStatementType) {
-                AuthnStatementType as = (AuthnStatementType) statement;
+            if (statement instanceof AuthnStatementType as) {
                 assertThat(as.getSessionNotOnOrAfter(), notNullValue());
                 assertThat(as.getSessionNotOnOrAfter(), is(XMLTimeUtil.parse("2009-06-17T18:55:10.738Z")));
 
@@ -968,12 +967,12 @@ public class SAMLParserTest {
         AssertionType a = assertParsed("saml20-assertion-dsakey.xml", AssertionType.class);
 
         assertThat(a.getSubject().getConfirmation(), hasSize(1));
-        assertThat(a.getSubject().getConfirmation().get(0).getSubjectConfirmationData(), notNullValue());
-        assertThat(a.getSubject().getConfirmation().get(0).getSubjectConfirmationData().getAnyType(), instanceOf(KeyInfoType.class));
+        assertThat(a.getSubject().getConfirmation().getFirst().getSubjectConfirmationData(), notNullValue());
+        assertThat(a.getSubject().getConfirmation().getFirst().getSubjectConfirmationData().getAnyType(), instanceOf(KeyInfoType.class));
 
-        KeyInfoType kit = (KeyInfoType) a.getSubject().getConfirmation().get(0).getSubjectConfirmationData().getAnyType();
+        KeyInfoType kit = (KeyInfoType) a.getSubject().getConfirmation().getFirst().getSubjectConfirmationData().getAnyType();
         assertThat(kit.getContent(), hasItem(instanceOf(DSAKeyValueType.class)));
-        DSAKeyValueType rsaKit = (DSAKeyValueType) kit.getContent().get(0);
+        DSAKeyValueType rsaKit = (DSAKeyValueType) kit.getContent().getFirst();
         assertThat(rsaKit.getG(), notNullValue());
         assertThat(rsaKit.getJ(), nullValue());
         assertThat(rsaKit.getP(), notNullValue());
@@ -991,7 +990,7 @@ public class SAMLParserTest {
         for (AttributeStatementType.ASTChoiceType choiceType: attributeStatementType.getAttributes()) {
             AttributeType attr = choiceType.getAttribute();
             String attrName = attr.getName();
-            Object value = attr.getAttributeValue().get(0);
+            Object value = attr.getAttributeValue().getFirst();
             // test selected attributes
             switch (attrName) {
                 case "attr:type:string":
@@ -1030,7 +1029,7 @@ public class SAMLParserTest {
         for (AttributeStatementType.ASTChoiceType choiceType: attributeStatementType.getAttributes()) {
             AttributeType attr = choiceType.getAttribute();
             String attrName = attr.getName();
-            Object value = attr.getAttributeValue().get(0);
+            Object value = attr.getAttributeValue().getFirst();
             // test selected attributes
             switch (attrName) {
                 case "portal_id":
@@ -1154,8 +1153,7 @@ public class SAMLParserTest {
 
         assertThat(a.getStatements(), containsInAnyOrder(instanceOf(AuthnStatementType.class), instanceOf(AttributeStatementType.class)));
         for (StatementAbstractType statement : a.getStatements()) {
-            if (statement instanceof AuthnStatementType) {
-                AuthnStatementType as = (AuthnStatementType) statement;
+            if (statement instanceof AuthnStatementType as) {
                 final AuthnContextType ac = as.getAuthnContext();
                 assertThat(ac, notNullValue());
                 assertThat(ac.getSequence(), notNullValue());

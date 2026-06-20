@@ -83,7 +83,7 @@ public class OAuthScopeInTokenResponseTest extends AbstractKeycloakTest {
         String clientSecret = "password";
 
         ClientsResource clients = realmsResouce().realm("test").clients();
-        ClientRepresentation clientRep = clients.findByClientId(oauth.getClientId()).get(0);
+        ClientRepresentation clientRep = clients.findByClientId(oauth.getClientId()).getFirst();
         ClientResource client = clients.get(clientRep.getId());
         List<ClientScopeRepresentation> scopes = client.getDefaultClientScopes();
 
@@ -127,7 +127,7 @@ public class OAuthScopeInTokenResponseTest extends AbstractKeycloakTest {
         String loginPassword = "password";
 
         ClientsResource clients = realmsResouce().realm("test").clients();
-        ClientRepresentation clientRep = clients.findByClientId(oauth.getClientId()).get(0);
+        ClientRepresentation clientRep = clients.findByClientId(oauth.getClientId()).getFirst();
         clientRep.setDirectAccessGrantsEnabled(true);
         ClientResource client = clients.get(clientRep.getId());
         client.update(clientRep);

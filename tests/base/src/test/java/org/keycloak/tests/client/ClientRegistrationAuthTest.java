@@ -110,7 +110,7 @@ public class ClientRegistrationAuthTest {
 
             if (success) {
                 OIDCClientRepresentation responseClient = response.asJson(OIDCClientRepresentation.class);
-                String id = realm.admin().clients().findByClientId(responseClient.getClientId()).get(0).getId();
+                String id = realm.admin().clients().findByClientId(responseClient.getClientId()).getFirst().getId();
                 realm.admin().clients().get(id).remove();
             }
         }

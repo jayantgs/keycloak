@@ -193,11 +193,11 @@ public class TestingResourceProvider implements RealmResourceProvider {
         try {
             Object r = SerializationUtil.decode(runOnServer, TestClassLoader.getInstance());
 
-            if (r instanceof FetchOnServer) {
-                Object result = ((FetchOnServer) r).run(session);
+            if (r instanceof FetchOnServer server1) {
+                Object result = server1.run(session);
                 return result != null ? JsonSerialization.writeValueAsString(result) : null;
-            } else if (r instanceof RunOnServer) {
-                ((RunOnServer) r).run(session);
+            } else if (r instanceof RunOnServer server) {
+                server.run(session);
                 return null;
             } else {
                 throw new IllegalArgumentException();
@@ -223,8 +223,8 @@ public class TestingResourceProvider implements RealmResourceProvider {
 
             return "SUCCESS";
         } catch (Throwable t) {
-            if (t instanceof InvocationTargetException) {
-                t = ((InvocationTargetException) t).getTargetException();
+            if (t instanceof InvocationTargetException exception) {
+                t = exception.getTargetException();
             }
 
             return SerializationUtil.encodeException(t);

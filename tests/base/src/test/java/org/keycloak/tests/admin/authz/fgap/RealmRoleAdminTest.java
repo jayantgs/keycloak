@@ -32,9 +32,9 @@ public class RealmRoleAdminTest extends AbstractPermissionTest {
 
     @Test
     public void testManageAuthorizationRole() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         ClientsResource clientsApi = realm.admin().clients();
-        ClientRepresentation realmManagement = clientsApi.findByClientId("realm-management").get(0);
+        ClientRepresentation realmManagement = clientsApi.findByClientId("realm-management").getFirst();
         RoleRepresentation manageAuthorizationRole = clientsApi.get(realmManagement.getId()).roles().get(AdminRoles.MANAGE_AUTHORIZATION).toRepresentation();
         RoleRepresentation viewClientsRole = clientsApi.get(realmManagement.getId()).roles().get(AdminRoles.VIEW_CLIENTS).toRepresentation();
         realm.admin().users().get(myadmin.getId()).roles().clientLevel(realmManagement.getId()).add(List.of(manageAuthorizationRole, viewClientsRole));
@@ -47,7 +47,7 @@ public class RealmRoleAdminTest extends AbstractPermissionTest {
                 .build()).close();
         List<ClientRepresentation> clients = clientsApi.findByClientId("authz-client");
         assertThat(clients, hasSize(1));
-        ClientRepresentation client = clients.get(0);
+        ClientRepresentation client = clients.getFirst();
         assertThat(clientsApi.get(client.getId()).authorization().getSettings(), notNullValue());
 
         clientsApi = realmAdminClient.realm(realm.getName()).clients();

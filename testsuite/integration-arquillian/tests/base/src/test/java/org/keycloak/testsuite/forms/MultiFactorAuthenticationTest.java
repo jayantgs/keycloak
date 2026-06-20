@@ -239,7 +239,7 @@ public class MultiFactorAuthenticationTest extends AbstractChangeImportedUserPas
 
             Assertions.assertFalse(passwordPage.isCurrent());
             Assertions.assertFalse(loginPage.isCurrent());
-            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").get(0).getId())
+            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").getFirst().getId())
                     .details(Details.USERNAME, "user-with-one-configured-otp");
         } finally {
             BrowserFlowTest.revertFlows(managedRealm.admin(),"browser - alternative mechanisms");
@@ -285,7 +285,7 @@ public class MultiFactorAuthenticationTest extends AbstractChangeImportedUserPas
             // Successfully login with OTP
             loginTotpPage.login(new TimeBasedOTP().generateTOTP("DJmQfC73VGFhw7D4QJ8A"));
             Assertions.assertFalse(loginTotpPage.isCurrent());
-            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").get(0).getId())
+            EventAssertion.expectLoginSuccess(events.poll()).userId(managedRealm.admin().users().search("user-with-one-configured-otp").getFirst().getId())
                     .details(Details.USERNAME, "user-with-one-configured-otp");
         } finally {
             BrowserFlowTest.revertFlows(managedRealm.admin(),"browser - alternative mechanisms");
@@ -298,7 +298,7 @@ public class MultiFactorAuthenticationTest extends AbstractChangeImportedUserPas
     @Test
     public void testUsernameLabelAndResetLogin() {
         try {
-            UserRepresentation user = managedRealm.admin().users().search("user-with-one-configured-otp").get(0);
+            UserRepresentation user = managedRealm.admin().users().search("user-with-one-configured-otp").getFirst();
             configureBrowserFlowWithAlternativeCredentials();
 
             // The "attempted username" with username not yet available on the login screen

@@ -362,13 +362,13 @@ public class PermissionManagementTest extends AbstractResourceServerTest {
         tickets = authzClient.protection("alice", "password").permission().find(resource.getId(), null, null, null, null, true, -1, -1);
         assertEquals(1, tickets.size());
         assertEquals(1L, (long) authzClient.protection("alice", "password").permission().count(resource.getId(), null, null, null, null, true));
-        PermissionTicketRepresentation aliceTicket = tickets.get(0);
+        PermissionTicketRepresentation aliceTicket = tickets.getFirst();
         // one ticket for marta
         tickets = authzClient.protection("marta", "password").permission().find(resource.getId(), null, null, null, null, true, -1, -1);
         assertEquals(1, tickets.size());
         assertEquals(1L, (long) authzClient.protection("marta", "password").permission().count(resource.getId(), null, null, null, null, true));
         // the ticket for alice is different from the ticket for marta
-        assertFalse(aliceTicket.getId().equals(tickets.get(0).getId()));
+        assertFalse(aliceTicket.getId().equals(tickets.getFirst().getId()));
 
 
     }
@@ -479,7 +479,7 @@ public class PermissionManagementTest extends AbstractResourceServerTest {
       Collection<String> expectedScopes = new ArrayList(Arrays.asList(scopes));
       List<PermissionTicketRepresentation> tickets = getAuthzClient().protection().permission().find(resource.getId(), null, null, null, null, true, 2, 2);
       assertEquals(2, tickets.size(), "Returned number of permissions tickets must match the specified page size (i.e., 'maxResult').");
-      boolean foundScope = expectedScopes.remove(tickets.get(0).getScopeName());
+      boolean foundScope = expectedScopes.remove(tickets.getFirst().getScopeName());
       assertTrue(foundScope, "Returned set of permission tickets must be only a sub-set as per pagination offset and specified page size.");
       foundScope = expectedScopes.remove(tickets.get(1).getScopeName());
       assertTrue(foundScope, "Returned set of permission tickets must be only a sub-set as per pagination offset and specified page size.");
@@ -487,7 +487,7 @@ public class PermissionManagementTest extends AbstractResourceServerTest {
       // fetch the first half of all permission tickets
       tickets = getAuthzClient().protection().permission().find(resource.getId(), null, null, null, null, true, 0, 2);
       assertEquals(2, tickets.size(), "Returned number of permissions tickets must match the specified page size (i.e., 'maxResult').");
-      foundScope = expectedScopes.remove(tickets.get(0).getScopeName());
+      foundScope = expectedScopes.remove(tickets.getFirst().getScopeName());
       assertTrue(foundScope, "Returned set of permission tickets must be only a sub-set as per pagination offset and specified page size.");
       foundScope = expectedScopes.remove(tickets.get(1).getScopeName());
       assertTrue(foundScope, "Returned set of permission tickets must be only a sub-set as per pagination offset and specified page size.");
@@ -573,10 +573,10 @@ public class PermissionManagementTest extends AbstractResourceServerTest {
                     ticketStore.find(rs2, filters, null, null);
 
             assertEquals(1, rs1Tickets.size());
-            assertEquals(rs1.getId(), rs1Tickets.get(0).getResourceServer().getId());
+            assertEquals(rs1.getId(), rs1Tickets.getFirst().getResourceServer().getId());
 
             assertEquals(1, rs2Tickets.size());
-            assertEquals(rs2.getId(), rs2Tickets.get(0).getResourceServer().getId());
+            assertEquals(rs2.getId(), rs2Tickets.getFirst().getResourceServer().getId());
         });
 
         testingClient.server().run(session -> {
@@ -607,10 +607,10 @@ public class PermissionManagementTest extends AbstractResourceServerTest {
                     ticketStore.find(rs2, filters, null, null);
 
             assertEquals(1, rs1Tickets.size());
-            assertEquals(rs1.getId(), rs1Tickets.get(0).getResourceServer().getId());
+            assertEquals(rs1.getId(), rs1Tickets.getFirst().getResourceServer().getId());
 
             assertEquals(1, rs2Tickets.size());
-            assertEquals(rs2.getId(), rs2Tickets.get(0).getResourceServer().getId());
+            assertEquals(rs2.getId(), rs2Tickets.getFirst().getResourceServer().getId());
 
             rs1Tickets =
                     ticketStore.find(null, filters, null, null);

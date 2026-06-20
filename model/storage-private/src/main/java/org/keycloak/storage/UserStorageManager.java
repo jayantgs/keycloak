@@ -572,18 +572,18 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public Stream<UserModel> getGroupMembersStream(final RealmModel realm, final GroupModel group, Integer firstResult, Integer maxResults) {
         Stream<UserModel> results = query((provider, firstResultInQuery, maxResultsInQuery) -> {
-                    if (provider instanceof UserQueryMethodsProvider) {
-                        return ((UserQueryMethodsProvider) provider).getGroupMembersStream(realm, group, firstResultInQuery, maxResultsInQuery);
+                    if (provider instanceof UserQueryMethodsProvider methodsProvider) {
+                        return methodsProvider.getGroupMembersStream(realm, group, firstResultInQuery, maxResultsInQuery);
 
-                    } else if (provider instanceof UserFederatedStorageProvider) {
-                        return ((UserFederatedStorageProvider) provider).getMembershipStream(realm, group, firstResultInQuery, maxResultsInQuery).
+                    } else if (provider instanceof UserFederatedStorageProvider storageProvider) {
+                        return storageProvider.getMembershipStream(realm, group, firstResultInQuery, maxResultsInQuery).
                                 map(id -> getUserById(realm, id));
                     }
                     return Stream.empty();
                 },
                 (provider, firstResultInQuery, maxResultsInQuery) -> {
-                    if (provider instanceof UserCountMethodsProvider) {
-                        return ((UserCountMethodsProvider) provider).getUsersCount(realm, Set.of(group.getId()));
+                    if (provider instanceof UserCountMethodsProvider methodsProvider1) {
+                        return methodsProvider1.getUsersCount(realm, Set.of(group.getId()));
                     }
                     return 0;
                 },
@@ -596,12 +596,12 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     public Stream<UserModel> getGroupMembersStream(final RealmModel realm, final GroupModel group, final String search,
                                                    final Boolean exact, final Integer firstResult, final Integer maxResults) {
         Stream<UserModel> results = query((provider, firstResultInQuery, maxResultsInQuery) -> {
-            if (provider instanceof UserQueryMethodsProvider) {
-                return ((UserQueryMethodsProvider)provider).getGroupMembersStream(realm, group, search, exact, firstResultInQuery, maxResultsInQuery);
+            if (provider instanceof UserQueryMethodsProvider methodsProvider) {
+                return methodsProvider.getGroupMembersStream(realm, group, search, exact, firstResultInQuery, maxResultsInQuery);
 
-            } else if (provider instanceof UserFederatedStorageProvider) {
+            } else if (provider instanceof UserFederatedStorageProvider storageProvider) {
                 // modify this if UserGroupMembershipFederatedStorage adds a getMembershipStream variant with search option.
-                return StreamsUtil.paginatedStream(((UserFederatedStorageProvider)provider).getMembershipStream(realm, group, null, null)
+                return StreamsUtil.paginatedStream(storageProvider.getMembershipStream(realm, group, null, null)
                         .map(id -> getUserById(realm, id))
                         .filter(user -> {
                             if (StringUtil.isBlank(search)) return true;
@@ -625,11 +625,11 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public Stream<UserModel> getRoleMembersStream(final RealmModel realm, final RoleModel role, Integer firstResult, Integer maxResults) {
         Stream<UserModel> results = query((provider, firstResultInQuery, maxResultsInQuery) -> {
-            if (provider instanceof UserQueryMethodsProvider) {
-                return ((UserQueryMethodsProvider)provider).getRoleMembersStream(realm, role, firstResultInQuery, maxResultsInQuery);
+            if (provider instanceof UserQueryMethodsProvider methodsProvider) {
+                return methodsProvider.getRoleMembersStream(realm, role, firstResultInQuery, maxResultsInQuery);
             }
-            else if (provider instanceof UserFederatedStorageProvider) {
-                return ((UserFederatedStorageProvider)provider).getRoleMembersStream(realm, role, firstResultInQuery, maxResultsInQuery).
+            else if (provider instanceof UserFederatedStorageProvider storageProvider) {
+                return storageProvider.getRoleMembersStream(realm, role, firstResultInQuery, maxResultsInQuery).
                         map(id -> getUserById(realm, id));
             }
             return Stream.empty();
@@ -655,8 +655,8 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public int getUsersCount(RealmModel realm, Set<String> groupIds) {
         return getTotalUserCountWithGracefulDegradation(realm, provider -> {
-            if (provider instanceof UserCountMethodsProvider) {
-                return ((UserCountMethodsProvider) provider).getUsersCount(realm, groupIds);
+            if (provider instanceof UserCountMethodsProvider methodsProvider) {
+                return methodsProvider.getUsersCount(realm, groupIds);
             }
             return 0;
         });
@@ -665,8 +665,8 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public int getUsersCount(RealmModel realm, String search) {
         return getTotalUserCountWithGracefulDegradation(realm, provider -> {
-            if (provider instanceof UserCountMethodsProvider) {
-                return ((UserCountMethodsProvider) provider).getUsersCount(realm, search);
+            if (provider instanceof UserCountMethodsProvider methodsProvider) {
+                return methodsProvider.getUsersCount(realm, search);
             }
             return 0;
         });
@@ -675,8 +675,8 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public int getUsersCount(RealmModel realm, String search, Set<String> groupIds) {
         return getTotalUserCountWithGracefulDegradation(realm, provider -> {
-            if (provider instanceof UserCountMethodsProvider) {
-                return ((UserCountMethodsProvider) provider).getUsersCount(realm, search, groupIds);
+            if (provider instanceof UserCountMethodsProvider methodsProvider) {
+                return methodsProvider.getUsersCount(realm, search, groupIds);
             }
             return 0;
         });
@@ -685,8 +685,8 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public int getUsersCount(RealmModel realm, Map<String, String> params) {
         return getTotalUserCountWithGracefulDegradation(realm, provider -> {
-            if (provider instanceof UserCountMethodsProvider) {
-                return ((UserCountMethodsProvider) provider).getUsersCount(realm, params);
+            if (provider instanceof UserCountMethodsProvider methodsProvider) {
+                return methodsProvider.getUsersCount(realm, params);
             }
             return 0;
         });
@@ -695,8 +695,8 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public int getUsersCount(RealmModel realm, Map<String, String> params, Set<String> groupIds) {
         return getTotalUserCountWithGracefulDegradation(realm, provider -> {
-            if (provider instanceof UserCountMethodsProvider) {
-                return ((UserCountMethodsProvider) provider).getUsersCount(realm, params, groupIds);
+            if (provider instanceof UserCountMethodsProvider methodsProvider) {
+                return methodsProvider.getUsersCount(realm, params, groupIds);
             }
             return 0;
         });
@@ -705,14 +705,14 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public Stream<UserModel> searchForUserStream(RealmModel realm, Map<String, String> attributes, Integer firstResult, Integer maxResults) {
         Stream<UserModel> results = query((provider, firstResultInQuery, maxResultsInQuery) -> {
-            if (provider instanceof UserQueryMethodsProvider) {
-                return ((UserQueryMethodsProvider)provider).searchForUserStream(realm, attributes, firstResultInQuery, maxResultsInQuery);
+            if (provider instanceof UserQueryMethodsProvider methodsProvider) {
+                return methodsProvider.searchForUserStream(realm, attributes, firstResultInQuery, maxResultsInQuery);
             }
             return Stream.empty();
         },
         (provider, firstResultInQuery, maxResultsInQuery) -> {
-            if (provider instanceof UserCountMethodsProvider) {
-                return ((UserCountMethodsProvider)provider).getUsersCount(realm, attributes);
+            if (provider instanceof UserCountMethodsProvider methodsProvider1) {
+                return methodsProvider1.getUsersCount(realm, attributes);
             }
             return 0;
         }
@@ -723,10 +723,10 @@ public class UserStorageManager extends AbstractStorageManager<UserStorageProvid
     @Override
     public Stream<UserModel> searchForUserByUserAttributeStream(RealmModel realm, String attrName, String attrValue) {
         Stream<UserModel> results = query((provider, firstResultInQuery, maxResultsInQuery) -> {
-            if (provider instanceof UserQueryMethodsProvider) {
-                return paginatedStream(((UserQueryMethodsProvider)provider).searchForUserByUserAttributeStream(realm, attrName, attrValue), firstResultInQuery, maxResultsInQuery);
-            } else if (provider instanceof UserFederatedStorageProvider) {
-                return  paginatedStream(((UserFederatedStorageProvider)provider).getUsersByUserAttributeStream(realm, attrName, attrValue)
+            if (provider instanceof UserQueryMethodsProvider methodsProvider) {
+                return paginatedStream(methodsProvider.searchForUserByUserAttributeStream(realm, attrName, attrValue), firstResultInQuery, maxResultsInQuery);
+            } else if (provider instanceof UserFederatedStorageProvider storageProvider) {
+                return  paginatedStream(storageProvider.getUsersByUserAttributeStream(realm, attrName, attrValue)
                         .map(id -> getUserById(realm, id))
                         .filter(Objects::nonNull), firstResultInQuery, maxResultsInQuery);
 

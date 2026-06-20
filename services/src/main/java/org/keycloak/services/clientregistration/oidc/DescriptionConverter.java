@@ -486,7 +486,7 @@ public class DescriptionConverter {
         response.setSubjectType(subjectType.toString().toLowerCase());
         if (subjectType.equals(SubjectType.PAIRWISE)) {
             // Get sectorIdentifier from 1st found
-            String sectorIdentifierUri = PairwiseSubMapperHelper.getSectorIdentifierUri(foundPairwiseMappers.get(0));
+            String sectorIdentifierUri = PairwiseSubMapperHelper.getSectorIdentifierUri(foundPairwiseMappers.getFirst());
             response.setSectorIdentifierUri(sectorIdentifierUri);
         }
 

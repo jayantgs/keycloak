@@ -36,11 +36,11 @@ public class KeycloakSanitizerMethod implements TemplateMethodModelEx {
     
     @Override
     public Object exec(List list) throws TemplateModelException {
-        if ((list.isEmpty()) || (list.get(0) == null)) {
+        if ((list.isEmpty()) || (list.getFirst() == null)) {
             throw new NullPointerException("Can not escape null value.");
         }
         
-        String html = list.get(0).toString();
+        String html = list.getFirst().toString();
 
         html = decodeHtmlFull(html);
 

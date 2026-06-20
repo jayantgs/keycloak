@@ -134,7 +134,7 @@ public class PartitionManager {
 
         private void installNewView() {
             var viewMembers = getPartitionAddresses();
-            var view = View.create(addressOf(cacheManagerList.get(0)), viewId.incrementAndGet(),
+            var view = View.create(addressOf(cacheManagerList.getFirst()), viewId.incrementAndGet(),
                     viewMembers.toArray(new Address[0]));
 
             log.info("Before installing new view...");
@@ -167,7 +167,7 @@ public class PartitionManager {
                 return;
             }
 
-            MergeView mv = new MergeView(view1.get(0).getAddress(), viewId.incrementAndGet(), allAddresses, allViews);
+            MergeView mv = new MergeView(view1.getFirst().getAddress(), viewId.incrementAndGet(), allAddresses, allViews);
             // Compute the merge digest, without it nodes would request the retransmission of all messages
             // Including those that were removed by STABLE earlier
             MutableDigest digest = new MutableDigest(allAddresses.toArray(new Address[0]));
@@ -183,7 +183,7 @@ public class PartitionManager {
         private View toView(List<JChannel> channels) {
             final List<Address> viewMembers = new ArrayList<>();
             for (JChannel c : channels) viewMembers.add(c.getAddress());
-            return View.create(channels.get(0).getAddress(), viewId.incrementAndGet(),
+            return View.create(channels.getFirst().getAddress(), viewId.incrementAndGet(),
                     viewMembers.toArray(new Address[0]));
         }
 

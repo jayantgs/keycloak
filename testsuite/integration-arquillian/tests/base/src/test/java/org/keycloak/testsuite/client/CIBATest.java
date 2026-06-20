@@ -2562,7 +2562,7 @@ public class CIBATest extends AbstractClientPoliciesTest {
 
             List<UserRepresentation> users = managedRealm.admin().users().search(username);
             assertThat(users.size(), is(1));
-            UserRepresentation user = users.get(0);
+            UserRepresentation user = users.getFirst();
 
             // Trigger brute force lockout with failed login attempts
             for (int i = 0; i < 3; i++) {
@@ -2647,7 +2647,7 @@ public class CIBATest extends AbstractClientPoliciesTest {
 
             List<UserRepresentation> users = managedRealm.admin().users().search(username);
             assertThat(users.size(), is(1));
-            UserRepresentation user = users.get(0);
+            UserRepresentation user = users.getFirst();
 
             // Trigger permanent brute force lockout with failed login attempts
             for (int i = 0; i < 3; i++) {
@@ -2686,7 +2686,7 @@ public class CIBATest extends AbstractClientPoliciesTest {
             // Re-enable user if permanently locked (permanent lockout disables the account)
             List<UserRepresentation> users = managedRealm.admin().users().search("nutzername-gelb");
             if (!users.isEmpty()) {
-                UserRepresentation userToRestore = users.get(0);
+                UserRepresentation userToRestore = users.getFirst();
                 userToRestore.setEnabled(true);
                 managedRealm.admin().users().get(userToRestore.getId()).update(userToRestore);
             }

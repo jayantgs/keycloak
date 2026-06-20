@@ -131,7 +131,7 @@ public class Picocli {
 
             var commandLineList = result.asCommandLineList();
 
-            CommandLine cl = commandLineList.get(commandLineList.size() - 1);
+            CommandLine cl = commandLineList.getLast();
 
             AbstractCommand currentCommand;
             if (cl.getCommand() instanceof AbstractCommand ac) {

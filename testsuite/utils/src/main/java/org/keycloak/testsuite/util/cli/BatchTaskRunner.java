@@ -54,7 +54,7 @@ class BatchTaskRunner {
         int firstInThisBatch;
         int countInThisBatch;
         int remaining;
-    };
+    }
 
 
     @FunctionalInterface

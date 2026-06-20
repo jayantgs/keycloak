@@ -49,12 +49,13 @@ import com.google.common.collect.ImmutableMap;
  */
 public class OidcMultipleClaimToRoleMappersTest extends OidcClaimToRoleMapperTest {
 
-    private static final String CLAIMS_OR_ATTRIBUTES = "[\n" +
-            "  {\n" +
-            "    \"key\": \"test attribute\",\n" +
-            "    \"value\": \"test value*\"\n" +
-            "  }\n" +
-            "]";
+    private static final String CLAIMS_OR_ATTRIBUTES = """
+            [
+              {
+                "key": "test attribute",
+                "value": "test value*"
+              }
+            ]""";
 
     @Override
     protected void createClaimToRoleMapper(String claimValue, IdentityProviderMapperSyncMode syncMode,

@@ -177,16 +177,13 @@ public class BaseWriter {
         if (attributeValues != null) {
             for (Object attributeValue : attributeValues) {
                 if (attributeValue != null) {
-                    if (attributeValue instanceof String) {
-                        writeStringAttributeValue((String) attributeValue);
-                    } else if (attributeValue instanceof NameIDType) {
-                    	writeNameIDTypeAttributeValue((NameIDType) attributeValue);
-                    } else if (attributeValue instanceof XMLGregorianCalendar) {
-                        writeDateAttributeValue((XMLGregorianCalendar) attributeValue);
-                    } else if (attributeValue instanceof Element) {
-                        writeElementAttributeValue((Element) attributeValue);
-                    } else
-                        throw logger.writerUnsupportedAttributeValueError(attributeValue.getClass().getName());
+                    switch (attributeValue) {
+                        case String string -> writeStringAttributeValue(string);
+                        case NameIDType type -> writeNameIDTypeAttributeValue(type);
+                        case XMLGregorianCalendar calendar -> writeDateAttributeValue(calendar);
+                        case Element element -> writeElementAttributeValue(element);
+                        case null, default -> throw logger.writerUnsupportedAttributeValueError(attributeValue.getClass().getName());
+                    }
                 } else {
                     writeStringAttributeValue(null);
                 }
@@ -261,8 +258,7 @@ public class BaseWriter {
         SubjectType.STSubType subType = subject.getSubType();
         if (subType != null) {
             BaseIDAbstractType baseID = subType.getBaseID();
-            if (baseID instanceof NameIDType) {
-                NameIDType nameIDType = (NameIDType) baseID;
+            if (baseID instanceof NameIDType nameIDType) {
                 write(nameIDType, new QName(ASSERTION_NSURI.get(), JBossSAMLConstants.NAMEID.get(), ASSERTION_PREFIX));
             }
             EncryptedElementType enc = subType.getEncryptedID();
@@ -294,13 +290,10 @@ public class BaseWriter {
         StaxUtil.writeStartElement(writer, PROTOCOL_PREFIX, JBossSAMLConstants.EXTENSIONS__PROTOCOL.get(), PROTOCOL_NSURI.get());
 
         for (Object o : extensions.getAny()) {
-            if (o instanceof Node) {
-                StaxUtil.writeDOMNode(writer, (Node) o);
-            } else if (o instanceof SamlProtocolExtensionsAwareBuilder.NodeGenerator) {
-                SamlProtocolExtensionsAwareBuilder.NodeGenerator ng = (SamlProtocolExtensionsAwareBuilder.NodeGenerator) o;
-                ng.write(writer);
-            } else {
-                throw logger.samlExtensionUnknownChild(o == null ? null : o.getClass());
+            switch (o) {
+                case Node node -> StaxUtil.writeDOMNode(writer, node);
+                case SamlProtocolExtensionsAwareBuilder.NodeGenerator ng -> ng.write(writer);
+                case null, default -> throw logger.samlExtensionUnknownChild(o == null ? null : o.getClass());
             }
         }
 
@@ -359,8 +352,7 @@ public class BaseWriter {
             StaxUtil.writeAttribute(writer, JBossSAMLConstants.ADDRESS.get(), address);
         }
 
-        if (subjectConfirmationData instanceof KeyInfoConfirmationDataType) {
-            KeyInfoConfirmationDataType kicd = (KeyInfoConfirmationDataType) subjectConfirmationData;
+        if (subjectConfirmationData instanceof KeyInfoConfirmationDataType kicd) {
             KeyInfoType keyInfo = (KeyInfoType) kicd.getAnyType();
             StaxWriterUtil.writeKeyInfo(writer, keyInfo);
             /*

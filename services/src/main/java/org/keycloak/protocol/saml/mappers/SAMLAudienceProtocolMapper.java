@@ -100,7 +100,7 @@ public class SAMLAudienceProtocolMapper extends AbstractSAMLProtocolMapper imple
 
     protected static AudienceRestrictionType locateAudienceRestriction(ResponseType response) {
         try {
-            return response.getAssertions().get(0).getAssertion().getConditions().getConditions()
+            return response.getAssertions().getFirst().getAssertion().getConditions().getConditions()
                     .stream()
                     .filter(AudienceRestrictionType.class::isInstance)
                     .map(AudienceRestrictionType.class::cast)

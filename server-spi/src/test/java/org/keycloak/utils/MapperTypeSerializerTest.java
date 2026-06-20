@@ -59,7 +59,7 @@ public class MapperTypeSerializerTest {
         // Deserialize with some multivalued value
         Map<String, List<String>> deserialized = MapperTypeSerializer.deserialize("[{\"key\":\"attr2\",\"value\":\"Orange\"},{\"key\":\"attr1\",\"value\":\"Apple\"},{\"key\":\"attr2\",\"value\":\"Peach\"}]");
         Assert.assertEquals(deserialized.get("attr1").size(), 1);
-        Assert.assertEquals(deserialized.get("attr1").get(0), "Apple");
+        Assert.assertEquals(deserialized.get("attr1").getFirst(), "Apple");
         Assert.assertEquals(deserialized.get("attr2").size(), 2);
         Assert.assertTrue(deserialized.get("attr2").contains("Orange"));
         Assert.assertTrue(deserialized.get("attr2").contains("Peach"));

@@ -128,7 +128,7 @@ public class KcSamlLogoutTest extends AbstractInitializedBaseBrokerTest {
                         .transformObject(saml2Object -> {
                             assertThat(saml2Object, isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
                             ResponseType loginResp1 = (ResponseType) saml2Object;
-                            final AssertionType firstAssertion = loginResp1.getAssertions().get(0).getAssertion();
+                            final AssertionType firstAssertion = loginResp1.getAssertions().getFirst().getAssertion();
                             assertThat(firstAssertion, Matchers.notNullValue());
                             assertThat(firstAssertion.getSubject().getSubType().getBaseID(), instanceOf(NameIDType.class));
 

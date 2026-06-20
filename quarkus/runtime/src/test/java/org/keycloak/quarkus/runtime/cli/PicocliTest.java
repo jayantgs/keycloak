@@ -20,7 +20,6 @@ package org.keycloak.quarkus.runtime.cli;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -838,8 +837,8 @@ public class PicocliTest extends AbstractConfigurationTest {
 
     @Test
     public void quarkusRuntimeChangeNoError() throws IOException {
-        Path conf = Paths.get("src/test/resources/");
-        Path tmp = Paths.get("target/home-tmp");
+        Path conf = Path.of("src/test/resources/");
+        Path tmp = Path.of("target/home-tmp");
         FileUtils.copyDirectory(conf.toFile(), tmp.toFile());
         Files.delete(tmp.resolve("conf/quarkus.properties"));
         Environment.setHomeDir(tmp);

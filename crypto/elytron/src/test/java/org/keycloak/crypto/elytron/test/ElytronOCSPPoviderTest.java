@@ -52,7 +52,7 @@ public class ElytronOCSPPoviderTest  extends ElytronOCSPProvider {
         List<String> luri = getResponderURIs(cert);
 
         assertEquals(1, luri.size());
-        assertEquals("http://test.localhost/check", luri.get(0));
+        assertEquals("http://test.localhost/check", luri.getFirst());
 
     }
 

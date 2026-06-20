@@ -692,7 +692,7 @@ public class LDAPStorageProviderFactory implements UserStorageProviderFactory<LD
                         Optional<UserModel> userModelOptional = UserStoragePrivateUtil.userLocalStorage(session)
                                 .searchForUserByUserAttributeStream(currentRealm, LDAPConstants.LDAP_ID, ldapUser.getUuid())
                                 .findFirst();
-                        if (!userModelOptional.isPresent() && currentUserLocal == null) {
+                        if (userModelOptional.isEmpty() && currentUserLocal == null) {
                             // Add new user to Keycloak
                             exists.value = false;
                             ldapFedProvider.importUserFromLDAP(session, currentRealm, ldapUser);

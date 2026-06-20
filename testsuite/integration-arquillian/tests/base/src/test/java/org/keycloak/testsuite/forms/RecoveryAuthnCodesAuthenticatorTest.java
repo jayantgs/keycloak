@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
 import org.keycloak.admin.client.resource.AuthenticationManagementResource;
@@ -197,7 +198,7 @@ public class RecoveryAuthnCodesAuthenticatorTest extends AbstractChangeImportedU
         List<UserSessionRepresentation> sessions = testUser.getUserSessions();
         if (logoutOtherSessions) {
             assertEquals(1, sessions.size());
-            assertEquals(event2.getSessionId(), sessions.iterator().next().getId());
+            assertEquals(event2.getSessionId(), sessions.getFirst().getId());
         } else {
             assertEquals(2, sessions.size());
             MatcherAssert.assertThat(sessions.stream().map(UserSessionRepresentation::getId).collect(Collectors.toList()),
@@ -432,7 +433,7 @@ public class RecoveryAuthnCodesAuthenticatorTest extends AbstractChangeImportedU
 
             generatedRecoveryAuthnCodes.forEach(code -> System.out.println(code));
             for(int i=0; i < (BRUTE_FORCE_FAIL_ATTEMPTS - 1); i++) {
-                long randomNumber = (long)Math.random()*1000000000000L;
+                long randomNumber = (long)ThreadLocalRandom.current().nextDouble()*1000000000000L;
                 enterRecoveryAuthnCodePage.enterRecoveryAuthnCode(String.valueOf(randomNumber));
                 enterRecoveryAuthnCodePage.clickSignInButton();
                 enterRecoveryAuthnCodePage.assertCurrent();
@@ -525,7 +526,7 @@ public class RecoveryAuthnCodesAuthenticatorTest extends AbstractChangeImportedU
         AccountCredentialResource.CredentialContainer recoveryCode = credentials.stream()
                 .filter(credential -> RecoveryAuthnCodesCredentialModel.TYPE.equals(credential.getType()))
                 .findFirst().get();
-        return recoveryCode.getUserCredentialMetadatas().get(0);
+        return recoveryCode.getUserCredentialMetadatas().getFirst();
     }
 
 }

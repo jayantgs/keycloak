@@ -128,8 +128,8 @@ public abstract class AbstractPairwiseSubMapper extends AbstractOIDCProtocolMapp
     @Override
     public final void validateConfig(KeycloakSession session, RealmModel realm, ProtocolMapperContainerModel mapperContainer, ProtocolMapperModel mapperModel) throws ProtocolMapperConfigException {
         ClientModel client = null;
-        if (mapperContainer instanceof ClientModel) {
-            client = (ClientModel) mapperContainer;
+        if (mapperContainer instanceof ClientModel model) {
+            client = model;
             PairwiseSubMapperValidator.validate(session, client, mapperModel);
         }
         validateAdditionalConfig(session, realm, mapperContainer, mapperModel);

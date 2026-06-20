@@ -73,10 +73,12 @@ public abstract class SdJwtCreationAndSigningTest {
         final long nbf = now.minus(5, ChronoUnit.SECONDS).getEpochSecond();
         final long exp = now.plus(60, ChronoUnit.SECONDS).getEpochSecond();
 
-        String disclosurePayload = "{\n" +
-            "  \"given_name\": \"Carlos\",\n" +
-            "  \"family_name\": \"Norris\"\n" +
-            "}";
+        String disclosurePayload = """
+            {
+              "given_name": "Carlos",
+              "family_name": "Norris"
+            }\
+            """;
         ObjectNode disclosures = JsonSerialization.readValue(disclosurePayload, ObjectNode.class);
         DisclosureSpec disclosureSpec = DisclosureSpec.builder()
                                                       .withUndisclosedClaim("given_name", "123456789")
@@ -214,10 +216,12 @@ public abstract class SdJwtCreationAndSigningTest {
                                                    .withAudience(audience)
                                                    .build();
 
-        String disclosurePayload = "{\n" +
-            "  \"given_name\": \"Carlos\",\n" +
-            "  \"family_name\": \"Norris\"\n" +
-            "}";
+        String disclosurePayload = """
+            {
+              "given_name": "Carlos",
+              "family_name": "Norris"
+            }\
+            """;
         ObjectNode disclosures = JsonSerialization.readValue(disclosurePayload, ObjectNode.class);
         DisclosureSpec disclosureSpec = DisclosureSpec.builder()
                                                       .withUndisclosedClaim("given_name", "123456789")

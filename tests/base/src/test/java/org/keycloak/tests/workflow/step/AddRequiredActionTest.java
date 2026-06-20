@@ -51,10 +51,10 @@ public class AddRequiredActionTest extends AbstractWorkflowTest {
                 .untilAsserted(() -> {
                     var users = managedRealm.admin().users().search("myuser");
                     assertThat(users, hasSize(1));
-                    var userRepresentation = users.get(0);
+                    var userRepresentation = users.getFirst();
                     Assertions.assertTrue(userRepresentation.getRequiredActions() != null && !userRepresentation.getRequiredActions().isEmpty());
                     assertThat(userRepresentation.getRequiredActions(), hasSize(1));
-                    assertThat(userRepresentation.getRequiredActions().get(0), is(UserModel.RequiredAction.UPDATE_PASSWORD.name()));
+                    assertThat(userRepresentation.getRequiredActions().getFirst(), is(UserModel.RequiredAction.UPDATE_PASSWORD.name()));
                 });
     }
 

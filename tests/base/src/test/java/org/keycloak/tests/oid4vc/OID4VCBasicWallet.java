@@ -407,7 +407,7 @@ public class OID4VCBasicWallet {
 
             String scope = ctx.getScope();
             String issuerState = offer.getIssuerState();
-            String credConfigId = offer.getCredentialConfigurationIds().get(0);
+            String credConfigId = offer.getCredentialConfigurationIds().getFirst();
             if (!ctx.getCredentialConfigurationId().equals(credConfigId)) {
                 SupportedCredentialConfiguration credConfig = getIssuerMetadata(ctx).getCredentialsSupported().get(credConfigId);
                 scope = credConfig.getScope();
@@ -582,10 +582,10 @@ public class OID4VCBasicWallet {
         assertTrue(jwtAuthDetails != null && !jwtAuthDetails.isEmpty(), "No authorization_details in AccessTokenJWT");
 
         assertEquals(1, tokenAuthDetails.size(), "Expected one authorization_details entry");
-        var tokenAuthDetail = tokenAuthDetails.get(0);
+        var tokenAuthDetail = tokenAuthDetails.getFirst();
 
         assertEquals(1, jwtAuthDetails.size(), "Expected one authorization_details entry");
-        var jwtAuthDetail = jwtAuthDetails.get(0);
+        var jwtAuthDetail = jwtAuthDetails.getFirst();
 
         assertEquals(ctx.getCredentialConfigurationId(), tokenAuthDetail.getCredentialConfigurationId());
         assertEquals(tokenAuthDetail, jwtAuthDetail);

@@ -114,7 +114,7 @@ public class ConditionalUserAttributeAuthenticatorTest extends AbstractTestRealm
             loginUsernameOnlyPage.assertCurrent();
             loginUsernameOnlyPage.login(user);
     
-            final String testUserId = managedRealm.admin().users().search(user).get(0).getId();
+            final String testUserId = managedRealm.admin().users().search(user).getFirst().getId();
     
             passwordPage.assertCurrent();
             passwordPage.login(PASSWORD);

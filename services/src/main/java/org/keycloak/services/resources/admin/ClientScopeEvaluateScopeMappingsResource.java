@@ -112,7 +112,7 @@ public class ClientScopeEvaluateScopeMappingsResource {
         Set<RoleModel> grantedRoles = getGrantedRoles(session).collect(Collectors.toSet());
 
         return roleContainer.getRolesStream()
-                .filter(((Predicate<RoleModel>) grantedRoles::contains).negate())
+                .filter(Predicate.not(grantedRoles::contains))
                 .map(ModelToRepresentation::toBriefRepresentation);
     }
 

@@ -74,7 +74,7 @@ public abstract class AbstractRARParserTest extends AbstractTestRealmKeycloakTes
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userId = adminClient.realm("test").users().search("rar-test", true).get(0).getId();
+        userId = adminClient.realm("test").users().search("rar-test", true).getFirst().getId();
     }
 
     @Before

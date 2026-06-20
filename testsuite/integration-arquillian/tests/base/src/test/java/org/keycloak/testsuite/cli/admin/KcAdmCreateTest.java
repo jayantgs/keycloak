@@ -75,20 +75,22 @@ public class KcAdmCreateTest extends AbstractAdmCliTest {
             assertExitCodeAndStreamSizes(exe, 0, 0, 1);
 
             // create configuration from file using stdin redirect ... output an object
-            String content = "{\n" +
-                    "        \"clientId\": \"my_client\",\n" +
-                    "        \"enabled\": true,\n" +
-                    "        \"redirectUris\": [\"http://localhost:8980/myapp/*\"],\n" +
-                    "        \"serviceAccountsEnabled\": true,\n" +
-                    "        \"name\": \"My Client App\",\n" +
-                    "        \"implicitFlowEnabled\": false,\n" +
-                    "        \"publicClient\": true,\n" +
-                    "        \"webOrigins\": [\"http://localhost:8980/myapp\"],\n" +
-                    "        \"consentRequired\": false,\n" +
-                    "        \"baseUrl\": \"http://localhost:8980/myapp\",\n" +
-                    "        \"bearerOnly\": true,\n" +
-                    "        \"standardFlowEnabled\": true\n" +
-                    "}";
+            String content = """
+                    {
+                            "clientId": "my_client",
+                            "enabled": true,
+                            "redirectUris": ["http://localhost:8980/myapp/*"],
+                            "serviceAccountsEnabled": true,
+                            "name": "My Client App",
+                            "implicitFlowEnabled": false,
+                            "publicClient": true,
+                            "webOrigins": ["http://localhost:8980/myapp"],
+                            "consentRequired": false,
+                            "baseUrl": "http://localhost:8980/myapp",
+                            "bearerOnly": true,
+                            "standardFlowEnabled": true
+                    }\
+                    """;
 
             try (TempFileResource tmpFile = new TempFileResource(initTempFile(".json", content))) {
 

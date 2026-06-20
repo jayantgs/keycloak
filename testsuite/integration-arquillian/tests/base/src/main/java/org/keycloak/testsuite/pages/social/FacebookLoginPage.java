@@ -48,7 +48,7 @@ public class FacebookLoginPage extends AbstractSocialLoginPage {
         // Check if allowing cookies is required and eventually allow them
         List<WebElement> allowCookiesButton = driver.findElements(By.xpath(allowAllCookiesLocator));
         if (allowCookiesButton.size() > 0)
-            allowCookiesButton.get(0).click();
+            allowCookiesButton.getFirst().click();
 
         if (driver.findElements(By.xpath(continueButtonLocator)).isEmpty()){ //on first login
             emailInput.clear();

@@ -268,8 +268,8 @@ public class UserAttributesTest extends AbstractUserTest {
         updateUser(managedRealm.admin().users().get(user1Id), user1);
 
         user1 = managedRealm.admin().users().get(user1Id).toRepresentation();
-        assertEquals("foo", user1.getAttributes().get("usercertificate").get(0));
-        assertEquals("bar", user1.getAttributes().get("saml.persistent.name.id.for.foo").get(0));
+        assertEquals("foo", user1.getAttributes().get("usercertificate").getFirst());
+        assertEquals("bar", user1.getAttributes().get("saml.persistent.name.id.for.foo").getFirst());
         assertFalse(user1.getAttributes().containsKey(LDAPConstants.LDAP_ID));
     }
 
@@ -282,7 +282,7 @@ public class UserAttributesTest extends AbstractUserTest {
         // there should be only one user
         assertThat(users, hasSize(1));
         // test there are only 2 attributes imported from json file, attribute "key3" : [ null ] shouldn't be imported
-        assertThat(users.get(0).getAttributes().size(), equalTo(2));
+        assertThat(users.getFirst().getAttributes().size(), equalTo(2));
     }
 
     @Test
@@ -317,7 +317,7 @@ public class UserAttributesTest extends AbstractUserTest {
 
     private void assertAttributeValue(String expectedValue, List<String> attrValues) {
         Assertions.assertEquals(1, attrValues.size());
-        Assertions.assertEquals(expectedValue, attrValues.get(0));
+        Assertions.assertEquals(expectedValue, attrValues.getFirst());
     }
 
     public static class UserAttributesServerConfig implements KeycloakServerConfig {

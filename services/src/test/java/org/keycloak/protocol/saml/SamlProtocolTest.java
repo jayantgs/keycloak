@@ -2312,6 +2312,6 @@ public class SamlProtocolTest {
         public boolean hasScope(RoleModel role) {
             return false;
         }
-    };
+    }
 
 }

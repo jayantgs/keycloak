@@ -382,7 +382,7 @@ public abstract class AbstractRegCliTest extends AbstractCliTest {
                 " --realm test " + credentials + " " + extraOptions + " -s clientId=test-client -o");
 
         Assertions.assertEquals(0, exe.exitCode(), "exitCode == 0");
-        Assertions.assertEquals(loginMessage, exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals(loginMessage, exe.stderrLines().getFirst(), "login message");
 
         ClientRepresentation client = JsonSerialization.readValue(exe.stdout(), ClientRepresentation.class);
         Assertions.assertEquals("test-client", client.getClientId(), "clientId");

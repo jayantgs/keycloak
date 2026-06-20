@@ -132,7 +132,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
         organization.members().inviteExistingUser(user.getId()).close();
         List<OrganizationInvitationRepresentation> list = organization.invitations().list();
         assertThat(list, Matchers.hasSize(1));
-        OrganizationInvitationRepresentation invitation = list.get(0);
+        OrganizationInvitationRepresentation invitation = list.getFirst();
         assertThat(PENDING, equalTo(invitation.getStatus()));
 
         acceptInvitation(organization, user);
@@ -146,7 +146,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
         try (
             OrganizationAttributeUpdater oau = new OrganizationAttributeUpdater(organization).setRedirectUrl(OAuthClient.APP_AUTH_ROOT).update();
-            Response response = organization.members().inviteExistingUser(user.getId());
+            Response response = organization.members().inviteExistingUser(user.getId())
         ) {
             assertThat(response.getStatus(), equalTo(Response.Status.NO_CONTENT.getStatusCode()));
 
@@ -162,7 +162,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
         try (
                 OrganizationAttributeUpdater oau = new OrganizationAttributeUpdater(organization).setRedirectUrl(OAuthClient.APP_AUTH_ROOT).update();
-                Response response = organization.members().inviteExistingUser(user.getId());
+                Response response = organization.members().inviteExistingUser(user.getId())
         ) {
             assertThat(response.getStatus(), equalTo(Response.Status.NO_CONTENT.getStatusCode()));
 
@@ -198,7 +198,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
         try (
             OrganizationAttributeUpdater oau = new OrganizationAttributeUpdater(organization).setRedirectUrl(OAuthClient.APP_AUTH_ROOT).update();
-            Response response = organization.members().inviteUser(user.getEmail(), "Homer", "Simpson");
+            Response response = organization.members().inviteUser(user.getEmail(), "Homer", "Simpson")
         ) {
             assertThat(response.getStatus(), equalTo(Response.Status.NO_CONTENT.getStatusCode()));
 
@@ -216,7 +216,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
             ClientAttributeUpdater cau = ClientAttributeUpdater.forClient(adminClient, TEST_REALM_NAME, Constants.ACCOUNT_MANAGEMENT_CLIENT_ID)
                 .setBaseUrl(OAuthClient.APP_AUTH_ROOT)
                 .update();
-            Response response = organization.members().inviteExistingUser(user.getId());
+            Response response = organization.members().inviteExistingUser(user.getId())
         ) {
             assertThat(response.getStatus(), equalTo(Response.Status.NO_CONTENT.getStatusCode()));
 
@@ -235,7 +235,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
         try (
             ClientAttributeUpdater cau = ClientAttributeUpdater.forClient(adminClient, TEST_REALM_NAME, Constants.ACCOUNT_MANAGEMENT_CLIENT_ID)
                 .setBaseUrl(OAuthClient.APP_AUTH_ROOT)
-                .update();
+                .update()
         ) {
             organization.members().inviteUser(email, firstName, lastName).close();
 
@@ -243,10 +243,10 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
             List<UserRepresentation> users = managedRealm.admin().users().searchByEmail(email, true);
             assertThat(users, not(empty()));
-            MemberRepresentation member = organization.members().member(users.get(0).getId()).toRepresentation();
+            MemberRepresentation member = organization.members().member(users.getFirst().getId()).toRepresentation();
             Assertions.assertNotNull(member);
             assertThat(member.getMembershipType(), equalTo(MembershipType.MANAGED));
-            getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.get(0).getId()).remove());
+            getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.getFirst().getId()).remove());
 
             assertThat(driver.getTitle(), containsString("AUTH_RESPONSE"));
         }
@@ -285,10 +285,10 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
         List<UserRepresentation> users = managedRealm.admin().users().searchByEmail(email, true);
         assertThat(users, not(empty()));
         // user is a member
-        MemberRepresentation member = organization.members().member(users.get(0).getId()).toRepresentation();
+        MemberRepresentation member = organization.members().member(users.getFirst().getId()).toRepresentation();
         Assertions.assertNotNull(member);
         assertThat(member.getMembershipType(), equalTo(MembershipType.MANAGED));
-        getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.get(0).getId()).remove());
+        getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.getFirst().getId()).remove());
 
         // authenticated to the account console
         Assertions.assertTrue(driver.getPageSource().contains("Account Management"));
@@ -362,10 +362,10 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
         List<UserRepresentation> users = managedRealm.admin().users().searchByEmail(email, true);
         assertThat(users, not(empty()));
         // user is a member
-        MemberRepresentation member = organization.members().member(users.get(0).getId()).toRepresentation();
+        MemberRepresentation member = organization.members().member(users.getFirst().getId()).toRepresentation();
         Assertions.assertNotNull(member);
         assertThat(member.getMembershipType(), equalTo(MembershipType.MANAGED));
-        getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.get(0).getId()).remove());
+        getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.getFirst().getId()).remove());
 
         // authenticated to the account console
         Assertions.assertTrue(driver.getPageSource().contains("Account Management"));
@@ -381,7 +381,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
         try (
             OrganizationAttributeUpdater oau = new OrganizationAttributeUpdater(organization).setRedirectUrl(OAuthClient.APP_AUTH_ROOT).update();
-            Response response = organization.members().inviteUser(email, firstName, lastName);
+            Response response = organization.members().inviteUser(email, firstName, lastName)
         ) {
             assertThat(response.getStatus(), equalTo(Response.Status.NO_CONTENT.getStatusCode()));
 
@@ -390,10 +390,10 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
             List<UserRepresentation> users = managedRealm.admin().users().searchByEmail(email, true);
             assertThat(users, not(empty()));
             // user is a member
-            MemberRepresentation member = organization.members().member(users.get(0).getId()).toRepresentation();
+            MemberRepresentation member = organization.members().member(users.getFirst().getId()).toRepresentation();
             Assertions.assertNotNull(member);
             assertThat(member.getMembershipType(), equalTo(MembershipType.MANAGED));
-            getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.get(0).getId()).remove());
+            getCleanup().addCleanup(() -> managedRealm.admin().users().get(users.getFirst().getId()).remove());
 
             // authenticated to the app
             assertThat(driver.getTitle(), containsString("AUTH_RESPONSE"));
@@ -419,7 +419,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
             List<MemberRepresentation> memberByEmail = organization.members().search(email, Boolean.TRUE, null, null);
             assertThat(memberByEmail, Matchers.hasSize(1));
-            assertThat(memberByEmail.get(0).getMembershipType(), equalTo(MembershipType.MANAGED));
+            assertThat(memberByEmail.getFirst().getMembershipType(), equalTo(MembershipType.MANAGED));
         }
     }
 
@@ -458,7 +458,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
             List<MemberRepresentation> memberByEmail = organization.members().search(email, Boolean.TRUE, null, null);
             assertThat(memberByEmail, Matchers.hasSize(1));
-            assertThat(memberByEmail.get(0).getMembershipType(), equalTo(MembershipType.MANAGED));
+            assertThat(memberByEmail.getFirst().getMembershipType(), equalTo(MembershipType.MANAGED));
         }
     }
 
@@ -508,7 +508,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
         assertThat(text, Matchers.containsString(("This link will expire within 12 hours")));
         assertThat(text, Matchers.containsString(("<p>If you don&#39;t want to join the organization, just ignore this message.</p>")));
 
-        String orgToken = UriUtils.parseQueryParameters(link, false).values().stream().map(strings -> strings.get(0)).findFirst().orElse(null);
+        String orgToken = UriUtils.parseQueryParameters(link, false).values().stream().map(strings -> strings.getFirst()).findFirst().orElse(null);
         Assertions.assertNotNull(orgToken);
 
         return link;
@@ -526,7 +526,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
             List<OrganizationInvitationRepresentation> list = organization.invitations().list();
             assertThat(list, Matchers.hasSize(1));
-            OrganizationInvitationRepresentation invitation = list.get(0);
+            OrganizationInvitationRepresentation invitation = list.getFirst();
             assertThat(EXPIRED, equalTo(invitation.getStatus()));
 
             String link = getInvitationLinkFromEmail();
@@ -632,7 +632,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
             // Get the invitation ID and delete it from the database
             List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
             assertThat(invitations, Matchers.hasSize(1));
-            String invitationId = invitations.get(0).getId();
+            String invitationId = invitations.getFirst().getId();
             
             // Delete the invitation from the database
             try (Response deleteResponse = organization.invitations().delete(invitationId)) {
@@ -669,7 +669,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
             // Get the invitation ID and delete it from the database
             List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
             assertThat(invitations, Matchers.hasSize(1));
-            String invitationId = invitations.get(0).getId();
+            String invitationId = invitations.getFirst().getId();
             
             // Delete the invitation from the database
             try (Response deleteResponse = organization.invitations().delete(invitationId)) {
@@ -704,14 +704,14 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
         List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
 
         assertThat(invitations, Matchers.hasSize(1));
-        OrganizationInvitationRepresentation firstInvitation = invitations.get(0);
+        OrganizationInvitationRepresentation firstInvitation = invitations.getFirst();
 
         try (Response response = organization.invitations().resend(firstInvitation.getId())) {
             assertThat(response.getStatus(), equalTo(Response.Status.NO_CONTENT.getStatusCode()));
             // Get the invitation ID and delete it from the database
             invitations = organization.invitations().list();
             assertThat(invitations, Matchers.hasSize(1));
-            String invitationId = invitations.get(0).getId();
+            String invitationId = invitations.getFirst().getId();
             assertThat(invitationId, not(equalTo(firstInvitation.getId())));
 
             // Now try to re-use the first invitation link (should fail)
@@ -741,7 +741,7 @@ public class OrganizationInvitationLinkTest extends AbstractOrganizationTest {
 
         List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
         assertThat(invitations, Matchers.hasSize(1));
-        OrganizationInvitationRepresentation invitation = invitations.get(0);
+        OrganizationInvitationRepresentation invitation = invitations.getFirst();
         try (Response response = organization.invitations().resend(invitation.getId())) {
             assertThat(response.getStatus(), equalTo(Response.Status.NO_CONTENT.getStatusCode()));
 

@@ -920,7 +920,7 @@ public abstract class StandardTokenExchangeV2Test extends AbstractClientPolicies
                 .update();
              ClientAttributeUpdater clientUpdater2 = ClientAttributeUpdater.forClient(adminClient, TEST, "subject-client")
                      .setOptionalClientScopes(List.of(OAuth2Constants.OFFLINE_ACCESS))
-                     .update();
+                     .update()
         ) {
             // Login with "scope=offline_access" . Will create offline user-session
             String accessToken = resourceOwnerLogin("mike", "password", "subject-client", "secret", OAuth2Constants.OFFLINE_ACCESS).getAccessToken();
@@ -958,7 +958,7 @@ public abstract class StandardTokenExchangeV2Test extends AbstractClientPolicies
                 .update();
              ClientAttributeUpdater clientUpdater2 = ClientAttributeUpdater.forClient(adminClient, TEST, "subject-client")
                      .setOptionalClientScopes(List.of(OAuth2Constants.OFFLINE_ACCESS))
-                     .update();
+                     .update()
         ) {
             // Login with "scope=offline_access" . Will create offline user-session
             String accessToken = resourceOwnerLogin("mike", "password", "subject-client", "secret", OAuth2Constants.OFFLINE_ACCESS).getAccessToken();
@@ -1257,7 +1257,7 @@ public abstract class StandardTokenExchangeV2Test extends AbstractClientPolicies
 
                 ClientAttributeUpdater clientUpdater2 = ClientAttributeUpdater.forClient(adminClient, TEST, "requester-client-2")
                         .setAttribute(OIDCConfigAttributes.STANDARD_TOKEN_EXCHANGE_REFRESH_ENABLED, OIDCAdvancedConfigWrapper.TokenExchangeRefreshTokenEnabled.SAME_SESSION.name())
-                        .update();
+                        .update()
         ) {
             accessTokenResponse = resourceOwnerLogin("john", "password", "subject-client", "secret");
             tokenExchangeResponse1 = tokenExchange(accessTokenResponse.getAccessToken(), "requester-client", "secret", null, OAuth2Constants.REFRESH_TOKEN_TYPE);

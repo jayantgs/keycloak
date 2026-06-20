@@ -21,7 +21,6 @@ import java.io.File;
 import java.io.FilenameFilter;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Map;
@@ -63,7 +62,7 @@ public final class Environment {
     }
 
     public static Optional<Path> getHomePath() {
-        return getHomeDir().map(Paths::get);
+        return getHomeDir().map(Path::of);
     }
 
     public static Optional<String> getDataDir() {

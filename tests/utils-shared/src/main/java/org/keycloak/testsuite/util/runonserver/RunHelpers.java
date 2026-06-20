@@ -73,7 +73,7 @@ public class RunHelpers {
                     UserModel user = session.users().getUserByUsername(realm, username);
                     List<CredentialModel> storedCredentialsByType = user.credentialManager().getStoredCredentialsByTypeStream(CredentialRepresentation.PASSWORD)
                             .collect(Collectors.toList());
-                    return storedCredentialsByType.get(0);
+                    return storedCredentialsByType.getFirst();
                 };
             }
 

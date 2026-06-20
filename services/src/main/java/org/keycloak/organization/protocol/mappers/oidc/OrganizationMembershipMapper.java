@@ -135,7 +135,7 @@ public class OrganizationMembershipMapper extends AbstractOIDCProtocolMapper imp
         UserModel user = userSession.getUser();
 
         if (organizations.size() == 1) {
-            context.setOrganization(organizations.get(0));
+            context.setOrganization(organizations.getFirst());
         }
 
         Object claim = resolveValue(effectiveModel, user, organizations);
@@ -164,7 +164,7 @@ public class OrganizationMembershipMapper extends AbstractOIDCProtocolMapper imp
         }
 
         if (!OIDCAttributeMapperHelper.isMultivalued(model)) {
-            return organizations.get(0).getAlias();
+            return organizations.getFirst().getAlias();
         }
 
         Map<String, Map<String, Object>> value = new HashMap<>();

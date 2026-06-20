@@ -33,7 +33,7 @@ public class OID4VCTimeNormalizationSdJwtTest extends OID4VCTimeNormalizationTes
         CredentialResponse credentialResponse = issueCredentialForScope(sdJwtTypeCredentialScope);
         assertNotNull(credentialResponse, "Credential response should not be null");
 
-        SdJwtVP sdJwtVP = SdJwtVP.of(credentialResponse.getCredentials().get(0).getCredential().toString());
+        SdJwtVP sdJwtVP = SdJwtVP.of(credentialResponse.getCredentials().getFirst().getCredential().toString());
         JsonWebToken jwt = TokenVerifier.create(sdJwtVP.getIssuerSignedJWT().getJws(), JsonWebToken.class).getToken();
         Long iat = jwt.getIat();
         assertNotNull(iat, "iat should be present");

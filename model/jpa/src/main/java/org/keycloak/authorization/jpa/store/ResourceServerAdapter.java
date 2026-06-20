@@ -107,8 +107,8 @@ public class ResourceServerAdapter extends AbstractAuthorizationModel implements
     }
 
     public static ResourceServerEntity toEntity(EntityManager em, ResourceServer resource) {
-        if (resource instanceof ResourceServerAdapter) {
-            return ((ResourceServerAdapter)resource).getEntity();
+        if (resource instanceof ResourceServerAdapter adapter) {
+            return adapter.getEntity();
         } else {
             return em.getReference(ResourceServerEntity.class, resource.getId());
         }

@@ -203,7 +203,7 @@ public class ClientUrisPatternExecutorTest extends AbstractClientPoliciesTest {
         Assertions.assertEquals("Invalid " + fieldName, cpe.getErrorDetail());
 
         //try to update with invalid field
-        ClientRepresentation cRep = realm.admin().clients().findByClientId(validClientId).get(0);
+        ClientRepresentation cRep = realm.admin().clients().findByClientId(validClientId).getFirst();
         cpe = Assertions.assertThrows(ClientPolicyException.class, ()
                 -> updateClientByAdmin(realm, cRep.getId(), (ClientRepresentation c) -> setter.accept(c, INVALID_URL)));
         Assertions.assertEquals("Invalid " + fieldName, cpe.getErrorDetail());

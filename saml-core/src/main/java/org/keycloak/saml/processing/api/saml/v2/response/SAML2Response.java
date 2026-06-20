@@ -445,14 +445,10 @@ public class SAML2Response {
 
         SAMLResponseWriter writer = new SAMLResponseWriter(StaxUtil.getXMLStreamWriter(bos));
 
-        if (responseType instanceof ArtifactResponseType) {
-            ArtifactResponseType response = (ArtifactResponseType) responseType;
-            writer.write(response);
-        } else if (responseType instanceof ResponseType) {
-            ResponseType response = (ResponseType) responseType;
-            writer.write(response);
-        } else {
-            writer.write(responseType, new QName(PROTOCOL_NSURI.get(), JBossSAMLConstants.LOGOUT_RESPONSE.get(), "samlp"));
+        switch (responseType) {
+            case ArtifactResponseType response -> writer.write(response);
+            case ResponseType response -> writer.write(response);
+            case null, default -> writer.write(responseType, new QName(PROTOCOL_NSURI.get(), JBossSAMLConstants.LOGOUT_RESPONSE.get(), "samlp"));
         }
 
         return DocumentUtil.getDocument(new ByteArrayInputStream(bos.toByteArray()));

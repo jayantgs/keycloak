@@ -238,7 +238,7 @@ public class WorkflowConcurrencyTest extends AbstractWorkflowTest {
             WorkflowStateProvider provider = session.getProvider(WorkflowStateProvider.class);
             List< WorkflowStateProvider.ScheduledStep> steps = provider.getScheduledStepsByResource(userId).toList();
             assertThat(steps, hasSize(1));
-            return steps.get(0).stepId();
+            return steps.getFirst().stepId();
         }, String.class);
 
         // run the first schedule task - workflow should now be waiting to run the second step
@@ -253,7 +253,7 @@ public class WorkflowConcurrencyTest extends AbstractWorkflowTest {
             WorkflowStateProvider provider = session.getProvider(WorkflowStateProvider.class);
             List< WorkflowStateProvider.ScheduledStep> steps = provider.getScheduledStepsByResource(userId).toList();
             assertThat(steps, hasSize(1));
-            return steps.get(0).stepId();
+            return steps.getFirst().stepId();
         }, String.class);
         assertThat(secondStepId, is(not(firstStepId)));
 
@@ -265,7 +265,7 @@ public class WorkflowConcurrencyTest extends AbstractWorkflowTest {
             List< WorkflowStateProvider.ScheduledStep> steps = provider.getScheduledStepsByResource(userId).toList();
             // step id must remain the same as before
             assertThat(steps, hasSize(1));
-            assertThat(steps.get(0).stepId(), is(secondStepId));
+            assertThat(steps.getFirst().stepId(), is(secondStepId));
         });
 
         // run the restarting event trigger - this must restart the workflow
@@ -281,7 +281,7 @@ public class WorkflowConcurrencyTest extends AbstractWorkflowTest {
             } else {
                 // restarted - first step must be scheduled again
                 assertThat(steps, hasSize(1));
-                assertThat(steps.get(0).stepId(), is(firstStepId));
+                assertThat(steps.getFirst().stepId(), is(firstStepId));
             }
         });
     }

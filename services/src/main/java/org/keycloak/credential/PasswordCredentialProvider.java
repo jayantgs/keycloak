@@ -81,7 +81,7 @@ public class PasswordCredentialProvider implements CredentialProvider<PasswordCr
     public PasswordCredentialModel getPassword(RealmModel realm, UserModel user) {
         List<CredentialModel> passwords = user.credentialManager().getStoredCredentialsByTypeStream(getType()).collect(Collectors.toList());
         if (passwords.isEmpty()) return null;
-        return PasswordCredentialModel.createFromCredentialModel(passwords.get(0));
+        return PasswordCredentialModel.createFromCredentialModel(passwords.getFirst());
     }
 
     public boolean createCredential(RealmModel realm, UserModel user, String password) {

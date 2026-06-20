@@ -57,7 +57,7 @@ public class SAMLClientRegistrationTest extends AbstractClientRegistrationTest {
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
         super.addTestRealms(testRealms);
-        RealmRepresentation testRealm = testRealms.get(0);
+        RealmRepresentation testRealm = testRealms.getFirst();
 
         ClientRepresentation samlApp = KeycloakModelUtils.createClient(testRealm, "oidc-client");
         samlApp.setSecret("secret");
@@ -82,10 +82,10 @@ public class SAMLClientRegistrationTest extends AbstractClientRegistrationTest {
     @Test
     public void testSAMLEndpointCreateWithOIDCClient() throws Exception {
         ClientsResource clientsResource = adminClient.realm(TEST).clients();
-        ClientRepresentation oidcClient = clientsResource.findByClientId("oidc-client").get(0);
+        ClientRepresentation oidcClient = clientsResource.findByClientId("oidc-client").getFirst();
         String oidcClientServiceId = clientsResource.get(oidcClient.getId()).getServiceAccountUser().getId();
 
-        String realmManagementId = clientsResource.findByClientId("realm-management").get(0).getId();
+        String realmManagementId = clientsResource.findByClientId("realm-management").getFirst().getId();
         RoleRepresentation role = clientsResource.get(realmManagementId).roles().get("create-client").toRepresentation();
 
         adminClient.realm(TEST).users().get(oidcClientServiceId).roles().clientLevel(realmManagementId).add(Arrays.asList(role));
@@ -115,7 +115,7 @@ public class SAMLClientRegistrationTest extends AbstractClientRegistrationTest {
 
         Assertions.assertNotNull(response.getProtocolMappers());
         Assertions.assertEquals(1,response.getProtocolMappers().size());
-        ProtocolMapperRepresentation mapper = response.getProtocolMappers().get(0);
+        ProtocolMapperRepresentation mapper = response.getProtocolMappers().getFirst();
         Assertions.assertEquals("saml-user-attribute-mapper",mapper.getProtocolMapper());
         Assertions.assertEquals("urn:oid:2.5.4.42",mapper.getConfig().get(AttributeStatementHelper.SAML_ATTRIBUTE_NAME));
         Assertions.assertEquals("givenName",mapper.getConfig().get(AttributeStatementHelper.FRIENDLY_NAME));

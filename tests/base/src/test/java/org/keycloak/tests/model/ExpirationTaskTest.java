@@ -171,7 +171,7 @@ public class ExpirationTaskTest {
 
         assertThat(callCount.get(), is(1));
         assertThat(listener.events, hasSize(1));
-        var event = listener.events.get(0);
+        var event = listener.events.getFirst();
         assertThat(event.realmId, nullValue());
         assertThat(event.outcome, is(Outcome.OK));
         assertThat(event.removed, is(REMOVALS_PER_BATCH));
@@ -229,8 +229,8 @@ public class ExpirationTaskTest {
 
         assertThat(callCount.get(), is(3));
         assertThat(listener.events, hasSize(1));
-        assertThat(listener.events.get(0).outcome, is(Outcome.OK));
-        assertThat(listener.events.get(0).removed, is(REMOVALS_PER_BATCH * 3));
+        assertThat(listener.events.getFirst().outcome, is(Outcome.OK));
+        assertThat(listener.events.getFirst().removed, is(REMOVALS_PER_BATCH * 3));
     }
 
     @TestOnServer
@@ -276,8 +276,8 @@ public class ExpirationTaskTest {
         task.run();
 
         assertThat(listener.events, hasSize(1));
-        assertThat(listener.events.get(0).outcome, is(Outcome.FAILED));
-        assertThat(listener.events.get(0).removed, is(0));
+        assertThat(listener.events.getFirst().outcome, is(Outcome.FAILED));
+        assertThat(listener.events.getFirst().removed, is(0));
     }
 
     @TestOnServer
@@ -296,8 +296,8 @@ public class ExpirationTaskTest {
         task.run();
 
         assertThat(listener.events, hasSize(1));
-        assertThat(listener.events.get(0).outcome, is(Outcome.PARTIAL));
-        assertThat(listener.events.get(0).removed, is(REMOVALS_PER_BATCH));
+        assertThat(listener.events.getFirst().outcome, is(Outcome.PARTIAL));
+        assertThat(listener.events.getFirst().removed, is(REMOVALS_PER_BATCH));
     }
 
     // -- RealmAwareExpirationTask tests --

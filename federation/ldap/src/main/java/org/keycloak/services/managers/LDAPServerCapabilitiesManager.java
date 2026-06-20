@@ -156,8 +156,8 @@ public class LDAPServerCapabilitiesManager {
              errorMsg = "GroupsMultipleParents";
         }
 
-        if (throwable instanceof javax.naming.NamingException) {
-            Throwable rootCause = ((javax.naming.NamingException)throwable).getRootCause();
+        if (throwable instanceof javax.naming.NamingException exception) {
+            Throwable rootCause = exception.getRootCause();
             if (rootCause instanceof java.net.MalformedURLException)
                  errorMsg = "MalformedURL";
             if (rootCause instanceof java.net.NoRouteToHostException)

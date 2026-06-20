@@ -89,7 +89,7 @@ public class BrokerConfigurationWrapper implements BrokerConfiguration {
     @Override
     public List<ClientRepresentation> createProviderClients() {
         List<ClientRepresentation> clients = delegate.createProviderClients();
-        clients.get(0).setRedirectUris(List.of("*"));
+        clients.getFirst().setRedirectUris(List.of("*"));
         return clients;
     }
 

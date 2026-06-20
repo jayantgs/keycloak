@@ -56,7 +56,7 @@ public class KcSamlXPathAttributeMapperTest extends AbstractInitializedBaseBroke
         protocolMapper.getConfig().put(AttributeStatementHelper.SAML_ATTRIBUTE_NAMEFORMAT, AttributeStatementHelper.BASIC);
 
         ClientRepresentation clientRepresentation = realm.clients().findByClientId(bc.getIDPClientIdInProviderRealm())
-                .get(0);
+                .getFirst();
         realm.clients().get(clientRepresentation.getId()).getProtocolMappers().createMapper(protocolMapper).close();
 
         addXpathMapper("firstName");
@@ -118,7 +118,7 @@ public class KcSamlXPathAttributeMapperTest extends AbstractInitializedBaseBroke
 
         RealmResource realm = adminClient.realm(bc.consumerRealmName());
 
-        UserRepresentation user = realm.users().search(bc.getUserLogin()).get(0);
+        UserRepresentation user = realm.users().search(bc.getUserLogin()).getFirst();
         assertThat(user.getFirstName(), equalTo("Theo"));
         assertThat(user.getLastName(), equalTo("Tester"));
         assertThat(user.getEmail(), equalTo("test@example.org"));

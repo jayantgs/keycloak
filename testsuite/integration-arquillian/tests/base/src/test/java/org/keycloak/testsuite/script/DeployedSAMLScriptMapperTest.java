@@ -141,7 +141,7 @@ public class DeployedSAMLScriptMapperTest extends AbstractSamlTest {
         Stream<AttributeType> attributes = attributesUnecrypted(attributeStatements(assertions));
         String scriptAttrValue = attributes
                 .filter(attribute -> "SCRIPT_ATTRIBUTE".equals(attribute.getName()))
-                .map(attribute -> attribute.getAttributeValue().get(0).toString())
+                .map(attribute -> attribute.getAttributeValue().getFirst().toString())
                 .findFirst().orElseThrow(() -> new AssertionError("Attribute SCRIPT_ATTRIBUTE was not available in SAML assertion"));
 
         Assertions.assertEquals("hello_bburke", scriptAttrValue);

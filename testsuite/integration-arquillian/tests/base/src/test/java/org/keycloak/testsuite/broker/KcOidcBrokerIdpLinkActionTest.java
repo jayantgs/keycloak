@@ -72,7 +72,7 @@ public class KcOidcBrokerIdpLinkActionTest extends AbstractInitializedBaseBroker
         @Override
         public List<ClientRepresentation> createProviderClients() {
             List<ClientRepresentation> providerClients = super.createProviderClients();
-            providerClients.get(0).setConsentRequired(true);
+            providerClients.getFirst().setConsentRequired(true);
             return providerClients;
         }
     };
@@ -275,7 +275,7 @@ public class KcOidcBrokerIdpLinkActionTest extends AbstractInitializedBaseBroker
 
         errorPage.assertCurrent();
         Assertions.assertEquals("Federated identity returned by " + bc.getIDPAlias() + " is already linked to another user.", errorPage.getError());
-        Assertions.assertEquals(bc.createConsumerClients().get(0).getBaseUrl(), errorPage.getBackToApplicationLink());
+        Assertions.assertEquals(bc.createConsumerClients().getFirst().getBaseUrl(), errorPage.getBackToApplicationLink());
 
         // Check that user is not linked to the IDP
         assertUserLinkedToIDP(false);
@@ -293,7 +293,7 @@ public class KcOidcBrokerIdpLinkActionTest extends AbstractInitializedBaseBroker
     public void testAccountLinkingUserNotAllowed() throws Exception {
         // Remove "manage-account" role from user
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
-        String user1Id = consumerRealm.users().search("user1").iterator().next().getId();
+        String user1Id = consumerRealm.users().search("user1").getFirst().getId();
 
         RoleRepresentation defaultRoles = consumerRealm.roles().get(Constants.DEFAULT_ROLES_ROLE_PREFIX + "-" + bc.consumerRealmName()).toRepresentation();
         consumerRealm.users().get(user1Id).roles().realmLevel().remove(Collections.singletonList(defaultRoles));
@@ -324,7 +324,7 @@ public class KcOidcBrokerIdpLinkActionTest extends AbstractInitializedBaseBroker
     public void testAccountLinkingWithDirectRoleManageAccount() throws Exception {
         // Remove "manage-account" role from user
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
-        String user1Id = consumerRealm.users().search("user1").iterator().next().getId();
+        String user1Id = consumerRealm.users().search("user1").getFirst().getId();
 
         RoleRepresentation defaultRoles = consumerRealm.roles().get(Constants.DEFAULT_ROLES_ROLE_PREFIX + "-" + bc.consumerRealmName()).toRepresentation();
         consumerRealm.users().get(user1Id).roles().realmLevel().remove(Collections.singletonList(defaultRoles));
@@ -363,7 +363,7 @@ public class KcOidcBrokerIdpLinkActionTest extends AbstractInitializedBaseBroker
     public void testAccountLinkingWithDirectRoleManageAccountLinks() throws Exception {
         // Remove "manage-account-link" role from user
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
-        String user1Id = consumerRealm.users().search("user1").iterator().next().getId();
+        String user1Id = consumerRealm.users().search("user1").getFirst().getId();
 
         RoleRepresentation defaultRoles = consumerRealm.roles().get(Constants.DEFAULT_ROLES_ROLE_PREFIX + "-" + bc.consumerRealmName()).toRepresentation();
         consumerRealm.users().get(user1Id).roles().realmLevel().remove(Collections.singletonList(defaultRoles));
@@ -477,13 +477,13 @@ public class KcOidcBrokerIdpLinkActionTest extends AbstractInitializedBaseBroker
     private void assertEvents(EventDataConsumer assertImpl) {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         String providerRealmId = providerRealm.toRepresentation().getId();
-        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).iterator().next();
+        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).getFirst();
         String providerUserId = providerUser.getId();
 
         String username = "user1";
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
         String consumerRealmId = consumerRealm.toRepresentation().getId();
-        UserRepresentation consumerUser = consumerRealm.users().search(username).iterator().next();
+        UserRepresentation consumerUser = consumerRealm.users().search(username).getFirst();
         String consumerUserId = consumerUser.getId();
 
         assertImpl.accept(providerRealmId, providerUserId, consumerRealmId, consumerUserId, username);

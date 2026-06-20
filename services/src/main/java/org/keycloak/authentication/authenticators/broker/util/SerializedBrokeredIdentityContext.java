@@ -260,7 +260,7 @@ public class SerializedBrokeredIdentityContext implements UpdateProfileContext {
         if (attrs == null || attrs.isEmpty()) {
             return null;
         } else {
-            return attrs.get(0);
+            return attrs.getFirst();
         }
     }
 

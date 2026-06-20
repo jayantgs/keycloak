@@ -440,7 +440,7 @@ public abstract class AbstractTokenExchangeProvider implements TokenExchangeProv
         }
     }
 
-    protected record ExternalExchangeContext (ExchangeExternalToken provider, IdentityProviderModel idpModel) {};
+    protected record ExternalExchangeContext (ExchangeExternalToken provider, IdentityProviderModel idpModel) {}
 
     protected ExternalExchangeContext locateExchangeExternalTokenByAlias(String alias) {
         try {

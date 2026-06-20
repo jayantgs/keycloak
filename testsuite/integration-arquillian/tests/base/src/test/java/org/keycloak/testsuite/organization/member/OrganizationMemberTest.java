@@ -157,7 +157,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         List<OrganizationRepresentation> actual = managedRealm.admin().organizations().members().getOrganizations(member.getId(), true);
         assertNotNull(actual);
         assertEquals(1, actual.size());
-        assertEquals(orgB.getId(), actual.get(0).getId());
+        assertEquals(orgB.getId(), actual.getFirst().getId());
     }
 
     @Test
@@ -378,21 +378,21 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         // exact search - username/e-mail, first name, last name.
         List<MemberRepresentation> existing = organization.members().search("brucewayne@neworg.org", true, null, null);
         assertThat(existing, hasSize(1));
-        assertThat(existing.get(0).getUsername(), is(equalTo("brucewayne@neworg.org")));
-        assertThat(existing.get(0).getEmail(), is(equalTo("brucewayne@neworg.org")));
-        assertThat(existing.get(0).getFirstName(), is(equalTo("Bruce")));
-        assertThat(existing.get(0).getLastName(), is(equalTo("Wayne")));
+        assertThat(existing.getFirst().getUsername(), is(equalTo("brucewayne@neworg.org")));
+        assertThat(existing.getFirst().getEmail(), is(equalTo("brucewayne@neworg.org")));
+        assertThat(existing.getFirst().getFirstName(), is(equalTo("Bruce")));
+        assertThat(existing.getFirst().getLastName(), is(equalTo("Wayne")));
 
         existing = organization.members().search("Harvey", true, null, null);
         assertThat(existing, hasSize(1));
-        assertThat(existing.get(0).getUsername(), is(equalTo("harveydent@neworg.org")));
-        assertThat(existing.get(0).getEmail(), is(equalTo("harveydent@neworg.org")));
-        assertThat(existing.get(0).getFirstName(), is(equalTo("Harvey")));
-        assertThat(existing.get(0).getLastName(), is(equalTo("Dent")));
+        assertThat(existing.getFirst().getUsername(), is(equalTo("harveydent@neworg.org")));
+        assertThat(existing.getFirst().getEmail(), is(equalTo("harveydent@neworg.org")));
+        assertThat(existing.getFirst().getFirstName(), is(equalTo("Harvey")));
+        assertThat(existing.getFirst().getLastName(), is(equalTo("Dent")));
 
         existing = organization.members().search("Wayne", true, null, null);
         assertThat(existing, hasSize(2));
-        assertThat(existing.get(0).getUsername(), is(equalTo("brucewayne@neworg.org")));
+        assertThat(existing.getFirst().getUsername(), is(equalTo("brucewayne@neworg.org")));
         assertThat(existing.get(1).getUsername(), is(equalTo("marthaw@neworg.org")));
 
         existing = organization.members().search("Gordon", true, null, null);
@@ -413,8 +413,8 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         // and 'Martha' either by username or first name.
         existing = organization.members().search("th", false, null, null);
         assertThat(existing, hasSize(3));
-        assertThat(existing.get(0).getUsername(), is(equalTo("batwoman@neworg.org")));
-        assertThat(existing.get(0).getFirstName(), is(equalTo("Katherine")));
+        assertThat(existing.getFirst().getUsername(), is(equalTo("batwoman@neworg.org")));
+        assertThat(existing.getFirst().getFirstName(), is(equalTo("Katherine")));
         assertThat(existing.get(1).getUsername(), is(equalTo("marthaw@neworg.org")));
         assertThat(existing.get(1).getFirstName(), is(equalTo("Martha")));
         assertThat(existing.get(2).getUsername(), is(equalTo("thejoker@neworg.org")));
@@ -423,8 +423,8 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         // partial search using 'way' - should match both 'Bruce' (either by username or last name) and 'Martha' by last name.
         existing = organization.members().search("way", false, null, null);
         assertThat(existing, hasSize(2));
-        assertThat(existing.get(0).getUsername(), is(equalTo("brucewayne@neworg.org")));
-        assertThat(existing.get(0).getFirstName(), is(equalTo("Bruce")));
+        assertThat(existing.getFirst().getUsername(), is(equalTo("brucewayne@neworg.org")));
+        assertThat(existing.getFirst().getFirstName(), is(equalTo("Bruce")));
         assertThat(existing.get(1).getUsername(), is(equalTo("marthaw@neworg.org")));
         assertThat(existing.get(1).getFirstName(), is(equalTo("Martha")));
 
@@ -435,13 +435,13 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         // paginated search - try to fetch 3 users per page.
         existing = organization.members().search("", false, 0, 3);
         assertThat(existing, hasSize(3));
-        assertThat(existing.get(0).getUsername(), is(equalTo("batwoman@neworg.org")));
+        assertThat(existing.getFirst().getUsername(), is(equalTo("batwoman@neworg.org")));
         assertThat(existing.get(1).getUsername(), is(equalTo("brucewayne@neworg.org")));
         assertThat(existing.get(2).getUsername(), is(equalTo("harveydent@neworg.org")));
 
         existing = organization.members().search("", false, 3, 3);
         assertThat(existing, hasSize(2));
-        assertThat(existing.get(0).getUsername(), is(equalTo("marthaw@neworg.org")));
+        assertThat(existing.getFirst().getUsername(), is(equalTo("marthaw@neworg.org")));
         assertThat(existing.get(1).getUsername(), is(equalTo("thejoker@neworg.org")));
 
         existing = organization.members().search(null, null, MembershipType.MANAGED, -1, -1);
@@ -462,7 +462,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         // Search with underscore in username - should match literally, not as wildcard
         List<MemberRepresentation> members = organization.members().search("john_", false, null, null);
         assertThat(members, hasSize(1));
-        assertThat(members.get(0).getUsername(), is(equalTo("john_doe@test.org")));
+        assertThat(members.getFirst().getUsername(), is(equalTo("john_doe@test.org")));
 
         // Search with percent character - should match literally, not as wildcard
         UserRepresentation user4 = addMember(organization, "fifty", "50%@test.org", "Fifty", "Percent", true);
@@ -471,16 +471,16 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
 
         members = organization.members().search("50%", false, null, null);
         assertThat(members, hasSize(1));
-        assertThat(members.get(0).getEmail(), is(equalTo("50%@test.org")));
+        assertThat(members.getFirst().getEmail(), is(equalTo("50%@test.org")));
 
         // Test exact search with SQL wildcards
         members = organization.members().search("john_doe@test.org", true, null, null);
         assertThat(members, hasSize(1));
-        assertThat(members.get(0).getUsername(), is(equalTo("john_doe@test.org")));
+        assertThat(members.getFirst().getUsername(), is(equalTo("john_doe@test.org")));
 
         members = organization.members().search("50%@test.org", true, null, null);
         assertThat(members, hasSize(1));
-        assertThat(members.get(0).getEmail(), is(equalTo("50%@test.org")));
+        assertThat(members.getFirst().getEmail(), is(equalTo("50%@test.org")));
 
         // Test search by email with underscore
         UserRepresentation user7 = addMember(organization, "testfn", "test_fn@test.org", "TestName", "LastName", true);
@@ -488,7 +488,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
 
         members = organization.members().search("test_", false, null, null);
         assertThat(members, hasSize(1));
-        assertThat(members.get(0).getEmail(), is(equalTo("test_fn@test.org")));
+        assertThat(members.getFirst().getEmail(), is(equalTo("test_fn@test.org")));
 
         // Test search by email with both percent and underscore
         UserRepresentation user9 = addMember(organization, "testpercent", "50%_test@test.org", "FirstName", "Last", true);
@@ -496,7 +496,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
 
         members = organization.members().search("50%_", false, null, null);
         assertThat(members, hasSize(1));
-        assertThat(members.get(0).getEmail(), is(equalTo("50%_test@test.org")));
+        assertThat(members.getFirst().getEmail(), is(equalTo("50%_test@test.org")));
     }
 
     @Test
@@ -589,7 +589,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
     public void testManagedMemberOnlyRemovedFromHomeOrganization() {
         OrganizationResource orga = managedRealm.admin().organizations().get(createOrganization("org-a").getId());
         assertBrokerRegistration(orga, bc.getUserEmail(), "managed-org-a@org-a.org");
-        UserRepresentation memberOrgA = orga.members().list(-1, -1).get(0);
+        UserRepresentation memberOrgA = orga.members().list(-1, -1).getFirst();
         realmsResouce().realm(bc.consumerRealmName()).users().get(memberOrgA.getId()).logout();
         realmsResouce().realm(bc.providerRealmName()).logoutAll();
 
@@ -601,7 +601,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
                 .build();
         realmsResouce().realm(bc.providerRealmName()).users().create(memberOrgB).close();
         assertBrokerRegistration(orgb, memberOrgB.getUsername(), "managed-org-b@org-b.org");
-        memberOrgB = orgb.members().list(-1, -1).get(0);
+        memberOrgB = orgb.members().list(-1, -1).getFirst();
 
         orga.members().addMember(memberOrgB.getId()).close();
         assertThat(orga.members().list(-1, -1).size(), is(2));
@@ -609,12 +609,12 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         memberOrgB = memberOrgBInOrgA.toRepresentation();
         memberOrgBInOrgA.delete().close();
         assertThat(orga.members().list(-1, -1).size(), is(1));
-        assertThat(orga.members().list(-1, -1).get(0).getId(), is(memberOrgA.getId()));
+        assertThat(orga.members().list(-1, -1).getFirst().getId(), is(memberOrgA.getId()));
         assertThat(orgb.members().list(-1, -1).size(), is(1));
 
         orgb.members().member(memberOrgB.getId()).delete().close();
         assertThat(orga.members().list(-1, -1).size(), is(1));
-        assertThat(orga.members().list(-1, -1).get(0).getId(), is(memberOrgA.getId()));
+        assertThat(orga.members().list(-1, -1).getFirst().getId(), is(memberOrgA.getId()));
         assertThat(orgb.members().list(-1, -1).size(), is(0));
     }
 
@@ -670,7 +670,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         List<OrganizationRepresentation> briefOrgs = organization.members().member(member.getId()).getOrganizations(true);
         assertNotNull(briefOrgs);
         assertEquals(1, briefOrgs.size());
-        OrganizationRepresentation briefRep = briefOrgs.get(0);
+        OrganizationRepresentation briefRep = briefOrgs.getFirst();
         assertEquals(orgRep.getId(), briefRep.getId());
         assertEquals(orgRep.getName(), briefRep.getName());
         assertEquals(orgRep.getAlias(), briefRep.getAlias());
@@ -683,7 +683,7 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         List<OrganizationRepresentation> fullOrgs = organization.members().member(member.getId()).getOrganizations(false);
         assertNotNull(fullOrgs);
         assertEquals(1, fullOrgs.size());
-        OrganizationRepresentation fullRep = fullOrgs.get(0);
+        OrganizationRepresentation fullRep = fullOrgs.getFirst();
         assertEquals(orgRep.getId(), fullRep.getId());
         assertEquals(orgRep.getName(), fullRep.getName());
         assertEquals(orgRep.getAlias(), fullRep.getAlias());
@@ -693,19 +693,19 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
         assertNotNull(fullRep.getAttributes(), "Full representation should include attributes");
         assertTrue(fullRep.getAttributes().containsKey("testAttribute"), 
                 "Full representation should include the test attribute");
-        assertEquals("testValue", fullRep.getAttributes().get("testAttribute").get(0));
+        assertEquals("testValue", fullRep.getAttributes().get("testAttribute").getFirst());
         
         // Test the global members API endpoint as well
         List<OrganizationRepresentation> briefOrgsGlobal = managedRealm.admin().organizations().members().getOrganizations(member.getId(), true);
         assertNotNull(briefOrgsGlobal);
         assertEquals(1, briefOrgsGlobal.size());
-        assertNull(briefOrgsGlobal.get(0).getAttributes(), "Brief representation should not include attributes");
+        assertNull(briefOrgsGlobal.getFirst().getAttributes(), "Brief representation should not include attributes");
         
         List<OrganizationRepresentation> fullOrgsGlobal = managedRealm.admin().organizations().members().getOrganizations(member.getId(), false);
         assertNotNull(fullOrgsGlobal);
         assertEquals(1, fullOrgsGlobal.size());
-        assertNotNull(fullOrgsGlobal.get(0).getAttributes(), "Full representation should include attributes");
-        assertTrue(fullOrgsGlobal.get(0).getAttributes().containsKey("testAttribute"), 
+        assertNotNull(fullOrgsGlobal.getFirst().getAttributes(), "Full representation should include attributes");
+        assertTrue(fullOrgsGlobal.getFirst().getAttributes().containsKey("testAttribute"), 
                 "Full representation should include the test attribute");
     }
 

@@ -16,6 +16,7 @@
  */
 package org.keycloak.validate;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Objects;
@@ -28,7 +29,7 @@ import jakarta.ws.rs.core.Response;
  */
 public class ValidationError implements Serializable {
 
-    private static final long serialVersionUID = 4950708316675951914L;
+    @Serial private static final long serialVersionUID = 4950708316675951914L;
 
     /**
      * A generic invalid value message.

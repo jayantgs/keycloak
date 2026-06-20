@@ -70,109 +70,109 @@ public class ResourceManagementWithAuthzClientTest extends ResourceManagementTes
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/*", resources.get(0).getUri());
+        assertEquals("/*", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/resources-a/test");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/resources-a/*", resources.get(0).getUri());
+        assertEquals("/resources-a/*", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/resources");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/resources/*", resources.get(0).getUri());
+        assertEquals("/resources/*", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/resources/");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/resources/*", resources.get(0).getUri());
+        assertEquals("/resources/*", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/resources-b/a");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/resources-b/{pattern}", resources.get(0).getUri());
+        assertEquals("/resources-b/{pattern}", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/resources-c/a/b");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/resources-c/{pattern}/*", resources.get(0).getUri());
+        assertEquals("/resources-c/{pattern}/*", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/resources/a/b/c");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/resources/{pattern}/{pattern}/*", resources.get(0).getUri());
+        assertEquals("/resources/{pattern}/{pattern}/*", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/resources/a/sub-resources/c/d");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/resources/{pattern}/sub-resources/{pattern}/*", resources.get(0).getUri());
+        assertEquals("/resources/{pattern}/sub-resources/{pattern}/*", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/v1/loader/load");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/{version}/loader/load", resources.get(0).getUri());
+        assertEquals("/rest/{version}/loader/load", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/v2/carts/123/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.get(0).getUri());
+        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/v2/carts/{cartId}/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.get(0).getUri());
+        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/{version}/carts/123/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.get(0).getUri());
+        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/{version}/carts/{cartId}/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.get(0).getUri());
+        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/v1/carts/123/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/v1/carts/{cartId}/cartactions/123", resources.get(0).getUri());
+        assertEquals("/rest/v1/carts/{cartId}/cartactions/123", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/v1/carts/{cartId}/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/v1/carts/{cartId}/cartactions/123", resources.get(0).getUri());
+        assertEquals("/rest/v1/carts/{cartId}/cartactions/123", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/v1/carts/345/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/v1/carts/{cartId}/cartactions/123", resources.get(0).getUri());
+        assertEquals("/rest/v1/carts/{cartId}/cartactions/123", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/rest/v2/carts/345/cartactions/123");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.get(0).getUri());
+        assertEquals("/rest/{version}/carts/{cartId}/cartactions/{actionId}", resources.getFirst().getUri());
 
         resources = authzClient.protection().resource().findByMatchingUri("/dummy/605dc7ff310256017a2ec84f/nestedObject/605dc7fe310256017a2ec84c");
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("Dummy Name", resources.get(0).getName());
+        assertEquals("Dummy Name", resources.getFirst().getName());
     }
 
     @Test
@@ -185,12 +185,12 @@ public class ResourceManagementWithAuthzClientTest extends ResourceManagementTes
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/api/v1/*", resources.get(0).getUri());
+        assertEquals("/api/v1/*", resources.getFirst().getUri());
 
-        resources.get(0).getUris().clear();
-        resources.get(0).getUris().add("/api/v2/*");
+        resources.getFirst().getUris().clear();
+        resources.getFirst().getUris().add("/api/v2/*");
 
-        authzClient.protection().resource().update(resources.get(0));
+        authzClient.protection().resource().update(resources.getFirst());
 
         resources = authzClient.protection().resource().findByMatchingUri("/api/v1/servers");
 
@@ -201,7 +201,7 @@ public class ResourceManagementWithAuthzClientTest extends ResourceManagementTes
 
         assertNotNull(resources);
         assertEquals(1, resources.size());
-        assertEquals("/api/v2/*", resources.get(0).getUri());
+        assertEquals("/api/v2/*", resources.getFirst().getUri());
     }
 
     @Test
@@ -227,11 +227,11 @@ public class ResourceManagementWithAuthzClientTest extends ResourceManagementTes
         List<ResourceRepresentation> representations = authzClient.protection().resource().find(resource.getId(), null, null, null, null, null, false, true,null, null);
 
         assertEquals(1, representations.size());
-        assertEquals(resource.getId(), representations.get(0).getId());
-        assertEquals(resource.getName(), representations.get(0).getName());
-        assertEquals(resource.getIconUri(), representations.get(0).getIconUri());
-        assertThat(resource.getUris(), Matchers.containsInAnyOrder(representations.get(0).getUris().toArray()));
-        assertThat(resource.getAttributes().entrySet(), Matchers.containsInAnyOrder(representations.get(0).getAttributes().entrySet().toArray()));
+        assertEquals(resource.getId(), representations.getFirst().getId());
+        assertEquals(resource.getName(), representations.getFirst().getName());
+        assertEquals(resource.getIconUri(), representations.getFirst().getIconUri());
+        assertThat(resource.getUris(), Matchers.containsInAnyOrder(representations.getFirst().getUris().toArray()));
+        assertThat(resource.getAttributes().entrySet(), Matchers.containsInAnyOrder(representations.getFirst().getAttributes().entrySet().toArray()));
     }
 
     @Override

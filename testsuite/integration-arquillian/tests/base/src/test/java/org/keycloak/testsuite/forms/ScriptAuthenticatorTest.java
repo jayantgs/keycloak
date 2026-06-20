@@ -101,8 +101,8 @@ public class ScriptAuthenticatorTest extends AbstractFlowTest {
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userId = adminClient.realm("test").users().search("user", true).get(0).getId();
-        failId = adminClient.realm("test").users().search("fail", true).get(0).getId();
+        userId = adminClient.realm("test").users().search("user", true).getFirst().getId();
+        failId = adminClient.realm("test").users().search("fail", true).getFirst().getId();
     }
 
     @Before

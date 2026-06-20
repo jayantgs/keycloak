@@ -46,12 +46,12 @@ public class ActionTokenContext<T extends JsonWebToken> {
     @FunctionalInterface
     public interface ProcessAuthenticateFlow {
         Response processFlow(boolean action, String execution, AuthenticationSessionModel authSession, String flowPath, AuthenticationFlowModel flow, String errorMessage, AuthenticationProcessor processor);
-    };
+    }
 
     @FunctionalInterface
     public interface ProcessBrokerFlow {
         Response brokerLoginFlow(String authSessionId, String code, String execution, String clientId, String tabId, String clientData, String flowPath);
-    };
+    }
 
     private final KeycloakSession session;
     private final RealmModel realm;

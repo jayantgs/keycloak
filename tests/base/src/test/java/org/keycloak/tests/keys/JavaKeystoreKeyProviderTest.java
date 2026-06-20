@@ -212,7 +212,7 @@ public class JavaKeystoreKeyProviderTest {
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
 
-        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().get(0);
+        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().getFirst();
 
         assertEquals(id, key.getProviderId());
         switch (algorithmType) {
@@ -335,7 +335,7 @@ public class JavaKeystoreKeyProviderTest {
         }
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
-        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().get(0);
+        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().getFirst();
         assertEquals(AlgorithmType.RSA.name(), key.getType());
         PublicKey exp = PemUtils.decodePublicKey(generatedKeystore.getCertificateInfo().getPublicKey(), KeyType.RSA);
         PublicKey got = PemUtils.decodePublicKey(key.getPublicKey(), KeyType.RSA);
@@ -346,7 +346,7 @@ public class JavaKeystoreKeyProviderTest {
         timeOffSet.set(3610);
 
         keys = realm.admin().keys().getKeyMetadata();
-        key = keys.getKeys().get(0);
+        key = keys.getKeys().getFirst();
         assertEquals(KeyStatus.PASSIVE.name(), key.getStatus());
     }
 

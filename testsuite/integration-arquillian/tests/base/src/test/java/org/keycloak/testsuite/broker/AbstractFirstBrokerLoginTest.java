@@ -1060,7 +1060,7 @@ public abstract class AbstractFirstBrokerLoginTest extends AbstractInitializedBa
 
         List<UserRepresentation> users = realm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        List<String> requiredActions = users.get(0).getRequiredActions();
+        List<String> requiredActions = users.getFirst().getRequiredActions();
         assertEquals(0, requiredActions.size());
     }
 
@@ -1103,7 +1103,7 @@ public abstract class AbstractFirstBrokerLoginTest extends AbstractInitializedBa
 
         List<UserRepresentation> users = realm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        List<String> requiredActions = users.get(0).getRequiredActions();
+        List<String> requiredActions = users.getFirst().getRequiredActions();
         assertEquals(0, requiredActions.size());
     }
 
@@ -1199,8 +1199,8 @@ public abstract class AbstractFirstBrokerLoginTest extends AbstractInitializedBa
         // check user is linked
         List<FederatedIdentityRepresentation> identities = userResource.getFederatedIdentity();
         assertEquals(1, identities.size());
-        assertEquals(bc.getIDPAlias(), identities.iterator().next().getIdentityProvider());
-        assertEquals(bc.getUserLogin(), identities.iterator().next().getUserName());
+        assertEquals(bc.getIDPAlias(), identities.getFirst().getIdentityProvider());
+        assertEquals(bc.getUserLogin(), identities.getFirst().getUserName());
     }
 
     @Test
@@ -1595,7 +1595,7 @@ public abstract class AbstractFirstBrokerLoginTest extends AbstractInitializedBa
 
         RealmResource realm = adminClient.realm(bc.consumerRealmName());
 
-        assertNumFederatedIdentities(realm.users().search(bc.getUserLogin()).get(0).getId(), 1);
+        assertNumFederatedIdentities(realm.users().search(bc.getUserLogin()).getFirst().getId(), 1);
     }
 
     /*
@@ -1671,7 +1671,7 @@ public abstract class AbstractFirstBrokerLoginTest extends AbstractInitializedBa
         String providerUserId = user.getId();
         List<FederatedIdentityRepresentation> federatedIdentities = consumerRealm.users().get(createdUser).getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        FederatedIdentityRepresentation actual = federatedIdentities.get(0);
+        FederatedIdentityRepresentation actual = federatedIdentities.getFirst();
         assertEquals(bc.getIDPAlias(), actual.getIdentityProvider());
         assertEquals(bc.getUserLogin(), actual.getUserName());
         if (this instanceof KcSamlFirstBrokerLoginTest) {

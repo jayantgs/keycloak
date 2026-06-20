@@ -132,7 +132,7 @@ public class OfflineTokenBasicFlowTest {
         // Fetch the auto-generated service account user
         serviceAccountUserId = realm.admin().users()
                 .search(ServiceAccountConstants.SERVICE_ACCOUNT_USER_PREFIX + OFFLINE_CLIENT_ID, true)
-                .get(0).getId();
+                .getFirst().getId();
 
         userId = findUserByUsername(adminClient.realm("test"), "test-user@localhost").getId();
 
@@ -147,7 +147,7 @@ public class OfflineTokenBasicFlowTest {
                 .findFirst().orElseThrow();
 
         ClientResource clientResource = realm.admin().clients()
-                .get(realm.admin().clients().findByClientId("offline-client").get(0).getId());
+                .get(realm.admin().clients().findByClientId("offline-client").getFirst().getId());
 
         ClientRepresentation client = clientResource.toRepresentation();
         client.setFullScopeAllowed(false);
@@ -650,7 +650,7 @@ public class OfflineTokenBasicFlowTest {
             if (consent.get("clientId").equals("offline-client-2")) {
                 clientId2 = String.valueOf(consent.get("clientId"));
                 //noinspection unchecked
-                offlineAdditionalGrant = String.valueOf((((List<Map<String, ?>>) consent.get("additionalGrants")).get(0)).get("key"));
+                offlineAdditionalGrant = String.valueOf((((List<Map<String, ?>>) consent.get("additionalGrants")).getFirst()).get("key"));
             }
         }
 
@@ -685,7 +685,7 @@ public class OfflineTokenBasicFlowTest {
     }
 
     private void setupCustomerUserRoles() {
-        String testAppClientUuid = realm.admin().clients().findByClientId("test-app").get(0).getId();
+        String testAppClientUuid = realm.admin().clients().findByClientId("test-app").getFirst().getId();
         ClientResource testAppClient = realm.admin().clients().get(testAppClientUuid);
 
         try {

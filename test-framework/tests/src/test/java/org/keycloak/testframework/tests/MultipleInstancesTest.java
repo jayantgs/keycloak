@@ -47,8 +47,8 @@ public class MultipleInstancesTest {
         Assertions.assertEquals(1, realmDefUsers.size());
         Assertions.assertEquals(1, realmAUsers.size());
 
-        Assertions.assertEquals("default", realmDefUsers.get(0).getUsername());
-        Assertions.assertEquals(USER_A_REF, realmAUsers.get(0).getUsername());
+        Assertions.assertEquals("default", realmDefUsers.getFirst().getUsername());
+        Assertions.assertEquals(USER_A_REF, realmAUsers.getFirst().getUsername());
     }
 
 

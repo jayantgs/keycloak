@@ -170,8 +170,8 @@ public class ValidationAnnotationScanner {
             return "";
         }
         Object val = value.value();
-        if (val instanceof String) {
-            return (String) val;
+        if (val instanceof String string) {
+            return string;
         }
         return String.valueOf(val);
     }

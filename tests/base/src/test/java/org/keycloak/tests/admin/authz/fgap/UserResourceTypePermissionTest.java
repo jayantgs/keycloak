@@ -79,13 +79,13 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         ScopePermissionRepresentation expected = createAllUserPermission();
         List<ScopePermissionRepresentation> result = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, -1, -1);
         assertEquals(1, result.size());
-        ScopePermissionRepresentation permissionRep = result.get(0);
+        ScopePermissionRepresentation permissionRep = result.getFirst();
         ScopePermissionResource permission = getScopePermissionsResource(adminPermissionsClient).findById(permissionRep.getId());
         assertEquals(expected.getName(), permissionRep.getName());
         assertEquals(AdminPermissionsSchema.USERS.getScopes().size(), permission.scopes().size());
         assertEquals(3, permission.associatedPolicies().size());
         assertEquals(1, permission.resources().size());
-        assertEquals(AdminPermissionsSchema.USERS_RESOURCE_TYPE, permission.resources().get(0).getDisplayName());
+        assertEquals(AdminPermissionsSchema.USERS_RESOURCE_TYPE, permission.resources().getFirst().getDisplayName());
     }
 
     @Test
@@ -93,13 +93,13 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         ScopePermissionRepresentation expected = createUserPermission(userAlice);
         List<ScopePermissionRepresentation> result = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, -1, -1);
         assertEquals(1, result.size());
-        ScopePermissionRepresentation permissionRep = result.get(0);
+        ScopePermissionRepresentation permissionRep = result.getFirst();
         ScopePermissionResource permission = getScopePermissionsResource(adminPermissionsClient).findById(permissionRep.getId());
         assertEquals(expected.getName(), permissionRep.getName());
         assertEquals(AdminPermissionsSchema.USERS.getScopes().size(), permission.scopes().size());
         assertEquals(3, permission.associatedPolicies().size());
         assertEquals(1, permission.resources().size());
-        assertEquals(userAlice.getUsername(), permission.resources().get(0).getDisplayName());
+        assertEquals(userAlice.getUsername(), permission.resources().getFirst().getDisplayName());
 
     }
 
@@ -132,7 +132,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         List<ScopePermissionRepresentation> existing = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, userAlice.getId(), -1, -1);
         assertEquals(1, existing.size());
         // remove permission for Alice
-        getScopePermissionsResource(adminPermissionsClient).findById(existing.get(0).getId()).remove();
+        getScopePermissionsResource(adminPermissionsClient).findById(existing.getFirst().getId()).remove();
         existing = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, userAlice.getId(), -1, -1);
         assertThat(existing, nullValue());
 
@@ -140,7 +140,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         assertEquals(1, existing.size());
 
         // remove permission for Bob
-        getScopePermissionsResource(adminPermissionsClient).findById(existing.get(0).getId()).remove();
+        getScopePermissionsResource(adminPermissionsClient).findById(existing.getFirst().getId()).remove();
 
         //resources for both Alice and Bob should be deleted, there should be only "all-resource" resources
         resources = adminPermissionsClient.authorization().resources().find(null, null, null, null, null, null, null);
@@ -156,10 +156,10 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         List<ScopePermissionRepresentation> searchByResourceBob = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, userBob.getId(), -1, -1);
         assertThat(searchByResourceBob, hasSize(1));
 
-        ScopePermissionRepresentation permission = searchByResourceAlice.get(0);
+        ScopePermissionRepresentation permission = searchByResourceAlice.getFirst();
 
         // verify it's the same permission
-        assertThat(permission.getId(), equalTo(searchByResourceBob.get(0).getId()));
+        assertThat(permission.getId(), equalTo(searchByResourceBob.getFirst().getId()));
 
         // get resources assiciated with the permission
         List<ResourceRepresentation> resources = getPolicies().policy(permission.getId()).resources();
@@ -193,7 +193,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         ScopePermissionResource permission = authorization.permissions().scope().findById(representation.getId());
         List<ResourceRepresentation> permissionResources = permission.resources();
         assertThat(permissionResources.size(), is(1));
-        assertThat(permissionResources.get(0).getName(), is(AdminPermissionsSchema.USERS.getType()));
+        assertThat(permissionResources.getFirst().getName(), is(AdminPermissionsSchema.USERS.getType()));
 
         representation.setResources(Set.of(userAlice.getId()));
         permission.update(representation);
@@ -201,7 +201,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         assertThat(resources.size(), is(AdminPermissionsSchema.SCHEMA.getResourceTypes().size() + 1));
         permissionResources = permission.resources();
         assertThat(permissionResources.size(), is(1));
-        assertThat(permissionResources.get(0).getName(), is(userAlice.getId()));
+        assertThat(permissionResources.getFirst().getName(), is(userAlice.getId()));
 
         representation.setResources(Set.of());
         permission.update(representation);
@@ -209,7 +209,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         assertThat(resources.size(), is(AdminPermissionsSchema.SCHEMA.getResourceTypes().size()));
         permissionResources = permission.resources();
         assertThat(permissionResources.size(), is(1));
-        assertThat(permissionResources.get(0).getName(), is(AdminPermissionsSchema.USERS.getType()));
+        assertThat(permissionResources.getFirst().getName(), is(AdminPermissionsSchema.USERS.getType()));
 
         representation.setResources(Set.of(userAlice.getId()));
         permission.update(representation);
@@ -217,7 +217,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         assertThat(resources.size(), is(AdminPermissionsSchema.SCHEMA.getResourceTypes().size() + 1));
         permissionResources = permission.resources();
         assertThat(permissionResources.size(), is(1));
-        assertThat(permissionResources.get(0).getName(), is(userAlice.getId()));
+        assertThat(permissionResources.getFirst().getName(), is(userAlice.getId()));
 
         createUserPermission(userAlice, userBob);
 
@@ -227,7 +227,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         assertThat(resources.size(), is(AdminPermissionsSchema.SCHEMA.getResourceTypes().size() + 2));
         permissionResources = permission.resources();
         assertThat(permissionResources.size(), is(1));
-        assertThat(permissionResources.get(0).getName(), is(AdminPermissionsSchema.USERS.getType()));
+        assertThat(permissionResources.getFirst().getName(), is(AdminPermissionsSchema.USERS.getType()));
     }
 
     @Test
@@ -242,12 +242,12 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
 
         List<PolicyRepresentation> policies = getPolicies().policies(null, "Only", "user", null, null, null, null, null, null, null);
         assertThat(policies, hasSize(2));
-        assertThat(policies.get(0).getConfig().get("users"), containsString(userAlice.getId()));
+        assertThat(policies.getFirst().getConfig().get("users"), containsString(userAlice.getId()));
         assertThat(policies.get(1).getConfig().get("users"), containsString(userAlice.getId()));
 
         List<ScopePermissionRepresentation> permissions = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, null, null);
         assertThat(permissions, hasSize(2));
-        assertThat(getPolicies().policy(permissions.get(0).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(userAlice.getId()));
+        assertThat(getPolicies().policy(permissions.getFirst().getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(userAlice.getId()));
         assertThat(getPolicies().policy(permissions.get(1).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(userAlice.getId()));
 
         //remove user
@@ -265,7 +265,7 @@ public class UserResourceTypePermissionTest extends AbstractPermissionTest {
         //there should be 1 permission left
         permissions = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, null, null);
         assertThat(permissions, hasSize(1));
-        assertThat(getPolicies().policy(permissions.get(0).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), not(hasItem(userAlice.getId())));
+        assertThat(getPolicies().policy(permissions.getFirst().getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), not(hasItem(userAlice.getId())));
     }
 
     private ScopePermissionRepresentation createUserPermission(ManagedUser... users) {

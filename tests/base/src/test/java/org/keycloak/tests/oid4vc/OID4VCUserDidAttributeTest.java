@@ -42,16 +42,16 @@ public class OID4VCUserDidAttributeTest extends OID4VCIssuerTestBase {
         String appUserDid = encodeDidKey(publicKey);
 
         // Update the Holder's DID attribute
-        holderRep = testRealm.admin().users().search("alice").get(0);
+        holderRep = testRealm.admin().users().search("alice").getFirst();
         holderRep.getAttributes().put(UserModel.DID, List.of(appUserDid));
         testRealm.admin().users().get(holderRep.getId()).update(holderRep);
     }
 
     @Test
     public void testDidKeyVerification() {
-        holderRep = testRealm.admin().users().search("alice").get(0);
+        holderRep = testRealm.admin().users().search("alice").getFirst();
         Map<String, List<String>> holderAttributes = holderRep.getAttributes();
-        var appUserDid = holderAttributes.get(UserModel.DID).get(0);
+        var appUserDid = holderAttributes.get(UserModel.DID).getFirst();
         ECPublicKey publicKey = decodeDidKey(appUserDid);
         assertEquals(subjectKeyPair.getPublic(), publicKey);
     }

@@ -55,7 +55,7 @@ public class KcRegUpdateTokenTest extends AbstractRegCliTest {
             assertExitCodeAndStreamSizes(exe, 0, 1, 1);
 
             // save the token
-            String token = exe.stdoutLines().get(0);
+            String token = exe.stdoutLines().getFirst();
 
             // test that the token works
             exe = execute("get reg-cli-secret-direct --no-config --server " + serverUrl + " --realm test -t " + token);

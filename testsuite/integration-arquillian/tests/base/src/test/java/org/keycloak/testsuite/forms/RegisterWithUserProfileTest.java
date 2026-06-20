@@ -708,7 +708,7 @@ public class RegisterWithUserProfileTest extends AbstractTestRealmKeycloakTest {
         registerPage.registerWithEmailAsUsername("firstName", "lastName", "myusername1@keycloak.org", generatePassword());
 
         assertEquals(RequestType.AUTH_RESPONSE, appPage.getRequestType());
-        UserRepresentation user = managedRealm.admin().users().search("myusername1@keycloak.org").get(0);
+        UserRepresentation user = managedRealm.admin().users().search("myusername1@keycloak.org").getFirst();
         assertEquals("myusername1@keycloak.org", user.getEmail());
         UserRepresentation rep = managedRealm.admin().users().get(user.getId()).toRepresentation();
         assertEquals("myusername1@keycloak.org", rep.getEmail());

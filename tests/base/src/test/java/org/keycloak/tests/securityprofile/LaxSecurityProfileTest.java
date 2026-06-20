@@ -90,7 +90,7 @@ public class LaxSecurityProfileTest {
                         "Saml secure client (signatures, post, https)"));
         // try creating a global policy fails
         ClientPoliciesRepresentation policiesRep = new ClientPoliciesRepresentation();
-        policiesRep.setPolicies(Collections.singletonList(policies.getGlobalPolicies().iterator().next()));
+        policiesRep.setPolicies(Collections.singletonList(policies.getGlobalPolicies().getFirst()));
         BadRequestException e = Assert.assertThrows(BadRequestException.class,
                 () -> realm.clientPoliciesPoliciesResource().updatePolicies(policiesRep));
         ErrorRepresentation error = e.getResponse().readEntity(ErrorRepresentation.class);

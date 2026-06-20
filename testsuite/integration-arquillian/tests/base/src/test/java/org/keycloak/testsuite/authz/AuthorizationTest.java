@@ -118,7 +118,7 @@ public class AuthorizationTest extends AbstractAuthzTest {
 
         assertEquals(1, permissions.size());
 
-        Permission permission = permissions.get(0);
+        Permission permission = permissions.getFirst();
         assertTrue(permission.getScopes().containsAll(Arrays.asList("Scope A", "Scope B")));
 
         assertEquals(koloResource.getId(), permission.getResourceId());
@@ -127,7 +127,7 @@ public class AuthorizationTest extends AbstractAuthzTest {
 
         assertEquals(1, permissions.size());
 
-        permission = permissions.get(0);
+        permission = permissions.getFirst();
 
         assertEquals(martaResource.getId(), permission.getResourceId());
         assertTrue(permission.getScopes().containsAll(Arrays.asList("Scope A", "Scope B")));

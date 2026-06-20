@@ -250,8 +250,8 @@ public class PolicyAdapter extends AbstractAuthorizationModel implements Policy,
     }
 
     public static PolicyEntity toEntity(EntityManager em, Policy policy) {
-        if (policy instanceof PolicyAdapter) {
-            return ((PolicyAdapter)policy).getEntity();
+        if (policy instanceof PolicyAdapter adapter) {
+            return adapter.getEntity();
         } else {
             return em.getReference(PolicyEntity.class, policy.getId());
         }

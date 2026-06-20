@@ -39,7 +39,7 @@ public class OuputUtilTest {
         JsonNode node = OutputUtil.convertToJsonNode(Arrays.asList(map1, map2));
         ArrayList<String> result = new ArrayList<>();
         OutputUtil.printAsCsv(node, new ReturnFields("x,y"), false, result::add);
-        assertEquals(",\"v1\"", result.get(0));
+        assertEquals(",\"v1\"", result.getFirst());
         assertEquals("\"v2\",", result.get(1));
     }
 

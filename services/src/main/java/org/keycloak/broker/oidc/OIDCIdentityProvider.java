@@ -495,8 +495,8 @@ public class OIDCIdentityProvider extends AbstractOAuth2IdentityProvider<OIDCIde
                 if (idToken.getOtherClaims().containsKey(filterName)) {
                     Object claimObject = idToken.getOtherClaims().get(filterName);
                     List<String> claimValues = new ArrayList<>();
-                    if (claimObject instanceof List) {
-                        ((List<?>)claimObject).forEach(v->claimValues.add(Objects.toString(v)));
+                    if (claimObject instanceof List<?> list) {
+                        list.forEach(v->claimValues.add(Objects.toString(v)));
                     } else {
                         claimValues.add(Objects.toString(claimObject));
                     }
@@ -741,9 +741,7 @@ public class OIDCIdentityProvider extends AbstractOAuth2IdentityProvider<OIDCIde
         try {
             JWSInput jws;
             JOSE joseToken = JOSEParser.parse(encodedToken);
-            if (joseToken instanceof JWE) {
-                // encrypted JWE token
-                JWE jwe = (JWE) joseToken;
+            if (joseToken instanceof JWE jwe) {
 
                 KeyWrapper key;
                 if (jwe.getHeader().getKeyId() == null) {
@@ -775,9 +773,9 @@ public class OIDCIdentityProvider extends AbstractOAuth2IdentityProvider<OIDCIde
                 }
 
                 jws = (JWSInput) joseToken;
-            } else if (joseToken instanceof JWSInput) {
+            } else if (joseToken instanceof JWSInput input) {
                 // common signed JWS token
-                jws = (JWSInput) joseToken;
+                jws = input;
             } else {
                 throw new IdentityBrokerException("Invalid token type");
             }

@@ -61,7 +61,7 @@ public class HttpAdapterUtilsTest {
         Matcher<Iterable<? super XMLStructure>> x509DataMatcher = hasItem(instanceOf(X509Data.class));
         Matcher<Iterable<? super XMLStructure>> keyNameMatcher = hasItem(instanceOf(KeyName.class));
 
-        ki = res.get(KeycloakSamlAdapterV1QNames.ATTR_SIGNING.getQName().getLocalPart()).get(0);
+        ki = res.get(KeycloakSamlAdapterV1QNames.ATTR_SIGNING.getQName().getLocalPart()).getFirst();
         assertThat(ki.getContent().size(), equalTo(2));
 
         assertThat((Iterable<? super XMLStructure>) ki.getContent(), x509DataMatcher);

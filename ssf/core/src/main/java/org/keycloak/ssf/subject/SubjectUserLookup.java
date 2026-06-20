@@ -19,16 +19,15 @@ public class SubjectUserLookup {
 
     public static UserModel lookupUser(KeycloakSession session, RealmModel realm, SubjectId subjectId) {
 
-        if (subjectId instanceof EmailSubjectId) {
-            return getUserByEmail(session, realm, ((EmailSubjectId) subjectId).getEmail());
+        if (subjectId instanceof EmailSubjectId id) {
+            return getUserByEmail(session, realm, id.getEmail());
         }
 
-        if (subjectId instanceof OpaqueSubjectId) {
-            return getUserById(session, realm, ((OpaqueSubjectId) subjectId).getId());
+        if (subjectId instanceof OpaqueSubjectId id1) {
+            return getUserById(session, realm, id1.getId());
         }
 
-        if (subjectId instanceof IssuerSubjectId) {
-            var issuerSubjectId = (IssuerSubjectId) subjectId;
+        if (subjectId instanceof IssuerSubjectId issuerSubjectId) {
             return getUserByIssuerSub(session, realm, issuerSubjectId.getIss(), issuerSubjectId.getSub());
         }
 

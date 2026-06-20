@@ -139,7 +139,7 @@ public class UserSessionLimitsTest {
 
         // Configure auto-generated account client and update
         ClientRepresentation accountClient = managedRealm.admin().clients()
-                .findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).get(0);
+                .findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).getFirst();
         accountClient.setSecret(password);
         accountClient.setDirectAccessGrantsEnabled(true);
         accountClient.setRedirectUris(List.of("*"));

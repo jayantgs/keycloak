@@ -434,7 +434,7 @@ public class AppInitiatedActionResetPasswordTest extends AbstractAppInitiatedAct
         UserResource testUser = managedRealm.admin().users().get(findUser("test-user@localhost").getId());
         List<UserSessionRepresentation> sessions = testUser.getUserSessions();
         assertEquals(1, sessions.size());
-        final String firstSessionId = sessions.get(0).getId();
+        final String firstSessionId = sessions.getFirst().getId();
 
         oauth2.doLogin("test-user@localhost", "password");
         EventRepresentation event2 = events.poll();
@@ -454,7 +454,7 @@ public class AppInitiatedActionResetPasswordTest extends AbstractAppInitiatedAct
 
         sessions = testUser.getUserSessions();
         assertEquals(1, sessions.size());
-        assertEquals(firstSessionId, sessions.get(0).getId(), "Old session is still valid");
+        assertEquals(firstSessionId, sessions.getFirst().getId(), "Old session is still valid");
     }
 
     @Test

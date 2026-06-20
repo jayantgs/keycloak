@@ -34,7 +34,7 @@ public final class Resteasy {
         @Override
         protected Map<Class<?>, Object> initialValue() {
             return new HashMap<>(1);
-        };
+        }
     };
 
     /**

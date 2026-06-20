@@ -68,7 +68,7 @@ public class ClientResourceTypeFilteringTest extends AbstractPermissionTest {
         List<ClientRepresentation> search = realmAdminClient.realm(realm.getName()).clients().findAll();
         assertTrue(search.isEmpty());
 
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, CLIENTS_RESOURCE_TYPE, policy, Set.of(VIEW));
 
         search = realmAdminClient.realm(realm.getName()).clients().findAll();
@@ -81,7 +81,7 @@ public class ClientResourceTypeFilteringTest extends AbstractPermissionTest {
         List<ClientRepresentation> search = realmAdminClient.realm(realm.getName()).clients().findAll();
         assertTrue(search.isEmpty());
 
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, CLIENTS_RESOURCE_TYPE, policy, Set.of(VIEW));
 
         search = realmAdminClient.realm(realm.getName()).clients().findAll("client-", true, true, null, null);
@@ -94,7 +94,7 @@ public class ClientResourceTypeFilteringTest extends AbstractPermissionTest {
         List<ClientRepresentation> search = realmAdminClient.realm(realm.getName()).clients().findAll();
         assertTrue(search.isEmpty());
 
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, CLIENTS_RESOURCE_TYPE, policy, Set.of(VIEW));
 
         search = realmAdminClient.realm(realm.getName()).clients().query("saml.artifact.binding.identifier:\"value\"");
@@ -104,14 +104,14 @@ public class ClientResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testDeniedResourcesPrecedenceOverGrantedResources() {
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, CLIENTS_RESOURCE_TYPE, policy, Set.of(VIEW));
 
         List<ClientRepresentation> search = realmAdminClient.realm(realm.getName()).clients().findAll("client-", true, true, null, null);
         assertFalse(search.isEmpty());
         assertEquals(50, search.size());
 
-        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         Set<String> notAllowedClients = search.stream()
                 .filter((g) -> Set.of("client-0", "client-15", "client-30", "client-45").contains(g.getClientId()))
                 .map(ClientRepresentation::getId)
@@ -129,11 +129,11 @@ public class ClientResourceTypeFilteringTest extends AbstractPermissionTest {
         List<ClientRepresentation> search = realmAdminClient.realm(realm.getName()).clients().findByClientId(expectedClientId);
         assertTrue(search.isEmpty());
 
-        UserPolicyRepresentation allowPolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation allowPolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, expectedClientId, CLIENTS_RESOURCE_TYPE, Set.of(VIEW), allowPolicy);
         search = realmAdminClient.realm(realm.getName()).clients().findByClientId(expectedClientId);
         assertFalse(search.isEmpty());
         assertEquals(1, search.size());
-        assertEquals(search.get(0).getClientId(), expectedClientId);
+        assertEquals(search.getFirst().getClientId(), expectedClientId);
     }
 }

@@ -66,7 +66,7 @@ public class UsernameIDNHomographValidator implements SimpleValidator, Configure
         String value = null;
 
         if (values != null && !values.isEmpty()) {
-            value = values.get(0);
+            value = values.getFirst();
         }
 
         if (!Validation.isBlank(value) && !Validation.isUsernameValid(value)) {

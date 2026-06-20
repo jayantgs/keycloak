@@ -306,7 +306,7 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
         if (results.size() > 1) {
             throw new ModelException("More results found for user [" + userId + "] and client [" + clientId + "]");
         } else if (results.size() == 1) {
-            return results.get(0);
+            return results.getFirst();
         } else {
             return null;
         }
@@ -707,7 +707,7 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
         query.setParameter("realmId", realm.getId());
         List<UserEntity> results = query.getResultList();
         if (results.isEmpty()) return null;
-        return new UserAdapter(session, realm, em, results.get(0));
+        return new UserAdapter(session, realm, em, results.getFirst());
     }
 
     @Override
@@ -721,7 +721,7 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
 
         ensureEmailConstraint(results, realm);
 
-        return new UserAdapter(session, realm, em, results.get(0));
+        return new UserAdapter(session, realm, em, results.getFirst());
     }
 
      @Override
@@ -741,7 +741,7 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
             throw new IllegalStateException("More results found for identityProvider=" + identity.getIdentityProvider() +
                     ", userId=" + identity.getUserId() + ", results=" + results);
         } else {
-            UserEntity user = results.get(0);
+            UserEntity user = results.getFirst();
             return new UserAdapter(session, realm, em, user);
         }
     }
@@ -758,7 +758,7 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
             throw new IllegalStateException("More service account linked users found for client=" + client.getClientId() +
                     ", results=" + results);
         } else {
-            UserEntity user = results.get(0);
+            UserEntity user = results.getFirst();
             return new UserAdapter(session, client.getRealm(), em, user);
         }
     }
@@ -1024,7 +1024,7 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
         query.setParameter("identityProvider", identityProvider);
         query.setLockMode(lockMode);
         List<FederatedIdentityEntity> results = query.getResultList();
-        return !results.isEmpty() ? results.get(0) : null;
+        return !results.isEmpty() ? results.getFirst() : null;
     }
 
 
@@ -1186,7 +1186,7 @@ public class JpaUserProvider implements UserProvider, UserCredentialStore, JpaUs
 
     // Could override this to provide a custom behavior.
     protected void ensureEmailConstraint(List<UserEntity> users, RealmModel realm) {
-        UserEntity user = users.get(0);
+        UserEntity user = users.getFirst();
 
         if (users.size() > 1) {
             // Realm settings have been changed from allowing duplicate emails to not allowing them

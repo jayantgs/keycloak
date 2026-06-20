@@ -6,5 +6,5 @@ public enum CacheType {
     LOCAL,
 
     // Clustered Infinispan Cache can be set for Embedded or External Deployment
-    ISPN;
+    ISPN
 }

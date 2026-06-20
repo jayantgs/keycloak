@@ -62,7 +62,7 @@ public class RegistrationUsernameExistsValidator implements SimpleValidator {
             return context;
         }
 
-        String value = values.get(0);
+        String value = values.getFirst();
 
         UserModel existing = session.users().getUserByUsername(realm, value);
         if (existing != null) {

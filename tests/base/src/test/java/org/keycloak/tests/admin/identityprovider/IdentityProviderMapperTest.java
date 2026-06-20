@@ -150,11 +150,11 @@ public class IdentityProviderMapperTest extends AbstractIdentityProviderTest {
         // list mappers
         List<IdentityProviderMapperRepresentation> mappers = provider.getMappers();
         Assertions.assertEquals(1, mappers.size(), "mappers count");
-        Assertions.assertEquals(id, mappers.get(0).getId(), "newly created mapper id");
+        Assertions.assertEquals(id, mappers.getFirst().getId(), "newly created mapper id");
 
         // get mapper
         mapper = provider.getMapperById(id);
-        Assertions.assertEquals("INHERIT", mappers.get(0).getConfig().get(IdentityProviderMapperModel.SYNC_MODE));
+        Assertions.assertEquals("INHERIT", mappers.getFirst().getConfig().get(IdentityProviderMapperModel.SYNC_MODE));
         Assertions.assertNotNull(mapper, "mapperById not null");
         Assertions.assertEquals(id, mapper.getId(), "mapper id");
         Assertions.assertNotNull(mapper.getConfig(), "mapper.config exists");
@@ -207,7 +207,7 @@ public class IdentityProviderMapperTest extends AbstractIdentityProviderTest {
 
         List<IdentityProviderMapperRepresentation> mappers = provider.getMappers();
         assertEquals(1, mappers.size());
-        assertEquals(1, mappers.get(0).getConfig().size());
+        assertEquals(1, mappers.getFirst().getConfig().size());
 
         mapper = provider.getMapperById(mapperId);
         mapper.getConfig().put("role", "offline_access");
@@ -215,10 +215,10 @@ public class IdentityProviderMapperTest extends AbstractIdentityProviderTest {
         provider.update(mapperId, mapper);
 
         mappers = provider.getMappers();
-        assertEquals("INHERIT", mappers.get(0).getConfig().get(IdentityProviderMapperModel.SYNC_MODE));
+        assertEquals("INHERIT", mappers.getFirst().getConfig().get(IdentityProviderMapperModel.SYNC_MODE));
         assertEquals(1, mappers.size());
-        assertEquals(2, mappers.get(0).getConfig().size());
-        assertEquals("offline_access", mappers.get(0).getConfig().get("role"));
+        assertEquals(2, mappers.getFirst().getConfig().size());
+        assertEquals("offline_access", mappers.getFirst().getConfig().get("role"));
     }
 
     // KEYCLOAK-7872

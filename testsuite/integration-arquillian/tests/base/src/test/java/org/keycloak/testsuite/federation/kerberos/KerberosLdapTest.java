@@ -213,7 +213,7 @@ public class KerberosLdapTest extends AbstractKerberosSingleRealmTest {
         Assertions.assertEquals(302, spnegoResponse.getStatus());
         Assertions.assertEquals(302, spnegoResponse.getStatus());
         List<UserRepresentation> users = testRealmResource().users().search("jduke", 0, 1);
-        String userId = users.get(0).getId();
+        String userId = users.getFirst().getId();
         EventAssertion.expectLoginSuccess(events.poll())
                 .clientId("kerberos-app")
                 .userId(userId)

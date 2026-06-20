@@ -191,7 +191,7 @@ public class WebAuthnTransportLocaleTest extends AbstractWebAuthnVirtualTest {
             assertThat(items.size(), is(1));
             assertThat(webAuthnLoginPage.getLabels(), Matchers.contains("authenticator#1"));
 
-            WebAuthnLoginPage.WebAuthnAuthenticatorItem item = items.get(0);
+            WebAuthnLoginPage.WebAuthnAuthenticatorItem item = items.getFirst();
             assertThat(item, notNullValue());
             assertThat(item.getTransport(), is(requiredName));
         };

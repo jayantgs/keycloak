@@ -1709,7 +1709,7 @@ public class RealmAdapter implements StorageProviderRealmModel, JpaModel<RealmEn
         if (query.getResultList().isEmpty()) {
             return null;
         }
-        AuthenticationExecutionEntity authenticationFlowExecution = query.getResultList().get(0);
+        AuthenticationExecutionEntity authenticationFlowExecution = query.getResultList().getFirst();
         return entityToModel(authenticationFlowExecution);
     }
 

@@ -194,7 +194,7 @@ public abstract class AbstractOrganizationTest {
         List<UserRepresentation> reps = users.searchByEmail(userEmail, true);
         assertFalse(reps.isEmpty());
         assertEquals(1, reps.size());
-        return reps.get(0);
+        return reps.getFirst();
     }
 
     protected GroupRepresentation createGroup(RealmResource realmResource, String name) {

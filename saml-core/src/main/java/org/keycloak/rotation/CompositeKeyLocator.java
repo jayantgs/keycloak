@@ -70,7 +70,7 @@ public class CompositeKeyLocator implements KeyLocator, Iterable<Key> {
      * Registers a given {@link KeyLocator} as the first {@link KeyLocator}.
      */
     public void addFirst(KeyLocator keyLocator) {
-        this.keyLocators.add(0, keyLocator);
+        this.keyLocators.addFirst(keyLocator);
     }
 
     /**
@@ -90,7 +90,7 @@ public class CompositeKeyLocator implements KeyLocator, Iterable<Key> {
     @Override
     public String toString() {
         if (this.keyLocators.size() == 1) {
-            return this.keyLocators.get(0).toString();
+            return this.keyLocators.getFirst().toString();
         }
 
         StringBuilder sb = new StringBuilder("Key locator chain: [");

@@ -37,7 +37,7 @@ public class ClientAttributeUpdater extends ServerResourceUpdater<ClientAttribut
         ClientsResource clients = realmRes.clients();
         List<ClientRepresentation> foundClients = clients.findByClientId(clientId);
         assertThat(foundClients, hasSize(1));
-        ClientResource clientRes = clients.get(foundClients.get(0).getId());
+        ClientResource clientRes = clients.get(foundClients.getFirst().getId());
         
         return new ClientAttributeUpdater(clientRes, realmRes);
     }

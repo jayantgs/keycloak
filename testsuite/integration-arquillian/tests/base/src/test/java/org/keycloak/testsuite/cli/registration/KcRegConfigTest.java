@@ -28,19 +28,19 @@ public class KcRegConfigTest extends AbstractRegCliTest {
             // without --server
             KcRegExec exe = execute("config registration-token --config '" + configFile.getName() + "' ");
             assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-            Assertions.assertEquals("Required option not specified: --server", exe.stderrLines().get(0), "error message");
+            Assertions.assertEquals("Required option not specified: --server", exe.stderrLines().getFirst(), "error message");
             Assertions.assertEquals("Try '" + CMD + " config registration-token --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
             // without --realm
             exe = execute("config registration-token --config '" + configFile.getName() + "' --server http://localhost:8080/auth");
             assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-            Assertions.assertEquals("Required option not specified: --realm", exe.stderrLines().get(0), "error message");
+            Assertions.assertEquals("Required option not specified: --realm", exe.stderrLines().getFirst(), "error message");
             Assertions.assertEquals("Try '" + CMD + " config registration-token --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
             // without --client
             exe = execute("config registration-token --config '" + configFile.getName() + "' --server http://localhost:8080/auth --realm test");
             assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-            Assertions.assertEquals("Required option not specified: --client", exe.stderrLines().get(0), "error message");
+            Assertions.assertEquals("Required option not specified: --client", exe.stderrLines().getFirst(), "error message");
             Assertions.assertEquals("Try '" + CMD + " config registration-token --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
             // specify token on cmdline
@@ -77,12 +77,12 @@ public class KcRegConfigTest extends AbstractRegCliTest {
 
         KcRegExec exe = execute("config registration-token --no-config --server http://localhost:8080/auth --realm test --client my_client --delete");
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config registration-token --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
         exe = execute("config initial-token --no-config --server http://localhost:8080/auth --realm test --delete");
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config initial-token --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
 
     }

@@ -74,12 +74,12 @@ public class OrganizationGroupMembershipTest extends AbstractOrganizationTest {
         // Verify member is in Backend group
         List<MemberRepresentation> backendMembers = orgResource.groups().group(backendId).getMembers(null, null, false);
         assertThat(backendMembers, hasSize(1));
-        assertThat(backendMembers.get(0).getId(), is(member.getId()));
+        assertThat(backendMembers.getFirst().getId(), is(member.getId()));
 
         // Verify member is still an org member (internal group membership)
         List<MemberRepresentation> orgMembers = orgResource.members().list(null, null);
         assertThat(orgMembers, hasSize(1));
-        assertThat(orgMembers.get(0).getId(), is(member.getId()));
+        assertThat(orgMembers.getFirst().getId(), is(member.getId()));
     }
 
     @Test
@@ -443,7 +443,7 @@ public class OrganizationGroupMembershipTest extends AbstractOrganizationTest {
 
         // Should only return Backend, NOT Engineering (no implicit parent membership)
         assertThat(memberGroups, hasSize(1));
-        assertEquals("Backend", memberGroups.get(0).getName());
+        assertEquals("Backend", memberGroups.getFirst().getName());
     }
 
     @Test
@@ -483,7 +483,7 @@ public class OrganizationGroupMembershipTest extends AbstractOrganizationTest {
         // Verify member is now only in Sales
         List<GroupRepresentation> updatedGroups = orgResource.members().member(member.getId()).groups(null, null, true);
         assertThat(updatedGroups, hasSize(1));
-        assertEquals("Sales", updatedGroups.get(0).getName());
+        assertEquals("Sales", updatedGroups.getFirst().getName());
     }
 
     @Test
@@ -523,7 +523,7 @@ public class OrganizationGroupMembershipTest extends AbstractOrganizationTest {
         // Search for "sal" - should return only Sales
         List<GroupRepresentation> results = orgResource.members().member(member.getId()).groups(null, null, "sal", true);
         assertThat(results, hasSize(1));
-        assertEquals("Sales", results.get(0).getName());
+        assertEquals("Sales", results.getFirst().getName());
 
         // Search for "s" - should return Sales and Support
         results = orgResource.members().member(member.getId()).groups(null, null, "s", true);

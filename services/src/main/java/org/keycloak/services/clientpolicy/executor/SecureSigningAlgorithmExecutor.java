@@ -102,21 +102,17 @@ public class SecureSigningAlgorithmExecutor implements ClientPolicyExecutorProvi
     public void executeOnEvent(ClientPolicyContext context) throws ClientPolicyException {
         switch (context.getEvent()) {
         case REGISTER:
-            if (context instanceof AdminClientRegisterContext) {
-                verifyAndEnforceSecureSigningAlgorithm(((AdminClientRegisterContext)context).getProposedClientRepresentation(), true, false);
-            } else if (context instanceof DynamicClientRegisterContext) {
-                verifyAndEnforceSecureSigningAlgorithm(((DynamicClientRegisterContext)context).getProposedClientRepresentation(), false, false);
-            } else {
-                throw new ClientPolicyException(OAuthErrorException.INVALID_REQUEST, "not allowed input format.");
+            switch (context) {
+                case AdminClientRegisterContext registerContext1 -> verifyAndEnforceSecureSigningAlgorithm(registerContext1.getProposedClientRepresentation(), true, false);
+                case DynamicClientRegisterContext registerContext -> verifyAndEnforceSecureSigningAlgorithm(registerContext.getProposedClientRepresentation(), false, false);
+                case null, default -> throw new ClientPolicyException(OAuthErrorException.INVALID_REQUEST, "not allowed input format.");
             }
             break;
         case UPDATE:
-            if (context instanceof AdminClientUpdateContext) {
-                verifyAndEnforceSecureSigningAlgorithm(((AdminClientUpdateContext)context).getProposedClientRepresentation(), true, true);
-            } else if (context instanceof DynamicClientUpdateContext) {
-                verifyAndEnforceSecureSigningAlgorithm(((DynamicClientUpdateContext)context).getProposedClientRepresentation(), false, true);
-            } else {
-                throw new ClientPolicyException(OAuthErrorException.INVALID_REQUEST, "not allowed input format.");
+            switch (context) {
+                case AdminClientUpdateContext updateContext1 -> verifyAndEnforceSecureSigningAlgorithm(updateContext1.getProposedClientRepresentation(), true, true);
+                case DynamicClientUpdateContext updateContext -> verifyAndEnforceSecureSigningAlgorithm(updateContext.getProposedClientRepresentation(), false, true);
+                case null, default -> throw new ClientPolicyException(OAuthErrorException.INVALID_REQUEST, "not allowed input format.");
             }
             break;
         default:

@@ -55,8 +55,8 @@ public class CustomInsertLockRecordGenerator extends AbstractSqlGenerator<Initia
     public Sql[] generateSql(InitializeDatabaseChangeLogLockTableStatement statement, Database database, SqlGeneratorChain sqlGeneratorChain) {
         // get the IDs that are already in the database if migration
         Set<Integer> currentIds = new HashSet<>();
-        if (statement instanceof CustomInitializeDatabaseChangeLogLockTableStatement) {
-            currentIds = ((CustomInitializeDatabaseChangeLogLockTableStatement) statement).getCurrentIds();
+        if (statement instanceof CustomInitializeDatabaseChangeLogLockTableStatement tableStatement) {
+            currentIds = tableStatement.getCurrentIds();
         }
 
         // generate all the IDs that are currently missing in the lock table

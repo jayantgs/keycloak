@@ -1039,7 +1039,7 @@ public class DPoPTest extends AbstractTestRealmKeycloakTest {
         });
 
         try (Keycloak adminClientDPoP = AdminClientUtil.createAdminClient(false, ServerURLs.getAuthServerContextRoot(), REALM_NAME,
-                "test-admin@localhost", "password", TEST_CONFIDENTIAL_CLIENT_ID, TEST_CONFIDENTIAL_CLIENT_SECRET, null, true);
+                "test-admin@localhost", "password", TEST_CONFIDENTIAL_CLIENT_ID, TEST_CONFIDENTIAL_CLIENT_SECRET, null, true)
         ) {
             RealmRepresentation realm = adminClientDPoP.realm(REALM_NAME).toRepresentation();
             Assertions.assertEquals(REALM_NAME, realm.getRealm());
@@ -1060,7 +1060,7 @@ public class DPoPTest extends AbstractTestRealmKeycloakTest {
         });
 
         try (Keycloak adminClientDPoP = AdminClientUtil.createAdminClient(false, ServerURLs.getAuthServerContextRoot(), REALM_NAME,
-                "test-admin@localhost", "password", TEST_CONFIDENTIAL_CLIENT_ID, TEST_CONFIDENTIAL_CLIENT_SECRET, null, false);
+                "test-admin@localhost", "password", TEST_CONFIDENTIAL_CLIENT_ID, TEST_CONFIDENTIAL_CLIENT_SECRET, null, false)
         ) {
             adminClientDPoP.realm(REALM_NAME).toRepresentation();
             Assertions.fail("Expected exception when calling adminClient without DPoP for the client, which requires DPoP");

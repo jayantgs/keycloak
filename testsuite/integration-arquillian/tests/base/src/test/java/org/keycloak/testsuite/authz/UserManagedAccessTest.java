@@ -436,7 +436,7 @@ public class UserManagedAccessTest extends AbstractResourceServerTest {
         List<Permission> permissions = authorize("kolo", "password", request);
 
         assertEquals(1, permissions.size());
-        Permission koloPermission = permissions.get(0);
+        Permission koloPermission = permissions.getFirst();
         assertEquals("Resource A", koloPermission.getResourceName());
         assertTrue(koloPermission.getScopes().containsAll(Arrays.asList("ScopeA", "ScopeB")));
 
@@ -463,7 +463,7 @@ public class UserManagedAccessTest extends AbstractResourceServerTest {
         permissions = authorize("kolo", "password", request);
 
         assertEquals(1, permissions.size());
-        koloPermission = permissions.get(0);
+        koloPermission = permissions.getFirst();
         assertEquals(resourceRep.getName(), koloPermission.getResourceName());
         assertTrue(koloPermission.getScopes().containsAll(Arrays.asList("ScopeA", "ScopeB")));
     }
@@ -619,7 +619,7 @@ public class UserManagedAccessTest extends AbstractResourceServerTest {
         assertFalse(permissionTickets.isEmpty());
         assertEquals(1, permissionTickets.size());
 
-        PermissionTicketRepresentation ticket = permissionTickets.get(0);
+        PermissionTicketRepresentation ticket = permissionTickets.getFirst();
         assertFalse(ticket.isGranted());
 
         ticket.setGranted(true);

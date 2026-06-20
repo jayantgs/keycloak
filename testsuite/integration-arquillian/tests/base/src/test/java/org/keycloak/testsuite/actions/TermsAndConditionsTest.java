@@ -114,7 +114,7 @@ public class TermsAndConditionsTest extends AbstractChangeImportedUserPasswordsT
         List<String> termsAndConditions = attributes.get(TermsAndConditions.USER_ATTRIBUTE);
         assertTrue(termsAndConditions.size() == 1, "timestamp for terms acceptance was not stored in user attributes as "
                 + TermsAndConditions.USER_ATTRIBUTE);
-        String timestamp = termsAndConditions.get(0);
+        String timestamp = termsAndConditions.getFirst();
         assertNotNull(timestamp, "expected non-null timestamp for terms acceptance in user attribute "
                 + TermsAndConditions.USER_ATTRIBUTE);
         try {

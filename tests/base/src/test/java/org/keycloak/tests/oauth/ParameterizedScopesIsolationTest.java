@@ -138,7 +138,7 @@ public class ParameterizedScopesIsolationTest {
             scopeId = ApiUtil.getCreatedId(response);
         }
 
-        String clientId = realm.admin().clients().findByClientId(oauth.getClientId()).get(0).getId();
+        String clientId = realm.admin().clients().findByClientId(oauth.getClientId()).getFirst().getId();
         realm.cleanup().add(r -> r.clientScopes().get(scopeId).remove());
         realm.admin().clients().get(clientId).addOptionalClientScope(scopeId);
     }

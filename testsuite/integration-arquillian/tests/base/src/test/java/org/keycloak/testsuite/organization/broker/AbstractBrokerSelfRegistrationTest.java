@@ -108,7 +108,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     @Test
     public void testIdentityFirstIfUserNotExistsAndEmailMatchOrgDomain() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
         idpRep.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(idpRep.getAlias()).update(idpRep);
 
@@ -125,7 +125,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     @Test
     public void testIdentityFirstUserNotExistEmailMatchBrokerDomainAndBrokerIsPublic() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
         idpRep.setHideOnLogin(false);
         idpRep.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(idpRep.getAlias()).update(idpRep);
@@ -144,7 +144,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     @Test
     public void testIdentityFirstUserNotExistEmailMatchBrokerDomainNoPublicBroker() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
         idpRep.getConfig().remove(IdentityProviderRedirectMode.EMAIL_MATCH.getKey());
         idpRep.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(idpRep.getAlias()).update(idpRep);
@@ -204,7 +204,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
                         .enabled(true).build()
                 ).close();
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
         idpRep.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(idpRep.getAlias()).update(idpRep);
 
@@ -571,12 +571,12 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     public void testShowWhenLinkedElsewhereEdgeCases() {
         OrganizationResource orgA = managedRealm.admin().organizations().get(createOrganization("org-a").getId());
         OrganizationResource orgB = managedRealm.admin().organizations().get(createOrganization("org-b").getId());
-        IdentityProviderRepresentation orgABroker = orgA.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation orgABroker = orgA.identityProviders().getIdentityProviders().getFirst();
         orgABroker.setHideOnLogin(false);
         orgABroker.getConfig().put(OrganizationModel.SHOW_IDP_ON_LOGIN_WHEN_LINKED_ELSEWHERE, Boolean.TRUE.toString());
         orgABroker.getConfig().put(IdentityProviderRedirectMode.EMAIL_MATCH.getKey(), Boolean.FALSE.toString());
         managedRealm.admin().identityProviders().get(orgABroker.getAlias()).update(orgABroker);
-        IdentityProviderRepresentation orgBBroker = orgB.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation orgBBroker = orgB.identityProviders().getIdentityProviders().getFirst();
         orgBBroker.setHideOnLogin(false);
         orgBBroker.getConfig().put(OrganizationModel.SHOW_IDP_ON_LOGIN_WHEN_LINKED_ELSEWHERE, Boolean.TRUE.toString());
         orgBBroker.getConfig().put(IdentityProviderRedirectMode.EMAIL_MATCH.getKey(), Boolean.FALSE.toString());
@@ -653,14 +653,14 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     @Test
     public void testNoIDPRedirectWhenUserHasCredentialsSet() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
         idpRep.setHideOnLogin(false);
         managedRealm.admin().identityProviders().get(idpRep.getAlias()).update(idpRep);
 
         assertBrokerRegistration(organization, bc.getUserLogin(), bc.getUserEmail());
 
         // set the user's credentials
-        UserRepresentation user = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).get(0);
+        UserRepresentation user = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).getFirst();
         AdminApiUtil.resetUserPassword(realmsResouce().realm(bc.consumerRealmName()).users().get(user.getId()), "updated-password", false);
 
         // logout to force the user to authenticate again
@@ -761,10 +761,10 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         loginOrgIdp(bc.getUserEmail(), bc.getUserEmail(),true, true);
 
         assertIsMember(bc.getUserEmail(), organization);
-        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail()).get(0);
+        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail()).getFirst();
         List<FederatedIdentityRepresentation> federatedIdentities = managedRealm.admin().users().get(user.getId()).getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        assertEquals(bc.getIDPAlias(), federatedIdentities.get(0).getIdentityProvider());
+        assertEquals(bc.getIDPAlias(), federatedIdentities.getFirst().getIdentityProvider());
     }
 
     @Test
@@ -785,10 +785,10 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         loginOrgIdp(bc.getUserEmail().toUpperCase(), bc.getUserEmail().toUpperCase(),true, true);
 
         assertIsMember(bc.getUserEmail().toUpperCase(), organization);
-        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail().toUpperCase()).get(0);
+        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail().toUpperCase()).getFirst();
         List<FederatedIdentityRepresentation> federatedIdentities = managedRealm.admin().users().get(user.getId()).getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        assertEquals(bc.getIDPAlias(), federatedIdentities.get(0).getIdentityProvider());
+        assertEquals(bc.getIDPAlias(), federatedIdentities.getFirst().getIdentityProvider());
     }
 
     @Test
@@ -809,10 +809,10 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         loginOrgIdp(bc.getUserEmail(), bc.getUserEmail(),true, true);
 
         assertIsMember(bc.getUserEmail(), organization);
-        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail()).get(0);
+        UserRepresentation user = managedRealm.admin().users().search(bc.getUserEmail()).getFirst();
         List<FederatedIdentityRepresentation> federatedIdentities = managedRealm.admin().users().get(user.getId()).getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        assertEquals(bc.getIDPAlias(), federatedIdentities.get(0).getIdentityProvider());
+        assertEquals(bc.getIDPAlias(), federatedIdentities.getFirst().getIdentityProvider());
     }
 
     @Test
@@ -834,10 +834,10 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         loginOrgIdp(userEmail, userEmail, true, true);
 
         assertIsMember(userEmail, organization);
-        UserRepresentation user = managedRealm.admin().users().search(userEmail).get(0);
+        UserRepresentation user = managedRealm.admin().users().search(userEmail).getFirst();
         List<FederatedIdentityRepresentation> federatedIdentities = managedRealm.admin().users().get(user.getId()).getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        assertEquals(bc.getIDPAlias(), federatedIdentities.get(0).getIdentityProvider());
+        assertEquals(bc.getIDPAlias(), federatedIdentities.getFirst().getIdentityProvider());
     }
 
     @Test
@@ -1029,13 +1029,13 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     public void testOnlyShowBrokersAssociatedWithResolvedOrganization() {
         String org0Name = "org-0";
         OrganizationResource org0 = managedRealm.admin().organizations().get(createOrganization(org0Name).getId());
-        IdentityProviderRepresentation org0Broker = org0.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation org0Broker = org0.identityProviders().getIdentityProviders().getFirst();
         org0Broker.setHideOnLogin(false);
         org0Broker.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(org0Broker.getAlias()).update(org0Broker);
         String org1Name = "org-1";
         OrganizationResource org1 = managedRealm.admin().organizations().get(createOrganization(org1Name).getId());
-        IdentityProviderRepresentation org1Broker = org1.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation org1Broker = org1.identityProviders().getIdentityProviders().getFirst();
         org1Broker.setHideOnLogin(false);
         org1Broker.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         org1Broker.getConfig().remove(IdentityProviderRedirectMode.EMAIL_MATCH.getKey());
@@ -1059,7 +1059,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     public void testDoNotShowBrokersIfOrganizationNotResolved() {
         String org0Name = "org-0";
         OrganizationResource org0 = managedRealm.admin().organizations().get(createOrganization(org0Name).getId());
-        IdentityProviderRepresentation org0Broker = org0.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation org0Broker = org0.identityProviders().getIdentityProviders().getFirst();
         org0Broker.setHideOnLogin(false);
         org0Broker.getConfig().put(OrganizationModel.HIDE_IDP_ON_LOGIN_WHEN_ORGANIZATION_UNKNOWN, Boolean.TRUE.toString());
         org0Broker.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
@@ -1123,10 +1123,10 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         assertIsMember(email, organization);
 
         // make sure the federated identity matches the expected broker
-        UserRepresentation user = managedRealm.admin().users().searchByEmail(email, true).get(0);
+        UserRepresentation user = managedRealm.admin().users().searchByEmail(email, true).getFirst();
         List<FederatedIdentityRepresentation> federatedIdentities = managedRealm.admin().users().get(user.getId()).getFederatedIdentity();
         assertEquals(1, federatedIdentities.size());
-        assertEquals(idp.getAlias(), federatedIdentities.get(0).getIdentityProvider());
+        assertEquals(idp.getAlias(), federatedIdentities.getFirst().getIdentityProvider());
         managedRealm.admin().users().get(user.getId()).remove();
     }
 
@@ -1208,14 +1208,14 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
 
         assertThat(organization.members().list(-1, -1), Matchers.empty());
 
-        UserRepresentation user = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).get(0);
+        UserRepresentation user = managedRealm.admin().users().searchByEmail(bc.getUserEmail(), true).getFirst();
         managedRealm.admin().users().get(user.getId()).remove();
     }
 
     @Test
     public void testMemberRegistrationUsingDifferentDomainThanOrganization() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
 
         // make sure the user can select this idp from the organization when authenticating
         idpRep.setHideOnLogin(false);
@@ -1240,7 +1240,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     @Test
     public void testMemberFromBrokerRedirectedToOriginBroker() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
 
         // make sure the user can select this idp from the organization when authenticating
         idpRep.setHideOnLogin(false);
@@ -1275,7 +1275,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         String email = bc.getUserEmail();
         assertBrokerRegistration(organization, bc.getUserLogin(), email);
 
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
         idpRep.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(idpRep.getAlias()).update(idpRep);
         UserRepresentation user = getUserRepresentation(email);
@@ -1288,7 +1288,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
         String email = bc.getUserEmail();
         assertBrokerRegistration(organization, bc.getUserLogin(), email);
-        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation idpRep = organization.identityProviders().getIdentityProviders().getFirst();
         assertEquals(email.substring(email.indexOf('@') + 1), idpRep.getConfig().get(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE));
         UserRepresentation user = getUserRepresentation(email);
         user.setEmail("user@someother.com");
@@ -1304,7 +1304,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
     public void testRememberOrganizationWhenReloadingLoginPage() {
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
         OrganizationRepresentation org1 = organization.toRepresentation();
-        IdentityProviderRepresentation orgIdp = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation orgIdp = organization.identityProviders().getIdentityProviders().getFirst();
         orgIdp.setHideOnLogin(false);
         orgIdp.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(orgIdp.getAlias()).update(orgIdp);
@@ -1345,7 +1345,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
 
         String org2Name = "org-2";
         OrganizationResource org2 = managedRealm.admin().organizations().get(createOrganization(org2Name).getId());
-        IdentityProviderRepresentation org2Idp = org2.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation org2Idp = org2.identityProviders().getIdentityProviders().getFirst();
         org2Idp.setHideOnLogin(false);
         org2Idp.getConfig().remove(OrganizationModel.ORGANIZATION_DOMAIN_ATTRIBUTE);
         managedRealm.admin().identityProviders().get(org2Idp.getAlias()).update(org2Idp);
@@ -1505,7 +1505,7 @@ public abstract class AbstractBrokerSelfRegistrationTest extends AbstractOrganiz
         }
 
         assertEquals(1, reps.size());
-        UserRepresentation account = reps.get(0);
+        UserRepresentation account = reps.getFirst();
 
         try {
             assertNull(organization.members().member(account.getId()).toRepresentation());

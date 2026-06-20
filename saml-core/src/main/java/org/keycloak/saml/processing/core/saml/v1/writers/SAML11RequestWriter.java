@@ -80,15 +80,11 @@ public class SAML11RequestWriter extends BaseSAML11Writer {
         }
 
         SAML11QueryAbstractType query = request.getQuery();
-        if (query instanceof SAML11AuthenticationQueryType) {
-            SAML11AuthenticationQueryType authQuery = (SAML11AuthenticationQueryType) query;
-            write(authQuery);
-        } else if (query instanceof SAML11AttributeQueryType) {
-            SAML11AttributeQueryType attQuery = (SAML11AttributeQueryType) query;
-            write(attQuery);
-        } else if (query instanceof SAML11AuthorizationDecisionQueryType) {
-            SAML11AuthorizationDecisionQueryType attQuery = (SAML11AuthorizationDecisionQueryType) query;
-            write(attQuery);
+        switch (query) {
+            case SAML11AuthenticationQueryType authQuery -> write(authQuery);
+            case SAML11AttributeQueryType attQuery -> write(attQuery);
+            case SAML11AuthorizationDecisionQueryType attQuery -> write(attQuery);
+            case null, default -> {}
         }
 
         StaxUtil.writeEndElement(writer);
@@ -127,8 +123,7 @@ public class SAML11RequestWriter extends BaseSAML11Writer {
 
         List<SAML11AttributeDesignatorType> attributes = attr.get();
         for (SAML11AttributeDesignatorType attribute : attributes) {
-            if (attribute instanceof SAML11AttributeType) {
-                SAML11AttributeType sat = (SAML11AttributeType) attribute;
+            if (attribute instanceof SAML11AttributeType sat) {
                 assertionWriter.write(sat);
             } else
                 throw logger.writerUnknownTypeError(attribute.getClass().getName());

@@ -226,7 +226,7 @@ public class LDAPMSADMapperTest extends AbstractLDAPTest {
         // Check Admin REST API contains UPDATE_PASSWORD required action
         UserResource john = AdminApiUtil.findUserByUsernameId(adminClient.realm("test"), "johnkeycloak");
         UserRepresentation johnRep = john.toRepresentation();
-        Assertions.assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.name(), johnRep.getRequiredActions().get(0));
+        Assertions.assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.name(), johnRep.getRequiredActions().getFirst());
 
         // Login as johnkeycloak and update password after login
         oauth.openLoginForm();

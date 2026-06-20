@@ -19,7 +19,6 @@ package org.keycloak.it.utils;
 
 import java.net.URISyntaxException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -134,7 +133,7 @@ public final class Maven {
             throw new RuntimeException("Unexpected number of resolved artifacts: " + artifactResults);
         }
 
-        return artifactResults.get(0).getArtifact();
+        return artifactResults.getFirst().getArtifact();
     }
 
     public static Path getKeycloakQuarkusModulePath() {
@@ -153,7 +152,7 @@ public final class Maven {
     public static BootstrapMavenContext bootstrapCurrentMavenContext() {
         try {
             if (context == null) {
-                Path classPathDir = Paths.get(Thread.currentThread().getContextClassLoader().getResource(".").toURI());
+                Path classPathDir = Path.of(Thread.currentThread().getContextClassLoader().getResource(".").toURI());
                 Path projectDir = BuildToolHelper.getProjectDir(classPathDir);
                 context = new BootstrapMavenContext(
                         BootstrapMavenContext.config().setPreferPomsFromWorkspace(true).setWorkspaceModuleParentHierarchy(true)

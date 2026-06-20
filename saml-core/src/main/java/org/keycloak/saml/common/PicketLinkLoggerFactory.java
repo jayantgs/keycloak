@@ -31,7 +31,7 @@ public final class PicketLinkLoggerFactory {
 
     static {
         try {
-            LOGGER = (PicketLinkLogger) Class.forName(PicketLinkLogger.class.getName() + "Impl").newInstance();
+            LOGGER = (PicketLinkLogger) Class.forName(PicketLinkLogger.class.getName() + "Impl").getDeclaredConstructor().newInstance();
         } catch (Exception e) {
             // if no implementation is found uses the default implementation.
             LOGGER = new DefaultPicketLinkLogger();

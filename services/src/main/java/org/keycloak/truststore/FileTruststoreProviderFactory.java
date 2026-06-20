@@ -237,8 +237,7 @@ public class FileTruststoreProviderFactory implements TruststoreProviderFactory 
             try {
                 Certificate certificate = truststore.getCertificate(alias);
 
-                if (certificate instanceof X509Certificate) {
-                    X509Certificate cax509cert = (X509Certificate) certificate;
+                if (certificate instanceof X509Certificate cax509cert) {
                     if (isSelfSigned(cax509cert)) {
                         X500Principal principal = cax509cert.getSubjectX500Principal();
                         List<X509Certificate> certs = trustedRootCerts.get(principal);

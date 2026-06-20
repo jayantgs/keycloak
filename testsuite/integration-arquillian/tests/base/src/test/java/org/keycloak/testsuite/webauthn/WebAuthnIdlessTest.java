@@ -495,7 +495,7 @@ public class WebAuthnIdlessTest extends AbstractWebAuthnVirtualTest {
                     .forEach(item -> userResource.removeCredential(item.getId()));
             // User should only have password credential set at this stage
             assertThat(userResource.credentials().size(), is(1));
-            assertThat(userResource.credentials().get(0).getType(), is(CredentialRepresentation.PASSWORD));
+            assertThat(userResource.credentials().getFirst().getType(), is(CredentialRepresentation.PASSWORD));
         }
 
         user = userResource.toRepresentation();

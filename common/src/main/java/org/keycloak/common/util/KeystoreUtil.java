@@ -40,7 +40,7 @@ public class KeystoreUtil {
     public interface StoreFormat {
         List<String> getFileExtensions();
         String getPrimaryExtension();
-    };
+    }
 
     public enum TruststoreFormat implements StoreFormat {
         JKS("jks", "truststore"),
@@ -62,7 +62,7 @@ public class KeystoreUtil {
 
         @Override
         public String getPrimaryExtension() {
-            return fileExtensions.get(0);
+            return fileExtensions.getFirst();
         }
     }
 
@@ -84,7 +84,7 @@ public class KeystoreUtil {
 
         @Override
         public String getPrimaryExtension() {
-            return fileExtensions.get(0);
+            return fileExtensions.getFirst();
         }
     }
 
@@ -93,7 +93,7 @@ public class KeystoreUtil {
     }
 
     public static KeyStore loadKeyStore(String filename, String password, String preferedType) throws Exception {
-        String keystoreType = getKeystoreType(preferedType, filename, KeyStore.getDefaultType());
+        String keystoreType = getKeystoreType(preferedType, filename,"jks");
         KeyStore trustStore = KeyStore.getInstance(keystoreType);
         InputStream trustStream = null;
         if (filename.startsWith(GenericConstants.PROTOCOL_CLASSPATH)) {

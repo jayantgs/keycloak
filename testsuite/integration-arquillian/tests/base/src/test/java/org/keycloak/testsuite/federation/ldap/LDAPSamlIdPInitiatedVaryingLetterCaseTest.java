@@ -127,7 +127,7 @@ public class LDAPSamlIdPInitiatedVaryingLetterCaseTest extends AbstractLDAPTest 
             LDAPTestUtils.updateLDAPPassword(ctx.getLdapProvider(), user, USER_PASSWORD);
         });
 
-        ComponentRepresentation ldap = managedRealm.admin().components().query(null, "org.keycloak.storage.UserStorageProvider").get(0);
+        ComponentRepresentation ldap = managedRealm.admin().components().query(null, "org.keycloak.storage.UserStorageProvider").getFirst();
         ComponentRepresentation ldapMapper = new ComponentRepresentation();
         ldapMapper.setName("uid-to-user-attr-mapper");
         ldapMapper.setProviderId(UserAttributeLDAPStorageMapperFactory.PROVIDER_ID);

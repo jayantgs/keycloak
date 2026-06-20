@@ -46,7 +46,7 @@ public class ImmediateWorkflowExecutionTest extends AbstractWorkflowTest {
             assertThat(user, notNullValue());
             assertThat(user.getAttributes(), notNullValue());
             assertThat(user.getAttributes().get("message"), notNullValue());
-            assertThat(user.getAttributes().get("message").get(0), is("message"));
+            assertThat(user.getAttributes().get("message").getFirst(), is("message"));
             assertFalse(user.isEnabled());
         });
     }

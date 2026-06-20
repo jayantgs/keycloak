@@ -62,7 +62,7 @@ public class KcAdmV2DescriptorCacheTest {
         assertNotNull(loaded);
         assertEquals("26.0.0", loaded.getVersion());
         assertEquals(1, loaded.getResources().size());
-        assertEquals("client", loaded.getResources().get(0).getName());
+        assertEquals("client", loaded.getResources().getFirst().getName());
     }
 
     @Test

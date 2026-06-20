@@ -9,7 +9,6 @@ import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
@@ -105,7 +104,7 @@ record ChangeLogXMLParser(ClassLoader classLoader) {
             }
          } else {
             // Handle local file system (IDE)
-            fileNames.addAll(listFromPath(Paths.get(uri)));
+            fileNames.addAll(listFromPath(Path.of(uri)));
          }
       }
       return fileNames.stream()

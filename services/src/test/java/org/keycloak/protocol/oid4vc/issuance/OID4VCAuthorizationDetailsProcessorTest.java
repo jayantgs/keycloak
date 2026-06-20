@@ -134,7 +134,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         assertEquals("Credential configuration ID should be set", "test-config-id", authDetail.getCredentialConfigurationId());
         assertNotNull("Locations should not be null", authDetail.getLocations());
         assertEquals("Should have exactly one location", 1, authDetail.getLocations().size());
-        assertEquals("Location should match issuer", "https://test-issuer.com", authDetail.getLocations().get(0));
+        assertEquals("Location should match issuer", "https://test-issuer.com", authDetail.getLocations().getFirst());
         assertNull("Has no credential_identifier", authDetail.getCredentialIdentifiers());
     }
 
@@ -146,10 +146,10 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         assertEquals("Credential configuration ID should be set", "test-config-id", authDetail.getCredentialConfigurationId());
         assertNotNull("Locations should not be null", authDetail.getLocations());
         assertEquals("Should have exactly one location", 1, authDetail.getLocations().size());
-        assertEquals("Location should match issuer", "https://test-issuer.com", authDetail.getLocations().get(0));
+        assertEquals("Location should match issuer", "https://test-issuer.com", authDetail.getLocations().getFirst());
         assertNotNull("Has credential_identifier", authDetail.getCredentialIdentifiers());
         assertEquals(1, authDetail.getCredentialIdentifiers().size());
-        assertEquals("test-identifier-123", authDetail.getCredentialIdentifiers().get(0));
+        assertEquals("test-identifier-123", authDetail.getCredentialIdentifiers().getFirst());
     }
 
     /**
@@ -175,7 +175,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         assertNotNull("Claims should not be null", claims);
         assertEquals("Should have exactly two claims", 2, claims.size());
 
-        ClaimsDescription firstClaim = claims.get(0);
+        ClaimsDescription firstClaim = claims.getFirst();
         assertTrue("First claim should be mandatory", firstClaim.isMandatory());
         assertEquals("First claim path should be correct",
                 Arrays.asList("credentialSubject", "given_name"), firstClaim.getPath());
@@ -232,7 +232,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         // Verify complex claims structure
         assertEquals("Should have exactly two claims", 2, authDetail.getClaims().size());
 
-        ClaimsDescription firstClaim = authDetail.getClaims().get(0);
+        ClaimsDescription firstClaim = authDetail.getClaims().getFirst();
         assertEquals("First claim path should be preserved",
                 Arrays.asList("credentialSubject", "address", "street"), firstClaim.getPath());
         assertTrue("First claim should be mandatory", firstClaim.isMandatory());
@@ -269,7 +269,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         // Verify multiple locations structure
         assertNotNull("Locations should not be null", authDetail.getLocations());
         assertEquals("Should have exactly two locations", 2, authDetail.getLocations().size());
-        assertEquals("First location should be preserved", "https://issuer1.com", authDetail.getLocations().get(0));
+        assertEquals("First location should be preserved", "https://issuer1.com", authDetail.getLocations().getFirst());
         assertEquals("Second location should be preserved", "https://issuer2.com", authDetail.getLocations().get(1));
     }
 
@@ -289,7 +289,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         // Verify claims description structure
         assertNotNull("Path should not be null", claim.getPath());
         assertEquals("Should have exactly two path elements", 2, claim.getPath().size());
-        assertEquals("First path element should be correct", "credentialSubject", claim.getPath().get(0));
+        assertEquals("First path element should be correct", "credentialSubject", claim.getPath().getFirst());
         assertEquals("Second path element should be correct", "given_name", claim.getPath().get(1));
         assertTrue("Claim should be mandatory", claim.isMandatory());
     }
@@ -325,7 +325,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         // Verify complex path handling
         assertNotNull("Path should not be null", claim.getPath());
         assertEquals("Should have exactly four path elements", 4, claim.getPath().size());
-        assertEquals("First path element should be correct", "credentialSubject", claim.getPath().get(0));
+        assertEquals("First path element should be correct", "credentialSubject", claim.getPath().getFirst());
         assertEquals("Second path element should be correct", "address", claim.getPath().get(1));
         assertEquals("Third path element should be correct", "street", claim.getPath().get(2));
         assertEquals("Fourth path element should be correct", "number", claim.getPath().get(3));
@@ -345,7 +345,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         assertNotNull("Authorization details list should not be null", authDetails);
         assertEquals("Should have exactly one authorization detail", 1, authDetails.size());
 
-        OID4VCAuthorizationDetail parsedDetail = authDetails.get(0);
+        OID4VCAuthorizationDetail parsedDetail = authDetails.getFirst();
         assertEquals("Type should be preserved", OPENID_CREDENTIAL, parsedDetail.getType());
         assertEquals("Credential configuration ID should be preserved", "test-config-id", parsedDetail.getCredentialConfigurationId());
         assertNotNull("Claims should be preserved", parsedDetail.getClaims());
@@ -377,7 +377,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         for (ClaimsDescription claim : validClaims) {
             assertNotNull("Each claim path should not be null", claim.getPath());
             assertFalse("Each claim path should not be empty", claim.getPath().isEmpty());
-            assertEquals("Each claim path should start with credentialSubject", "credentialSubject", claim.getPath().get(0));
+            assertEquals("Each claim path should start with credentialSubject", "credentialSubject", claim.getPath().getFirst());
         }
 
         // Test invalid claims that would fail validation
@@ -437,7 +437,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         assertNotNull("Stored details should not be null", storedDetails);
         assertEquals("Should have exactly one stored detail", 1, storedDetails.size());
 
-        OID4VCAuthorizationDetail processedDetail = storedDetails.get(0);
+        OID4VCAuthorizationDetail processedDetail = storedDetails.getFirst();
         assertValidAuthorizationDetail(processedDetail);
         assertNotNull("Claims should be preserved", processedDetail.getClaims());
         assertEquals("Should have exactly one claim", 1, processedDetail.getClaims().size());
@@ -455,7 +455,7 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         // Verify the credential configuration IDs structure
         assertNotNull("Credential configuration IDs should not be null", credentialConfigurationIds);
         assertEquals("Should have exactly three configuration IDs", 3, credentialConfigurationIds.size());
-        assertEquals("First configuration ID should be correct", "config-1", credentialConfigurationIds.get(0));
+        assertEquals("First configuration ID should be correct", "config-1", credentialConfigurationIds.getFirst());
         assertEquals("Second configuration ID should be correct", "config-2", credentialConfigurationIds.get(1));
         assertEquals("Third configuration ID should be correct", "config-3", credentialConfigurationIds.get(2));
 
@@ -517,8 +517,8 @@ public class OID4VCAuthorizationDetailsProcessorTest {
         List<OID4VCAuthorizationDetail> authzResponses = new OID4VCAuthorizationDetailsProcessor(null).getSupportedAuthorizationDetails(responses);
 
         Assert.assertEquals(2, authzResponses.size());
-        assertValidAuthorizationDetailResponse(authzResponses.get(0));
-        Assert.assertNull(authzResponses.get(0).getClaims());
+        assertValidAuthorizationDetailResponse(authzResponses.getFirst());
+        Assert.assertNull(authzResponses.getFirst().getClaims());
         assertValidAuthorizationDetailResponse(authzResponses.get(1));
         assertValidClaims(authzResponses.get(1).getClaims());
     }

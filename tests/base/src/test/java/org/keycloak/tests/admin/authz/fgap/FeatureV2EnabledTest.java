@@ -65,7 +65,7 @@ public class FeatureV2EnabledTest {
 
         List<ClientRepresentation> clients = realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID);
         assertThat(clients, hasSize(1));
-        ResourceServerRepresentation authorizationSettings = realm.admin().clients().get(clients.get(0).getId()).authorization().getSettings();
+        ResourceServerRepresentation authorizationSettings = realm.admin().clients().get(clients.getFirst().getId()).authorization().getSettings();
         assertThat(authorizationSettings, notNullValue());
         assertThat(authorizationSettings.getAuthorizationSchema(), notNullValue());
     }

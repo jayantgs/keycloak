@@ -111,7 +111,7 @@ public class HeaderMojo extends AbstractMojo {
             includeHeaderPath = includeHeaderPath + "templates/header.adoc";
 
             String header = "\n\n:include_filename: " + filePath + "\ninclude::" + includeHeaderPath + "[]\n\n";
-            try(PrintStream ps = new PrintStream(new FileOutputStream(out));BufferedReader br = new BufferedReader(new FileReader(f));){
+            try(PrintStream ps = new PrintStream(new FileOutputStream(out));BufferedReader br = new BufferedReader(new FileReader(f))){
                 for (String l = br.readLine(); l != null; l = br.readLine()) {
                     ps.println(l);
                     if (l.startsWith("=")) {

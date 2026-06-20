@@ -89,7 +89,7 @@ public final class KcSamlBrokerFrontendUrlTest extends AbstractBrokerTest {
 
                 redirectUris.add(proxy.getUrl() + "/realms/" + REALM_CONS_NAME + "/broker/" + IDP_SAML_ALIAS + "/endpoint/*");
 
-                clients.get(0).setRedirectUris(redirectUris);
+                clients.getFirst().setRedirectUris(redirectUris);
                 
                 return clients;
             }

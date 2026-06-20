@@ -158,11 +158,11 @@ public class KeyBindingJwtVerificationOpts extends IssuerSignedJwtVerificationOp
         public KeyBindingJwtVerificationOpts build() {
             boolean isAudCheckPresent = contentVerifiers.stream().anyMatch(verifier -> {
                 return verifier instanceof AudienceCheck ||
-                    (verifier instanceof ClaimCheck && ((ClaimCheck) verifier).getClaimName().equals(JsonWebToken.AUD));
+                    (verifier instanceof ClaimCheck cc && cc.getClaimName().equals(JsonWebToken.AUD));
             });
             boolean isNonceCheckPresent = contentVerifiers.stream().anyMatch(verifier -> {
-                return verifier instanceof ClaimCheck && ((ClaimCheck) verifier).getClaimName().equals(IDToken.NONCE)
-                    && Optional.ofNullable(((ClaimCheck) verifier).getExpectedClaimValue()).map(s -> !s.isEmpty())
+                return verifier instanceof ClaimCheck cc && cc.getClaimName().equals(IDToken.NONCE)
+                    && Optional.ofNullable(cc.getExpectedClaimValue()).map(s -> !s.isEmpty())
                                .orElse(false);
             });
             if (keyBindingRequired && (!isAudCheckPresent || !isNonceCheckPresent)) {

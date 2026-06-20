@@ -169,7 +169,7 @@ public class KeycloakServicesTest extends BaseOperatorTest {
         var origDiscoverySpecs = new ServiceSpecBuilder(currentDiscoveryService.getSpec()).build(); // deep copy
 
         // a managed change
-        currentDiscoveryService.getSpec().getPorts().get(0).setName(null);
+        currentDiscoveryService.getSpec().getPorts().getFirst().setName(null);
 
         currentDiscoveryService.getMetadata().setResourceVersion(null);
         k8sclient.resource(currentDiscoveryService).update();

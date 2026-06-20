@@ -176,14 +176,10 @@ public class KerberosUsernamePasswordAuthenticator {
             @Override
             public void handle(Callback[] callbacks) throws IOException, UnsupportedCallbackException {
                 for (Callback callback : callbacks) {
-                    if (callback instanceof NameCallback) {
-                        NameCallback nameCallback = (NameCallback) callback;
-                        nameCallback.setName(principal);
-                    } else if (callback instanceof PasswordCallback) {
-                        PasswordCallback passwordCallback = (PasswordCallback) callback;
-                        passwordCallback.setPassword(password.toCharArray());
-                    } else {
-                        throw new UnsupportedCallbackException(callback, "Unsupported callback: " + callback.getClass().getCanonicalName());
+                    switch (callback) {
+                        case NameCallback nameCallback -> nameCallback.setName(principal);
+                        case PasswordCallback passwordCallback -> passwordCallback.setPassword(password.toCharArray());
+                        case null, default -> throw new UnsupportedCallbackException(callback, "Unsupported callback: " + callback.getClass().getCanonicalName());
                     }
                 }
             }

@@ -209,7 +209,7 @@ public class SAML2LoginResponseBuilder implements SamlProtocolExtensionsAwareBui
         sp.setIssuer(requestIssuer);
         responseType = saml2Response.createResponseType(id, sp, idp, issuerHolder);
 
-        AssertionType assertion = responseType.getAssertions().get(0).getAssertion();
+        AssertionType assertion = responseType.getAssertions().getFirst().getAssertion();
 
         //Add request issuer as the audience restriction
         AudienceRestrictionType audience = new AudienceRestrictionType();
@@ -224,7 +224,7 @@ public class SAML2LoginResponseBuilder implements SamlProtocolExtensionsAwareBui
 
         //Update SubjectConfirmationData NotOnOrAfter
         if(subjectExpiration > 0) {
-            SubjectConfirmationDataType subjectConfirmationData = assertion.getSubject().getConfirmation().get(0).getSubjectConfirmationData();
+            SubjectConfirmationDataType subjectConfirmationData = assertion.getSubject().getConfirmation().getFirst().getSubjectConfirmationData();
             subjectConfirmationData.setNotOnOrAfter(XMLTimeUtil.add(assertion.getConditions().getNotBefore(), subjectExpiration * 1000L));
         }
 

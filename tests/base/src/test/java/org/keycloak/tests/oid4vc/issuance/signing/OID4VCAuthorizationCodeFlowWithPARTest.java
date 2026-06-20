@@ -129,14 +129,14 @@ public class OID4VCAuthorizationCodeFlowWithPARTest extends OID4VCAuthorizationC
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertEquals(1, authDetailsResponse.size(), "Should have exactly one authorization detail");
 
-        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.get(0);
+        OID4VCAuthorizationDetail authDetailResponse = authDetailsResponse.getFirst();
         assertEquals(OPENID_CREDENTIAL, authDetailResponse.getType(), "Type should be openid_credential");
         assertEquals(credentialConfigurationId, authDetailResponse.getCredentialConfigurationId(), "Credential configuration ID should match");
 
         // Verify claims are preserved
         assertNotNull(authDetailResponse.getClaims(), "Claims should be present");
         assertEquals(1, authDetailResponse.getClaims().size(), "Should have exactly one claim");
-        ClaimsDescription responseClaim = authDetailResponse.getClaims().get(0);
+        ClaimsDescription responseClaim = authDetailResponse.getClaims().getFirst();
         assertEquals(claimPath, responseClaim.getPath(), "Claim path should match");
         assertTrue(responseClaim.isMandatory(), "Claim should be mandatory");
 
@@ -144,7 +144,7 @@ public class OID4VCAuthorizationCodeFlowWithPARTest extends OID4VCAuthorizationC
         assertNotNull(authDetailResponse.getCredentialIdentifiers(), "Credential identifiers should be present");
         assertEquals(1, authDetailResponse.getCredentialIdentifiers().size(), "Should have exactly one credential identifier");
 
-        String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailResponse.getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "Credential identifier should not be null");
         assertFalse(credentialIdentifier.isEmpty(), "Credential identifier should not be empty");
 
@@ -233,7 +233,7 @@ public class OID4VCAuthorizationCodeFlowWithPARTest extends OID4VCAuthorizationC
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
         assertNotNull(authDetailsResponse, "authorization_details should be present in the token response");
         assertFalse(authDetailsResponse.isEmpty(), "authorization_details should not be empty");
-        OID4VCAuthorizationDetail firstAuthorizationDetail = authDetailsResponse.get(0);
+        OID4VCAuthorizationDetail firstAuthorizationDetail = authDetailsResponse.getFirst();
         assertEquals(ctx.getCredentialConfigurationId(),
                 firstAuthorizationDetail.getCredentialConfigurationId(),
                 "credential_configuration_id should match requested scope");

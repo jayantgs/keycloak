@@ -173,7 +173,7 @@ public class JpaUserCredentialStore implements UserCredentialStore {
 
         //add in linkedlist to last position
         List<CredentialEntity> credentials = getStoredCredentialEntities(realm, user).collect(Collectors.toList());
-        int priority = credentials.isEmpty() ? PRIORITY_DIFFERENCE : credentials.get(credentials.size() - 1).getPriority() + PRIORITY_DIFFERENCE;
+        int priority = credentials.isEmpty() ? PRIORITY_DIFFERENCE : credentials.getLast().getPriority() + PRIORITY_DIFFERENCE;
         entity.setPriority(priority);
 
         em.persist(entity);

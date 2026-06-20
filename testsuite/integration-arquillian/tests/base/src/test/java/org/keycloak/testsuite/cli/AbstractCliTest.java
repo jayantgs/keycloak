@@ -59,7 +59,7 @@ public abstract class AbstractCliTest extends AbstractKeycloakTest {
         }
         // there is some kind of race condition in 'kcreg' that results in intermittent extra empty line
         if (lines.size() == count + 1) {
-            if ("".equals(lines.get(lines.size()-1))) {
+            if ("".equals(lines.getLast())) {
                 return;
             }
         }

@@ -233,7 +233,7 @@ public class RolePolicyProviderFactory implements PolicyProviderFactory<RolePoli
             role = looksLikeAUuid ? realm.getRoleById(roleName) : realm.getRole(roleName);
 
             if (role == null) {
-                role = !looksLikeAUuid ? realm.getRoleById(roleName) : realm.getRole(roleName);;
+                role = !looksLikeAUuid ? realm.getRoleById(roleName) : realm.getRole(roleName);
             }
         } else {
             ClientModel client = realm.getClientByClientId(clientId);

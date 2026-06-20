@@ -218,7 +218,7 @@ public class ExpressionConditionWorkflowTest extends AbstractWorkflowTest {
 
             assertThat(clients.isEmpty(), is(false));
 
-            RolesResource roles = managedRealm.admin().clients().get(clients.get(0).getId()).roles();
+            RolesResource roles = managedRealm.admin().clients().get(clients.getFirst().getId()).roles();
 
             if (roles.list(clientRoleName, -1, -1).isEmpty()) {
                 roles.create(RoleBuilder.create()

@@ -153,7 +153,7 @@ public class JavaKeystoreKeyProviderFactory implements KeyProviderFactory {
         Set<TrustAnchor> anchors = new HashSet<>();
 
         // consider the last certificate in the chain as the most trusted cert
-        anchors.add(new TrustAnchor(certificates.get(certificates.size() - 1), null));
+        anchors.add(new TrustAnchor(certificates.getLast(), null));
 
         PKIXParameters params = new PKIXParameters(anchors);
 

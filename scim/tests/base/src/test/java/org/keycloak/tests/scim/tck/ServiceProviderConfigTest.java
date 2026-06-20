@@ -40,7 +40,7 @@ public class ServiceProviderConfigTest extends AbstractScimTest {
         List<AuthenticationScheme> authenticationSchemes = config.getAuthenticationSchemes();
         assertNotNull(authenticationSchemes);
         assertEquals(1, authenticationSchemes.size());
-        AuthenticationScheme bearerScheme = authenticationSchemes.get(0);
+        AuthenticationScheme bearerScheme = authenticationSchemes.getFirst();
         assertEquals("OAuth Bearer Token", bearerScheme.getName());
         assertEquals("Authentication scheme using the OAuth Bearer Token standard", bearerScheme.getDescription());
         assertEquals("https://tools.ietf.org/html/rfc6750", bearerScheme.getSpecUri());

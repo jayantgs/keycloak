@@ -66,7 +66,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
             RealmModel realm = session.getContext().getRealm();
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
             UserModel user = session.users().getUserByUsername(realm, "testuser");
-            Workflow workflow = provider.getWorkflows().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());
             assertNotNull(scheduledStep, "A step should have been scheduled for the user " + user.getUsername());
@@ -80,8 +80,8 @@ public class RestartStepTest extends AbstractWorkflowTest {
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
 
             UserModel user = session.users().getUserByUsername(realm, "testuser");
-            Workflow workflow = provider.getWorkflows().toList().get(0);
-            WorkflowStep step = workflow.getSteps().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
+            WorkflowStep step = workflow.getSteps().toList().getFirst();
 
             // Verify that the step was scheduled again for the user
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
@@ -99,8 +99,8 @@ public class RestartStepTest extends AbstractWorkflowTest {
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
 
             UserModel user = session.users().getUserByUsername(realm, "testuser");
-            Workflow workflow = provider.getWorkflows().toList().get(0);
-            WorkflowStep step = workflow.getSteps().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
+            WorkflowStep step = workflow.getSteps().toList().getFirst();
 
             // Verify that the step was scheduled again for the user
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
@@ -177,8 +177,8 @@ public class RestartStepTest extends AbstractWorkflowTest {
             RealmModel realm = session.getContext().getRealm();
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
             UserModel user = session.users().getUserByUsername(realm, "testuser");
-            Workflow workflow = provider.getWorkflows().toList().get(0);
-            WorkflowStep step = workflow.getSteps().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
+            WorkflowStep step = workflow.getSteps().toList().getFirst();
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());
             assertNotNull(scheduledStep, "A step should have been scheduled for the user " + user.getUsername());
@@ -199,7 +199,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
             user.removeAttribute("first");
 
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
-            Workflow workflow = provider.getWorkflows().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
             WorkflowStep step = workflow.getSteps().toList().get(2);
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());
@@ -218,7 +218,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
             assertThat(user.getAttributes().get("first"), containsInAnyOrder("first"));
             assertThat(user.getAttributes().get("second"), containsInAnyOrder("second"));
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
-            Workflow workflow = provider.getWorkflows().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
             WorkflowStep expectedStep = workflow.getSteps().toList().get(2);
 
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
@@ -236,7 +236,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
 
         runOnServer.run((RunOnServer) session -> {
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
-            Workflow workflow = provider.getWorkflows().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
             WorkflowStep expectedStep = workflow.getSteps().toList().get(2);
             RealmModel realm = session.getContext().getRealm();
             UserModel user = session.users().getUserByUsername(realm, "testuser");
@@ -277,8 +277,8 @@ public class RestartStepTest extends AbstractWorkflowTest {
             RealmModel realm = session.getContext().getRealm();
             UserModel user = session.users().getUserByUsername(realm, "testuser");
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
-            Workflow workflow = provider.getWorkflows().toList().get(0);
-            WorkflowStep step = workflow.getSteps().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
+            WorkflowStep step = workflow.getSteps().toList().getFirst();
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());
             assertNotNull(scheduledStep, "A step should have been scheduled for the user " + user.getUsername());
@@ -298,7 +298,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
             // remove the first attribute to verify it gets set again after restart
             user.removeAttribute("first");
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
-            Workflow workflow = provider.getWorkflows().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
             WorkflowStep step = workflow.getSteps().toList().get(2);
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());
@@ -317,7 +317,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
             assertThat(user.getAttributes().get("first"), nullValue());
             assertThat(user.getAttributes().get("second"), containsInAnyOrder("second"));
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
-            Workflow workflow = provider.getWorkflows().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
             WorkflowStep expectedStep = workflow.getSteps().toList().get(2);
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());
@@ -339,7 +339,7 @@ public class RestartStepTest extends AbstractWorkflowTest {
             assertThat(user.getAttributes().get("first"), nullValue());
             assertThat(user.getAttributes().get("second"), containsInAnyOrder(("second")));
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
-            Workflow workflow = provider.getWorkflows().toList().get(0);
+            Workflow workflow = provider.getWorkflows().toList().getFirst();
             WorkflowStep expectedStep = workflow.getSteps().toList().get(2);
             WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
             WorkflowStateProvider.ScheduledStep scheduledStep = stateProvider.getScheduledStep(workflow.getId(), user.getId());

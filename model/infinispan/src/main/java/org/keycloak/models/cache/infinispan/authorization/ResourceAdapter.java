@@ -243,7 +243,7 @@ public class ResourceAdapter implements Resource, CachedModel<Resource> {
             return null;
         }
 
-        return values.get(0);
+        return values.getFirst();
     }
 
     @Override

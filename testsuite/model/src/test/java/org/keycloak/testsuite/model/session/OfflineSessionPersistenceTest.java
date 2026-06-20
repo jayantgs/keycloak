@@ -264,12 +264,10 @@ public class OfflineSessionPersistenceTest extends KeycloakModelTest {
             // Delete local user cache (persisted sessions are still kept)
             UserSessionProvider provider = session.getProvider(UserSessionProvider.class);
             // Remove in-memory representation of the offline sessions
-            if (provider instanceof InfinispanUserSessionProvider) {
-                ((InfinispanUserSessionProvider) provider).removeLocalUserSessions(realm.getId(), true);
-            } else if (provider instanceof PersistentUserSessionProvider) {
-                ((PersistentUserSessionProvider) provider).removeLocalUserSessions(realm.getId(), true);
-            } else {
-                throw new IllegalStateException("Unknown UserSessionProvider: " + provider);
+            switch (provider) {
+                case InfinispanUserSessionProvider sessionProvider1 -> sessionProvider1.removeLocalUserSessions(realm.getId(), true);
+                case PersistentUserSessionProvider sessionProvider -> sessionProvider.removeLocalUserSessions(realm.getId(), true);
+                case null, default -> throw new IllegalStateException("Unknown UserSessionProvider: " + provider);
             }
 
             return null;
@@ -301,7 +299,7 @@ public class OfflineSessionPersistenceTest extends KeycloakModelTest {
         // load active client sessions stats from DB
         Map<String, Long> sessionStats = withRealm(realmId, (session, realm) -> session.sessions().getActiveClientSessionStats(realm, true));
 
-        long client1SessionCount = sessionStats.get(clientIds.get(0));
+        long client1SessionCount = sessionStats.get(clientIds.getFirst());
         int clientSessionsCount = sessionStats.values().stream().reduce(0l, Long::sum).intValue();
         assertThat(clientSessionsCount, Matchers.is(USER_COUNT * OFFLINE_SESSION_COUNT_PER_USER));
 
@@ -309,7 +307,7 @@ public class OfflineSessionPersistenceTest extends KeycloakModelTest {
         reinitializeKeycloakSessionFactory();
 
         long actualClient1SessionCount = withRealm(realmId, (session, realm) -> {
-            ClientModel client = realm.getClientById(clientIds.get(0));
+            ClientModel client = realm.getClientById(clientIds.getFirst());
             return session.sessions().getOfflineSessionsCount(realm, client);
         });
         assertThat(actualClient1SessionCount, Matchers.is(client1SessionCount));

@@ -194,9 +194,7 @@ public class AuthorizationTokenService {
     }
 
     private static void fireErrorEvent(EventBuilder event, String error, Exception cause) {
-        if (cause instanceof CorsErrorResponseException) {
-            // cast the exception to populate the event with a more descriptive reason
-            CorsErrorResponseException originalCause = (CorsErrorResponseException) cause;
+        if (cause instanceof CorsErrorResponseException originalCause) {
             event.detail(Details.REASON, originalCause.getErrorDescription() == null ? "<unknown>" : originalCause.getErrorDescription())
                     .error(error);
         } else {

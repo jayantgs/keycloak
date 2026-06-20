@@ -824,8 +824,7 @@ public class AuthenticationProcessor {
     }
 
     public Response handleBrowserException(Exception failure) {
-        if (failure instanceof AuthenticationFlowException) {
-            AuthenticationFlowException e = (AuthenticationFlowException) failure;
+        if (failure instanceof AuthenticationFlowException e) {
             if (e.getAfeList() != null && !e.getAfeList().isEmpty()){
                 return handleBrowserExceptionList(e);
             }
@@ -916,8 +915,7 @@ public class AuthenticationProcessor {
     }
 
     public Response handleClientAuthException(Exception failure) {
-        if (failure instanceof AuthenticationFlowException) {
-            AuthenticationFlowException e = (AuthenticationFlowException) failure;
+        if (failure instanceof AuthenticationFlowException e) {
             ServicesLogger.LOGGER.failedClientAuthentication(e);
             if (e.getError() == AuthenticationFlowError.CLIENT_NOT_FOUND) {
                 event.error(Errors.CLIENT_NOT_FOUND);

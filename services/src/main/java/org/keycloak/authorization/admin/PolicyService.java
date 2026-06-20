@@ -328,7 +328,7 @@ public class PolicyService {
 
         return Response.ok(
                 authorization.getProviderFactoriesStream()
-                        .filter(((Predicate<PolicyProviderFactory>) PolicyProviderFactory::isInternal).negate())
+                        .filter(Predicate.not(PolicyProviderFactory::isInternal))
                         .map(factory -> {
                             PolicyProviderRepresentation representation = new PolicyProviderRepresentation();
 

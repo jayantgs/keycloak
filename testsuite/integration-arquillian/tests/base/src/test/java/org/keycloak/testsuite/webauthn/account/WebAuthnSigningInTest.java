@@ -174,7 +174,7 @@ public class WebAuthnSigningInTest extends AbstractWebAuthnAccountTest {
 
         assertThat(credentials, hasSize(2));
 
-        testRemoveCredential(credentials.get(0));
+        testRemoveCredential(credentials.getFirst());
         testRemoveCredential(credentials.get(1));
 
         assertThat(webAuthnCredentialType.getUserCredentialsCount(), is(4));
@@ -311,7 +311,7 @@ public class WebAuthnSigningInTest extends AbstractWebAuthnAccountTest {
         assertThat(authenticators.getCount(), is(1));
         assertThat(authenticators.getLabels(), Matchers.contains("authenticator#1"));
 
-        WebAuthnAuthenticatorsList.WebAuthnAuthenticatorItem item = authenticators.getItems().get(0);
+        WebAuthnAuthenticatorsList.WebAuthnAuthenticatorItem item = authenticators.getItems().getFirst();
         assertThat(item, notNullValue());
         assertThat(item.getName(), is("authenticator#1"));
 
@@ -335,7 +335,7 @@ public class WebAuthnSigningInTest extends AbstractWebAuthnAccountTest {
 
             authenticators = webAuthnLoginPage.getAuthenticators();
             assertThat(authenticators.getCount(), is(1));
-            item = webAuthnLoginPage.getAuthenticators().getItems().get(0);
+            item = webAuthnLoginPage.getAuthenticators().getItems().getFirst();
 
             final String dateChineseString = item.getCreatedDate();
             assertThat(dateChineseString, notNullValue());
@@ -361,7 +361,7 @@ public class WebAuthnSigningInTest extends AbstractWebAuthnAccountTest {
 
             authenticators = webAuthnLoginPage.getAuthenticators();
             assertThat(authenticators.getCount(), is(1));
-            item = webAuthnLoginPage.getAuthenticators().getItems().get(0);
+            item = webAuthnLoginPage.getAuthenticators().getItems().getFirst();
 
             final String dateInvalidString = item.getCreatedDate();
             assertThat(dateInvalidString, notNullValue());

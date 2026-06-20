@@ -54,14 +54,11 @@ public class PkceUtils {
     public static boolean validateCodeChallenge(String verifier, String codeChallenge, String codeChallengeMethod) {
 
         try {
-            switch (codeChallengeMethod) {
-                case OAuth2Constants.PKCE_METHOD_PLAIN:
-                    return verifier.equals(codeChallenge);
-                case OAuth2Constants.PKCE_METHOD_S256:
-                    return generateS256CodeChallenge(verifier).equals(codeChallenge);
-                default:
-                    return false;
-            }
+            return switch (codeChallengeMethod) {
+                case OAuth2Constants.PKCE_METHOD_PLAIN -> verifier.equals(codeChallenge);
+                case OAuth2Constants.PKCE_METHOD_S256 -> generateS256CodeChallenge(verifier).equals(codeChallenge);
+                default -> false;
+            };
         } catch(Exception ex) {
             return false;
         }

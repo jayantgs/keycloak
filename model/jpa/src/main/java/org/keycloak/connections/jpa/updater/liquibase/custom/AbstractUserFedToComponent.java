@@ -39,9 +39,8 @@ public abstract class AbstractUserFedToComponent extends CustomKeycloakTask {
             PreparedStatement statement = jdbcConnection.prepareStatement("select ID, REALM_ID, PRIORITY, DISPLAY_NAME, FULL_SYNC_PERIOD, CHANGED_SYNC_PERIOD, LAST_SYNC from " + getTableName("USER_FEDERATION_PROVIDER") + " WHERE PROVIDER_NAME=?");
             statement.setString(1, providerId);
 
-            try {
-                ResultSet resultSet = statement.executeQuery();
-                try {
+            try (statement) {
+                try (ResultSet resultSet = statement.executeQuery()) {
                     while (resultSet.next()) {
                         int index = 1;
                         String id = resultSet.getString(index++);
@@ -69,20 +68,15 @@ public abstract class AbstractUserFedToComponent extends CustomKeycloakTask {
                         statements.add(componentConfigStatement(id, "lastSync", Integer.toString(lastSync)));
                         PreparedStatement configStatement = jdbcConnection.prepareStatement("select name, VALUE from " + getTableName("USER_FEDERATION_CONFIG") + " WHERE USER_FEDERATION_PROVIDER_ID=?");
                         configStatement.setString(1, id);
-                        try {
-                            ResultSet configSet = configStatement.executeQuery();
-                            try {
+                        try (configStatement) {
+                            try (ResultSet configSet = configStatement.executeQuery()) {
                                 while (configSet.next()) {
                                     String name = configSet.getString(1);
                                     String value = configSet.getString(2);
                                     //logger.info("adding component config: " + name + ": " + value);
                                     statements.add(componentConfigStatement(id, name, value));
                                 }
-                            } finally {
-                                configSet.close();
                             }
-                        } finally {
-                            configStatement.close();
                         }
 
                         if (newMapperType != null) {
@@ -100,11 +94,7 @@ public abstract class AbstractUserFedToComponent extends CustomKeycloakTask {
                         statements.add(deleteStatement);
 
                     }
-                } finally {
-                    resultSet.close();
                 }
-            } finally {
-                statement.close();
             }
 
             confirmationMessage.append("Updated " + statements.size() + " records in USER_FEDERATION_PROVIDER table for " + providerId + " conversion to component model");
@@ -126,9 +116,8 @@ public abstract class AbstractUserFedToComponent extends CustomKeycloakTask {
             PreparedStatement statement = jdbcConnection.prepareStatement("select ID, NAME, FEDERATION_MAPPER_TYPE from " + getTableName("USER_FEDERATION_MAPPER") + " WHERE FEDERATION_PROVIDER_ID=?");
             statement.setString(1, parentId);
 
-            try {
-                ResultSet resultSet = statement.executeQuery();
-                try {
+            try (statement) {
+                try (ResultSet resultSet = statement.executeQuery()) {
                     while (resultSet.next()) {
                         String id = resultSet.getString(1);
                         String mapperName = resultSet.getString(2);
@@ -148,19 +137,14 @@ public abstract class AbstractUserFedToComponent extends CustomKeycloakTask {
 
                         PreparedStatement configStatement = jdbcConnection.prepareStatement("select name, VALUE from " + getTableName("USER_FEDERATION_MAPPER_CONFIG") + " WHERE USER_FEDERATION_MAPPER_ID=?");
                         configStatement.setString(1, id);
-                        try {
-                            ResultSet configSet = configStatement.executeQuery();
-                            try {
+                        try (configStatement) {
+                            try (ResultSet configSet = configStatement.executeQuery()) {
                                 while (configSet.next()) {
                                     String name = configSet.getString(1);
                                     String value = configSet.getString(2);
                                     statements.add(componentConfigStatement(id, name, value));
                                 }
-                            } finally {
-                                configSet.close();
                             }
-                        } finally {
-                            configStatement.close();
                         }
                         DeleteStatement configDelete = new DeleteStatement(null, null, database.correctObjectName("USER_FEDERATION_MAPPER_CONFIG", Table.class));
                         configDelete.setWhere("USER_FEDERATION_MAPPER_ID=?");
@@ -173,11 +157,7 @@ public abstract class AbstractUserFedToComponent extends CustomKeycloakTask {
 
 
                     }
-                } finally {
-                    resultSet.close();
                 }
-            } finally {
-                statement.close();
             }
 
             confirmationMessage.append("Updated " + statements.size() + " records in USER_FEDERATION_MAPPER table for " + parentId + " conversion to component model");

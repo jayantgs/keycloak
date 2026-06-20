@@ -283,8 +283,8 @@ class KcAdmV2RequestExecutor extends AbstractTargetAuthOptionsCmd {
             if (value != null) {
                 anyFieldSet = true;
                 Object converted;
-                if (opt.isArray() && value instanceof String[]) {
-                    converted = List.of((String[]) value);
+                if (opt.isArray() && value instanceof String[] strings) {
+                    converted = List.of(strings);
                 } else if (OptionDescriptor.TYPE_BOOLEAN.equals(opt.getType())) {
                     converted = Boolean.parseBoolean(value.toString());
                 } else {

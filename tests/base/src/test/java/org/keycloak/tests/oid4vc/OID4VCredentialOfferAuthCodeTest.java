@@ -169,7 +169,7 @@ public class OID4VCredentialOfferAuthCodeTest extends OID4VCIssuerTestBase {
                 .credentialIdentifier(authorizedIdentifier2)
                 .send().getCredentialResponse();
 
-        CredentialResponse.Credential credentialObj = credResponse2.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse2.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
         IssuerSignedJWT issuerSignedJWT = SdJwtVP.of(credentialObj.getCredential().toString()).getIssuerSignedJWT();
         assertEquals(ctx2.getCredentialScope().getName(), issuerSignedJWT.getPayload().get(CLAIM_NAME_VCT).asText());
@@ -313,7 +313,7 @@ public class OID4VCredentialOfferAuthCodeTest extends OID4VCIssuerTestBase {
     private void verifyCredentialResponse(OID4VCTestContext ctx, String expUser, CredentialResponse credResponse) throws Exception {
 
         String scope = ctx.getCredentialScope().getName();
-        CredentialResponse.Credential credentialObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
 
         JsonWebToken jsonWebToken = TokenVerifier.create((String) credentialObj.getCredential(), JsonWebToken.class).getToken();

@@ -36,7 +36,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = execute("nonexistent");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-        Assertions.assertEquals("Unmatched argument at index 0: 'nonexistent'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unmatched argument at index 0: 'nonexistent'", exe.stderrLines().getFirst(), "stderr first line");
     }
 
 
@@ -51,9 +51,9 @@ public class KcAdmTest extends AbstractAdmCliTest {
 
         List<String> lines = exe.stdoutLines();
         Assertions.assertTrue(lines.size() > 0, "stdout output not empty");
-        Assertions.assertEquals("Keycloak Admin CLI", lines.get(0), "stdout first line");
+        Assertions.assertEquals("Keycloak Admin CLI", lines.getFirst(), "stdout first line");
         Assertions.assertEquals("Use '" + CMD + " help <command>' for more information about a given command.", lines.get(lines.size() - 2), "stdout one but last line");
-        Assertions.assertEquals("", lines.get(lines.size() - 1), "stdout last line");
+        Assertions.assertEquals("", lines.getLast(), "stdout last line");
 
 
         /*
@@ -62,7 +62,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         exe = KcAdmExec.execute("config");
         assertExitCodeAndStreamSizes(exe, 2, 8, 0);
         Assertions.assertEquals("Usage: " + CMD + " config SUB_COMMAND [ARGUMENTS]",
-                exe.stdoutLines().get(0),
+                exe.stdoutLines().getFirst(),
                 "error message");
 
         exe = KcAdmExec.execute("config credentials");
@@ -73,30 +73,30 @@ public class KcAdmTest extends AbstractAdmCliTest {
         exe = KcAdmExec.execute("config truststore");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " config truststore [TRUSTSTORE | --delete] [--trustpass PASSWORD] [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " config truststore [TRUSTSTORE | --delete] [--trustpass PASSWORD] [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
 
         exe = KcAdmExec.execute("create");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " create ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " create ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "No file nor attribute values specified", exe.stderrLines().get(0));
 
         exe = KcAdmExec.execute("get");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " get ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " get ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "CLIENT not specified", exe.stderrLines().get(0));
 
         exe = KcAdmExec.execute("update");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " update ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " update ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "No file nor attribute values specified", exe.stderrLines().get(0));
 
         exe = KcAdmExec.execute("delete");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " delete ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " delete ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "CLIENT not specified", exe.stderrLines().get(0));
 
         //exe = KcAdmExec.execute("get-roles");
@@ -115,27 +115,27 @@ public class KcAdmTest extends AbstractAdmCliTest {
         exe = KcAdmExec.execute("add-roles");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " add-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " add-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "CLIENT not specified", exe.stderrLines().get(0));
 
         exe = KcAdmExec.execute("remove-roles");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " remove-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " remove-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
 
         exe = KcAdmExec.execute("set-password");
         assertExitCodeAndStdErrSize(exe, 2, 0);
         Assertions.assertTrue(exe.stdoutLines().size() > 10, "help message returned");
-        Assertions.assertEquals("Usage: " + CMD + " set-password (--username USERNAME | --userid ID) [--new-password PASSWORD] [ARGUMENTS]", exe.stdoutLines().get(0), "help message");
+        Assertions.assertEquals("Usage: " + CMD + " set-password (--username USERNAME | --userid ID) [--new-password PASSWORD] [ARGUMENTS]", exe.stdoutLines().getFirst(), "help message");
         //Assert.assertEquals("error message", "CLIENT not specified", exe.stderrLines().get(0));
 
         exe = KcAdmExec.execute("help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
         lines = exe.stdoutLines();
         Assertions.assertTrue(lines.size() > 0, "stdout output not empty");
-        Assertions.assertEquals("Keycloak Admin CLI", lines.get(0), "stdout first line");
+        Assertions.assertEquals("Keycloak Admin CLI", lines.getFirst(), "stdout first line");
         Assertions.assertEquals("Use '" + KcAdmExec.CMD + " help <command>' for more information about a given command.", lines.get(lines.size() - 2), "stdout one but last line");
-        Assertions.assertEquals("", lines.get(lines.size() - 1), "stdout last line");
+        Assertions.assertEquals("", lines.getLast(), "stdout last line");
     }
 
     @Test
@@ -145,43 +145,43 @@ public class KcAdmTest extends AbstractAdmCliTest {
          */
         KcAdmExec exe = KcAdmExec.execute("--help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Keycloak Admin CLI", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Keycloak Admin CLI", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("create --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " create ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " create ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("get --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " get ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " get ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("update --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " update ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " update ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("delete --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " delete ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " delete ENDPOINT_URI [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("get-roles --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " get-roles [--cclientid CLIENT_ID | --cid ID] [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " get-roles [--cclientid CLIENT_ID | --cid ID] [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("add-roles --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " add-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " add-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("remove-roles --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " remove-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " remove-roles (--uusername USERNAME | --uid ID) [--cclientid CLIENT_ID | --cid ID] (--rolename NAME | --roleid ID)+ [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("set-password --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " set-password (--username USERNAME | --userid ID) [--new-password PASSWORD] [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " set-password (--username USERNAME | --userid ID) [--new-password PASSWORD] [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("config --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
-        Assertions.assertEquals("Usage: " + CMD + " config SUB_COMMAND [ARGUMENTS]", exe.stdoutLines().get(0), "stdout first line");
+        Assertions.assertEquals("Usage: " + CMD + " config SUB_COMMAND [ARGUMENTS]", exe.stdoutLines().getFirst(), "stdout first line");
 
         exe = KcAdmExec.execute("config credentials --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
@@ -192,7 +192,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         exe = KcAdmExec.execute("config truststore --help");
         assertExitCodeAndStdErrSize(exe, 0, 0);
         Assertions.assertEquals("Usage: " + CMD + " config truststore [TRUSTSTORE | --delete] [--trustpass PASSWORD] [ARGUMENTS]",
-                exe.stdoutLines().get(0),
+                exe.stdoutLines().getFirst(),
                 "stdout first line");
     }
 
@@ -204,7 +204,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("--nonexistent");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().getFirst(), "stderr first line");
     }
 
     @Test
@@ -216,13 +216,13 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("get users --nonexistent");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " get --help' for more information on the available options.", exe.stderrLines().get(2), "try help");
 
         exe = KcAdmExec.execute("set-password --nonexistent");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unknown option: '--nonexistent'", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " set-password --help' for more information on the available options.", exe.stderrLines().get(2), "try help");
     }
 
@@ -231,7 +231,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("config credentials --server http://localhost:8080 --realm master --username admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-        Assertions.assertEquals("Unknown options: '--username', 'admin'", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unknown options: '--username', 'admin'", exe.stderrLines().getFirst(), "stderr first line");
     }
 
     @Test
@@ -252,7 +252,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("config credentials --realm master --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Required option not specified: --server", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Required option not specified: --server", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config credentials --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
     }
 
@@ -264,7 +264,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("config credentials --server " + serverUrl + " --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Required option not specified: --realm", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Required option not specified: --realm", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config credentials --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
     }
 
@@ -276,7 +276,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("config credentials --no-config --server " + serverUrl + " --realm master --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 2, 0, 2);
-        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Unsupported option: --no-config", exe.stderrLines().getFirst(), "stderr first line");
         Assertions.assertEquals("Try '" + CMD + " config credentials --help' for more information on the available options.", exe.stderrLines().get(1), "try help");
     }
 
@@ -288,7 +288,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("config credentials --server " + serverUrl + " --realm master --user admin --password admin");
 
         assertExitCodeAndStreamSizes(exe, 0, 0, 1);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
     }
 
     @Test
@@ -296,7 +296,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         KcAdmExec exe = KcAdmExec.execute("config credentials --server " + serverUrl + " --realm test --user 'special>>character' --password '<password>'");
 
         assertExitCodeAndStreamSizes(exe, 0, 0, 1);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user special>>character of realm test", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user special>>character of realm test", exe.stderrLines().getFirst(), "stderr first line");
     }
 
     @Test
@@ -319,7 +319,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         exe.waitCompletion();
 
         assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
 
 
         /*
@@ -335,8 +335,8 @@ public class KcAdmTest extends AbstractAdmCliTest {
             exe = KcAdmExec.execute("config credentials --server " + serverUrl + " --realm master --user admin < '" + tmpFile.getName() + "'");
 
             assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-            Assertions.assertTrue(exe.stdoutLines().get(0).startsWith("Enter password: "), "Enter password prompt");
-            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+            Assertions.assertTrue(exe.stdoutLines().getFirst().startsWith("Enter password: "), "Enter password prompt");
+            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
 
         } finally {
             tmpFile.delete();
@@ -364,7 +364,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
         exe.waitCompletion();
 
         assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-        Assertions.assertEquals("Logging into " + serverUrl + " as service-account-admin-cli-secret of realm test", exe.stderrLines().get(0), "stderr first line");
+        Assertions.assertEquals("Logging into " + serverUrl + " as service-account-admin-cli-secret of realm test", exe.stderrLines().getFirst(), "stderr first line");
 
         /*
          *  Run the test one more time with stdin redirect
@@ -381,8 +381,8 @@ public class KcAdmTest extends AbstractAdmCliTest {
                     .execute();
 
             assertExitCodeAndStreamSizes(exe, 0, 1, 1);
-            Assertions.assertTrue(exe.stdoutLines().get(0).startsWith("Enter client secret: "), "Enter client secret prompt");
-            Assertions.assertEquals("Logging into " + serverUrl + " as service-account-admin-cli-secret of realm test", exe.stderrLines().get(0), "stderr first line");
+            Assertions.assertTrue(exe.stdoutLines().getFirst().startsWith("Enter client secret: "), "Enter client secret prompt");
+            Assertions.assertEquals("Logging into " + serverUrl + " as service-account-admin-cli-secret of realm test", exe.stderrLines().getFirst(), "stderr first line");
         } finally {
             tmpFile.delete();
         }
@@ -401,7 +401,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
                     " --user admin --password admin --config '" + configFile.getName() + "'");
 
             assertExitCodeAndStreamSizes(exe, 0, 0, 1);
-            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().get(0), "stderr first line");
+            Assertions.assertEquals("Logging into " + serverUrl + " as user admin of realm master", exe.stderrLines().getFirst(), "stderr first line");
 
             // make sure the config file exists, and has the right content
             ConfigData config = handler.loadConfig();
@@ -491,7 +491,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
                 " --user user1 --password userpass --client admin-cli-secret --secret password");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Client not allowed for direct access grants [unauthorized_client]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -500,7 +500,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
                 " --user user1 --password wrong --client admin-cli-secret-direct --secret password");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Invalid user credentials [invalid_grant]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -509,7 +509,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
                 " --user user1 --password userpass --client admin-cli-secret-direct --secret wrong");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Invalid client or Invalid client credentials [unauthorized_client]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -544,7 +544,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
                 " --storepass storepass --keypass keypass --alias admin-cli");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Client not allowed for direct access grants [unauthorized_client]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -554,7 +554,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
                 " --storepass storepass --keypass keypass --alias admin-cli");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertEquals("Invalid user credentials [invalid_grant]", exe.stderrLines().get(exe.stderrLines().size() - 1), "error message");
 
 
@@ -564,7 +564,7 @@ public class KcAdmTest extends AbstractAdmCliTest {
                 " --storepass wrong --keypass keypass --alias admin-cli");
 
         assertExitCodeAndStreamSizes(exe, 1, 0, 2);
-        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().get(0), "login message");
+        Assertions.assertEquals("Logging into " + serverUrl + " as user user1 of realm test", exe.stderrLines().getFirst(), "login message");
         Assertions.assertTrue(exe.stderrLines().get(exe.stderrLines().size() - 1).startsWith("Failed to load private key:"), "error message");
 
 

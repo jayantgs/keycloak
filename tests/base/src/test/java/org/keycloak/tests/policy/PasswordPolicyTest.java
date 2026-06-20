@@ -20,7 +20,7 @@ package org.keycloak.tests.policy;
 import java.io.File;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import org.keycloak.models.ModelException;
 import org.keycloak.models.PasswordPolicy;
@@ -338,7 +338,7 @@ public class PasswordPolicyTest {
                 if (resourceUrl == null) {
                     throw new RuntimeException("Unable to find the password-blacklists file in the classpath for PasswordPolicyTest");
                 }
-                String resourcePath = Paths.get(resourceUrl.toURI()).toString();
+                String resourcePath = Path.of(resourceUrl.toURI()).toString();
                 return config.spiOption("password-policy", "password-blacklist", "blacklists-path", resourcePath);
 
             } catch (URISyntaxException e) {

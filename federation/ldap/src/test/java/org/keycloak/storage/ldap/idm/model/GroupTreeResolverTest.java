@@ -44,7 +44,7 @@ public class GroupTreeResolverTest {
         GroupTreeResolver resolver = new GroupTreeResolver();
         List<GroupTreeResolver.GroupTreeEntry> groupTree = resolver.resolveGroupTree(groups, false);
         Assert.assertEquals(1, groupTree.size());
-        Assert.assertEquals("{ group1 -> [ { group2 -> [ { group4 -> [  ]}{ group5 -> [  ]} ]}{ group3 -> [ { group6 -> [ { group7 -> [  ]} ]} ]} ]}", groupTree.get(0).toString());
+        Assert.assertEquals("{ group1 -> [ { group2 -> [ { group4 -> [  ]}{ group5 -> [  ]} ]}{ group3 -> [ { group6 -> [ { group7 -> [  ]} ]} ]} ]}", groupTree.getFirst().toString());
     }
 
     @Test
@@ -64,7 +64,7 @@ public class GroupTreeResolverTest {
         List<GroupTreeResolver.GroupTreeEntry> groupTree = resolver.resolveGroupTree(groups, false);
 
         Assert.assertEquals(2, groupTree.size());
-        Assert.assertEquals("{ group3 -> [ { group2 -> [  ]} ]}", groupTree.get(0).toString());
+        Assert.assertEquals("{ group3 -> [ { group2 -> [  ]} ]}", groupTree.getFirst().toString());
         Assert.assertEquals("{ group4 -> [ { group1 -> [ { group8 -> [ { group9 -> [  ]} ]} ]}{ group5 -> [ { group6 -> [  ]}{ group7 -> [  ]} ]} ]}", groupTree.get(1).toString());
     }
 
@@ -126,7 +126,7 @@ public class GroupTreeResolverTest {
         List<GroupTreeResolver.GroupTreeEntry> groupTree = resolver.resolveGroupTree(groups, true);
 
         Assert.assertEquals(2, groupTree.size());
-        Assert.assertEquals("{ group1 -> [ { group2 -> [  ]} ]}", groupTree.get(0).toString());
+        Assert.assertEquals("{ group1 -> [ { group2 -> [  ]} ]}", groupTree.getFirst().toString());
         Assert.assertEquals("{ group4 -> [  ]}", groupTree.get(1).toString());
     }
 }

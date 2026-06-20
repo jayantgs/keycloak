@@ -112,7 +112,7 @@ public class IdpLinkConditionWorkflowTest extends AbstractWorkflowTest {
 
         userRepresentation = managedRealm.admin().users().get(userId).toRepresentation();
         assertThat(userRepresentation.getAttributes().get("attribute"), notNullValue());
-        assertThat(userRepresentation.getAttributes().get("attribute").get(0), is("attr1"));
+        assertThat(userRepresentation.getAttributes().get("attribute").getFirst(), is("attr1"));
 
     }
 
@@ -160,10 +160,10 @@ public class IdpLinkConditionWorkflowTest extends AbstractWorkflowTest {
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
             List<Workflow> registeredWorkflows = provider.getWorkflows().toList();
             assertEquals(1, registeredWorkflows.size());
-            Workflow workflow = registeredWorkflows.get(0);
+            Workflow workflow = registeredWorkflows.getFirst();
             List<WorkflowStep> steps = workflow.getSteps().toList();
             assertEquals(2, steps.size());
-            WorkflowStep notifyStep = steps.get(0);
+            WorkflowStep notifyStep = steps.getFirst();
 
             // check no workflows are yet attached to the previous users, only to the ones created after the workflow was in place
             WorkflowStateProvider stateProvider = session.getKeycloakSessionFactory().getProviderFactory(WorkflowStateProvider.class).create(session);
@@ -186,7 +186,7 @@ public class IdpLinkConditionWorkflowTest extends AbstractWorkflowTest {
             WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
             List<Workflow> registeredWorkflows = provider.getWorkflows().toList();
             assertEquals(1, registeredWorkflows.size());
-            Workflow workflow = registeredWorkflows.get(0);
+            Workflow workflow = registeredWorkflows.getFirst();
             WorkflowStep disableStep = workflow.getSteps().toList().get(1);
             WorkflowStateProvider stateProvider = session.getKeycloakSessionFactory().getProviderFactory(WorkflowStateProvider.class).create(session);
 
@@ -213,7 +213,7 @@ public class IdpLinkConditionWorkflowTest extends AbstractWorkflowTest {
                         WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
                         List<Workflow> registeredWorkflows = provider.getWorkflows().toList();
                         assertEquals(1, registeredWorkflows.size());
-                        Workflow workflow = registeredWorkflows.get(0);
+                        Workflow workflow = registeredWorkflows.getFirst();
                         // check workflow was correctly assigned to the old users, not affecting users already associated with the workflow.
                         WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
                         List<ScheduledStep> scheduledSteps = stateProvider.getScheduledStepsByWorkflow(workflow.getId()).toList();
@@ -221,7 +221,7 @@ public class IdpLinkConditionWorkflowTest extends AbstractWorkflowTest {
 
                         List<WorkflowStep> steps = workflow.getSteps().toList();
                         assertEquals(2, steps.size());
-                        WorkflowStep notifyStep = steps.get(0);
+                        WorkflowStep notifyStep = steps.getFirst();
                         List<ScheduledStep> scheduledToNotify = scheduledSteps.stream()
                                 .filter(step -> notifyStep.getId().equals(step.stepId())).toList();
                         assertEquals(10, scheduledToNotify.size());

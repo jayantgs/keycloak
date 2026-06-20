@@ -194,9 +194,9 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
             Stream<UserModel> groupTeam20182019Members = session.users().getGroupMembersStream(appRealm, groupTeamChild20182019, 0, 10);
 
             Assertions.assertEquals(1, group1Members.size());
-            Assertions.assertEquals("johnkeycloak", group1Members.get(0).getUsername());
+            Assertions.assertEquals("johnkeycloak", group1Members.getFirst().getUsername());
             Assertions.assertEquals(1, group11Members.size());
-            Assertions.assertEquals("marykeycloak", group11Members.get(0).getUsername());
+            Assertions.assertEquals("marykeycloak", group11Members.getFirst().getUsername());
             Assertions.assertEquals(2, group12Members.count());
             Assertions.assertEquals(2, groupTeam20162017Members.count());
             Assertions.assertEquals(2, groupTeam20182019Members.count());
@@ -348,7 +348,7 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
                 List<UserModel> group12Members = session.users().getGroupMembersStream(appRealm, group12, 0, 10)
                         .collect(Collectors.toList());
                 Assertions.assertEquals(1, group12Members.size());
-                Assertions.assertEquals("marykeycloak", group12Members.get(0).getUsername());
+                Assertions.assertEquals("marykeycloak", group12Members.getFirst().getUsername());
 
                 UserModel mary = session.users().getUserByUsername(appRealm, "marykeycloak");
                 mary.leaveGroup(group12);
@@ -387,9 +387,9 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
             List<UserModel> group11Members = session.users().getGroupMembersStream(appRealm, group11, 0, 10)
                     .collect(Collectors.toList());
             Assertions.assertEquals(1, group1Members.size());
-            Assertions.assertEquals("marykeycloak", group1Members.get(0).getUsername());
+            Assertions.assertEquals("marykeycloak", group1Members.getFirst().getUsername());
             Assertions.assertEquals(1, group11Members.size());
-            Assertions.assertEquals("marykeycloak", group11Members.get(0).getUsername());
+            Assertions.assertEquals("marykeycloak", group11Members.getFirst().getUsername());
 
             try {
                 mary.leaveGroup(group1);
@@ -454,9 +454,9 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
 
             Assertions.assertEquals(0, group1Members.count());
             Assertions.assertEquals(1, group11Members.size());
-            Assertions.assertEquals("robkeycloak", group11Members.get(0).getUsername());
+            Assertions.assertEquals("robkeycloak", group11Members.getFirst().getUsername());
             Assertions.assertEquals(1, group12Members.size());
-            Assertions.assertEquals("robkeycloak", group12Members.get(0).getUsername());
+            Assertions.assertEquals("robkeycloak", group12Members.getFirst().getUsername());
 
             // Delete some group mappings in LDAP and check that it doesn't have any effect and user still has groups
             LDAPObject ldapGroup = groupMapper.loadLDAPGroupByName("group11");
@@ -478,9 +478,9 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
 
             Assertions.assertEquals(0, group1Members.count());
             Assertions.assertEquals(1, group11Members.size());
-            Assertions.assertEquals("robkeycloak", group11Members.get(0).getUsername());
+            Assertions.assertEquals("robkeycloak", group11Members.getFirst().getUsername());
             Assertions.assertEquals(1, group12Members.size());
-            Assertions.assertEquals("robkeycloak", group12Members.get(0).getUsername());
+            Assertions.assertEquals("robkeycloak", group12Members.getFirst().getUsername());
 
             // Delete group mappings through model and verifies that user doesn't have them anymore
             rob.leaveGroup(group11);
@@ -520,7 +520,7 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
 
             // 3 - Add non-existing user to LDAP group
             LDAPDn nonExistentDn = LDAPDn.fromString(ldapProvider.getLdapIdentityStore().getConfig().getUsersDn());
-            nonExistentDn.addFirst(jamesLdap.getRdnAttributeNames().get(0), "nonexistent");
+            nonExistentDn.addFirst(jamesLdap.getRdnAttributeNames().getFirst(), "nonexistent");
             LDAPObject nonExistentLdapUser = new LDAPObject();
             nonExistentLdapUser.setDn(nonExistentDn);
             LDAPUtils.addMember(ldapProvider, MembershipType.DN, LDAPConstants.MEMBER, "not-used", group2, nonExistentLdapUser);
@@ -537,7 +537,7 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
             List<UserModel> groupUsers = session.users().getGroupMembersStream(appRealm, kcGroup2, 0, 5)
                     .collect(Collectors.toList());
             Assertions.assertEquals(1, groupUsers.size());
-            UserModel rob = groupUsers.get(0);
+            UserModel rob = groupUsers.getFirst();
             Assertions.assertEquals("jameskeycloak", rob.getUsername());
 
         });
@@ -598,7 +598,7 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
             // check the user is listed as the sole member of group1
             List<UserModel> group1Members = session.users().getGroupMembersStream(appRealm, group1, 0, 10).toList();
             assertThat(group1Members, hasSize(1));
-            assertThat(group1Members.get(0).getUsername(), equalTo("carloskeycloak"));
+            assertThat(group1Members.getFirst().getUsername(), equalTo("carloskeycloak"));
         });
 
         // Revert mappers
@@ -940,7 +940,7 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
             List<UserModel> groupMembers = session.users().getGroupMembersStream(appRealm, kcDeleteGroup, 0, 5)
                     .collect(Collectors.toList());
             Assertions.assertEquals(1, groupMembers.size());
-            Assertions.assertEquals("marykeycloak", groupMembers.get(0).getUsername());
+            Assertions.assertEquals("marykeycloak", groupMembers.getFirst().getUsername());
             Set<GroupModel> maryGroups = mary.getGroupsStream().collect(Collectors.toSet());
             Assertions.assertEquals(1, maryGroups.size());
             Assertions.assertEquals("deletegroup", maryGroups.iterator().next().getName());
@@ -1036,9 +1036,9 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
                     .map(UserModel::getUsername).toList();
 
             Assertions.assertEquals(1, groupAMembers.size());
-            Assertions.assertEquals("johnkeycloak", groupAMembers.get(0));
+            Assertions.assertEquals("johnkeycloak", groupAMembers.getFirst());
             Assertions.assertEquals(1, groupBMembers.size());
-            Assertions.assertEquals("marykeycloak", groupBMembers.get(0));
+            Assertions.assertEquals("marykeycloak", groupBMembers.getFirst());
             Assertions.assertEquals(2, groupCMembers.size());
             Assertions.assertTrue(groupCMembers.contains("johnkeycloak"));
             Assertions.assertTrue(groupCMembers.contains("marykeycloak"));
@@ -1056,7 +1056,7 @@ public class LDAPGroupMapperTest extends AbstractLDAPTest {
             List<String> localGroupMembers = session.users().getGroupMembersStream(realm, localGroup, 0, 10)
                     .map(UserModel::getUsername).toList();
             Assertions.assertEquals(1, localGroupMembers.size());
-            Assertions.assertEquals("localuser", localGroupMembers.get(0));
+            Assertions.assertEquals("localuser", localGroupMembers.getFirst());
         });
     }
 

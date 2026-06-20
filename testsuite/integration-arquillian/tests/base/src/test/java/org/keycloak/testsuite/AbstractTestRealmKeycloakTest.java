@@ -55,7 +55,7 @@ public abstract class AbstractTestRealmKeycloakTest extends AbstractKeycloakTest
     protected UserRepresentation findUser(String userNameOrEmail) {
         List<UserRepresentation> repList = managedRealm.admin().users().search(userNameOrEmail, -1, -1);
         if (repList.size() != 1) throw new IllegalStateException("User search expected one result. Found " + repList.size() + " users.");
-        return repList.get(0);
+        return repList.getFirst();
     }
 
     protected void updateUser(UserRepresentation user) {

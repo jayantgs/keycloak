@@ -100,8 +100,8 @@ public class SAMLMetadataWriter extends BaseWriter {
 
         List<Object> entityDescriptors = entities.getEntityDescriptor();
         for (Object ed : entityDescriptors) {
-            if (ed instanceof EntityDescriptorType) {
-                writeEntityDescriptor((EntityDescriptorType) ed);
+            if (ed instanceof EntityDescriptorType type) {
+                writeEntityDescriptor(type);
             } else
                 writeEntitiesDescriptor((EntitiesDescriptorType) ed);
         }

@@ -23,20 +23,22 @@ public class AuthzClientTest {
 
         RuntimeException runtimeException = Assertions.assertThrows(RuntimeException.class, () -> {
 
-            AuthzClient.create(new ByteArrayInputStream(("{\n"
-                    + "  \"realm\": \"${env.KEYCLOAK_REALM}\",\n"
-                    + "  \"auth-server-url\": \"${env.KEYCLOAK_AUTH_SERVER}\",\n"
-                    + "  \"ssl-required\": \"external\",\n"
-                    + "  \"enable-cors\": true,\n"
-                    + "  \"resource\": \"my-server\",\n"
-                    + "  \"credentials\": {\n"
-                    + "    \"secret\": \"${env.KEYCLOAK_SECRET}\"\n"
-                    + "  },\n"
-                    + "  \"confidential-port\": 0,\n"
-                    + "  \"policy-enforcer\": {\n"
-                    + "    \"enforcement-mode\": \"ENFORCING\"\n"
-                    + "  }\n"
-                    + "}").getBytes()));
+            AuthzClient.create(new ByteArrayInputStream(("""
+                    {
+                      "realm": "${env.KEYCLOAK_REALM}",
+                      "auth-server-url": "${env.KEYCLOAK_AUTH_SERVER}",
+                      "ssl-required": "external",
+                      "enable-cors": true,
+                      "resource": "my-server",
+                      "credentials": {
+                        "secret": "${env.KEYCLOAK_SECRET}"
+                      },
+                      "confidential-port": 0,
+                      "policy-enforcer": {
+                        "enforcement-mode": "ENFORCING"
+                      }
+                    }\
+                    """).getBytes()));
         });
 
         MatcherAssert.assertThat(runtimeException.getMessage(), Matchers.containsString("Could not obtain configuration from server"));

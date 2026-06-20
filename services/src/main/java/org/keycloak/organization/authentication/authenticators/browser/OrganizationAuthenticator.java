@@ -220,7 +220,7 @@ public class OrganizationAuthenticator extends IdentityProviderAuthenticator {
             organization = Organizations.resolveOrganization(session, user, domain);
         } else {
             OrganizationProvider provider = getOrganizationProvider();
-            organization = provider.getByAlias(alias.get(0));
+            organization = provider.getByAlias(alias.getFirst());
         }
 
         if (organization == null || !organization.isEnabled()) {
@@ -285,7 +285,7 @@ public class OrganizationAuthenticator extends IdentityProviderAuthenticator {
 
         if (broker.size() == 1) {
             // user is a managed member and associated with a broker, redirect automatically
-            redirect(context, broker.get(0).getAlias(), user.getEmail());
+            redirect(context, broker.getFirst().getAlias(), user.getEmail());
             return true;
         }
 

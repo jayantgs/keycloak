@@ -80,25 +80,25 @@ public class OID4VCSdJwtPreInstalledNaturalPersonTest extends OID4VCIssuerEndpoi
                             .collect(Collectors.toMap(Claim::getName, Function.identity()));
                     {
                         Claim claim = jwtVcClaims.get("id");
-                        assertEquals("id", claim.getPath().get(0));
+                        assertEquals("id", claim.getPath().getFirst());
                         assertFalse(claim.isMandatory());
                         assertNull(claim.getDisplay());
                     }
                     {
                         Claim claim = jwtVcClaims.get("email");
-                        assertEquals("email", claim.getPath().get(0));
+                        assertEquals("email", claim.getPath().getFirst());
                         assertFalse(claim.isMandatory());
                         assertNull(claim.getDisplay());
                     }
                     {
                         Claim claim = jwtVcClaims.get("firstName");
-                        assertEquals("firstName", claim.getPath().get(0));
+                        assertEquals("firstName", claim.getPath().getFirst());
                         assertFalse(claim.isMandatory());
                         assertNull(claim.getDisplay());
                     }
                     {
                         Claim claim = jwtVcClaims.get("familyName");
-                        assertEquals("familyName", claim.getPath().get(0));
+                        assertEquals("familyName", claim.getPath().getFirst());
                         assertFalse(claim.isMandatory());
                         assertNull(claim.getDisplay());
                     }

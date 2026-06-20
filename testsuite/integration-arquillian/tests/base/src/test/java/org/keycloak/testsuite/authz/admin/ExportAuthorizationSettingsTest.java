@@ -63,7 +63,7 @@ public class ExportAuthorizationSettingsTest extends AbstractAuthorizationTest {
         }
         List<ResourceRepresentation> resources = authorizationResource.resources().findByName("resource-for-export-test");
         assertThat(resources, hasSize(1));
-        String resourceId = resources.get(0).getId();;
+        String resourceId = resources.getFirst().getId();
 
         PolicyRepresentation policyRepresentation = new PolicyRepresentation();
         policyRepresentation.setName("policy-for-export-test");
@@ -105,7 +105,7 @@ public class ExportAuthorizationSettingsTest extends AbstractAuthorizationTest {
         ClientResource clientResource = getClientResource();
         AuthorizationResource authorizationResource = clientResource.authorization();
         
-        ClientRepresentation account = testRealmResource().clients().findByClientId("account").get(0);
+        ClientRepresentation account = testRealmResource().clients().findByClientId("account").getFirst();
         RoleRepresentation role = testRealmResource().clients().get(account.getId()).roles().get("view-profile").toRepresentation();
         
         PolicyRepresentation policy = new PolicyRepresentation();
@@ -114,11 +114,8 @@ public class ExportAuthorizationSettingsTest extends AbstractAuthorizationTest {
         Map<String, String> config = new HashMap<>();
         config.put("roles", "[{\"id\":\"" + role.getId() +"\"}]");
         policy.setConfig(config);
-        Response create = authorizationResource.policies().create(policy);
-        try {
+        try (Response create = authorizationResource.policies().create(policy)) {
             Assertions.assertEquals(Status.CREATED, create.getStatusInfo());
-        } finally {
-            create.close();
         }
         
         //this call was messing up with DB, see KEYCLOAK-4340
@@ -176,6 +173,6 @@ public class ExportAuthorizationSettingsTest extends AbstractAuthorizationTest {
     private ClientRepresentation getClientByClientId(String clientId) {
         List<ClientRepresentation> findByClientId = testRealmResource().clients().findByClientId(clientId);
         Assertions.assertTrue(findByClientId.size() == 1);
-        return findByClientId.get(0);
+        return findByClientId.getFirst();
     }
 }

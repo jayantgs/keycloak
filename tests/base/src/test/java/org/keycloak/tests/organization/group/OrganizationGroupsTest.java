@@ -64,16 +64,16 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
 
         List<GroupRepresentation> groups = orgResource.groups().getAll(null, null, null, null, null, false, false);
         assertThat(groups, hasSize(1));
-        assertThat(groups.get(0).getName(), is("test-group"));
-        assertThat(groups.get(0).getPath(), is("/test-group"));
-        assertThat(groups.get(0).getAttributes(), notNullValue());
-        assertThat(groups.get(0).getAttributes().get("department"), hasSize(1));
-        assertThat(groups.get(0).getAttributes().get("department").get(0), is("Engineering"));
+        assertThat(groups.getFirst().getName(), is("test-group"));
+        assertThat(groups.getFirst().getPath(), is("/test-group"));
+        assertThat(groups.getFirst().getAttributes(), notNullValue());
+        assertThat(groups.getFirst().getAttributes().get("department"), hasSize(1));
+        assertThat(groups.getFirst().getAttributes().get("department").getFirst(), is("Engineering"));
 
         // retrieve brief rep
         groups = orgResource.groups().getAll(null, null, null, null, null, true, false);
         assertThat(groups, hasSize(1));
-        assertThat(groups.get(0).getAttributes(), nullValue());
+        assertThat(groups.getFirst().getAttributes(), nullValue());
     }
 
     @Test
@@ -136,7 +136,7 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
         GroupRepresentation retrieved = orgResource.groups().group(groupId).toRepresentation(false);
         assertNotNull(retrieved.getAttributes());
         assertThat(retrieved.getAttributes().get("department"), hasSize(1));
-        assertThat(retrieved.getAttributes().get("department").get(0), is("Engineering"));
+        assertThat(retrieved.getAttributes().get("department").getFirst(), is("Engineering"));
         assertThat(retrieved.getAttributes().get("location"), hasSize(2));
     }
 
@@ -241,8 +241,8 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
         // Verify subgroup exists
         List<GroupRepresentation> subGroups = orgResource.groups().group(parentId).getSubGroups(null, null, 0, 10);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is("child-group"));
-        assertThat(subGroups.get(0).getPath(), is("/parent-group/child-group"));
+        assertThat(subGroups.getFirst().getName(), is("child-group"));
+        assertThat(subGroups.getFirst().getPath(), is("/parent-group/child-group"));
 
         // Verify parent's subgroup count
         GroupRepresentation parentWithCount = orgResource.groups().group(parentId).toRepresentation(true);
@@ -273,7 +273,7 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
         // Verify member is in group
         List<MemberRepresentation> members = orgResource.groups().group(groupId).getMembers(0, 10, false);
         assertThat(members, hasSize(1));
-        assertThat(members.get(0).getId(), is(member.getId()));
+        assertThat(members.getFirst().getId(), is(member.getId()));
     }
 
     @Test
@@ -441,7 +441,7 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
         // Verify child is under parent1
         List<GroupRepresentation> subGroups = orgResource.groups().group(parent1Id).getSubGroups(null, null, 0, 10);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is("child-group"));
+        assertThat(subGroups.getFirst().getName(), is("child-group"));
 
         // Move child to parent2
         GroupRepresentation moveRep = new GroupRepresentation();
@@ -459,7 +459,7 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
         // Verify child is now under parent2
         subGroups = orgResource.groups().group(parent2Id).getSubGroups(null, null, 0, 10);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is("child-group"));
+        assertThat(subGroups.getFirst().getName(), is("child-group"));
 
         // Verify parent1's count decreased
         GroupRepresentation parent1WithCount = orgResource.groups().group(parent1Id).toRepresentation(true);
@@ -569,8 +569,8 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
 
         List<GroupRepresentation> subGroups = orgResource.groups().group(parentId).getSubGroups(null, null, null, null);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is("child"));
-        String childId = subGroups.get(0).getId();
+        assertThat(subGroups.getFirst().getName(), is("child"));
+        String childId = subGroups.getFirst().getId();
 
         GroupRepresentation grandchildRep = new GroupRepresentation();
         grandchildRep.setName("grandchild");
@@ -689,8 +689,8 @@ public class OrganizationGroupsTest extends AbstractOrganizationTest {
         // Verify initial state: parent has 1 subgroup
         List<GroupRepresentation> subGroups = orgResource.groups().group(parentId).getSubGroups(null, null, null, null);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is("child-group"));
-        String childId = subGroups.get(0).getId();
+        assertThat(subGroups.getFirst().getName(), is("child-group"));
+        String childId = subGroups.getFirst().getId();
 
         // Verify child's path shows it's under parent
         GroupRepresentation child = orgResource.groups().group(childId).toRepresentation(false);

@@ -71,7 +71,7 @@ public class TestCompareSdJwt {
         List<String> actualJwsStrings = Arrays.asList(a.getJws().split("\\."));
 
         // compare json content of header
-        assertEquals(toJsonNode(expectedJwsStrings.get(0)), toJsonNode(actualJwsStrings.get(0)));
+        assertEquals(toJsonNode(expectedJwsStrings.getFirst()), toJsonNode(actualJwsStrings.getFirst()));
 
         // compare payload
         assertEquals(toJsonNode(expectedJwsStrings.get(1)), toJsonNode(actualJwsStrings.get(1)));

@@ -77,8 +77,8 @@ public class ClientRolesCondition extends AbstractClientPolicyConditionProvider<
             ClientModel client = session.getContext().getRealm().getClientByClientId(paContext.getClientId());
             if (isRolesMatched(client)) return ClientPolicyVote.YES;
             return ClientPolicyVote.NO;
-        } else if (context instanceof ClientModelContext) {
-            ClientModel client = ((ClientModelContext) context).getClient();
+        } else if (context instanceof ClientModelContext modelContext) {
+            ClientModel client = modelContext.getClient();
             if (isRolesMatched(client)) return ClientPolicyVote.YES;
             return ClientPolicyVote.NO;
         } else {

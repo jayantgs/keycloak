@@ -187,8 +187,8 @@ public class UserAuthenticationWorkflowTest extends AbstractWorkflowTest {
         List<MimeMessage> testUserMessages = findEmailsByRecipient(mailServer, "master-admin@email.org");
         // Only one notify message should be sent
         assertEquals(1, testUserMessages.size());
-        assertNotNull(testUserMessages.get(0), "The first step (notify) should have sent an email.");
-        verifyEmailContent(testUserMessages.get(0), "master-admin@email.org", "notifier1_subject", "notifier1_message");
+        assertNotNull(testUserMessages.getFirst(), "The first step (notify) should have sent an email.");
+        verifyEmailContent(testUserMessages.getFirst(), "master-admin@email.org", "notifier1_subject", "notifier1_message");
 
         mailServer.runCleanup();
 
@@ -204,8 +204,8 @@ public class UserAuthenticationWorkflowTest extends AbstractWorkflowTest {
         testUserMessages = findEmailsByRecipient(mailServer, "master-admin@email.org");
         // Only one notify message should be sent
         assertEquals(1, testUserMessages.size());
-        assertNotNull(testUserMessages.get(0), "The second step (notify) should have sent an email.");
-        verifyEmailContent(testUserMessages.get(0), "master-admin@email.org", "notifier2_subject", "notifier2_message");
+        assertNotNull(testUserMessages.getFirst(), "The second step (notify) should have sent an email.");
+        verifyEmailContent(testUserMessages.getFirst(), "master-admin@email.org", "notifier2_subject", "notifier2_message");
     }
 
     private static class DefaultUserConfig implements UserConfig {

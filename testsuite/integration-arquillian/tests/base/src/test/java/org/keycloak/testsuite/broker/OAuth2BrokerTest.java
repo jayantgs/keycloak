@@ -45,7 +45,7 @@ public final class OAuth2BrokerTest extends AbstractAdvancedBrokerTest {
             @Override
             public List<ClientRepresentation> createProviderClients() {
                 List<ClientRepresentation> clients = super.createProviderClients();
-                ClientRepresentation client = clients.get(0);
+                ClientRepresentation client = clients.getFirst();
                 List<ProtocolMapperRepresentation> protocolMappers = new ArrayList<>(client.getProtocolMappers());
                 ProtocolMapperModel userNameClaim = HardcodedClaim.create("username-claim", "username-claim", "username-claim", "String", true, true, true);
                 protocolMappers.add(ModelToRepresentation.toRepresentation(userNameClaim));
@@ -77,7 +77,7 @@ public final class OAuth2BrokerTest extends AbstractAdvancedBrokerTest {
 
         List<UserRepresentation> users = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin());
         Assertions.assertEquals(1, users.size());
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         Assertions.assertEquals(bc.getUserLogin(), user.getUsername());
         Assertions.assertEquals(bc.getUserEmail(), user.getEmail());
         Assertions.assertEquals("Firstname", user.getFirstName());
@@ -99,7 +99,7 @@ public final class OAuth2BrokerTest extends AbstractAdvancedBrokerTest {
 
         List<UserRepresentation> users = adminClient.realm(bc.consumerRealmName()).users().search("username-claim");
         Assertions.assertEquals(1, users.size());
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         Assertions.assertEquals("username-claim", user.getUsername());
         Assertions.assertEquals("email-claim@keycloak.org", user.getEmail());
         Assertions.assertEquals("my", user.getFirstName());

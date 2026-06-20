@@ -31,14 +31,14 @@ public class FineGrainedAdminMasterRealmTest extends AbstractFineGrainedAdminTes
         runOnServer.run(FineGrainedAdminRestTest::setupPolices);
         runOnServer.run(FineGrainedAdminRestTest::setupUsers);
 
-        UserRepresentation user1 = managedRealm.admin().users().search("user1").get(0);
+        UserRepresentation user1 = managedRealm.admin().users().search("user1").getFirst();
         RoleRepresentation realmRole = managedRealm.admin().roles().get("realm-role").toRepresentation();
         List<RoleRepresentation> realmRoleSet = new LinkedList<>();
         realmRoleSet.add(realmRole);
         RoleRepresentation realmRole2 = managedRealm.admin().roles().get("realm-role2").toRepresentation();
         List<RoleRepresentation> realmRole2Set = new LinkedList<>();
         realmRole2Set.add(realmRole);
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId(CLIENT_NAME).get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId(CLIENT_NAME).getFirst();
         RoleRepresentation clientRole = managedRealm.admin().clients().get(client.getId()).roles().get("client-role").toRepresentation();
         List<RoleRepresentation> clientRoleSet = new LinkedList<>();
         clientRoleSet.add(clientRole);
@@ -75,7 +75,7 @@ public class FineGrainedAdminMasterRealmTest extends AbstractFineGrainedAdminTes
         managedRealm.admin().roles().create(composite);
         composite = managedRealm.admin().roles().get("composite").toRepresentation();
 
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
         RoleRepresentation createClient = managedRealm.admin().clients().get(client.getId()).roles().get(AdminRoles.CREATE_CLIENT).toRepresentation();
         RoleRepresentation queryRealms = managedRealm.admin().clients().get(client.getId()).roles().get(AdminRoles.QUERY_REALMS).toRepresentation();
         List<RoleRepresentation> composites = new LinkedList<>();

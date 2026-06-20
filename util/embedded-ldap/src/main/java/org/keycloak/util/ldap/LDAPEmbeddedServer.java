@@ -396,9 +396,7 @@ public class LDAPEmbeddedServer {
     }
 
     private static void importLdifContent(DirectoryService directoryService, String ldifContent) throws Exception {
-        LdifReader ldifReader = new LdifReader(IOUtils.toInputStream(ldifContent));
-
-        try {
+        try (LdifReader ldifReader = new LdifReader(IOUtils.toInputStream(ldifContent))) {
             for (LdifEntry ldifEntry : ldifReader) {
                 try {
                     directoryService.getAdminSession().add(new DefaultEntry(directoryService.getSchemaManager(), ldifEntry.getEntry()));
@@ -406,8 +404,6 @@ public class LDAPEmbeddedServer {
                     log.info("Entry " + ldifEntry.getDn() + " already exists. Ignoring.");
                 }
             }
-        } finally {
-            ldifReader.close();
         }
     }
 

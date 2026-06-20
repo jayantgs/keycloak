@@ -124,11 +124,11 @@ public final class Utils {
     }
 
     private static Object getData(Object object) {
-        if (object instanceof Secret) {
-            return ((Secret) object).getData();
+        if (object instanceof Secret secret) {
+            return secret.getData();
         }
-        if (object instanceof ConfigMap) {
-            return ((ConfigMap) object).getData();
+        if (object instanceof ConfigMap map) {
+            return map.getData();
         }
         return object;
     }

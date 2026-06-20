@@ -119,28 +119,20 @@ public class GeneratedEcdsaKeyProviderFactory extends AbstractGeneratedEcKeyProv
     }
 
     public static String convertECDomainParmNistRepToJWSAlgorithm(String ecInNistRep) {
-        switch(ecInNistRep) {
-            case "P-256" :
-                return Algorithm.ES256;
-            case "P-384" :
-                return Algorithm.ES384;
-            case "P-521" :
-                return Algorithm.ES512;
-            default :
-                return null;
-        }
+        return switch(ecInNistRep) {
+            case "P-256"  -> Algorithm.ES256;
+            case "P-384"  -> Algorithm.ES384;
+            case "P-521"  -> Algorithm.ES512;
+            default  -> null;
+        };
     }
 
     public static String convertJWSAlgorithmToECDomainParmNistRep(String algorithm) {
-        switch(algorithm) {
-            case Algorithm.ES256 :
-                return "P-256";
-            case Algorithm.ES384 :
-                return "P-384";
-            case Algorithm.ES512 :
-                return "P-521";
-            default :
-                return null;
-        }
+        return switch(algorithm) {
+            case Algorithm.ES256  -> "P-256";
+            case Algorithm.ES384  -> "P-384";
+            case Algorithm.ES512  -> "P-521";
+            default  -> null;
+        };
     }
 }

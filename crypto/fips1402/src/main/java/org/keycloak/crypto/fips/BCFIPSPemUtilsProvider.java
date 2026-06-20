@@ -109,15 +109,10 @@ public class BCFIPSPemUtilsProvider extends PemUtilsProvider {
             }
 
             PrivateKeyInfo privateKeyInfo;
-            if (parsedPk instanceof PEMKeyPair) {
-                // Usually for keys of known format (For example when PEM starts with "BEGIN RSA PRIVATE KEY")
-                PEMKeyPair pemKeyPair = (PEMKeyPair)parsedPk;
-                privateKeyInfo = pemKeyPair.getPrivateKeyInfo();
-            } else if (parsedPk instanceof PrivateKeyInfo) {
-                // Usually for PKCS#8 formatted keys of unknown type ("BEGIN PRIVATE KEY")
-                privateKeyInfo = (PrivateKeyInfo) parsedPk;
-            } else {
-                throw new IllegalStateException("Unknown type returned by PEMParser when parsing private key: " + parsedPk.getClass());
+            switch (parsedPk) {
+                case PEMKeyPair pemKeyPair -> privateKeyInfo = pemKeyPair.getPrivateKeyInfo();
+                case PrivateKeyInfo info -> privateKeyInfo = info;
+                case null, default -> throw new IllegalStateException("Unknown type returned by PEMParser when parsing private key: " + parsedPk.getClass());
             }
 
             return new JcaPEMKeyConverter()

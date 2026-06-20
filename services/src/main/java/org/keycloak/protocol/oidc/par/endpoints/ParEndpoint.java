@@ -211,7 +211,7 @@ public class ParEndpoint extends AbstractParEndpoint {
             } else {
                 // We flatten the MultivaluedMap values list by emitting the first value only.
                 // We override potential empty parameters that were added to the params map before.
-                params.put(parameterName, parameterValues.get(0));
+                params.put(parameterName, parameterValues.getFirst());
             }
 
         }

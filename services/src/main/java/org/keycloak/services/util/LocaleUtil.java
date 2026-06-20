@@ -85,11 +85,11 @@ public class LocaleUtil {
         }
 
         if (locale.getVariant() != null && !locale.getVariant().isEmpty()) {
-            return new Locale(locale.getLanguage(), locale.getCountry());
+            return Locale.of(locale.getLanguage(), locale.getCountry());
         }
 
         if (locale.getCountry() != null && !locale.getCountry().isEmpty()) {
-            return new Locale(locale.getLanguage());
+            return Locale.of(locale.getLanguage());
         }
 
         if (realm != null

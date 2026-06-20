@@ -656,7 +656,7 @@ public class StoreFactoryCacheSession implements CachedStoreFactoryProvider {
                 return null;
             }
 
-            return result.get(0);
+            return result.getFirst();
         }
 
         @Override
@@ -908,7 +908,7 @@ public class StoreFactoryCacheSession implements CachedStoreFactoryProvider {
                 return null;
             }
 
-            return result.get(0);
+            return result.getFirst();
         }
 
         @Override

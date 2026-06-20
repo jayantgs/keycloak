@@ -98,7 +98,7 @@ public class OID4VCJWTIssuerEndpointPreAuthTest extends OID4VCIssuerEndpointTest
 
         // 4. Get the openid-configuration
         OIDCConfigurationRepresentation openidConfig = oauth.wellknownRequest()
-                .url(credentialIssuer.getAuthorizationServers().get(0))
+                .url(credentialIssuer.getAuthorizationServers().getFirst())
                 .send()
                 .getOidcConfiguration();
 
@@ -120,7 +120,7 @@ public class OID4VCJWTIssuerEndpointPreAuthTest extends OID4VCIssuerEndpointTest
         assertNotNull(authDetailsResponse, "authorization_details should be present in the response");
         assertFalse(authDetailsResponse.isEmpty(), "authorization_details should not be empty");
 
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier, "Credential identifier should be present");
 
         // 6. Get the credential using credential_identifier (required when authorization_details are present)
@@ -141,7 +141,7 @@ public class OID4VCJWTIssuerEndpointPreAuthTest extends OID4VCIssuerEndpointTest
                                 .getCredentialResponse();
 
                         JsonWebToken jsonWebToken = TokenVerifier.create(
-                                (String) credentialResponse.getCredentials().get(0).getCredential(),
+                                (String) credentialResponse.getCredentials().getFirst().getCredential(),
                                 JsonWebToken.class
                         ).getToken();
                         assertNotNull(jsonWebToken);
@@ -191,7 +191,7 @@ public class OID4VCJWTIssuerEndpointPreAuthTest extends OID4VCIssuerEndpointTest
                 .getMetadata();
 
         OIDCConfigurationRepresentation openidConfig = oauth.wellknownRequest()
-                .url(credentialIssuer.getAuthorizationServers().get(0))
+                .url(credentialIssuer.getAuthorizationServers().getFirst())
                 .send()
                 .getOidcConfiguration();
 

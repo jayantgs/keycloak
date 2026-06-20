@@ -130,7 +130,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(2, result.evaluations().size());
-        assertTrue(result.evaluations().get(0).decision());
+        assertTrue(result.evaluations().getFirst().decision());
         assertTrue(result.evaluations().get(1).decision());
     }
 
@@ -150,7 +150,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(2, result.evaluations().size());
-        assertFalse(result.evaluations().get(0).decision());
+        assertFalse(result.evaluations().getFirst().decision());
         assertTrue(result.evaluations().get(1).decision());
     }
 
@@ -171,7 +171,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(2, result.evaluations().size());
-        assertTrue(result.evaluations().get(0).decision());
+        assertTrue(result.evaluations().getFirst().decision());
         assertFalse(result.evaluations().get(1).decision());
     }
 
@@ -246,7 +246,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(2, result.evaluations().size());
-        assertFalse(result.evaluations().get(0).decision());
+        assertFalse(result.evaluations().getFirst().decision());
         assertTrue(result.evaluations().get(1).decision());
     }
 
@@ -267,7 +267,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(1, result.evaluations().size());
-        assertFalse(result.evaluations().get(0).decision());
+        assertFalse(result.evaluations().getFirst().decision());
     }
 
     @Test
@@ -287,7 +287,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(2, result.evaluations().size());
-        assertTrue(result.evaluations().get(0).decision());
+        assertTrue(result.evaluations().getFirst().decision());
         assertTrue(result.evaluations().get(1).decision());
     }
 
@@ -308,7 +308,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(2, result.evaluations().size());
-        assertFalse(result.evaluations().get(0).decision());
+        assertFalse(result.evaluations().getFirst().decision());
         assertTrue(result.evaluations().get(1).decision());
     }
 
@@ -329,7 +329,7 @@ public class AuthZenEvaluationsTest {
 
         assertEquals(200, result.statusCode());
         assertEquals(1, result.evaluations().size());
-        assertTrue(result.evaluations().get(0).decision());
+        assertTrue(result.evaluations().getFirst().decision());
     }
 
     @Test
@@ -347,7 +347,7 @@ public class AuthZenEvaluationsTest {
                     Map.of(X_REQUEST_ID, requestId));
 
         assertEquals(200, result.statusCode());
-        assertTrue(result.evaluations().get(0).decision());
+        assertTrue(result.evaluations().getFirst().decision());
         assertEquals(requestId, result.header(X_REQUEST_ID));
     }
 
@@ -455,7 +455,7 @@ public class AuthZenEvaluationsTest {
                                                   String resourceName, String policyId) {
         ResourcePermissionRepresentation permission = ResourcePermissionRepresentation.create()
               .name(name)
-              .resources(Set.of(authz.resources().findByName(resourceName).get(0).getId()))
+              .resources(Set.of(authz.resources().findByName(resourceName).getFirst().getId()))
               .policies(Set.of(policyId))
               .build();
         try (Response response = authz.permissions().resource().create(permission)) {
@@ -467,7 +467,7 @@ public class AuthZenEvaluationsTest {
                                               String resourceName, String scopeName, String policyName) {
         ScopePermissionRepresentation permission = new ScopePermissionRepresentation();
         permission.setName(name);
-        permission.setResources(Set.of(authz.resources().findByName(resourceName).get(0).getId()));
+        permission.setResources(Set.of(authz.resources().findByName(resourceName).getFirst().getId()));
         permission.setScopes(Set.of(authz.scopes().findByName(scopeName).getId()));
         permission.addPolicy(policyName);
         try (Response response = authz.permissions().scope().create(permission)) {

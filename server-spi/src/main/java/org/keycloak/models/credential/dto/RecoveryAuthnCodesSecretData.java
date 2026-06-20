@@ -19,7 +19,7 @@ public class RecoveryAuthnCodesSecretData {
     }
 
     public void removeNextBackupCode() {
-        this.codes.remove(0);
+        this.codes.removeFirst();
     }
 
 }

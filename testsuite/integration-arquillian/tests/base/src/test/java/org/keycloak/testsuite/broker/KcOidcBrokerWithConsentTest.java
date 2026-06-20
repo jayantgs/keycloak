@@ -33,7 +33,7 @@ public class KcOidcBrokerWithConsentTest extends AbstractInitializedBaseBrokerTe
         RealmResource brokeredRealm = adminClient.realm(bc.providerRealmName());
         List<ClientRepresentation> clients = brokeredRealm.clients().findByClientId("brokerapp");
         Assertions.assertEquals(1, clients.size());
-        ClientRepresentation brokerApp = clients.get(0);
+        ClientRepresentation brokerApp = clients.getFirst();
         brokerApp.setConsentRequired(true);
         brokeredRealm.clients().get(brokerApp.getId()).update(brokerApp);
 

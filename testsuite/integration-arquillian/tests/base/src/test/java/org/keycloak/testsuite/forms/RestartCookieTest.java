@@ -79,24 +79,26 @@ public class RestartCookieTest extends AbstractTestRealmKeycloakTest {
     public AssertEvents events = new AssertEvents(this);
 
     // KC_RESTART cookie from Keycloak 3.1.0
-    private static final String OLD_RESTART_COOKIE_JSON = "{\n" +
-            "  \"cs\": \"874a1ea8-5579-4f21-add0-903dd8e3ec1b\",\n" +
-            "  \"cid\": \"test-app\",\n" +
-            "  \"pty\": \"openid-connect\",\n" +
-            "  \"ruri\": \"http://localhost:8081/auth/realms/master/app/auth\",\n" +
-            "  \"act\": \"AUTHENTICATE\",\n" +
-            "  \"notes\": {\n" +
-            "    \"auth_type\": \"code\",\n" +
-            "    \"scope\": \"openid\",\n" +
-            "    \"iss\": \"http://localhost:8081/auth/realms/master/app/auth\",\n" +
-            "    \"response_type\": \"code\",\n" +
-            "    \"redirect_uri\": \"http://localhost:8081/auth/realms/master/app/auth/\",\n" +
-            "    \"state\": \"6c983e5b-2dc1-411a-9ed1-0f51095949c5\",\n" +
-            "    \"code_challenge_method\": \"plain\",\n" +
-            "    \"nonce\": \"65639660-99b2-4cdf-bc9f-9978fdce5b03\",\n" +
-            "    \"response_mode\": \"fragment\"\n" +
-            "  }\n" +
-            "}";
+    private static final String OLD_RESTART_COOKIE_JSON = """
+            {
+              "cs": "874a1ea8-5579-4f21-add0-903dd8e3ec1b",
+              "cid": "test-app",
+              "pty": "openid-connect",
+              "ruri": "http://localhost:8081/auth/realms/master/app/auth",
+              "act": "AUTHENTICATE",
+              "notes": {
+                "auth_type": "code",
+                "scope": "openid",
+                "iss": "http://localhost:8081/auth/realms/master/app/auth",
+                "response_type": "code",
+                "redirect_uri": "http://localhost:8081/auth/realms/master/app/auth/",
+                "state": "6c983e5b-2dc1-411a-9ed1-0f51095949c5",
+                "code_challenge_method": "plain",
+                "nonce": "65639660-99b2-4cdf-bc9f-9978fdce5b03",
+                "response_mode": "fragment"
+              }
+            }\
+            """;
 
     public static final Set<String> sensitiveNotes = new HashSet<>();
     static {

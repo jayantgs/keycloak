@@ -120,32 +120,32 @@ public class GroupSearchTest extends AbstractGroupTest {
         // exact search with full representation - only one subgroup should be returned.
         subGroups = parentGroupResource.getSubGroups("kcgroup-2", true, 0, 10, false);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is(equalTo("kcgroup-2")));
-        assertThat(subGroups.get(0).getSubGroupCount(), is(1L));
+        assertThat(subGroups.getFirst().getName(), is(equalTo("kcgroup-2")));
+        assertThat(subGroups.getFirst().getSubGroupCount(), is(1L));
         // attributes should be present in the returned subgroup.
-        Map<String, List<String>> attributes = subGroups.get(0).getAttributes();
+        Map<String, List<String>> attributes = subGroups.getFirst().getAttributes();
         assertThat(attributes, not(anEmptyMap()));
         assertThat(attributes.keySet(), hasSize(2));
         assertThat(attributes.keySet(), containsInAnyOrder(ATTR_ORG_NAME, ATTR_QUOTES_NAME));
 
         subGroups = parentGroupResource.getSubGroups("kcgroup-2", true, 0, 10, false, false);
         assertThat(subGroups, hasSize(1));
-        assertThat(subGroups.get(0).getName(), is(equalTo("kcgroup-2")));
-        assertThat(subGroups.get(0).getSubGroupCount(), is(nullValue()));
+        assertThat(subGroups.getFirst().getName(), is(equalTo("kcgroup-2")));
+        assertThat(subGroups.getFirst().getSubGroupCount(), is(nullValue()));
 
         subGroups = managedRealm.admin().groups().groups("kcgroup-2", true, 0, 1, true);
         Assertions.assertEquals(1, subGroups.size());
-        assertThat(subGroups.get(0).getName(), is(equalTo(parentGroup.getName())));
-        Assertions.assertEquals(1, subGroups.get(0).getSubGroups().size());
-        assertThat(subGroups.get(0).getSubGroups().get(0).getName(), is(equalTo("kcgroup-2")));
-        assertThat(subGroups.get(0).getSubGroups().get(0).getSubGroupCount(), is(1L));
+        assertThat(subGroups.getFirst().getName(), is(equalTo(parentGroup.getName())));
+        Assertions.assertEquals(1, subGroups.getFirst().getSubGroups().size());
+        assertThat(subGroups.getFirst().getSubGroups().getFirst().getName(), is(equalTo("kcgroup-2")));
+        assertThat(subGroups.getFirst().getSubGroups().getFirst().getSubGroupCount(), is(1L));
 
         subGroups = managedRealm.admin().groups().groups("kcgroup-2", true, 0, 1, true, false);
         Assertions.assertEquals(1, subGroups.size());
-        assertThat(subGroups.get(0).getName(), is(equalTo(parentGroup.getName())));
-        Assertions.assertEquals(1, subGroups.get(0).getSubGroups().size());
-        assertThat(subGroups.get(0).getSubGroups().get(0).getName(), is(equalTo("kcgroup-2")));
-        assertThat(subGroups.get(0).getSubGroups().get(0).getSubGroupCount(), is(nullValue()));
+        assertThat(subGroups.getFirst().getName(), is(equalTo(parentGroup.getName())));
+        Assertions.assertEquals(1, subGroups.getFirst().getSubGroups().size());
+        assertThat(subGroups.getFirst().getSubGroups().getFirst().getName(), is(equalTo("kcgroup-2")));
+        assertThat(subGroups.getFirst().getSubGroups().getFirst().getSubGroupCount(), is(nullValue()));
     }
 
     /**
@@ -184,13 +184,13 @@ public class GroupSearchTest extends AbstractGroupTest {
         List<GroupRepresentation> result = realm.groups().groups(needle, 0, 100);
 
         assertEquals(3, result.size());
-        assertEquals("g1", result.get(0).getName());
-        assertEquals(1, result.get(0).getSubGroups().size());
-        assertEquals("g1.2-" + needle, result.get(0).getSubGroups().get(0).getName());
+        assertEquals("g1", result.getFirst().getName());
+        assertEquals(1, result.getFirst().getSubGroups().size());
+        assertEquals("g1.2-" + needle, result.getFirst().getSubGroups().getFirst().getName());
         assertEquals("g2-" + needle, result.get(1).getName());
         assertEquals("g3", result.get(2).getName());
         assertEquals(1, result.get(2).getSubGroups().size());
-        assertEquals("g3.1-" + needle, result.get(2).getSubGroups().get(0).getName());
+        assertEquals("g3.1-" + needle, result.get(2).getSubGroups().getFirst().getName());
     }
 
     @Test
@@ -331,8 +331,8 @@ public class GroupSearchTest extends AbstractGroupTest {
         // Check that the ordering of groups across multiple pages is correct
         // Since the individual pages are ordered it is sufficient to compare the
         // last group from the first page to the first group of the second page
-        GroupRepresentation lastGroupOnFirstPage = firstPage.get(firstPage.size() - 1);
-        GroupRepresentation firstGroupOnSecondPage = secondPage.get(0);
+        GroupRepresentation lastGroupOnFirstPage = firstPage.getLast();
+        GroupRepresentation firstGroupOnSecondPage = secondPage.getFirst();
         assertTrue(compareByName.compare(lastGroupOnFirstPage, firstGroupOnSecondPage) < 0);
     }
 
@@ -358,12 +358,12 @@ public class GroupSearchTest extends AbstractGroupTest {
         final List<GroupRepresentation> searchResultGroups = realm.groups().groups(searchFor, 0, 10);
 
         assertFalse(searchResultGroups.isEmpty());
-        assertEquals(g1Id, searchResultGroups.get(0).getId());
-        assertEquals(g1.getName(), searchResultGroups.get(0).getName());
+        assertEquals(g1Id, searchResultGroups.getFirst().getId());
+        assertEquals(g1.getName(), searchResultGroups.getFirst().getName());
 
-        List<GroupRepresentation> searchResultSubGroups = searchResultGroups.get(0).getSubGroups();
-        assertEquals(g1_1.getId(), searchResultSubGroups.get(0).getId());
-        assertEquals(g1_1.getName(), searchResultSubGroups.get(0).getName());
+        List<GroupRepresentation> searchResultSubGroups = searchResultGroups.getFirst().getSubGroups();
+        assertEquals(g1_1.getId(), searchResultSubGroups.getFirst().getId());
+        assertEquals(g1_1.getName(), searchResultSubGroups.getFirst().getName());
     }
 
     public void testParentAndChildGroup(String parentName, String childName) {
@@ -384,18 +384,18 @@ public class GroupSearchTest extends AbstractGroupTest {
 
         List<GroupRepresentation> groupsFound = realm.groups().groups(parentGroup.getName(), true, 0, 1, true);
         Assertions.assertEquals(1, groupsFound.size());
-        Assertions.assertEquals(parentGroup.getId(), groupsFound.get(0).getId());
-        parentGroup = groupsFound.get(0);
+        Assertions.assertEquals(parentGroup.getId(), groupsFound.getFirst().getId());
+        parentGroup = groupsFound.getFirst();
         Assertions.assertEquals(0, parentGroup.getSubGroups().size());
         Assertions.assertEquals(KeycloakModelUtils.buildGroupPath(GroupProvider.DEFAULT_ESCAPE_SLASHES, parentName),
                 parentGroup.getPath());
 
         groupsFound = realm.groups().groups(childGroup.getName(), true, 0, 1, true);
         Assertions.assertEquals(1, groupsFound.size());
-        Assertions.assertEquals(parentGroup.getId(), groupsFound.get(0).getId());
-        Assertions.assertEquals(1, groupsFound.get(0).getSubGroups().size());
-        Assertions.assertEquals(childGroup.getId(), groupsFound.get(0).getSubGroups().get(0).getId());
-        childGroup = groupsFound.get(0).getSubGroups().get(0);
+        Assertions.assertEquals(parentGroup.getId(), groupsFound.getFirst().getId());
+        Assertions.assertEquals(1, groupsFound.getFirst().getSubGroups().size());
+        Assertions.assertEquals(childGroup.getId(), groupsFound.getFirst().getSubGroups().getFirst().getId());
+        childGroup = groupsFound.getFirst().getSubGroups().getFirst();
         Assertions.assertEquals(KeycloakModelUtils.normalizeGroupPath(
                         KeycloakModelUtils.buildGroupPath(GroupProvider.DEFAULT_ESCAPE_SLASHES, parentName, childName)),
                 childGroup.getPath());
@@ -433,7 +433,7 @@ public class GroupSearchTest extends AbstractGroupTest {
         // Underscore should match literally, not as wildcard
         groups = groupsResource.groups("test_", false, 0, 20, false);
         assertEquals(1, groups.size());
-        assertEquals("test_group", groups.get(0).getName());
+        assertEquals("test_group", groups.getFirst().getName());
 
         // Test percent character doesn't act as SQL wildcard
         createGroup(managedRealm, GroupBuilder.create().name("50%").build());
@@ -442,16 +442,16 @@ public class GroupSearchTest extends AbstractGroupTest {
 
         groups = groupsResource.groups("50%", false, 0, 20, false);
         assertEquals(1, groups.size());
-        assertEquals("50%", groups.get(0).getName());
+        assertEquals("50%", groups.getFirst().getName());
 
         // Test exact match with SQL wildcards
         groups = groupsResource.groups("test_group", true, 0, 20, false);
         assertEquals(1, groups.size());
-        assertEquals("test_group", groups.get(0).getName());
+        assertEquals("test_group", groups.getFirst().getName());
 
         groups = groupsResource.groups("50%", true, 0, 20, false);
         assertEquals(1, groups.size());
-        assertEquals("50%", groups.get(0).getName());
+        assertEquals("50%", groups.getFirst().getName());
     }
 
     private static class GroupSearchTestRealmConfig implements RealmConfig {

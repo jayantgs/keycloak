@@ -105,7 +105,7 @@ public class KeycloakIngressTest extends BaseOperatorTest {
 
         // just check we really have proxy set correctly
         var envVars = k8sclient.apps().statefulSets().withName(kc.getMetadata().getName()).get().getSpec()
-                .getTemplate().getSpec().getContainers().get(0).getEnv();
+                .getTemplate().getSpec().getContainers().getFirst().getEnv();
         assertThat(envVars)
                 .noneMatch(e -> "KC_PROXY".equals(e.getName()))
                 .anyMatch(e -> "KC_PROXY_HEADERS".equals(e.getName()) && "xforwarded".equals(e.getValue()));
@@ -195,7 +195,7 @@ public class KeycloakIngressTest extends BaseOperatorTest {
                             .get()
                             .getSpec()
                             .getRules()
-                            .get(0)
+                            .getFirst()
                             .getHost();
 
                     assertEquals("foo.bar", host);

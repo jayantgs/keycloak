@@ -68,8 +68,8 @@ public class AuthnRequestNameIdFormatTest extends AbstractSamlTest {
 
         ResponseType rt = (ResponseType) res.getSamlObject();
         assertThat(rt.getAssertions(), not(empty()));
-        assertThat(rt.getAssertions().get(0).getAssertion().getSubject().getSubType().getBaseID(), instanceOf(NameIDType.class));
-        NameIDType nameId = (NameIDType) rt.getAssertions().get(0).getAssertion().getSubject().getSubType().getBaseID();
+        assertThat(rt.getAssertions().getFirst().getAssertion().getSubject().getSubType().getBaseID(), instanceOf(NameIDType.class));
+        NameIDType nameId = (NameIDType) rt.getAssertions().getFirst().getAssertion().getSubject().getSubType().getBaseID();
         assertThat(nameId.getValue(), nameIdMatcher);
     }
 
@@ -130,7 +130,7 @@ public class AuthnRequestNameIdFormatTest extends AbstractSamlTest {
         ClientsResource clients = adminClient.realm(REALM_NAME).clients();
         List<ClientRepresentation> foundClients = clients.findByClientId(SAML_CLIENT_ID_SALES_POST);
         assertThat(foundClients, hasSize(1));
-        ClientResource clientRes = clients.get(foundClients.get(0).getId());
+        ClientResource clientRes = clients.get(foundClients.getFirst().getId());
         ClientRepresentation client = clientRes.toRepresentation();
         client.getAttributes().put(SamlConfigAttributes.SAML_FORCE_POST_BINDING, "true");
         clientRes.update(client);

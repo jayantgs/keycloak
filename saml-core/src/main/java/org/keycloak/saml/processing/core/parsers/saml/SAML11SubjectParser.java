@@ -58,8 +58,7 @@ public class SAML11SubjectParser implements StaxParser {
         // Peek at the next event
         while (xmlEventReader.hasNext()) {
             XMLEvent xmlEvent = StaxParserUtil.peek(xmlEventReader);
-            if (xmlEvent instanceof EndElement) {
-                EndElement endElement = (EndElement) xmlEvent;
+            if (xmlEvent instanceof EndElement endElement) {
                 if (StaxParserUtil.matches(endElement, JBossSAMLConstants.SUBJECT.get())) {
                     endElement = StaxParserUtil.getNextEndElement(xmlEventReader);
                     break;

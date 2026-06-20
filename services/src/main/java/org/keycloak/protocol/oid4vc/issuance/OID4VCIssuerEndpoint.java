@@ -871,7 +871,7 @@ public class OID4VCIssuerEndpoint {
             eventBuilder.detail(Details.REASON, errorMessage).error(ErrorType.INVALID_CREDENTIAL_REQUEST.getValue());
             throw new BadRequestException(getErrorResponse(ErrorType.INVALID_CREDENTIAL_REQUEST, errorMessage));
         }
-        OID4VCAuthorizationDetail tokenAuthDetail = tokenAuthDetails.get(0);
+        OID4VCAuthorizationDetail tokenAuthDetail = tokenAuthDetails.getFirst();
         String authorizedCredentialConfigurationId = tokenAuthDetail.getCredentialConfigurationId();
         List<String> authorizedCredentialIdentifiers = Optional.ofNullable(tokenAuthDetail.getCredentialIdentifiers()).orElse(List.of());
 
@@ -1201,7 +1201,7 @@ public class OID4VCIssuerEndpoint {
         if (matchingKeys.size() > 1) {
             throw new JWEException("Multiple encryption keys found for kid: " + kid);
         }
-        KeyWrapper keyWrapper = matchingKeys.get(0);
+        KeyWrapper keyWrapper = matchingKeys.getFirst();
 
         // Set the decryption key
         jwe.getKeyStorage().setDecryptionKey(keyWrapper.getPrivateKey());
@@ -1274,22 +1274,24 @@ public class OID4VCIssuerEndpoint {
             Proofs proofsArray = new Proofs();
 
             // Handle AttestationProof
-            if (singleProof instanceof AttestationProof attestationProof) {
-                String attestationValue = attestationProof.getAttestation();
-                if (attestationValue != null) {
-                    proofsArray.setAttestation(List.of(attestationValue));
+            switch (singleProof) {
+                case AttestationProof attestationProof -> {
+                    String attestationValue = attestationProof.getAttestation();
+                    if (attestationValue != null) {
+                        proofsArray.setAttestation(List.of(attestationValue));
+                    }
                 }
-            }
-            // Handle JwtProof
-            else if (singleProof instanceof JwtProof jwtProof) {
-                String jwtValue = jwtProof.getJwt();
-                if (jwtValue != null) {
-                    proofsArray.setJwt(List.of(jwtValue));
+                case JwtProof jwtProof -> {
+                    String jwtValue = jwtProof.getJwt();
+                    if (jwtValue != null) {
+                        proofsArray.setJwt(List.of(jwtValue));
+                    }
                 }
-            } else {
-                String message = "Unsupported proof type: " + (singleProof != null ? singleProof.getClass().getName() : "null");
-                LOGGER.debug(message);
-                throw new BadRequestException(getErrorResponse(ErrorType.INVALID_CREDENTIAL_REQUEST, message));
+                case null, default -> {
+                    String message = "Unsupported proof type: " + (singleProof != null ? singleProof.getClass().getName() : "null");
+                    LOGGER.debug(message);
+                    throw new BadRequestException(getErrorResponse(ErrorType.INVALID_CREDENTIAL_REQUEST, message));
+                }
             }
 
             credentialRequest.setProofs(proofsArray);
@@ -1770,7 +1772,7 @@ public class OID4VCIssuerEndpoint {
             List<JWK> jwks = proofValidator.validateProof(vcIssuanceContext);
             if (jwks != null && !jwks.isEmpty()) {
                 // Bind the first JWK to the credential
-                vcIssuanceContext.getCredentialBody().addKeyBinding(jwks.get(0));
+                vcIssuanceContext.getCredentialBody().addKeyBinding(jwks.getFirst());
             }
         } catch (VCIssuerException e) {
             switch (e.getErrorType()) {

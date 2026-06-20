@@ -71,7 +71,7 @@ public abstract class AbstractIdentityProviderMapperTest extends AbstractBaseBro
 
         List<UserRepresentation> users = consumerUsers.list();
         assertThat("There must be exactly one user", users, hasSize(1));
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         assertThat("Username has to match", user.getUsername(), equalTo(userName));
         assertThat("Email has to match", user.getEmail(), equalTo(email));
 

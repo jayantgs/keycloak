@@ -82,7 +82,7 @@ public class GroupMembershipWorkflowTest extends AbstractWorkflowTest {
 
         UserRepresentation rep = userResource.toRepresentation();
         assertThat(rep.getAttributes().get("attribute"), notNullValue());
-        assertThat(rep.getAttributes().get("attribute").get(0), is("attr1"));
+        assertThat(rep.getAttributes().get("attribute").getFirst(), is("attr1"));
     }
 
     /**
@@ -136,7 +136,7 @@ public class GroupMembershipWorkflowTest extends AbstractWorkflowTest {
         runScheduledSteps(Duration.ofDays(6));
         rep = userResource.toRepresentation();
         assertThat(rep.getAttributes(), notNullValue());
-        assertThat(rep.getAttributes().get("attribute").get(0), is("attr1"));
+        assertThat(rep.getAttributes().get("attribute").getFirst(), is("attr1"));
     }
 
 }

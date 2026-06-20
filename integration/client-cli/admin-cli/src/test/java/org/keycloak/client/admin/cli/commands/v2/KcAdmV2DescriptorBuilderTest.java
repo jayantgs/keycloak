@@ -26,7 +26,7 @@ public class KcAdmV2DescriptorBuilderTest {
 
         assertNotNull(descriptor.getResources());
         assertEquals(1, descriptor.getResources().size());
-        assertEquals("thing", descriptor.getResources().get(0).getName());
+        assertEquals("thing", descriptor.getResources().getFirst().getName());
     }
 
     @Test
@@ -102,8 +102,8 @@ public class KcAdmV2DescriptorBuilderTest {
         assertEquals(original.getVersion(), deserialized.getVersion());
         assertEquals(original.getResources().size(), deserialized.getResources().size());
         assertEquals(
-                original.getResources().get(0).getCommands().size(),
-                deserialized.getResources().get(0).getCommands().size());
+                original.getResources().getFirst().getCommands().size(),
+                deserialized.getResources().getFirst().getCommands().size());
 
         Map<String, KcAdmV2CommandDescriptor.CommandDescriptor> originalByName = commandsByName(original);
         Map<String, KcAdmV2CommandDescriptor.CommandDescriptor> deserializedByName = commandsByName(deserialized);
@@ -126,7 +126,7 @@ public class KcAdmV2DescriptorBuilderTest {
 
     private static Map<String, KcAdmV2CommandDescriptor.CommandDescriptor> commandsByName(
             KcAdmV2CommandDescriptor descriptor) {
-        return descriptor.getResources().get(0).getCommands().stream()
+        return descriptor.getResources().getFirst().getCommands().stream()
                 .collect(Collectors.toMap(KcAdmV2CommandDescriptor.CommandDescriptor::getName, c -> c));
     }
 }

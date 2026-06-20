@@ -144,8 +144,8 @@ public class UserCacheSession implements UserCache, OnCreateComponent, OnUpdateC
     public void evict(RealmModel realm, UserModel user) {
         if (!transactionActive) throw new IllegalStateException("Cannot call evict() without a transaction");
         getDelegate(); // invalidations need delegate set
-        if (user instanceof CachedUserModel) {
-            ((CachedUserModel)user).invalidate();
+        if (user instanceof CachedUserModel model) {
+            model.invalidate();
         } else {
             cache.userUpdatedInvalidations(user.getId(), user.getUsername(), user.getEmail(), realm.getId(), invalidations);
             invalidationEvents.add(UserUpdatedEvent.create(user.getId(), user.getUsername(), user.getEmail(), realm.getId()));
@@ -945,8 +945,8 @@ public class UserCacheSession implements UserCache, OnCreateComponent, OnUpdateC
     public void setNotBeforeForUser(RealmModel realm, UserModel user, int notBefore) {
         if (!isRegisteredForInvalidation(realm, user.getId())) {
             UserModel foundUser = getUserById(realm, user.getId());
-            if (foundUser instanceof UserAdapter) {
-                ((UserAdapter) foundUser).invalidate();
+            if (foundUser instanceof UserAdapter adapter) {
+                adapter.invalidate();
             }
         }
 
@@ -961,8 +961,8 @@ public class UserCacheSession implements UserCache, OnCreateComponent, OnUpdateC
         }
 
         UserModel foundUser = getUserById(realm, user.getId());
-        if (foundUser instanceof UserAdapter) {
-            return ((UserAdapter) foundUser).cached.getNotBefore();
+        if (foundUser instanceof UserAdapter adapter) {
+            return adapter.cached.getNotBefore();
         } else {
             return getDelegate().getNotBeforeOfUser(realm, user);
         }
@@ -995,8 +995,8 @@ public class UserCacheSession implements UserCache, OnCreateComponent, OnUpdateC
 
     // just in case the transaction is rolled back you need to invalidate the user and all cache queries for that user
     protected void fullyInvalidateUser(RealmModel realm, UserModel user) {
-        if (user instanceof CachedUserModel) {
-           ((CachedUserModel) user).invalidate();
+        if (user instanceof CachedUserModel model) {
+           model.invalidate();
         }
 
         Stream<FederatedIdentityModel> federatedIdentities = realm.isIdentityFederationEnabled() ?

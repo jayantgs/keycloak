@@ -237,12 +237,12 @@ public class Reflections {
      * @throws UnsupportedOperationException if the member is not a field, method, or constructor
      */
     public static Class<?> getMemberType(Member member) {
-        if (member instanceof Field) {
-            return ((Field) member).getType();
-        } else if (member instanceof Method) {
-            return ((Method) member).getReturnType();
-        } else if (member instanceof Constructor<?>) {
-            return ((Constructor<?>) member).getDeclaringClass();
+        if (member instanceof Field field) {
+            return field.getType();
+        } else if (member instanceof Method method) {
+            return method.getReturnType();
+        } else if (member instanceof Constructor<?> constructor) {
+            return constructor.getDeclaringClass();
         } else {
             throw new UnsupportedOperationException("Cannot operate on a member of type " + member.getClass());
         }
@@ -482,9 +482,9 @@ public class Reflections {
     public static <T> Class<T> getRawType(Type type) {
         if (type instanceof Class<?>) {
             return (Class<T>) type;
-        } else if (type instanceof ParameterizedType) {
-            if (((ParameterizedType) type).getRawType() instanceof Class<?>) {
-                return (Class<T>) ((ParameterizedType) type).getRawType();
+        } else if (type instanceof ParameterizedType parameterizedType) {
+            if (parameterizedType.getRawType() instanceof Class<?>) {
+                return (Class<T>) parameterizedType.getRawType();
             }
         }
         return null;
@@ -505,11 +505,11 @@ public class Reflections {
     public static Map<Class<?>, Type> buildTypeMap(Set<Type> types) {
         Map<Class<?>, Type> map = new HashMap<Class<?>, Type>();
         for (Type type : types) {
-            if (type instanceof Class<?>) {
-                map.put((Class<?>) type, type);
-            } else if (type instanceof ParameterizedType) {
-                if (((ParameterizedType) type).getRawType() instanceof Class<?>) {
-                    map.put((Class<?>) ((ParameterizedType) type).getRawType(), type);
+            if (type instanceof Class<?> class1) {
+                map.put(class1, type);
+            } else if (type instanceof ParameterizedType parameterizedType) {
+                if (parameterizedType.getRawType() instanceof Class<?>) {
+                    map.put((Class<?>) parameterizedType.getRawType(), type);
                 }
             } else if (type instanceof TypeVariable<?>) {
 
@@ -767,14 +767,12 @@ public class Reflections {
     }
 
     public static boolean isAssignableFrom(Type type1, Type type2) {
-        if (type1 instanceof Class<?>) {
-            Class<?> clazz = (Class<?>) type1;
+        if (type1 instanceof Class<?> clazz) {
             if (isAssignableFrom(clazz, EMPTY_TYPES, type2)) {
                 return true;
             }
         }
-        if (type1 instanceof ParameterizedType) {
-            ParameterizedType parameterizedType1 = (ParameterizedType) type1;
+        if (type1 instanceof ParameterizedType parameterizedType1) {
             if (parameterizedType1.getRawType() instanceof Class<?>) {
                 if (isAssignableFrom((Class<?>) parameterizedType1.getRawType(),
                         parameterizedType1.getActualTypeArguments(), type2)) {
@@ -782,26 +780,22 @@ public class Reflections {
                 }
             }
         }
-        if (type1 instanceof WildcardType) {
-            WildcardType wildcardType = (WildcardType) type1;
+        if (type1 instanceof WildcardType wildcardType) {
             if (isTypeBounded(type2, wildcardType.getLowerBounds(), wildcardType.getUpperBounds())) {
                 return true;
             }
         }
-        if (type2 instanceof WildcardType) {
-            WildcardType wildcardType = (WildcardType) type2;
+        if (type2 instanceof WildcardType wildcardType) {
             if (isTypeBounded(type1, wildcardType.getUpperBounds(), wildcardType.getLowerBounds())) {
                 return true;
             }
         }
-        if (type1 instanceof TypeVariable<?>) {
-            TypeVariable<?> typeVariable = (TypeVariable<?>) type1;
+        if (type1 instanceof TypeVariable<?> typeVariable) {
             if (isTypeBounded(type2, EMPTY_TYPES, typeVariable.getBounds())) {
                 return true;
             }
         }
-        if (type2 instanceof TypeVariable<?>) {
-            TypeVariable<?> typeVariable = (TypeVariable<?>) type2;
+        if (type2 instanceof TypeVariable<?> typeVariable) {
             if (isTypeBounded(type1, typeVariable.getBounds(), EMPTY_TYPES)) {
                 return true;
             }
@@ -810,14 +804,12 @@ public class Reflections {
     }
 
     public static boolean matches(Type type1, Type type2) {
-        if (type1 instanceof Class<?>) {
-            Class<?> clazz = (Class<?>) type1;
+        if (type1 instanceof Class<?> clazz) {
             if (matches(clazz, EMPTY_TYPES, type2)) {
                 return true;
             }
         }
-        if (type1 instanceof ParameterizedType) {
-            ParameterizedType parameterizedType1 = (ParameterizedType) type1;
+        if (type1 instanceof ParameterizedType parameterizedType1) {
             if (parameterizedType1.getRawType() instanceof Class<?>) {
                 if (matches((Class<?>) parameterizedType1.getRawType(),
                         parameterizedType1.getActualTypeArguments(), type2)) {
@@ -825,26 +817,22 @@ public class Reflections {
                 }
             }
         }
-        if (type1 instanceof WildcardType) {
-            WildcardType wildcardType = (WildcardType) type1;
+        if (type1 instanceof WildcardType wildcardType) {
             if (isTypeBounded(type2, wildcardType.getLowerBounds(), wildcardType.getUpperBounds())) {
                 return true;
             }
         }
-        if (type2 instanceof WildcardType) {
-            WildcardType wildcardType = (WildcardType) type2;
+        if (type2 instanceof WildcardType wildcardType) {
             if (isTypeBounded(type1, wildcardType.getUpperBounds(), wildcardType.getLowerBounds())) {
                 return true;
             }
         }
-        if (type1 instanceof TypeVariable<?>) {
-            TypeVariable<?> typeVariable = (TypeVariable<?>) type1;
+        if (type1 instanceof TypeVariable<?> typeVariable) {
             if (isTypeBounded(type2, EMPTY_TYPES, typeVariable.getBounds())) {
                 return true;
             }
         }
-        if (type2 instanceof TypeVariable<?>) {
-            TypeVariable<?> typeVariable = (TypeVariable<?>) type2;
+        if (type2 instanceof TypeVariable<?> typeVariable) {
             if (isTypeBounded(type1, typeVariable.getBounds(), EMPTY_TYPES)) {
                 return true;
             }
@@ -867,21 +855,18 @@ public class Reflections {
     }
 
     public static boolean isAssignableFrom(Class<?> rawType1, Type[] actualTypeArguments1, Type type2) {
-        if (type2 instanceof ParameterizedType) {
-            ParameterizedType parameterizedType = (ParameterizedType) type2;
+        if (type2 instanceof ParameterizedType parameterizedType) {
             if (parameterizedType.getRawType() instanceof Class<?>) {
                 if (isAssignableFrom(rawType1, actualTypeArguments1, (Class<?>) parameterizedType.getRawType(),
                         parameterizedType.getActualTypeArguments())) {
                     return true;
                 }
             }
-        } else if (type2 instanceof Class<?>) {
-            Class<?> clazz = (Class<?>) type2;
+        } else if (type2 instanceof Class<?> clazz) {
             if (isAssignableFrom(rawType1, actualTypeArguments1, clazz, EMPTY_TYPES)) {
                 return true;
             }
-        } else if (type2 instanceof TypeVariable<?>) {
-            TypeVariable<?> typeVariable = (TypeVariable<?>) type2;
+        } else if (type2 instanceof TypeVariable<?> typeVariable) {
             if (isTypeBounded(rawType1, actualTypeArguments1, typeVariable.getBounds())) {
                 return true;
             }
@@ -890,16 +875,14 @@ public class Reflections {
     }
 
     public static boolean matches(Class<?> rawType1, Type[] actualTypeArguments1, Type type2) {
-        if (type2 instanceof ParameterizedType) {
-            ParameterizedType parameterizedType = (ParameterizedType) type2;
+        if (type2 instanceof ParameterizedType parameterizedType) {
             if (parameterizedType.getRawType() instanceof Class<?>) {
                 if (matches(rawType1, actualTypeArguments1, (Class<?>) parameterizedType.getRawType(),
                         parameterizedType.getActualTypeArguments())) {
                     return true;
                 }
             }
-        } else if (type2 instanceof Class<?>) {
-            Class<?> clazz = (Class<?>) type2;
+        } else if (type2 instanceof Class<?> clazz) {
             if (matches(rawType1, actualTypeArguments1, clazz, EMPTY_TYPES)) {
                 return true;
             }
@@ -1037,15 +1020,15 @@ public class Reflections {
             Type[] typeArguments = ParameterizedType.class.cast(genericType)
                     .getActualTypeArguments();
 
-            if (typeArguments[0] instanceof Class) {
-                return (Class<?>) typeArguments[0];
+            if (typeArguments[0] instanceof Class<?> class1) {
+                return class1;
             }
         } else if (instance != null) {
             // just in case the field is not parametrized
             List item = List.class.cast(field.get(instance));
 
             if (!item.isEmpty()) {
-                return item.get(0).getClass();
+                return item.getFirst().getClass();
             }
         }
 
@@ -1067,11 +1050,11 @@ public class Reflections {
             } else if (type == Long.class) {
                 return type.cast(Long.parseLong(value.toString()));
             }
-        } else if (value instanceof Number) {
+        } else if (value instanceof Number number) {
             if (type == Integer.class) {
-                return type.cast(((Number) value).intValue());
+                return type.cast(number.intValue());
             } else if (type == Long.class) {
-                return type.cast(((Number) value).longValue());
+                return type.cast(number.longValue());
             } else if (type == String.class) {
                 return type.cast(value.toString());
             }

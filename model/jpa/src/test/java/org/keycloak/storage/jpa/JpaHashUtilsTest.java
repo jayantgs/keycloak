@@ -68,7 +68,7 @@ public class JpaHashUtilsTest {
     @Test
     public void differentCaseShouldCreateSameHashForLowercaseTurkishI() {
         byte[] hash1 = JpaHashUtils.hashForAttributeValueLowerCase("I");
-        byte[] hash2 = JpaHashUtils.hashForAttributeValueLowerCase("I".toLowerCase(new Locale("tr")));
+        byte[] hash2 = JpaHashUtils.hashForAttributeValueLowerCase("I".toLowerCase(Locale.of("tr")));
         assertThat(hash1, not(equalTo(hash2)));
     }
 

@@ -113,7 +113,7 @@ public class AdminEventsTest {
         createUsers("testSkipAlLEventsBefore", 3);
         adminEvents.skipAll();
         List<String> userIds = createUsers("testSkipAlLEventsAfter", 1);
-        AdminEventAssertion.assertSuccess(adminEvents.poll()).resourcePath("users", userIds.get(0));
+        AdminEventAssertion.assertSuccess(adminEvents.poll()).resourcePath("users", userIds.getFirst());
     }
 
     private List<String> createUsers(String prefix, int n) {

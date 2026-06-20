@@ -91,8 +91,8 @@ public class InfinispanUserLoginFailureProviderFactory implements UserLoginFailu
 
                     @Override
                     protected void eventReceived(UserLoginFailureProvider provider, RealmRemovedSessionEvent sessionEvent) {
-                        if (provider instanceof InfinispanUserLoginFailureProvider) {
-                            ((InfinispanUserLoginFailureProvider) provider).removeAllLocalUserLoginFailuresEvent(sessionEvent.getRealmId());
+                        if (provider instanceof InfinispanUserLoginFailureProvider failureProvider) {
+                            failureProvider.removeAllLocalUserLoginFailuresEvent(sessionEvent.getRealmId());
                         }
                     }
         });
@@ -102,8 +102,8 @@ public class InfinispanUserLoginFailureProviderFactory implements UserLoginFailu
 
             @Override
             protected void eventReceived(UserLoginFailureProvider provider, RemoveAllUserLoginFailuresEvent sessionEvent) {
-                if (provider instanceof InfinispanUserLoginFailureProvider) {
-                    ((InfinispanUserLoginFailureProvider) provider).removeAllLocalUserLoginFailuresEvent(sessionEvent.getRealmId());
+                if (provider instanceof InfinispanUserLoginFailureProvider failureProvider) {
+                    failureProvider.removeAllLocalUserLoginFailuresEvent(sessionEvent.getRealmId());
                 }
             }
 

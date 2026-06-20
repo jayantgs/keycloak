@@ -161,8 +161,8 @@ public class LoAUtil {
     public static Map<String, Integer> getCredentialTypesToLoAMap(KeycloakSession session, RealmModel realm, AuthenticationFlowModel topFlow) {
         // Attempt to cache mapping, so it is not needed to compute it multiple times at every authentication
         String cacheKey = "flow:" + topFlow.getId();
-        if (realm instanceof CachedRealmModel) {
-            ConcurrentHashMap cachedWith = ((CachedRealmModel) realm).getCachedWith();
+        if (realm instanceof CachedRealmModel model) {
+            ConcurrentHashMap cachedWith = model.getCachedWith();
             Map<String, Integer> result = (Map<String, Integer>) cachedWith.get(cacheKey);
             if (result != null) return result;
         }
@@ -177,8 +177,8 @@ public class LoAUtil {
 
         logger.tracef("Computed credential types to LoA map for authentication flow '%s' in realm '%s'. Mapping: %s", topFlow.getAlias(), realm.getName(), result);
 
-        if (realm instanceof CachedRealmModel) {
-            ConcurrentHashMap cachedWith = ((CachedRealmModel) realm).getCachedWith();
+        if (realm instanceof CachedRealmModel model1) {
+            ConcurrentHashMap cachedWith = model1.getCachedWith();
             cachedWith.put(cacheKey, result);
         }
 

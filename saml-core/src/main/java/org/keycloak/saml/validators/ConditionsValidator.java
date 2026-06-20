@@ -54,7 +54,7 @@ public class ConditionsValidator {
          * @return
          */
         protected abstract Result joinResult(Result otherResult);
-    };
+    }
 
     public static class Builder {
 
@@ -120,8 +120,8 @@ public class ConditionsValidator {
         }
 
         Result res = validateExpiration();
-        if (conditions instanceof ConditionsType) {
-            res = validateConditions((ConditionsType) conditions, res);
+        if (conditions instanceof ConditionsType type) {
+            res = validateConditions(type, res);
         } else {
             res = Result.INDETERMINATE;
             LOG.infof("Unknown conditions in assertion %s: %s", assertionId, conditions == null ? "<null>" : conditions.getClass().getSimpleName());
@@ -140,15 +140,14 @@ public class ConditionsValidator {
         while (it.hasNext() && res == Result.VALID) {
             ConditionAbstractType cond = it.next();
             Result r;
-            if (cond instanceof OneTimeUseType) {
-                r = validateOneTimeUse((OneTimeUseType) cond);
-            } else if (cond instanceof AudienceRestrictionType) {
-                r = validateAudienceRestriction((AudienceRestrictionType) cond);
-            } else if (cond instanceof ProxyRestrictionType) {
-                r = validateProxyRestriction((ProxyRestrictionType) cond);
-            } else {
-                r = Result.INDETERMINATE;
-                LOG.infof("Unknown condition in assertion %s: %s", assertionId, cond == null ? "<null>" : cond.getClass());
+            switch (cond) {
+                case OneTimeUseType type2 -> r = validateOneTimeUse(type2);
+                case AudienceRestrictionType type1 -> r = validateAudienceRestriction(type1);
+                case ProxyRestrictionType type -> r = validateProxyRestriction(type);
+                case null, default -> {
+                    r = Result.INDETERMINATE;
+                    LOG.infof("Unknown condition in assertion %s: %s", assertionId, cond == null ? "<null>" : cond.getClass());
+                }
             }
 
             res = r.joinResult(res);

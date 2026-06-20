@@ -134,7 +134,7 @@ public class OID4VCINaturalPersonTest extends OID4VCIssuerTestBase {
 
         CredentialScopeRepresentation credScope = ctx.getCredentialScope();
         String issuer = wallet.getIssuerMetadata(ctx).getCredentialIssuer();
-        CredentialResponse.Credential credentialObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
 
         switch (credScope.getFormat()) {

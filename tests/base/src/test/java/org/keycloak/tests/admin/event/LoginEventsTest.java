@@ -95,7 +95,7 @@ public class LoginEventsTest {
         badLogin();
         List<EventRepresentation> events = events();
         Assertions.assertEquals(1, events.size());
-        EventAssertion.assertError(events.get(0))
+        EventAssertion.assertError(events.getFirst())
                 .type(EventType.LOGIN_ERROR)
                 .error("user_not_found")
                 .userId(null)
@@ -188,13 +188,13 @@ public class LoginEventsTest {
 
         List<EventRepresentation> events = managedRealm.admin().getEvents(null, null, null, null, null, null, null, null, "desc");
         Assertions.assertEquals(2, events.size());
-        Assertions.assertEquals(EventType.LOGOUT.toString(), events.get(0).getType());
+        Assertions.assertEquals(EventType.LOGOUT.toString(), events.getFirst().getType());
         Assertions.assertEquals(EventType.LOGIN.toString(), events.get(1).getType());
 
         events = managedRealm.admin().getEvents(null, null, null, null, null, null, null, null, "asc");
         Assertions.assertEquals(2, events.size());
         Assertions.assertEquals(EventType.LOGOUT.toString(), events.get(1).getType());
-        Assertions.assertEquals(EventType.LOGIN.toString(), events.get(0).getType());
+        Assertions.assertEquals(EventType.LOGIN.toString(), events.getFirst().getType());
     }
 
 

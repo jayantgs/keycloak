@@ -230,16 +230,11 @@ public class AuthorizationEndpoint extends AuthorizationEndpointBase {
             return buildRegister();
         }
 
-        switch (action) {
-            case REGISTER:
-                return buildRegister();
-            case FORGOT_CREDENTIALS:
-                return buildForgotCredential();
-            case CODE:
-                return buildAuthorizationCodeAuthorizationResponse(params.getFirst(OIDCLoginProtocol.REQUEST_URI_PARAM));
-        }
-
-        throw new RuntimeException("Unknown action " + action);
+        return switch (action) {
+            case REGISTER -> buildRegister();
+            case FORGOT_CREDENTIALS -> buildForgotCredential();
+            case CODE -> buildAuthorizationCodeAuthorizationResponse(params.getFirst(OIDCLoginProtocol.REQUEST_URI_PARAM));
+        };
     }
 
     public AuthorizationEndpoint register(String tokenString) {

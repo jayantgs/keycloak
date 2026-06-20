@@ -129,8 +129,8 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testManageOnlyOneClient() {
-        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").get(0);
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").getFirst();
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
 
         ClientResource clientResource = realmAdminClient.realm(realm.getName()).clients().get(myclient.getId());
 
@@ -194,7 +194,7 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testManageAllClients() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
 
         ClientRepresentation newClient = new ClientRepresentation();
         newClient.setClientId("newClient");
@@ -217,7 +217,7 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
         assertThat(found, hasSize(1));
 
         // can delete
-        realmAdminClient.realm(realm.getName()).clients().get(found.get(0).getId()).remove();
+        realmAdminClient.realm(realm.getName()).clients().get(found.getFirst().getId()).remove();
         found = realmAdminClient.realm(realm.getName()).clients().findByClientId("newClient");
         assertThat(found, empty());
 
@@ -228,7 +228,7 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testClientScopeEvaluation() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
 
         ClientRepresentation newClient = new ClientRepresentation();
         newClient.setClientId("newClient");
@@ -248,7 +248,7 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
             user.setId(ApiUtil.getCreatedId(response));
         }
 
-        ClientResource clientApi = realmAdminClient.realm(realm.getName()).clients().get(found.get(0).getId());
+        ClientResource clientApi = realmAdminClient.realm(realm.getName()).clients().get(found.getFirst().getId());
 
         try {
             clientApi.clientScopesEvaluate().generateAccessToken("openid", user.getId(), null);
@@ -263,8 +263,8 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testViewAllClients() {
-        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").get(0);
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").getFirst();
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
 
         // the following operations should fail as the permission wasn't granted yet
         try {
@@ -305,7 +305,7 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testCreateClientsRequireManageScope() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
 
         ClientRepresentation newClient = new ClientRepresentation();
 
@@ -344,8 +344,8 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testMapRolesOnlyOneClient() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
-        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
+        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").getFirst();
 
         // create a role
         RoleRepresentation role = new RoleRepresentation();
@@ -374,8 +374,8 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
     public void testMapCompositesToAnotherClientRole() {
         // to add a client role ('myclient') 'roleA' as a composite role of 'roleB' (client role of 'realmClient' client)
         // it is required to have permission to manage the `realmClient` and to map-roles-composite of the `myclient`
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
-        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
+        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").getFirst();
 
         // create two roles, each for seprate client
         RoleRepresentation roleA = new RoleRepresentation();
@@ -417,8 +417,8 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testEvaluateAllResourcePermissionsForSpecificResourcePermission() {
-        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").get(0);
-        UserRepresentation adminUser = realm.admin().users().search("myadmin").get(0);
+        ClientRepresentation myclient = realm.admin().clients().findByClientId("myclient").getFirst();
+        UserRepresentation adminUser = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin", adminUser.getId());
         ScopePermissionRepresentation allResourcesPermission = createAllPermission(adminPermissionsClient, clientsType, allowPolicy, Set.of(MANAGE, MAP_ROLES));
         // all resource permissions grants manage scope
@@ -470,8 +470,8 @@ public class ClientResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testManageClientWithAuthorizationSettings() {
-        ClientRepresentation myResourceServer = realm.admin().clients().findByClientId("myresourceserver").get(0);
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        ClientRepresentation myResourceServer = realm.admin().clients().findByClientId("myresourceserver").getFirst();
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         ClientResource clientResource = realmAdminClient.realm(realm.getName()).clients().get(myResourceServer.getId());
         UserPolicyRepresentation onlyMyAdminUserPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         createPermission(adminPermissionsClient, myResourceServer.getId(), clientsType, Set.of(VIEW, MANAGE), onlyMyAdminUserPolicy);

@@ -149,14 +149,14 @@ public class ResourceManagementTest extends AbstractAuthorizationTest {
         List<PolicyRepresentation> permissions = resource2.permissions();
 
         assertEquals(1, permissions.size());
-        assertEquals(r2.getName(), permissions.get(0).getName());
+        assertEquals(r2.getName(), permissions.getFirst().getName());
 
         ResourceResource resource1 = getClientResource().authorization().resources().resource(r1.getId());
 
         permissions = resource1.permissions();
 
         assertEquals(1, permissions.size());
-        assertEquals(r1.getName(), permissions.get(0).getName());
+        assertEquals(r1.getName(), permissions.getFirst().getName());
     }
 
     @Test
@@ -254,12 +254,12 @@ public class ResourceManagementTest extends AbstractAuthorizationTest {
         List<ResourceRepresentation> martaResources = getClientResource().authorization().resources().findByName(martaResource.getName(), "marta");
 
         assertEquals(1, martaResources.size());
-        assertEquals(martaResource.getId(), martaResources.get(0).getId());
+        assertEquals(martaResource.getId(), martaResources.getFirst().getId());
 
         List<ResourceRepresentation> koloResources = getClientResource().authorization().resources().findByName(martaResource.getName(), "kolo");
 
         assertEquals(1, koloResources.size());
-        assertEquals(koloResource.getId(), koloResources.get(0).getId());
+        assertEquals(koloResource.getId(), koloResources.getFirst().getId());
     }
 
     @Test

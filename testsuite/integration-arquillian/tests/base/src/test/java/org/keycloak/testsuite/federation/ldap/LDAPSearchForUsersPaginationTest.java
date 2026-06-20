@@ -112,7 +112,7 @@ public class LDAPSearchForUsersPaginationTest extends AbstractLDAPTest {
         List<String> search = managedRealm.admin().users().search("*", 3, 10).stream().map(UserRepresentation::getUsername).collect(Collectors.toList());
 
         assertThat(search, hasSize(10));
-        assertThat(search, not(contains(importedUsers.get(0))));
+        assertThat(search, not(contains(importedUsers.getFirst())));
         assertThat(search, not(contains(importedUsers.get(1))));
         assertThat(search, not(contains(importedUsers.get(2))));
         assertThat(search, hasItems(importedUsers.get(3), importedUsers.get(4)));
@@ -214,7 +214,7 @@ public class LDAPSearchForUsersPaginationTest extends AbstractLDAPTest {
                 .search("john14@email.org", null, null)
                 .stream().collect(Collectors.toList());
         Assertions.assertEquals(1, search.size(), "Incorrect users found");
-        Assertions.assertEquals("jdoe", search.get(0).getUsername(), "Incorrect User");
+        Assertions.assertEquals("jdoe", search.getFirst().getUsername(), "Incorrect User");
         Assertions.assertTrue(managedRealm.admin().users().search("john", true).isEmpty(), "Duplicated user created");
     }
 
@@ -249,7 +249,7 @@ public class LDAPSearchForUsersPaginationTest extends AbstractLDAPTest {
             // search users by user attribute - the existing user SHOULD NOT be re-imported (GHI #32870)
             List<UserModel> users = session.users().searchForUserByUserAttributeStream(session.getContext().getRealm(), "street", "Gotham Avenue").toList();
             Assertions.assertEquals(1, users.size());
-            UserModel user = users.get(0);
+            UserModel user = users.getFirst();
             // create timestamp won't be null because it is provided directly from the LDAP mapper, so it should still be visible.
             Assertions.assertNotNull(user.getAttributes().get("createTimestamp"));
 

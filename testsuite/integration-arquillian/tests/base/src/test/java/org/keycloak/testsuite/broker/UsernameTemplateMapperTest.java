@@ -82,9 +82,9 @@ public class UsernameTemplateMapperTest extends AbstractBaseBrokerTest {
         logInAsUserInIDP();
         logoutFromRealm(getConsumerRoot(), bc.consumerRealmName());
 
-        UserRepresentation user = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserEmail(), 0, 1).get(0);
+        UserRepresentation user = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserEmail(), 0, 1).getFirst();
 
-        assertEquals(idpUserId, user.getAttributes().get("mappedSub").get(0), "Should render idpSub as mappedSub attribute");
+        assertEquals(idpUserId, user.getAttributes().get("mappedSub").getFirst(), "Should render idpSub as mappedSub attribute");
 
         String username = user.getUsername();
         assertEquals(bc.getIDPAlias() + "_" + idpUserId, username, "Should render alias:sub as Username");

@@ -119,7 +119,7 @@ public class ScopeMappedClientResource {
         viewPermission.require();
 
         return scopedClient.getRolesStream()
-                .filter(((Predicate<RoleModel>) scopeContainer::hasDirectScope).negate())
+                .filter(Predicate.not(scopeContainer::hasDirectScope))
                 .filter(auth.roles()::canMapClientScope)
                 .map(ModelToRepresentation::toBriefRepresentation);
     }

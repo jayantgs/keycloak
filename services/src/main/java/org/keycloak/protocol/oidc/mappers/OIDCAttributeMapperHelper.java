@@ -121,8 +121,8 @@ public class OIDCAttributeMapperHelper {
             }
         });
         tmpToken.put("aud", (claim, mapperName, token, value) -> {
-            if (value instanceof Collection) {
-                String[] audiences = ((Collection<?>) value).stream().map(Object::toString).toArray(String[]::new);
+            if (value instanceof Collection<?> collection) {
+                String[] audiences = collection.stream().map(Object::toString).toArray(String[]::new);
                 token.audience(audiences);
             } else {
                 token.audience(value.toString());
@@ -162,8 +162,7 @@ public class OIDCAttributeMapperHelper {
     public static Object mapAttributeValue(ProtocolMapperModel mappingModel, Object attributeValue) {
         if (attributeValue == null) return null;
 
-        if (attributeValue instanceof Collection) {
-            Collection<?> valueAsList = (Collection<?>) attributeValue;
+        if (attributeValue instanceof Collection<?> valueAsList) {
             if (valueAsList.isEmpty()) return null;
 
             if (isMultivalued(mappingModel)) {
@@ -198,35 +197,35 @@ public class OIDCAttributeMapperHelper {
             case "boolean":
                 Boolean booleanObject = getBoolean(attributeValue);
                 if (booleanObject != null) return booleanObject;
-                if (attributeValue instanceof List) {
-                    return transform((List<?>) attributeValue, OIDCAttributeMapperHelper::getBoolean);
+                if (attributeValue instanceof List<?> list) {
+                    return transform(list, OIDCAttributeMapperHelper::getBoolean);
                 }
                 return null;
             case "String":
                 if (attributeValue instanceof String) return attributeValue;
-                if (attributeValue instanceof List) {
-                    return transform((List<?>) attributeValue, OIDCAttributeMapperHelper::getString);
+                if (attributeValue instanceof List<?> list1) {
+                    return transform(list1, OIDCAttributeMapperHelper::getString);
                 }
                 return attributeValue.toString();
             case "long":
                 Long longObject = getLong(attributeValue);
                 if (longObject != null) return longObject;
-                if (attributeValue instanceof List) {
-                    return transform((List<?>) attributeValue, OIDCAttributeMapperHelper::getLong);
+                if (attributeValue instanceof List<?> list2) {
+                    return transform(list2, OIDCAttributeMapperHelper::getLong);
                 }
                 return null;
             case "int":
                 Integer intObject = getInteger(attributeValue);
                 if (intObject != null) return intObject;
-                if (attributeValue instanceof List) {
-                    return transform((List<?>) attributeValue, OIDCAttributeMapperHelper::getInteger);
+                if (attributeValue instanceof List<?> list3) {
+                    return transform(list3, OIDCAttributeMapperHelper::getInteger);
                 }
                 return null;
             case "JSON":
                 JsonNode jsonNodeObject = getJsonNode(attributeValue);
                 if (jsonNodeObject != null) return jsonNodeObject;
-                if (attributeValue instanceof List) {
-                    return transform((List<?>) attributeValue, OIDCAttributeMapperHelper::getJsonNode);
+                if (attributeValue instanceof List<?> list4) {
+                    return transform(list4, OIDCAttributeMapperHelper::getJsonNode);
                 }
                 return null;
             default:
@@ -240,10 +239,10 @@ public class OIDCAttributeMapperHelper {
 
 
     private static Long getLong(Object attributeValue) {
-        if (attributeValue instanceof Long) return (Long) attributeValue;
-        if (attributeValue instanceof String) {
+        if (attributeValue instanceof Long long1) return long1;
+        if (attributeValue instanceof String string) {
             try {
-                return Long.valueOf((String) attributeValue);
+                return Long.valueOf(string);
             } catch (NumberFormatException e) {
                 return null;
             }
@@ -252,10 +251,10 @@ public class OIDCAttributeMapperHelper {
     }
 
     private static Integer getInteger(Object attributeValue) {
-        if (attributeValue instanceof Integer) return (Integer) attributeValue;
-        if (attributeValue instanceof String) {
+        if (attributeValue instanceof Integer integer) return integer;
+        if (attributeValue instanceof String string) {
             try {
-                return Integer.valueOf((String) attributeValue);
+                return Integer.valueOf(string);
             } catch (NumberFormatException e) {
                 return null;
             }
@@ -264,14 +263,14 @@ public class OIDCAttributeMapperHelper {
     }
 
     private static Boolean getBoolean(Object attributeValue) {
-        if (attributeValue instanceof Boolean) return (Boolean) attributeValue;
-        if (attributeValue instanceof String) return Boolean.valueOf((String) attributeValue);
+        if (attributeValue instanceof Boolean boolean1) return boolean1;
+        if (attributeValue instanceof String string) return Boolean.valueOf(string);
         return null;
     }
 
     private static JsonNode getJsonNode(Object attributeValue) {
-        if (attributeValue instanceof JsonNode){
-            return (JsonNode) attributeValue;
+        if (attributeValue instanceof JsonNode node){
+            return node;
         }
         if (attributeValue instanceof Map) {
             try {
@@ -309,7 +308,7 @@ public class OIDCAttributeMapperHelper {
         } else if (existingClaim instanceof Collection || existingClaim instanceof String) {
             // OrganizationMembershipMapper with String type - single alias or Collection of aliases
             result = new HashMap<>();
-            Stream<?> items = existingClaim instanceof Collection ? ((Collection<?>) existingClaim).stream() : Stream.of(existingClaim);
+            Stream<?> items = existingClaim instanceof Collection<?> c ? c.stream() : Stream.of(existingClaim);
             items.filter(Objects::nonNull).forEach(item -> result.put(item.toString(), new HashMap<>()));
         } else if (existingClaim instanceof Map) {
             // Already a Map, use as-is
@@ -334,7 +333,7 @@ public class OIDCAttributeMapperHelper {
             Map<String, Object> nested = (Map<String, Object>) next;
             current = nested;
         }
-        return current.get(path.get(path.size() - 1));
+        return current.get(path.getLast());
     }
 
     public static void mapClaim(IDToken token, ProtocolMapperModel mappingModel, Object attributeValue) {
@@ -362,7 +361,7 @@ public class OIDCAttributeMapperHelper {
             return;
         }
 
-        String firstClaim = split.iterator().next();
+        String firstClaim = split.getFirst();
         PropertySetter<T> setter = setters.get(firstClaim);
         if (setter != null) {
             // assign using the property setters over the token

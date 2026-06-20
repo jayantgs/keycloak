@@ -142,7 +142,7 @@ public class UPConfigParserTest extends AbstractTestRealmKeycloakTest {
         // assert *** groups ***
         Assertions.assertEquals(1, config.getGroups().size());
 
-        UPGroup group = config.getGroups().get(0);
+        UPGroup group = config.getGroups().getFirst();
         Assertions.assertEquals("contact", group.getName());
         Assertions.assertEquals("Contact information", group.getDisplayHeader());
         Assertions.assertEquals("Required to contact you in case of emergency", group.getDisplayDescription());
@@ -337,7 +337,7 @@ public class UPConfigParserTest extends AbstractTestRealmKeycloakTest {
         config.addGroup(groupWithoutName);
         List<String> errors = validate(session, config);
         Assertions.assertEquals(1, errors.size());
-        Assertions.assertEquals("Name is mandatory for groups, found 1 group(s) without name.", errors.get(0));
+        Assertions.assertEquals("Name is mandatory for groups, found 1 group(s) without name.", errors.getFirst());
     }
 
     @Test
@@ -349,11 +349,11 @@ public class UPConfigParserTest extends AbstractTestRealmKeycloakTest {
         UPConfig config = loadValidConfig();
 
         // attribute references group that is not configured
-        UPAttribute firstAttribute = config.getAttributes().get(0);
+        UPAttribute firstAttribute = config.getAttributes().getFirst();
         firstAttribute.setGroup("non-existing-group");
         List<String> errors = validate(session, config);
         Assertions.assertEquals(1, errors.size());
-        Assertions.assertEquals("Attribute 'username' references unknown group 'non-existing-group'", errors.get(0));
+        Assertions.assertEquals("Attribute 'username' references unknown group 'non-existing-group'", errors.getFirst());
     }
     
     @Test

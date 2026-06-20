@@ -85,7 +85,7 @@ public class OID4VCActionTest extends OID4VCIssuerTestBase {
     }
 
     public static void verifyVCActionCredentialResponse(CredentialResponse credResponse) {
-        CredentialResponse.Credential credentialObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
         IssuerSignedJWT issuerSignedJWT = SdJwtVP.of(credentialObj.getCredential().toString()).getIssuerSignedJWT();
         assertEquals(minimalJwtTypeCredentialScopeName, issuerSignedJWT.getPayload().get(CLAIM_NAME_VCT).asText());

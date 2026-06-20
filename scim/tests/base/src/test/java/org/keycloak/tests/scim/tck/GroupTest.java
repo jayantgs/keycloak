@@ -155,7 +155,7 @@ public class GroupTest extends AbstractScimTest {
         String filter = ResourceFilter.filter().eq("displayName", group.getDisplayName()).build();
         ListResponse<Group> response = client.groups().getAll(filter);
         assertFalse(response.getResources().isEmpty());
-        Group listed = response.getResources().get(0);
+        Group listed = response.getResources().getFirst();
         assertNotNull(listed.getMeta());
         assertTrue(listed.getMeta().getLocation().endsWith("/Groups/" + id),
                 "List location should end with /Groups/" + id + " but was: " + listed.getMeta().getLocation());
@@ -230,7 +230,7 @@ public class GroupTest extends AbstractScimTest {
         GroupRepresentation rep = new GroupRepresentation();
         rep.setName(KeycloakModelUtils.generateId());
         realm.admin().groups().add(rep).close();
-        rep = realm.admin().groups().groups(rep.getName(), -1, -1).get(0);
+        rep = realm.admin().groups().groups(rep.getName(), -1, -1).getFirst();
 
         Group group = client.groups().get(rep.getId());
         assertNotNull(group);
@@ -253,13 +253,13 @@ public class GroupTest extends AbstractScimTest {
         ListResponse<Group> response = client.groups().getAll(filter);
         assertFalse(response.getResources().isEmpty());
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getExternalId(), is(group.getExternalId()));
+        assertThat(response.getResources().getFirst().getExternalId(), is(group.getExternalId()));
 
         filter = ResourceFilter.filter().eq("externalId", group2.getExternalId()).build();
         response = client.groups().getAll(filter);
         assertFalse(response.getResources().isEmpty());
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getExternalId(), is(group2.getExternalId()));
+        assertThat(response.getResources().getFirst().getExternalId(), is(group2.getExternalId()));
     }
 
     @Test

@@ -207,8 +207,7 @@ public class DefaultJpaConnectionProviderFactory implements JpaConnectionProvide
                         properties.put("hibernate.show_sql", config.getBoolean("showSql", false));
                         properties.put("hibernate.format_sql", config.getBoolean("formatSql", true));
 
-                        Connection connection = getConnection();
-                        try {
+                        try (Connection connection = getConnection()) {
                             prepareOperationalInfo(connection);
 
                             String driverDialect = config.get("driverDialect");
@@ -255,15 +254,8 @@ public class DefaultJpaConnectionProviderFactory implements JpaConnectionProvide
 
                             logger.debug("Calling migrateModel");
                             migrateModel(session);
-                        } finally {
-                            // Close after creating EntityManagerFactory to prevent in-mem databases from closing
-                            if (connection != null) {
-                                try {
-                                    connection.close();
-                                } catch (SQLException e) {
-                                    logger.warn("Can't close connection", e);
-                                }
-                            }
+                        } catch (SQLException e) {
+                            logger.warn("Can't close connection", e);
                         }
                     });
                 }

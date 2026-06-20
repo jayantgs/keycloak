@@ -50,7 +50,7 @@ public class OID4VCredentialOfferPreAuthTest extends OID4VCIssuerTestBase {
         var ctx = new OID4VCTestContext(client, jwtTypeCredentialScope);
 
         // Disable user
-        UserRepresentation userRep = testRealm.admin().users().search(ctx.getHolder()).get(0);
+        UserRepresentation userRep = testRealm.admin().users().search(ctx.getHolder()).getFirst();
         UserResource userResource = testRealm.admin().users().get(userRep.getId());
         userRep.setEnabled(false);
         userResource.update(userRep);
@@ -192,7 +192,7 @@ public class OID4VCredentialOfferPreAuthTest extends OID4VCIssuerTestBase {
     private void verifyCredentialResponse(OID4VCTestContext ctx, String expUser, CredentialResponse credResponse) throws Exception {
 
         String scope = ctx.getCredentialScope().getName();
-        CredentialResponse.Credential credentialObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
 
         JsonWebToken jsonWebToken = TokenVerifier.create((String) credentialObj.getCredential(), JsonWebToken.class).getToken();

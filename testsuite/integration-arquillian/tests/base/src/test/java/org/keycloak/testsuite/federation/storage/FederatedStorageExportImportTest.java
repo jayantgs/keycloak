@@ -161,7 +161,7 @@ public class FederatedStorageExportImportTest extends AbstractAuthTest {
             List<CredentialModel> creds = UserStorageUtil.userFederatedStorage(session).getStoredCredentialsStream(realm, userId).collect(Collectors.toList());
             Assertions.assertEquals(1, creds.size());
             Assertions.assertTrue(FederatedStorageExportImportTest.getHashProvider(session, realm.getPasswordPolicy())
-                    .verify("password", PasswordCredentialModel.createFromCredentialModel(creds.get(0))));
+                    .verify("password", PasswordCredentialModel.createFromCredentialModel(creds.getFirst())));
         });
     }
 
@@ -300,7 +300,7 @@ public class FederatedStorageExportImportTest extends AbstractAuthTest {
             List<CredentialModel> creds = UserStorageUtil.userFederatedStorage(session).getStoredCredentialsStream(realm, userId).collect(Collectors.toList());
             Assertions.assertEquals(1, creds.size());
             Assertions.assertTrue(FederatedStorageExportImportTest.getHashProvider(session, realm.getPasswordPolicy())
-                    .verify("password", PasswordCredentialModel.createFromCredentialModel(creds.get(0))));
+                    .verify("password", PasswordCredentialModel.createFromCredentialModel(creds.getFirst())));
 
         });
 

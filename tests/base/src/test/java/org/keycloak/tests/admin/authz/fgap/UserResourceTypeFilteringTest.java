@@ -102,7 +102,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testViewAllUsersUsingUserPolicy() {
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, usersType, policy, Set.of(VIEW));
 
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 50);
@@ -112,14 +112,14 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testDeniedResourcesPrecedenceOverGrantedResources() {
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, usersType, policy, Set.of(VIEW));
 
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 50);
         assertFalse(search.isEmpty());
         assertEquals(50, search.size());
 
-        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation notMyAdminPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         Set<String> notAllowedUsers = Set.of("user-0", "user-15", "user-30", "user-45");
         createPermission(adminPermissionsClient, notAllowedUsers, usersType, Set.of(VIEW), notMyAdminPolicy);
         search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
@@ -132,7 +132,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         assertThat(realmAdminClient.realm(realm.getName()).users().count("user-"), is(0));
         assertThat(realmAdminClient.realm(realm.getName()).users().count(null, null, null, "user-15"), is(0));
 
-        UserPolicyRepresentation allowPolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation allowPolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         Set<String> allowedUsers = Set.of("user-0", "user-15", "user-30");
         createPermission(adminPermissionsClient, allowedUsers, usersType, Set.of(VIEW), allowPolicy);
 
@@ -149,7 +149,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
         assertTrue(search.isEmpty());
 
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, "user-9", usersType, Set.of(VIEW), policy);
 
         search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
@@ -166,7 +166,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         rep.setName("administrators");
 
         try (Response response = realm.admin().groups().add(rep)) {
-            String adminUserId = realm.admin().users().search("myadmin").get(0).getId();
+            String adminUserId = realm.admin().users().search("myadmin").getFirst().getId();
             String groupId = ApiUtil.getCreatedId(response);
             realm.admin().users().get(adminUserId).joinGroup(groupId);
             GroupPolicyRepresentation policy = createGroupPolicy(realm, adminPermissionsClient, "Admin Group Policy", Logic.POSITIVE, groupId);
@@ -188,7 +188,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         role.setName("administrators");
         realm.admin().roles().create(role);
 
-        String adminUserId = realm.admin().users().search("myadmin").get(0).getId();
+        String adminUserId = realm.admin().users().search("myadmin").getFirst().getId();
         role = realm.admin().roles().get(role.getName()).toRepresentation();
         realm.admin().users().get(adminUserId).roles().realmLevel().add(List.of(role));
         RolePolicyRepresentation policy = createRolePolicy(realm, adminPermissionsClient, "Admin Role Policy", role.getId(), Logic.POSITIVE);
@@ -208,7 +208,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         role.setName(KeycloakModelUtils.generateId());
         realm.admin().roles().create(role);
 
-        String adminUserId = realm.admin().users().search("myadmin").get(0).getId();
+        String adminUserId = realm.admin().users().search("myadmin").getFirst().getId();
         role = realm.admin().roles().get(role.getName()).toRepresentation();
         realm.admin().users().get(adminUserId).roles().realmLevel().add(List.of(role));
         RolePolicyRepresentation rolePolicy = createRolePolicy(realm, adminPermissionsClient, "Admin Role Policy", role.getId(), Logic.POSITIVE);
@@ -251,20 +251,20 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         try (Response response = realm.admin().groups().add(group)) {
             group.setId(ApiUtil.getCreatedId(response));
             for (String username: memberUsernames) {
-                String id = realm.admin().users().search(username).get(0).getId();
+                String id = realm.admin().users().search(username).getFirst().getId();
                 realm.admin().users().get(id).joinGroup(group.getId());
             }
         }
 
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, group.getId(), AdminPermissionsSchema.GROUPS_RESOURCE_TYPE, Set.of(VIEW_MEMBERS), policy);
 
         search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
         assertEquals(memberUsernames.size(), search.size());
         assertTrue(search.stream().map(UserRepresentation::getUsername).allMatch(memberUsernames::contains));
 
-        UserPolicyRepresentation negativePolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
-        createPermission(adminPermissionsClient, realm.admin().users().search("user-0").get(0).getId(), USERS_RESOURCE_TYPE, Set.of(VIEW), negativePolicy);
+        UserPolicyRepresentation negativePolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
+        createPermission(adminPermissionsClient, realm.admin().users().search("user-0").getFirst().getId(), USERS_RESOURCE_TYPE, Set.of(VIEW), negativePolicy);
         search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
         assertFalse(search.isEmpty());
         assertTrue(search.stream().map(UserRepresentation::getUsername).noneMatch("user-0"::equals));
@@ -298,7 +298,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         }
 
         // grant access to se members of a group
-        UserPolicyRepresentation permitPolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation permitPolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, allowedMembers.getId(), AdminPermissionsSchema.GROUPS_RESOURCE_TYPE, Set.of(VIEW_MEMBERS), permitPolicy);
 
         search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
@@ -306,7 +306,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         assertTrue(search.stream().map(UserRepresentation::getUsername).allMatch(memberUsernames::contains));
 
         // deny access to the members of another group where access to some users in this group were previously granted
-        UserPolicyRepresentation denyPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation denyPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, deniedMembers.getId(), GROUPS_RESOURCE_TYPE, Set.of(VIEW_MEMBERS), denyPolicy);
         search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
         assertFalse(search.isEmpty());
@@ -314,7 +314,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         assertTrue(search.stream().map(UserRepresentation::getUsername).noneMatch(deniedMemberUsernames::contains));
 
         // grant access to a specific user that is protected, the permission will have no effect because the user cannot be accessed due to the group permission
-        String userId = realm.admin().users().search("user-0").get(0).getId();
+        String userId = realm.admin().users().search("user-0").getFirst().getId();
         createPermission(adminPermissionsClient, userId, USERS_RESOURCE_TYPE, Set.of(VIEW), permitPolicy);
         search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
         Set<String> expected = new HashSet<>(memberUsernames);
@@ -336,7 +336,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
 
     private void addGroupMember(String groupId, Set<String> usernames) {
         for (String username: usernames) {
-            String id = realm.admin().users().search(username).get(0).getId();
+            String id = realm.admin().users().search(username).getFirst().getId();
             realm.admin().users().get(id).joinGroup(groupId);
         }
     }
@@ -346,8 +346,8 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         List<UserRepresentation> search = realm.admin().users().search("myadmin");
         assertThat(search, Matchers.hasSize(1));
 
-        String userId = search.get(0).getId();
-        String clientUuid = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0).getId();
+        String userId = search.getFirst().getId();
+        String clientUuid = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst().getId();
         RoleRepresentation viewUsers = realm.admin().clients().get(clientUuid).roles().get(AdminRoles.VIEW_USERS).toRepresentation();
         realm.admin().users().get(userId).roles().clientLevel(clientUuid).add(List.of(viewUsers));
         realm.cleanup().add(r -> r.users().get(userId).roles().clientLevel(clientUuid).remove(List.of(viewUsers)));
@@ -357,14 +357,14 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testSearchById() {
-        UserRepresentation expected = realm.admin().users().search("user-0").get(0);
+        UserRepresentation expected = realm.admin().users().search("user-0").getFirst();
         assertThat(realmAdminClient.realm(realm.getName()).users().search("id:" + expected.getId(), -1, -1), hasSize(0));
-        UserPolicyRepresentation negativePolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation negativePolicy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createPermission(adminPermissionsClient, expected.getId(), USERS_RESOURCE_TYPE, Set.of(VIEW), negativePolicy);
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
         assertFalse(search.isEmpty());
         assertThat(search, Matchers.hasSize(1));
-        UserRepresentation user = search.get(0);
+        UserRepresentation user = search.getFirst();
         assertThat(user.getUsername(), Matchers.is("user-0"));
         assertThat(realmAdminClient.realm(realm.getName()).users().search("id:" + user.getId(), -1, -1), hasSize(1));
     }
@@ -382,7 +382,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         rep.setName("administrators");
 
         try (Response response = realm.admin().groups().add(rep)) {
-            String adminUserId = realm.admin().users().search("myadmin").get(0).getId();
+            String adminUserId = realm.admin().users().search("myadmin").getFirst().getId();
             String groupId = ApiUtil.getCreatedId(response);
             realm.admin().users().get(adminUserId).joinGroup(groupId);
             realm.admin().groups().group(groupId).roles().realmLevel().add(List.of(role));
@@ -417,7 +417,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         rep.setName("administrators");
 
         try (Response response = realm.admin().groups().add(rep)) {
-            String adminUserId = realm.admin().users().search("myadmin").get(0).getId();
+            String adminUserId = realm.admin().users().search("myadmin").getFirst().getId();
             String groupId = ApiUtil.getCreatedId(response);
             realm.admin().users().get(adminUserId).joinGroup(groupId);
             realm.admin().groups().group(groupId).roles().realmLevel().add(List.of(compositeRole));
@@ -432,8 +432,8 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
 
     @Test
     public void testSessionEndpointRespectsUserViewPermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
-        String clientUuid = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0).getId();
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
+        String clientUuid = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst().getId();
         RoleRepresentation viewRealmRole = realm.admin().clients().get(clientUuid).roles().get(AdminRoles.VIEW_REALM).toRepresentation();
 
         // create users
@@ -459,9 +459,9 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         realm.cleanup().add(r -> r.users().get(myadmin.getId()).roles().clientLevel(clientUuid).remove(List.of(viewRealmRole)));
 
         // Create sessions for user1, user2 and user3
-        Client httpClient = Keycloak.getClientProvider().newRestEasyClient(null, null, true);;
+        Client httpClient = Keycloak.getClientProvider().newRestEasyClient(null, null, true);
         List<Keycloak> keycloakInstances = List.of();
-        try {
+        try (httpClient) {
             keycloakInstances = Stream.of("user1", "user2", "user3")
                     .map(username -> KeycloakBuilder.builder()
                             .serverUrl(keycloakUrls.getBaseUrl().toString())
@@ -489,8 +489,6 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
             assertThat(sessions, hasSize(allowedUsers.size()));
             assertThat(sessions, hasItems(allowedUsers.toArray(new String[0])));
         } finally {
-            //close http client
-            httpClient.close();
             //close keycloak instances
             keycloakInstances.forEach(Keycloak::close);
         }
@@ -519,7 +517,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         }
 
         // Grant myadmin permission to view user_x and user_y, and to view the test client
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Myadmin user policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient, "Myadmin user policy", realm.admin().users().search("myadmin").getFirst().getId());
         Set<String> allowedUsers = Set.of("user_x", "user_y");
         createPermission(adminPermissionsClient, allowedUsers, AdminPermissionsSchema.USERS.getType(), Set.of(AdminPermissionsSchema.VIEW), policy);
         createPermission(adminPermissionsClient, Set.of(testClient.getId()), AdminPermissionsSchema.CLIENTS.getType(), Set.of(AdminPermissionsSchema.VIEW), policy);
@@ -554,7 +552,7 @@ public class UserResourceTypeFilteringTest extends AbstractPermissionTest {
         search = realmAdminClient.realm(realm.getName()).users().search(null, 0, 10);
         assertTrue(search.isEmpty());
 
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         createAllPermission(adminPermissionsClient, GROUPS_RESOURCE_TYPE, aggregatedPolicy, Set.of(VIEW_MEMBERS, MANAGE_MEMBERSHIP, MANAGE_MEMBERS));
 
         realm.admin().users().get(myadmin.getId()).joinGroup(fooGroupManager.getId());

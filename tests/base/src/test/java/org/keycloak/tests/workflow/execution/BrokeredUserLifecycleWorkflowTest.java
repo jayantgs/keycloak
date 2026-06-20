@@ -145,7 +145,7 @@ public class BrokeredUserLifecycleWorkflowTest extends AbstractWorkflowTest {
 
         UsersResource users = consumerRealm.admin().users();
         String username = aliceFromProviderRealm.getUsername();
-        UserRepresentation federatedUser = users.search(username).get(0);
+        UserRepresentation federatedUser = users.search(username).getFirst();
         List<FederatedIdentityRepresentation> federatedIdentities = users.get(federatedUser.getId()).getFederatedIdentity();
         assertFalse(federatedIdentities.isEmpty());
 
@@ -266,7 +266,7 @@ public class BrokeredUserLifecycleWorkflowTest extends AbstractWorkflowTest {
 
         loginBrokeredUser();
 
-        UserRepresentation aliceInConsumerRealm = consumerRealm.admin().users().search(aliceFromProviderRealm.getUsername()).get(0);
+        UserRepresentation aliceInConsumerRealm = consumerRealm.admin().users().search(aliceFromProviderRealm.getUsername()).getFirst();
         assertNotNull(aliceInConsumerRealm);
         assertScheduledWorkflows(aliceInConsumerRealm.getId(), DeleteUserStepProviderFactory.ID, 1);
 
@@ -304,7 +304,7 @@ public class BrokeredUserLifecycleWorkflowTest extends AbstractWorkflowTest {
     private void assertScheduledWorkflows(String resourceId, String nextScheduledStep, int expectedScheduledSteps) {
         List<WorkflowRepresentation> scheduledWorkflows = consumerRealm.admin().workflows().getScheduledWorkflows(resourceId);
         assertThat(scheduledWorkflows, hasSize(1));
-        WorkflowRepresentation scheduledWorkflow = scheduledWorkflows.get(0);
+        WorkflowRepresentation scheduledWorkflow = scheduledWorkflows.getFirst();
         assertThat(scheduledWorkflow.getName(), is("myworkflow"));
 
         // get only the steps that are still pending - the expected scheduled steps
@@ -312,7 +312,7 @@ public class BrokeredUserLifecycleWorkflowTest extends AbstractWorkflowTest {
                 .filter(step -> StepExecutionStatus.PENDING.equals(step.getExecutionStatus())).toList();
         assertThat(steps, hasSize(expectedScheduledSteps));
         if (nextScheduledStep != null) {
-            assertThat(steps.get(0).getUses(), is(nextScheduledStep));
+            assertThat(steps.getFirst().getUses(), is(nextScheduledStep));
         }
     }
 

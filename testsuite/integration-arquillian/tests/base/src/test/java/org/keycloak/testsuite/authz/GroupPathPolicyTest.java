@@ -111,7 +111,7 @@ public class GroupPathPolicyTest extends AbstractAuthzTest {
 
         RealmResource realm = getRealm();
         GroupRepresentation group = getGroup("/Group A/Group B/Group C");
-        UserRepresentation user = realm.users().search("kolo").get(0);
+        UserRepresentation user = realm.users().search("kolo").getFirst();
 
         realm.users().get(user.getId()).joinGroup(group.getId());
 
@@ -136,7 +136,7 @@ public class GroupPathPolicyTest extends AbstractAuthzTest {
         }
 
         GroupRepresentation group = getGroup("/Group A/Group B/Group C");
-        UserRepresentation user = realm.users().search("kolo").get(0);
+        UserRepresentation user = realm.users().search("kolo").getFirst();
 
         realm.users().get(user.getId()).joinGroup(group.getId());
 

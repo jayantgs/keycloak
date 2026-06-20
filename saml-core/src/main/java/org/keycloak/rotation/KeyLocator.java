@@ -82,12 +82,12 @@ public interface KeyLocator extends Iterable<Key> {
         }
         Key key = null;
         for (XMLStructure xs : (List<XMLStructure>) info.getContent()) {
-            if (xs instanceof KeyName) {
-                key = getKey(((KeyName) xs).getName());
-            } else if (xs instanceof X509Data) {
-                for (Object content : ((X509Data) xs).getContent()) {
-                    if (content instanceof X509Certificate) {
-                        key = getKey(((X509Certificate) content).getPublicKey());
+            if (xs instanceof KeyName name) {
+                key = getKey(name.getName());
+            } else if (xs instanceof X509Data data) {
+                for (Object content : data.getContent()) {
+                    if (content instanceof X509Certificate certificate) {
+                        key = getKey(certificate.getPublicKey());
                         if (key != null) {
                             return key;
                         }
@@ -96,9 +96,9 @@ public interface KeyLocator extends Iterable<Key> {
                         break;
                     }
                 }
-            } else if (xs instanceof KeyValue) {
+            } else if (xs instanceof KeyValue value) {
                 try {
-                    key = getKey(((KeyValue) xs).getPublicKey());
+                    key = getKey(value.getPublicKey());
                 } catch (KeyException e) {
                     throw new KeyManagementException(e);
                 }
@@ -135,8 +135,7 @@ public interface KeyLocator extends Iterable<Key> {
 
         @Override
         public boolean equals(Object o) {
-            if (o instanceof KeyHash) {
-                KeyHash other = (KeyHash) o;
+            if (o instanceof KeyHash other) {
                 return keyHash == other.keyHash &&
                         key.getAlgorithm().equals(other.key.getAlgorithm()) &&
                         MessageDigest.isEqual(key.getEncoded(), other.key.getEncoded());

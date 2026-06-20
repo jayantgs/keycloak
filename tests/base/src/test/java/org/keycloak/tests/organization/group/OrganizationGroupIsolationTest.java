@@ -108,12 +108,12 @@ public class OrganizationGroupIsolationTest extends AbstractOrganizationTest {
         // Org A should only see its own groups
         List<GroupRepresentation> orgAGroups = orgAResource.groups().getAll(null, null, null, 0, 10, true, false);
         assertThat(orgAGroups, hasSize(1));
-        assertThat(orgAGroups.get(0).getName(), is("Engineering"));
+        assertThat(orgAGroups.getFirst().getName(), is("Engineering"));
 
         // Org B should only see its own groups
         List<GroupRepresentation> orgBGroups = orgBResource.groups().getAll(null, null, null, 0, 10, true, false);
         assertThat(orgBGroups, hasSize(1));
-        assertThat(orgBGroups.get(0).getName(), is("Sales"));
+        assertThat(orgBGroups.getFirst().getName(), is("Sales"));
 
         // Org A cannot access Org B's group
         try {
@@ -278,7 +278,7 @@ public class OrganizationGroupIsolationTest extends AbstractOrganizationTest {
 
         // Should only find org group, not realm group
         assertThat(results, hasSize(1));
-        assertThat(results.get(0).getName(), is("Engineering"));
+        assertThat(results.getFirst().getName(), is("Engineering"));
     }
 
     @Test

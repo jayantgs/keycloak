@@ -59,7 +59,7 @@ public class ResourceServerManagementTest extends AbstractAuthorizationTest {
 
         assertFalse(clients.isEmpty());
 
-        String clientId = clients.get(0).getId();
+        String clientId = clients.getFirst().getId();
         AuthorizationResource settings = clientsResource.get(clientId).authorization();
 
         assertEquals(PolicyEnforcementMode.PERMISSIVE, settings.exportSettings().getPolicyEnforcementMode());
@@ -95,7 +95,7 @@ public class ResourceServerManagementTest extends AbstractAuthorizationTest {
 
         assertFalse(clients.isEmpty());
 
-        String clientId = clients.get(0).getId();
+        String clientId = clients.getFirst().getId();
 
         try {
             clientsResource.get(clientId).authorization().getSettings();
@@ -113,7 +113,7 @@ public class ResourceServerManagementTest extends AbstractAuthorizationTest {
         clientsResource.create(clientRep).close();
         List<ClientRepresentation> clients = clientsResource.findByClientId(clientRep.getClientId());
         assertFalse(clients.isEmpty());
-        String clientId = clients.get(0).getId();
+        String clientId = clients.getFirst().getId();
         AuthorizationResource authorization = clientsResource.get(clientId).authorization();
         ResourceServerRepresentation settings = authorization.exportSettings();
         assertEquals(PolicyEnforcementMode.PERMISSIVE, settings.getPolicyEnforcementMode());
@@ -129,7 +129,7 @@ public class ResourceServerManagementTest extends AbstractAuthorizationTest {
         clientsResource.create(anotherClientRep).close();
         clients = clientsResource.findByClientId(anotherClientRep.getClientId());
         assertFalse(clients.isEmpty());
-        ClientRepresentation anotherClient = clients.get(0);
+        ClientRepresentation anotherClient = clients.getFirst();
         authorization = clientsResource.get(anotherClient.getId()).authorization();
         authorization.importSettings(settings);
         ResourceServerRepresentation anotherSettings = authorization.exportSettings();
@@ -150,7 +150,7 @@ public class ResourceServerManagementTest extends AbstractAuthorizationTest {
         clientsResource.create(clientRep).close();
         List<ClientRepresentation> clients = clientsResource.findByClientId(clientRep.getClientId());
         assertFalse(clients.isEmpty());
-        String clientId = clients.get(0).getId();
+        String clientId = clients.getFirst().getId();
         AuthorizationResource authorization = clientsResource.get(clientId).authorization();
         ResourceServerRepresentation settings = authorization.exportSettings();
         assertFalse(settings.getResources().stream().map(ResourceRepresentation::getId).anyMatch(Objects::nonNull));

@@ -320,7 +320,7 @@ public class BackwardsCompatibilityUserStorageTest extends AbstractTestRealmKeyc
         // Get credentials by account REST. User should have OTP credential
         List<CredentialMetadataRepresentation> otpCreds = getOtpCredentialFromAccountREST(accountCredentialsUrl, httpClient, tokenUtil);
         Assertions.assertEquals(1, otpCreds.size());
-        String otpCredentialId = otpCreds.get(0).getCredential().getId();
+        String otpCredentialId = otpCreds.getFirst().getCredential().getId();
 
         // Delete OTP credential from federated storage
         int deleteStatus = SimpleHttpDefault.doDelete(accountCredentialsUrl + "/" + otpCredentialId, oauth.httpClient().get())

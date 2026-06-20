@@ -309,7 +309,7 @@ public class UserStorageTest extends AbstractAuthTest {
         Assertions.assertEquals("thor@hammer.com", thor.getEmail());
         Assertions.assertTrue(thor.getAttributes().containsKey("test-attribute"));
         Assertions.assertEquals(1, thor.getAttributes().get("test-attribute").size());
-        Assertions.assertEquals("value", thor.getAttributes().get("test-attribute").get(0));
+        Assertions.assertEquals("value", thor.getAttributes().get("test-attribute").getFirst());
         Assertions.assertTrue(thor.isEmailVerified());
 
         // update group
@@ -481,7 +481,7 @@ public class UserStorageTest extends AbstractAuthTest {
         // test searchForUser
         List<UserRepresentation> users = testRealmResource().users().search("tbrady", 0, -1);
         assertThat(users, hasSize(1));
-        assertThat(users.get(0).getUsername(), equalTo("tbrady"));
+        assertThat(users.getFirst().getUsername(), equalTo("tbrady"));
 
         // test getGroupMembers()
         GroupRepresentation g = new GroupRepresentation();
@@ -527,7 +527,7 @@ public class UserStorageTest extends AbstractAuthTest {
             List<UserModel> userModels = session.users().searchForUserByUserAttributeStream(realm, "weapon", "hammer")
                     .peek(System.out::println).collect(Collectors.toList());
             Assertions.assertEquals(1, userModels.size());
-            Assertions.assertEquals("thor", userModels.get(0).getUsername());
+            Assertions.assertEquals("thor", userModels.getFirst().getUsername());
         });
     }
 
@@ -542,7 +542,7 @@ public class UserStorageTest extends AbstractAuthTest {
             List<UserModel> userModels = session.users().searchForUserStream(realm, Map.of(UserModel.USERNAME, "thor"))
                     .collect(Collectors.toList());
             assertThat(userModels, hasSize(1));
-            assertThat(userModels.get(0).getAttributes().get("weapon").get(0), equalTo(longValue));
+            assertThat(userModels.getFirst().getAttributes().get("weapon").getFirst(), equalTo(longValue));
         });
     }
 
@@ -837,7 +837,7 @@ public class UserStorageTest extends AbstractAuthTest {
         });
 
         // Re-create realm
-        RealmRepresentation repOrig = testContext.getTestRealmReps().get(0);
+        RealmRepresentation repOrig = testContext.getTestRealmReps().getFirst();
         importRealm(repOrig);
     }
 

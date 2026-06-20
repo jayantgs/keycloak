@@ -352,7 +352,7 @@ public class ClientApiV2AuthorizationTest extends AbstractClientApiV2Test {
     public void cannotDeleteAdminPermissionsClient() {
         var adminPermissionsClientRep = Optional.ofNullable(testRealm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID))
             .filter(f -> !f.isEmpty())
-            .map(f -> f.get(0))
+            .map(f -> f.getFirst())
             .orElseThrow(() -> new AssertionError("Cannot find admin permissions client"));
 
         try (var response = getClientApi(realmAdminAdminClient, getRealmName(), adminPermissionsClientRep.getClientId()).deleteClient()) {
@@ -505,7 +505,7 @@ public class ClientApiV2AuthorizationTest extends AbstractClientApiV2Test {
     private void createFgapPermissionForClient(String clientId, String userId, String... scopes) throws Exception {
         var clientUuid = Optional.ofNullable(testRealm.admin().clients().findByClientId(clientId))
                 .filter(f -> !f.isEmpty())
-                .map(f -> f.get(0))
+                .map(f -> f.getFirst())
                 .map(ClientRepresentation::getId)
                 .orElseThrow(() -> new AssertionError("Cannot find client"));
 

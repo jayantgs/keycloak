@@ -58,7 +58,7 @@ public class RegistrationEmailAsUsernameEmailValueValidator implements SimpleVal
             return context;
         }
 
-        String value = values.get(0);
+        String value = values.getFirst();
 
         if (!(Validation.isBlank(value) || Validation.isEmailValid(value))) {
             context.addError(new ValidationError(ID, inputHint, Messages.INVALID_EMAIL));

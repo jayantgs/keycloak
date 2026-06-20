@@ -57,10 +57,10 @@ public class MessageFormatterMethod implements TemplateMethodModelEx {
         if (list.size() >= 1) {
             // resolve any remaining ${} expressions
             List<Object> resolved = resolve(list.subList(1, list.size()));
-            String key = list.get(0).toString();
+            String key = list.getFirst().toString();
             String value = messages.getOrDefault(key, key).toString();
             // try to also resolve placeholders if present in the message bundle
-            value = (String) resolve(List.of(value)).get(0);
+            value = (String) resolve(List.of(value)).getFirst();
             return new MessageFormat(value, locale).format(resolved.toArray());
         } else {
             return null;
@@ -70,12 +70,11 @@ public class MessageFormatterMethod implements TemplateMethodModelEx {
     private List<Object> resolve(List<Object> list) {
         ArrayList<Object> result = new ArrayList<>();
         for (Object item: list) {
-            if (item instanceof SimpleScalar scalar) {
-                item = scalar.getAsString();
-            } else if (item instanceof SimpleNumber number) {
-                item = number.getAsNumber();
-            } else if (item instanceof SimpleDate date) {
-                item = date.getAsDate();
+            switch (item) {
+                case SimpleScalar scalar -> item = scalar.getAsString();
+                case SimpleNumber number -> item = number.getAsNumber();
+                case SimpleDate date -> item = date.getAsDate();
+                case null, default -> {}
             }
 
             if (item instanceof String string) {

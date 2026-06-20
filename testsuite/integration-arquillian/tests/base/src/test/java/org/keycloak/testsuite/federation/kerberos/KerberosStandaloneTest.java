@@ -121,7 +121,7 @@ public class KerberosStandaloneTest extends AbstractKerberosSingleRealmTest {
         String parentId = testRealmResource().toRepresentation().getId();
         List<ComponentRepresentation> reps = testRealmResource().components().query(parentId, UserStorageProvider.class.getName());
         Assertions.assertEquals(1, reps.size());
-        ComponentRepresentation kerberosProvider = reps.get(0);
+        ComponentRepresentation kerberosProvider = reps.getFirst();
         kerberosProvider.getConfig().putSingle(KerberosConstants.UPDATE_PROFILE_FIRST_LOGIN, "true");
         testRealmResource().components().component(kerberosProvider.getId()).update(kerberosProvider);
 
@@ -155,7 +155,7 @@ public class KerberosStandaloneTest extends AbstractKerberosSingleRealmTest {
         String parentId = testRealmResource().toRepresentation().getId();
         List<ComponentRepresentation> reps = testRealmResource().components().query(parentId, UserStorageProvider.class.getName());
         Assertions.assertEquals(1, reps.size());
-        ComponentRepresentation kerberosProvider = reps.get(0);
+        ComponentRepresentation kerberosProvider = reps.getFirst();
         testRealmResource().components().component(kerberosProvider.getId()).remove();
 
         /*
@@ -202,7 +202,7 @@ public class KerberosStandaloneTest extends AbstractKerberosSingleRealmTest {
         String parentId = testRealmResource().toRepresentation().getId();
         List<ComponentRepresentation> reps = testRealmResource().components().query(parentId, UserStorageProvider.class.getName());
         Assertions.assertEquals(1, reps.size());
-        ComponentRepresentation kerberosProvider = reps.get(0);
+        ComponentRepresentation kerberosProvider = reps.getFirst();
         kerberosProvider.getConfig().putSingle(KerberosConstants.KERBEROS_REALM, "unavailable");
         testRealmResource().components().component(kerberosProvider.getId()).update(kerberosProvider);
 
@@ -255,7 +255,7 @@ public class KerberosStandaloneTest extends AbstractKerberosSingleRealmTest {
             Document theResponsePage = Jsoup.parse(response.readEntity(String.class));
             Elements forms = theResponsePage.select("form[id=kc-reset-password-form]");
             Assertions.assertEquals(1, forms.size());
-            actionUri = forms.get(0).attr("action");
+            actionUri = forms.getFirst().attr("action");
             Assertions.assertNotNull(actionUri);
         }
 

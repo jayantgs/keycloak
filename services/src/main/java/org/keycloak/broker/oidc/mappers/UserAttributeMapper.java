@@ -140,17 +140,17 @@ public class UserAttributeMapper extends AbstractClaimMapper {
 
     private void setIfNotEmpty(Consumer<String> consumer, List<String> values) {
         if (values != null && !values.isEmpty()) {
-            consumer.accept(values.get(0));
+            consumer.accept(values.getFirst());
         }
     }
 
     private void setNullable(Consumer<String> consumer, List<String> values) {
-        consumer.accept(values == null || values.isEmpty() ? null : values.get(0));
+        consumer.accept(values == null || values.isEmpty() ? null : values.getFirst());
     }
 
     private List<String> toList(Object value) {
-        List<Object> values = (value instanceof List)
-                ? (List) value
+        List<Object> values = (value instanceof List l)
+                ? l
                 : Collections.singletonList(value);
         return values.stream()
                 .filter(Objects::nonNull)

@@ -244,7 +244,7 @@ public class LDAPOperationManager {
     private LdapName findNextDNForFallback(LdapName newDn, int counter) {
         LDAPDn dn = LDAPDn.fromLdapName(newDn);
         LDAPDn.RDN firstRdn = dn.getFirstRdn();
-        String rdnAttrName = firstRdn.getAllKeys().get(0);
+        String rdnAttrName = firstRdn.getAllKeys().getFirst();
         String rdnAttrVal = firstRdn.getAttrValue(rdnAttrName);
         LDAPDn parentDn = dn.getParentDn();
         parentDn.addFirst(rdnAttrName, rdnAttrVal + counter);
@@ -322,8 +322,7 @@ public class LDAPOperationManager {
                         Control[] responseControls = context.getResponseControls();
                         if (responseControls != null) {
                             for (Control respControl : responseControls) {
-                                if (respControl instanceof PagedResultsResponseControl) {
-                                    PagedResultsResponseControl prrc = (PagedResultsResponseControl)respControl;
+                                if (respControl instanceof PagedResultsResponseControl prrc) {
                                     cookie = prrc.getCookie();
                                     identityQuery.getPaginationContext().setCookie(cookie);
                                 }
@@ -537,8 +536,7 @@ public class LDAPOperationManager {
             Control[] responseControls = authCtx.getResponseControls();
             if (responseControls != null) {
                 for (Control control : responseControls) {
-                    if (control instanceof PasswordPolicyControl) {
-                        PasswordPolicyControl response = (PasswordPolicyControl) control;
+                    if (control instanceof PasswordPolicyControl response) {
                         if (response.changeAfterReset()) {
                             throw new PasswordPolicyPasswordChangeException();
                         }
@@ -711,12 +709,12 @@ public class LDAPOperationManager {
     }
 
     public String decodeEntryUUID(final Object entryUUID) {
-        if (entryUUID instanceof byte[]) {
+        if (entryUUID instanceof byte[] bytes) {
             if (this.config.isObjectGUID()) {
-                return LDAPUtil.decodeObjectGUID((byte[]) entryUUID);
+                return LDAPUtil.decodeObjectGUID(bytes);
             }
             if (this.config.isEdirectory() && this.config.isEdirectoryGUID()) {
-                return LDAPUtil.decodeGuid((byte[]) entryUUID);
+                return LDAPUtil.decodeGuid(bytes);
             }
         }
         return entryUUID.toString();

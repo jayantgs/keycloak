@@ -337,8 +337,8 @@ public abstract class DefaultKeycloakSessionFactory implements KeycloakSessionFa
         if (!scope.getBoolean("enabled", true)) {
             return false;
         }
-        if (factory instanceof EnvironmentDependentProviderFactory) {
-            return ((EnvironmentDependentProviderFactory) factory).isSupported(scope);
+        if (factory instanceof EnvironmentDependentProviderFactory providerFactory) {
+            return providerFactory.isSupported(scope);
         }
         return true;
     }

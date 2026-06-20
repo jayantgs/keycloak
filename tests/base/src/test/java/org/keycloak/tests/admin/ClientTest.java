@@ -517,7 +517,7 @@ public class ClientTest {
 
         List<UserSessionRepresentation> userSessions = app.getUserSessions(0, 100);
         assertEquals(2, userSessions.size());
-        assertEquals(1, userSessions.get(0).getClients().size());
+        assertEquals(1, userSessions.getFirst().getClients().size());
     }
 
     @Test
@@ -779,13 +779,13 @@ public class ClientTest {
 
         List<UserSessionRepresentation> offlineUserSessions = managedRealm.admin().clients().get(id).getOfflineUserSessions(0, 100);
         assertEquals(1, offlineUserSessions.size());
-        assertEquals("testuser", offlineUserSessions.get(0).getUsername());
-        org.hamcrest.MatcherAssert.assertThat(offlineUserSessions.get(0).getLastAccess(),
+        assertEquals("testuser", offlineUserSessions.getFirst().getUsername());
+        org.hamcrest.MatcherAssert.assertThat(offlineUserSessions.getFirst().getLastAccess(),
                 allOf(greaterThan(Time.currentTimeMillis() - 10000L), lessThan(Time.currentTimeMillis())));
 
         userSessions = managedRealm.admin().users().get(userId).getOfflineSessions(id);
         assertEquals(1, userSessions.size(), "There should be one offline session");
-        assertOfflineSession(offlineUserSessions.get(0), userSessions.get(0));
+        assertOfflineSession(offlineUserSessions.getFirst(), userSessions.getFirst());
         //  reset for other tests
         oauth.scope(null);
     }
@@ -819,7 +819,7 @@ public class ClientTest {
 
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.roleResourceCompositesPath("realm-composite"), List.of(roleRep2), ResourceType.REALM_ROLE);
 
-        String accountMgmtId = managedRealm.admin().clients().findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).get(0).getId();
+        String accountMgmtId = managedRealm.admin().clients().findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).getFirst().getId();
         RoleRepresentation viewAccountRoleRep = managedRealm.admin().clients().get(accountMgmtId).roles().get(AccountRoles.VIEW_PROFILE).toRepresentation();
 
         scopesResource.realmLevel().add(List.of(roleRep1));
@@ -1040,7 +1040,7 @@ public class ClientTest {
         ClientRepresentation client = clientResource.toRepresentation();
         List<ProtocolMapperRepresentation> protocolMappers = client.getProtocolMappers();
         assertEquals(1, protocolMappers.size());
-        ProtocolMapperRepresentation mapper = protocolMappers.get(0);
+        ProtocolMapperRepresentation mapper = protocolMappers.getFirst();
         assertEquals("foo", mapper.getName());
 
         ClientRepresentation newClient = new ClientRepresentation();

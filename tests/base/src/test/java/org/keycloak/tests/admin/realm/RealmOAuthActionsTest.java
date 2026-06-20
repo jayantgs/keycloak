@@ -133,7 +133,7 @@ public class RealmOAuthActionsTest extends AbstractRealmTest {
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.ACTION, "logout-all", globalRequestResult, ResourceType.REALM);
 
         assertEquals(1, globalRequestResult.getSuccessRequests().size());
-        assertEquals(testApp.getAdminUri(), globalRequestResult.getSuccessRequests().get(0));
+        assertEquals(testApp.getAdminUri(), globalRequestResult.getSuccessRequests().getFirst());
         assertNull(globalRequestResult.getFailedRequests());
 
         assertNotNull(testApp.kcAdmin().getAdminLogoutAction());
@@ -185,10 +185,10 @@ public class RealmOAuthActionsTest extends AbstractRealmTest {
         sessionStats = managedRealm.admin().getClientSessionStats();
 
         assertEquals(1, sessionStats.size());
-        assertEquals("test-app-new", sessionStats.get(0).get("clientId"));
-        assertEquals("1", sessionStats.get(0).get("active"));
+        assertEquals("test-app-new", sessionStats.getFirst().get("clientId"));
+        assertEquals("1", sessionStats.getFirst().get("active"));
 
-        String clientUuid = sessionStats.get(0).get("id");
+        String clientUuid = sessionStats.getFirst().get("id");
         managedRealm.admin().clients().get(clientUuid).remove();
 
         sessionStats = managedRealm.admin().getClientSessionStats();

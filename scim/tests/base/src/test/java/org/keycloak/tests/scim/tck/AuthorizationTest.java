@@ -254,7 +254,7 @@ public class AuthorizationTest extends AbstractScimTest {
         UserPolicyRepresentation policy = new UserPolicyRepresentation();
         policy.setName("Allow SCIM access");
         policy.addUser(serviceAccount.getId());
-        ClientResource permissionClient = realm.admin().clients().get(realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+        ClientResource permissionClient = realm.admin().clients().get(realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
         ScopePermissionRepresentation permission = new ScopePermissionRepresentation();
         permission.setName("Allow SCIM access to users in group");
@@ -283,7 +283,7 @@ public class AuthorizationTest extends AbstractScimTest {
         UserPolicyRepresentation policy = new UserPolicyRepresentation();
         policy.setName("Allow SCIM access");
         policy.addUser(serviceAccount.getId());
-        ClientResource permissionClient = realm.admin().clients().get(realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+        ClientResource permissionClient = realm.admin().clients().get(realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
         ScopePermissionRepresentation permission = new ScopePermissionRepresentation();
         permission.setName("Allow SCIM access to a group");
@@ -317,7 +317,7 @@ public class AuthorizationTest extends AbstractScimTest {
         fetched = noAccessClient.groups().get(group.getId(), List.of("members"));
         assertNotNull(fetched.getMembers());
         assertEquals(1, fetched.getMembers().size());
-        assertEquals(managedUser.getId(), fetched.getMembers().get(0).getValue());
+        assertEquals(managedUser.getId(), fetched.getMembers().getFirst().getValue());
 
         revokeAdminRole(AdminRoles.VIEW_USERS);
         permission = permissionClient.authorization().permissions().scope().findByName(permission.getName());
@@ -327,7 +327,7 @@ public class AuthorizationTest extends AbstractScimTest {
         fetched = noAccessClient.groups().get(group.getId(), List.of("members"));
         assertNotNull(fetched.getMembers());
         assertEquals(1, fetched.getMembers().size());
-        assertEquals(managedUser.getId(), fetched.getMembers().get(0).getValue());
+        assertEquals(managedUser.getId(), fetched.getMembers().getFirst().getValue());
     }
 
     @Test
@@ -465,7 +465,7 @@ public class AuthorizationTest extends AbstractScimTest {
         policy.setName("Allow SCIM user management");
         policy.addUser(serviceAccount.getId());
         ClientResource permissionClient = realm.admin().clients().get(
-                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
 
         // Grant manage on users (but NOT manage-group-membership)
@@ -570,7 +570,7 @@ public class AuthorizationTest extends AbstractScimTest {
         policy.setName("Allow SCIM access");
         policy.addUser(serviceAccount.getId());
         ClientResource permissionClient = realm.admin().clients().get(
-                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
 
         // Grant manage on the group (allows PATCH on non-member attributes)
@@ -612,7 +612,7 @@ public class AuthorizationTest extends AbstractScimTest {
         policy.setName("Allow SCIM access");
         policy.addUser(serviceAccount.getId());
         ClientResource permissionClient = realm.admin().clients().get(
-                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
 
         // Grant manage on the group but NOT manage-membership
@@ -648,7 +648,7 @@ public class AuthorizationTest extends AbstractScimTest {
         policy.setName("Allow SCIM access");
         policy.addUser(serviceAccount.getId());
         ClientResource permissionClient = realm.admin().clients().get(
-                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
 
         // Grant manage + manage-membership on the group
@@ -689,7 +689,7 @@ public class AuthorizationTest extends AbstractScimTest {
         policy.setName("Allow SCIM access");
         policy.addUser(serviceAccount.getId());
         ClientResource permissionClient = realm.admin().clients().get(
-                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
 
         // Grant manage + manage-membership on the group
@@ -745,7 +745,7 @@ public class AuthorizationTest extends AbstractScimTest {
         policy.setName("Allow SCIM access");
         policy.addUser(serviceAccount.getId());
         ClientResource permissionClient = realm.admin().clients().get(
-                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId());
+                realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId());
         permissionClient.authorization().policies().user().create(policy).close();
 
         // Grant manage + manage-membership on the group
@@ -817,7 +817,7 @@ public class AuthorizationTest extends AbstractScimTest {
     }
 
     private ClientRepresentation getScimClient() {
-        return realm.admin().clients().findByClientId("scim-client-restricted").get(0);
+        return realm.admin().clients().findByClientId("scim-client-restricted").getFirst();
     }
 
     private GroupRepresentation createGroup() {
@@ -831,7 +831,7 @@ public class AuthorizationTest extends AbstractScimTest {
     }
 
     private ClientResource getAdminPermissionsClient() {
-        String permissionsClientId = realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).get(0).getId();
+        String permissionsClientId = realm.admin().clients().findByClientId(Constants.ADMIN_PERMISSIONS_CLIENT_ID).getFirst().getId();
         return realm.admin().clients().get(permissionsClientId);
     }
 
@@ -871,7 +871,7 @@ public class AuthorizationTest extends AbstractScimTest {
     }
 
     private void grantAdminRole(String role) {
-        ClientRepresentation realmMgmt = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation realmMgmt = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
         RoleRepresentation viewUserRole = realm.admin().clients().get(realmMgmt.getId()).roles().get(role).toRepresentation();
         ClientRepresentation clientRep = getScimClient();
         UserRepresentation serviceAccountUser = realm.admin().clients().get(clientRep.getId()).getServiceAccountUser();
@@ -879,7 +879,7 @@ public class AuthorizationTest extends AbstractScimTest {
     }
 
     private void revokeAdminRole(String name) {
-        ClientRepresentation realmMgmt = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation realmMgmt = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
         RoleRepresentation role = realm.admin().clients().get(realmMgmt.getId()).roles().get(name).toRepresentation();
         ClientRepresentation clientRep = getScimClient();
         UserRepresentation serviceAccountUser = realm.admin().clients().get(clientRep.getId()).getServiceAccountUser();

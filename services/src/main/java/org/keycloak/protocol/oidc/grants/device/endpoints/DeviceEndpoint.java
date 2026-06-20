@@ -276,18 +276,11 @@ public class DeviceEndpoint extends AuthorizationEndpointBase implements RealmRe
     @GET
     public Response status(@QueryParam("error") String error) {
         if (!StringUtil.isNullOrEmpty(error)) {
-            String message;
-            switch (error) {
-                case OAuthErrorException.ACCESS_DENIED:
-                    // cased by CANCELLED_BY_USER or CONSENT_DENIED:
-                    message = Messages.OAUTH2_DEVICE_CONSENT_DENIED;
-                    break;
-                case OAuthErrorException.EXPIRED_TOKEN:
-                    message = Messages.OAUTH2_DEVICE_EXPIRED_USER_CODE;
-                    break;
-                default:
-                    message = Messages.OAUTH2_DEVICE_VERIFICATION_FAILED;
-            }
+            String message = switch (error) {
+                case OAuthErrorException.ACCESS_DENIED -> Messages.OAUTH2_DEVICE_CONSENT_DENIED;
+                case OAuthErrorException.EXPIRED_TOKEN -> Messages.OAUTH2_DEVICE_EXPIRED_USER_CODE;
+                default -> Messages.OAUTH2_DEVICE_VERIFICATION_FAILED;
+            };
             LoginFormsProvider forms = session.getProvider(LoginFormsProvider.class);
             String restartUri = DeviceGrantType.oauth2DeviceVerificationUrl(session.getContext().getUri())
                 .build(realm.getName()).toString();

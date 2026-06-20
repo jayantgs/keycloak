@@ -105,7 +105,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
         assertThat(invitations, hasSize(1));
         
-        String invitationId = invitations.get(0).getId();
+        String invitationId = invitations.getFirst().getId();
         
         // Get invitation by ID
         OrganizationInvitationRepresentation invitation = organization.invitations().get(invitationId);
@@ -135,7 +135,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         sendInvitation("user@test-org.com", "Test", "User");
         
         List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
-        String invitationId = invitations.get(0).getId();
+        String invitationId = invitations.getFirst().getId();
         
         // Resend invitation
         try (Response response = organization.invitations().resend(invitationId)) {
@@ -151,7 +151,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
 
         invitations = organization.invitations().list();
         assertThat(invitations, hasSize(1));
-        assertThat(invitations.get(0).getId(), not(equalTo(invitationId)));
+        assertThat(invitations.getFirst().getId(), not(equalTo(invitationId)));
     }
 
     @Test
@@ -160,7 +160,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         sendInvitation("user@test-org.com", "Test", "User");
         
         List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
-        String invitationId = invitations.get(0).getId();
+        String invitationId = invitations.getFirst().getId();
         
         // Delete invitation
         try (Response response = organization.invitations().delete(invitationId)) {
@@ -224,8 +224,8 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         List<OrganizationInvitationRepresentation> invitations =
             organization.invitations().list("PENDING", null, null, null);
         assertThat(invitations, hasSize(1));
-        assertThat(invitations.get(0).getStatus(), equalTo(PENDING));
-        assertThat(invitations.get(0).getEmail(), equalTo("pending@test-org.com"));
+        assertThat(invitations.getFirst().getStatus(), equalTo(PENDING));
+        assertThat(invitations.getFirst().getEmail(), equalTo("pending@test-org.com"));
 
         // Filter by status - expired
         invitations =
@@ -262,14 +262,14 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
             organization.invitations().list(null, "john.doe", null, null, null, null, null);
         
         assertThat(johnInvitations, hasSize(1));
-        assertThat(johnInvitations.get(0).getEmail(), equalTo("john.doe@test-org.com"));
+        assertThat(johnInvitations.getFirst().getEmail(), equalTo("john.doe@test-org.com"));
         
         // Search by partial email
         List<OrganizationInvitationRepresentation> adminInvitations = 
             organization.invitations().list(null, "admin", null, null, null, null, null);
         
         assertThat(adminInvitations, hasSize(1));
-        assertThat(adminInvitations.get(0).getEmail(), equalTo("admin@test-org.com"));
+        assertThat(adminInvitations.getFirst().getEmail(), equalTo("admin@test-org.com"));
     }
 
     @Test
@@ -283,7 +283,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         List<OrganizationInvitationRepresentation> invitations =
             organization.invitations().list(null, "john_", null, null, null, null, null);
         assertThat(invitations, hasSize(1));
-        assertThat(invitations.get(0).getEmail(), equalTo("john_doe@test-org.com"));
+        assertThat(invitations.getFirst().getEmail(), equalTo("john_doe@test-org.com"));
 
         // Create invitations with percent character
         sendInvitation("50%@test-org.com", "Fifty", "Percent");
@@ -293,7 +293,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         // Search by email with percent - should match literally
         invitations = organization.invitations().list(null, "50%", null, null, null, null, null);
         assertThat(invitations, hasSize(1));
-        assertThat(invitations.get(0).getEmail(), equalTo("50%@test-org.com"));
+        assertThat(invitations.getFirst().getEmail(), equalTo("50%@test-org.com"));
 
         // Test search by first name with SQL wildcards
         sendInvitation("test_fn@test-org.com", "Test_Name", "LastName");
@@ -301,7 +301,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
 
         invitations = organization.invitations().list(null, null, "Test_", null, null, null, null);
         assertThat(invitations, hasSize(1));
-        assertThat(invitations.get(0).getFirstName(), equalTo("Test_Name"));
+        assertThat(invitations.getFirst().getFirstName(), equalTo("Test_Name"));
 
         // Test search by last name with SQL wildcards
         sendInvitation("test_ln@test-org.com", "FirstName", "50%_Last");
@@ -309,7 +309,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
 
         invitations = organization.invitations().list(null, null, null, null, "50%_", null, null);
         assertThat(invitations, hasSize(1));
-        assertThat(invitations.get(0).getLastName(), equalTo("50%_Last"));
+        assertThat(invitations.getFirst().getLastName(), equalTo("50%_Last"));
     }
 
     @Test
@@ -320,11 +320,11 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
 
         // Create invitation in org1
         sendInvitation("user@test-org.com", "User", "One");
-        String org1InvitationId = organization.invitations().list().get(0).getId();
+        String org1InvitationId = organization.invitations().list().getFirst().getId();
 
         // Create invitation in org2
         sendInvitationToOrganization(organization2, "user@test-org-2.com", "User", "Two");
-        String org2InvitationId = organization2.invitations().list().get(0).getId();
+        String org2InvitationId = organization2.invitations().list().getFirst().getId();
 
         // Try to get org1's invitation via org2 - should return 404
         try {
@@ -367,12 +367,12 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         List<OrganizationInvitationRepresentation> org2Invitations = organization2.invitations().list();
         
         assertThat(org1Invitations, hasSize(1));
-        assertThat(org1Invitations.get(0).getEmail(), equalTo("user@test-org.com"));
-        assertThat(org1Invitations.get(0).getOrganizationId(), equalTo(organizationId));
+        assertThat(org1Invitations.getFirst().getEmail(), equalTo("user@test-org.com"));
+        assertThat(org1Invitations.getFirst().getOrganizationId(), equalTo(organizationId));
         
         assertThat(org2Invitations, hasSize(1));
-        assertThat(org2Invitations.get(0).getEmail(), equalTo("user@test-org-2.com"));
-        assertThat(org2Invitations.get(0).getOrganizationId(), equalTo(org2Rep.getId()));
+        assertThat(org2Invitations.getFirst().getEmail(), equalTo("user@test-org-2.com"));
+        assertThat(org2Invitations.getFirst().getOrganizationId(), equalTo(org2Rep.getId()));
     }
 
     @Test
@@ -391,7 +391,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
 
         List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
         assertThat(invitations, hasSize(1));
-        String invitationId = invitations.get(0).getId();
+        String invitationId = invitations.getFirst().getId();
 
         try (OrganizationAttributeUpdater oau = new OrganizationAttributeUpdater(organization).setEnabled(false).update()) {
             try (Response response = organization.invitations().resend(invitationId)) {
@@ -413,7 +413,7 @@ public class OrganizationInvitationManagementTest extends AbstractOrganizationTe
         sendInvitation("user@test-org.com", "John", "Doe");
         List<OrganizationInvitationRepresentation> invitations = organization.invitations().list();
         assertThat(invitations, hasSize(1));
-        assertThat(invitations.get(0).getEmail(), equalTo("user@test-org.com"));
+        assertThat(invitations.getFirst().getEmail(), equalTo("user@test-org.com"));
     }
 
     private void sendInvitation(String email, String firstName, String lastName) {

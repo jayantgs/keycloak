@@ -36,7 +36,7 @@ public class RecoveryAuthnCodesCredentialModel extends CredentialModel {
         if (allCodesUsed()) {
             return Optional.empty();
         }
-        return Optional.of(this.secretData.getCodes().get(0));
+        return Optional.of(this.secretData.getCodes().getFirst());
     }
 
     public boolean allCodesUsed() {

@@ -70,7 +70,7 @@ public class OrganizationGroupMembershipSAMLMapperTest extends AbstractOrganizat
     public void testGroupsAsAttribute() {
         OrganizationRepresentation orgRep = createOrganization();
         OrganizationResource organization = managedRealm.admin().organizations().get(orgRep.getId());
-        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().getFirst();
         organization.identityProviders().get(broker.getAlias()).delete().close();
         MemberRepresentation member = addMember(organization);
 
@@ -102,7 +102,7 @@ public class OrganizationGroupMembershipSAMLMapperTest extends AbstractOrganizat
                 .build()).close();
 
         // Add the organization group membership mapper to the client
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId(clientId).get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId(clientId).getFirst();
         ClientResource clientResource = managedRealm.admin().clients().get(client.getId());
 
         ProtocolMapperRepresentation groupMapper = new ProtocolMapperRepresentation();
@@ -148,7 +148,7 @@ public class OrganizationGroupMembershipSAMLMapperTest extends AbstractOrganizat
     public void testGroupRoleMappingsAsAttributes() {
         OrganizationRepresentation orgRep = createOrganization();
         OrganizationResource organization = managedRealm.admin().organizations().get(orgRep.getId());
-        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().get(0);
+        IdentityProviderRepresentation broker = organization.identityProviders().getIdentityProviders().getFirst();
         organization.identityProviders().get(broker.getAlias()).delete().close();
         MemberRepresentation member = addMember(organization);
 
@@ -191,7 +191,7 @@ public class OrganizationGroupMembershipSAMLMapperTest extends AbstractOrganizat
                 .attribute(SamlConfigAttributes.SAML_CLIENT_SIGNATURE_ATTRIBUTE, Boolean.FALSE.toString())
                 .build()).close();
 
-        ClientRepresentation client = managedRealm.admin().clients().findByClientId(clientId).get(0);
+        ClientRepresentation client = managedRealm.admin().clients().findByClientId(clientId).getFirst();
         ClientResource clientResource = managedRealm.admin().clients().get(client.getId());
 
         ProtocolMapperRepresentation groupMapper = new ProtocolMapperRepresentation();
@@ -228,7 +228,7 @@ public class OrganizationGroupMembershipSAMLMapperTest extends AbstractOrganizat
                 .orElse(null);
         Assertions.assertNotNull(rolesAttribute, "Organization realm roles attribute should be present");
         assertThat(rolesAttribute.getAttributeValue(), hasSize(1));
-        Assertions.assertEquals("saml-org-role", rolesAttribute.getAttributeValue().get(0));
+        Assertions.assertEquals("saml-org-role", rolesAttribute.getAttributeValue().getFirst());
 
         // Verify client roles attribute
         String clientRolesAttrName = "organization." + organizationName + ".resource_access.saml-role-test-client.roles";
@@ -238,6 +238,6 @@ public class OrganizationGroupMembershipSAMLMapperTest extends AbstractOrganizat
                 .orElse(null);
         Assertions.assertNotNull(clientRolesAttribute, "Organization client roles attribute should be present");
         assertThat(clientRolesAttribute.getAttributeValue(), hasSize(1));
-        Assertions.assertEquals("saml-org-client-role", clientRolesAttribute.getAttributeValue().get(0));
+        Assertions.assertEquals("saml-org-client-role", clientRolesAttribute.getAttributeValue().getFirst());
     }
 }

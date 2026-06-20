@@ -76,7 +76,7 @@ public class LDAPPasswordPolicyTest extends AbstractLDAPTest {
         passwordUpdatePage.changePassword("changedpassword", "changedpassword");
         appPage.assertCurrent();
 
-        UserRepresentation user = managedRealm.admin().users().search("mustchange").get(0);
+        UserRepresentation user = managedRealm.admin().users().search("mustchange").getFirst();
         managedRealm.admin().users().get(user.getId()).logout();
         oauth.openLoginForm();
         loginPage.login("mustchange", "changedpassword");

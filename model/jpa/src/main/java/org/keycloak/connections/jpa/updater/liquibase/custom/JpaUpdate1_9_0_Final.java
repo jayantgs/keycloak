@@ -34,11 +34,8 @@ public class JpaUpdate1_9_0_Final extends CustomKeycloakTask {
         String userFederationProviderTableName = database.correctObjectName("USER_FEDERATION_PROVIDER", Table.class);
 
         try {
-            PreparedStatement statement = jdbcConnection.prepareStatement("select REALM_ID, USERFEDERATIONPROVIDERS_ID from " + getTableName("FED_PROVIDERS"));
-
-            try {
-                ResultSet resultSet = statement.executeQuery();
-                try {
+            try (PreparedStatement statement = jdbcConnection.prepareStatement("select REALM_ID, USERFEDERATIONPROVIDERS_ID from " + getTableName("FED_PROVIDERS"))) {
+                try (ResultSet resultSet = statement.executeQuery()) {
                     while (resultSet.next()) {
                         String realmId = resultSet.getString(1);
                         String userFederationProviderId = resultSet.getString(2);
@@ -48,11 +45,7 @@ public class JpaUpdate1_9_0_Final extends CustomKeycloakTask {
                                 .setWhereClause("ID='" + userFederationProviderId + "'");
                         statements.add(updateStatement);
                     }
-                } finally {
-                    resultSet.close();
                 }
-            } finally {
-                statement.close();
             }
 
             confirmationMessage.append("Updated " + statements.size() + " records in USER_FEDERATION_PROVIDER table");

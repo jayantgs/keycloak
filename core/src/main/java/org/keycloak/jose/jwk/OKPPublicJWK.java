@@ -57,15 +57,11 @@ public class OKPPublicJWK extends JWK {
     @JsonIgnore
     @Override
     public <T> T getOtherClaim(String claimName, Class<T> claimType) {
-        Object claim = null;
-        switch (claimName) {
-            case CRV:
-                claim = getCrv();
-                break;
-            case X:
-                claim = getX();
-                break;
-        }
+        Object claim = switch (claimName) {
+            case CRV -> getCrv();
+            case X -> getX();
+            default -> null;
+        };
         if (claim != null) {
             return claimType.cast(claim);
         } else {

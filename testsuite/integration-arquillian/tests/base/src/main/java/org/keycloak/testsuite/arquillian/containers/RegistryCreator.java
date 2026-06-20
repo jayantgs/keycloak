@@ -110,7 +110,7 @@ public class RegistryCreator {
     }
 
     private void addAppServerContainers(List<ContainerDef> containerDefs, List<GroupDef> groupDefs) {
-        Node parent = ((NodeDescriptor)containerDefs.get(0)).getRootNode();
+        Node parent = ((NodeDescriptor)containerDefs.getFirst()).getRootNode();
 
         String appServerName = System.getProperty("app.server", "wildfly");
 

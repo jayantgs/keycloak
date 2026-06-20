@@ -96,16 +96,16 @@ public class ComponentUtil {
         ComponentFactory factory = getComponentFactory(session, model);
         factory.onCreate(session, realm, model);
         UserProvider users = session.users();
-        if (users instanceof OnCreateComponent) {
-            ((OnCreateComponent) users).onCreate(session, realm, model);
+        if (users instanceof OnCreateComponent component) {
+            component.onCreate(session, realm, model);
         }
     }
     public static void notifyUpdated(KeycloakSession session, RealmModel realm, ComponentModel oldModel, ComponentModel newModel) {
         ComponentFactory factory = getComponentFactory(session, newModel);
         factory.onUpdate(session, realm, oldModel, newModel);
         UserProvider users = session.users();
-        if (users instanceof OnUpdateComponent) {
-            ((OnUpdateComponent) users).onUpdate(session, realm, oldModel, newModel);
+        if (users instanceof OnUpdateComponent component) {
+            component.onUpdate(session, realm, oldModel, newModel);
         }
     }
     public static void notifyPreRemove(KeycloakSession session, RealmModel realm, ComponentModel model) {

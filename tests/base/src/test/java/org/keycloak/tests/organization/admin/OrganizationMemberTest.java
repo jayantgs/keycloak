@@ -53,9 +53,9 @@ public class OrganizationMemberTest extends AbstractOrganizationTest {
             // List endpoint: email and firstName must be filtered by user profile permissions
             List<MemberRepresentation> members = orgResource.members().search(memberEmail, true, 0, 10);
             assertEquals(1, members.size());
-            assertNull(members.get(0).getEmail());
-            assertNull(members.get(0).getFirstName());
-            assertNull(members.get(0).getUserProfileMetadata());
+            assertNull(members.getFirst().getEmail());
+            assertNull(members.getFirst().getFirstName());
+            assertNull(members.getFirst().getUserProfileMetadata());
 
             // Single member endpoint: same filtering must apply
             MemberRepresentation fetched = orgResource.members().member(member.getId()).toRepresentation();

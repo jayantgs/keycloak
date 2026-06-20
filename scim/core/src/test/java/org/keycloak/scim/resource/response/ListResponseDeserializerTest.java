@@ -63,8 +63,8 @@ public class ListResponseDeserializerTest {
         assertEquals(2, resources.size());
 
         // Verify first resource is a User
-        assertTrue(resources.get(0) instanceof User);
-        User user1 = (User) resources.get(0);
+        assertTrue(resources.getFirst() instanceof User);
+        User user1 = (User) resources.getFirst();
         assertEquals("user1", user1.getId());
         assertEquals("bjensen@example.com", user1.getUserName());
         assertEquals("Barbara", user1.getName().getGivenName());
@@ -110,14 +110,14 @@ public class ListResponseDeserializerTest {
         assertEquals(1, resources.size());
 
         // Verify resource is a Group
-        assertTrue(resources.get(0) instanceof Group);
-        Group group = (Group) resources.get(0);
+        assertTrue(resources.getFirst() instanceof Group);
+        Group group = (Group) resources.getFirst();
         assertEquals("group1", group.getId());
         assertEquals("Engineering", group.getDisplayName());
         assertNotNull(group.getMembers());
         assertEquals(1, group.getMembers().size());
-        assertEquals("user1", group.getMembers().get(0).getValue());
-        assertEquals("Barbara Jensen", group.getMembers().get(0).getDisplay());
+        assertEquals("user1", group.getMembers().getFirst().getValue());
+        assertEquals("Barbara Jensen", group.getMembers().getFirst().getDisplay());
     }
 
     @Test
@@ -153,8 +153,8 @@ public class ListResponseDeserializerTest {
         assertEquals(2, resources.size());
 
         // First resource is User
-        assertTrue(resources.get(0) instanceof User);
-        User user = (User) resources.get(0);
+        assertTrue(resources.getFirst() instanceof User);
+        User user = (User) resources.getFirst();
         assertEquals("user1", user.getId());
 
         // Second resource is Group
@@ -194,8 +194,8 @@ public class ListResponseDeserializerTest {
         assertEquals(1, resources.size());
 
         // Verify it's a User with enterprise extension
-        assertTrue(resources.get(0) instanceof User);
-        User user = (User) resources.get(0);
+        assertTrue(resources.getFirst() instanceof User);
+        User user = (User) resources.getFirst();
         assertEquals("user1", user.getId());
         assertNotNull(user.getEnterpriseUser());
         assertEquals("12345", user.getEnterpriseUser().getEmployeeNumber());

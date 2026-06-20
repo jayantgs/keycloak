@@ -239,7 +239,7 @@ public class SimpleUndertowLoadBalancer {
 
             List<CharSequence> stickyHosts = new LinkedList<>();
             stickyHostsIt.forEachRemaining(stickyHosts::add);
-            CharSequence stickyHostName = stickyHosts.isEmpty() ? null : stickyHosts.iterator().next();
+            CharSequence stickyHostName = stickyHosts.isEmpty() ? null : stickyHosts.getFirst();
             Host stickyHost = stickyHostName == null ? null: getRoute(stickyHostName.toString());
             if (stickyHost != null) {
 

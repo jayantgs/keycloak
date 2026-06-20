@@ -18,7 +18,6 @@
 package org.keycloak.testsuite.model.exportimport;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.exportimport.ExportImportConfig;
 import org.keycloak.exportimport.ExportImportManager;
@@ -70,7 +69,7 @@ public class ImportModelTest extends KeycloakModelTest {
     @RequireProvider(value = ExportProvider.class, only = SingleFileImportProviderFactory.PROVIDER_ID)
     public void testImportSingleFile() {
         try {
-            Path singleFileExport = Paths.get("src/test/resources/exportimport/singleFile/testrealm.json");
+            Path singleFileExport = Path.of("src/test/resources/exportimport/singleFile/testrealm.json");
 
             CONFIG.spi(SPI_NAME)
                     .config("importer", new SingleFileImportProviderFactory().getId());
@@ -101,7 +100,7 @@ public class ImportModelTest extends KeycloakModelTest {
     @RequireProvider(value = ExportProvider.class, only = DirImportProviderFactory.PROVIDER_ID)
     public void testImportDirectory() {
         try {
-            Path importFolder = Paths.get("src/test/resources/exportimport/dir");
+            Path importFolder = Path.of("src/test/resources/exportimport/dir");
             CONFIG.spi(SPI_NAME)
                     .config("importer", new DirImportProviderFactory().getId());
             CONFIG.spi(SPI_NAME)

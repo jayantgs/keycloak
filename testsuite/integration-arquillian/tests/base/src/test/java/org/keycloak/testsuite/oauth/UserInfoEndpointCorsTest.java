@@ -46,8 +46,7 @@ public class UserInfoEndpointCorsTest extends AbstractKeycloakTest {
 
         AccessTokenResponse accessTokenResponse = oauth.doPasswordGrantRequest("test-user@localhost", "password");
 
-        ResteasyClient resteasyClient = AdminClientUtil.createResteasyClient();
-        try {
+        try (ResteasyClient resteasyClient = AdminClientUtil.createResteasyClient()) {
             WebTarget userInfoTarget = UserInfoClientUtil.getUserInfoWebTarget(resteasyClient);
             Response userInfoResponse = userInfoTarget.request()
                     .header(HttpHeaders.AUTHORIZATION, "bearer " + accessTokenResponse.getAccessToken())
@@ -57,8 +56,6 @@ public class UserInfoEndpointCorsTest extends AbstractKeycloakTest {
             UserInfoClientUtil.testSuccessfulUserInfoResponse(userInfoResponse, "test-user@localhost", "test-user@localhost");
 
             assertCors(userInfoResponse);
-        } finally {
-            resteasyClient.close();
         }
     }
 
@@ -75,8 +72,7 @@ public class UserInfoEndpointCorsTest extends AbstractKeycloakTest {
         // Set time offset to make sure that userInfo request will be invalid due the expired token
         timeOffSet.set(600);
 
-        ResteasyClient resteasyClient = AdminClientUtil.createResteasyClient();
-        try {
+        try (ResteasyClient resteasyClient = AdminClientUtil.createResteasyClient()) {
             WebTarget userInfoTarget = UserInfoClientUtil.getUserInfoWebTarget(resteasyClient);
             Response userInfoResponse = userInfoTarget.request()
                     .header(HttpHeaders.AUTHORIZATION, "bearer " + accessTokenResponse.getAccessToken())
@@ -87,8 +83,6 @@ public class UserInfoEndpointCorsTest extends AbstractKeycloakTest {
             assertEquals(Response.Status.UNAUTHORIZED.getStatusCode(), userInfoResponse.getStatus());
 
             assertCors(userInfoResponse);
-        } finally {
-            resteasyClient.close();
         }
     }
 
@@ -101,8 +95,7 @@ public class UserInfoEndpointCorsTest extends AbstractKeycloakTest {
 
         AccessTokenResponse accessTokenResponse = oauth.doPasswordGrantRequest("test-user@localhost", "password");
 
-        ResteasyClient resteasyClient = AdminClientUtil.createResteasyClient();
-        try {
+        try (ResteasyClient resteasyClient = AdminClientUtil.createResteasyClient()) {
             WebTarget userInfoTarget =  UserInfoClientUtil.getUserInfoWebTarget(resteasyClient);
             Response userInfoResponse = userInfoTarget.request()
                     .header(HttpHeaders.AUTHORIZATION, "bearer " + accessTokenResponse.getAccessToken())
@@ -112,8 +105,6 @@ public class UserInfoEndpointCorsTest extends AbstractKeycloakTest {
             assertEquals(Response.Status.FORBIDDEN.getStatusCode(), userInfoResponse.getStatus());
 
             assertNotCors(userInfoResponse);
-        } finally {
-            resteasyClient.close();
         }
     }
 

@@ -111,7 +111,7 @@ public class RoleWorkflowConditionTest extends AbstractWorkflowTest {
                         WorkflowProvider provider = session.getProvider(WorkflowProvider.class);
                         List<Workflow> registeredWorkflows = provider.getWorkflows().toList();
                         assertThat(registeredWorkflows, hasSize(1));
-                        Workflow workflow = registeredWorkflows.get(0);
+                        Workflow workflow = registeredWorkflows.getFirst();
                         // check workflow was correctly assigned to the users
                         WorkflowStateProvider stateProvider = session.getProvider(WorkflowStateProvider.class);
                         List<ScheduledStep> scheduledSteps = stateProvider.getScheduledStepsByWorkflow(workflow.getId()).toList();
@@ -210,7 +210,7 @@ public class RoleWorkflowConditionTest extends AbstractWorkflowTest {
 
             assertThat(clients.isEmpty(), is(false));
 
-            RolesResource roles = managedRealm.admin().clients().get(clients.get(0).getId()).roles();
+            RolesResource roles = managedRealm.admin().clients().get(clients.getFirst().getId()).roles();
 
             if (roles.list(clientRoleName, -1, -1).isEmpty()) {
                 roles.create(RoleBuilder.create()

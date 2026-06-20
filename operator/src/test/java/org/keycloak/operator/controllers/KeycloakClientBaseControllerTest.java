@@ -15,7 +15,7 @@ public class KeycloakClientBaseControllerTest {
         var agg = new KeycloakClientBaseController.KeycloakClientStatusAggregator(client);
         agg.setCondition(KeycloakClientStatusCondition.HAS_ERRORS, true, "some error");
         var status = agg.build();
-        var condition = status.getConditions().get(0);
+        var condition = status.getConditions().getFirst();
         assertEquals(KeycloakClientStatusCondition.HAS_ERRORS, condition.getType());
         assertEquals(true, condition.getStatus());
         assertEquals("some error", condition.getMessage());

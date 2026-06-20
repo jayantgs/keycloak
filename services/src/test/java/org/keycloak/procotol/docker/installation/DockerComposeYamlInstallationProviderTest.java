@@ -5,7 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URL;
+import java.net.URI;
 import java.nio.charset.Charset;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -66,7 +66,7 @@ public class DockerComposeYamlInstallationProviderTest {
         byteStream = new ByteArrayOutputStream();
         zipOutput = new ZipOutputStream(byteStream);
 
-        return installationProvider.generateInstallation(zipOutput, byteStream, certificate, new URL("http://localhost:8080/auth/"), "docker-test", "docker-registry");
+        return installationProvider.generateInstallation(zipOutput, byteStream, certificate, URI.create("http://localhost:8080/auth/").toURL(), "docker-test", "docker-registry");
     }
 
     @Test
@@ -190,12 +190,10 @@ public class DockerComposeYamlInstallationProviderTest {
         final byte[] buffer = new byte[4096];
         int bytesRead;
 
-        try {
+        try (output) {
             while ((bytesRead = inputStream.read(buffer)) != -1) {
                 output.write(buffer, 0, bytesRead);
             }
-        } finally {
-            output.close();
         }
 
         return new String(output.toByteArray());

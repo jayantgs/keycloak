@@ -323,7 +323,7 @@ public class ComponentsTest {
         Map<String, TestComponentProvider.DetailsRepresentation> details = runOnServer.fetch(new TestComponents()).componentsDetailsMap();
 
         // Check value is set correctly
-        assertEquals("some secret value!!", details.get("mycomponent").getConfig().get("secret").get(0));
+        assertEquals("some secret value!!", details.get("mycomponent").getConfig().get("secret").getFirst());
 
         returned.getConfig().putSingle("priority", "200");
         components.component(id).update(returned);
@@ -338,14 +338,14 @@ public class ComponentsTest {
 
         // Check secret value is not set to '*********'
         details = runOnServer.fetch(new TestComponents()).componentsDetailsMap();
-        assertEquals("some secret value!!", details.get("mycomponent").getConfig().get("secret").get(0));
+        assertEquals("some secret value!!", details.get("mycomponent").getConfig().get("secret").getFirst());
 
         returned2.getConfig().putSingle("secret", "updated secret value!!");
         components.component(id).update(returned2);
 
         // Check secret value is updated
         details = runOnServer.fetch(new TestComponents()).componentsDetailsMap();
-        assertEquals("updated secret value!!", details.get("mycomponent").getConfig().get("secret").get(0));
+        assertEquals("updated secret value!!", details.get("mycomponent").getConfig().get("secret").getFirst());
 
         ComponentRepresentation returned3 = components.query().stream().filter(c -> c.getId().equals(returned2.getId())).findFirst().get();
         assertEquals(ComponentRepresentation.SECRET_VALUE, returned3.getConfig().getFirst("secret"));

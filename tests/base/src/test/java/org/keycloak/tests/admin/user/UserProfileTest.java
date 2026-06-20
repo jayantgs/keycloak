@@ -125,7 +125,7 @@ public class UserProfileTest extends AbstractUserTest {
         managedRealm.admin().users().userProfile().update(upConfig);
         List<UserRepresentation> users = managedRealm.admin().users().list();
         assertThat(users, hasSize(1));
-        user = users.get(0);
+        user = users.getFirst();
         assertThat(user.getFirstName(), is(nullValue()));
 
         user = managedRealm.admin().users().get(id).toRepresentation();
@@ -134,12 +134,12 @@ public class UserProfileTest extends AbstractUserTest {
         assertNull(upConfig.getUnmanagedAttributePolicy());
         users = managedRealm.admin().users().search(user.getUsername(), null, null, true);
         assertThat(users, hasSize(1));
-        user = users.get(0);
+        user = users.getFirst();
         assertThat(user.getAttributes(), is(nullValue()));
 
         users = managedRealm.admin().users().search(user.getUsername(), null, null, false);
         assertThat(users, hasSize(1));
-        user = users.get(0);
+        user = users.getFirst();
         assertThat(user.getAttributes(), is(not(nullValue())));
         // test is a managed attribute, return it
         assertTrue(user.getAttributes().containsKey("test"));
@@ -151,7 +151,7 @@ public class UserProfileTest extends AbstractUserTest {
         managedRealm.admin().users().get(id).update(user);
         users = managedRealm.admin().users().search(user.getUsername(), null, null, false);
         assertThat(users, hasSize(1));
-        user = users.get(0);
+        user = users.getFirst();
         assertThat(user.getFirstName(), is(nullValue()));
         assertThat(user.getAttributes(), is(not(nullValue())));
         assertTrue(user.getAttributes().containsKey("test"));
@@ -161,7 +161,7 @@ public class UserProfileTest extends AbstractUserTest {
         managedRealm.admin().users().userProfile().update(upConfig);
         users = managedRealm.admin().users().search(user.getUsername(), null, null, true);
         assertThat(users, hasSize(1));
-        user = users.get(0);
+        user = users.getFirst();
         assertThat(user.getFirstName(), is(nullValue()));
         assertThat(user.getAttributes(), is(nullValue()));
     }

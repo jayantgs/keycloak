@@ -249,21 +249,12 @@ public class HttpClientBuilder {
     }
 
     public CloseableHttpClient build() {
-        HostnameVerifier verifier = null;
-        switch (policy) {
-            case ANY:
-                verifier = new NoopHostnameVerifier();
-                break;
-            case WILDCARD:
-                verifier = new BrowserCompatHostnameVerifier();
-                break;
-            case STRICT:
-                verifier = new StrictHostnameVerifier();
-                break;
-            case DEFAULT:
-                verifier = new DefaultHostnameVerifier(PublicSuffixMatcherLoader.getDefault());
-                break;
-        }
+        HostnameVerifier verifier = switch (policy) {
+            case ANY -> new NoopHostnameVerifier();
+            case WILDCARD -> new BrowserCompatHostnameVerifier();
+            case STRICT -> new StrictHostnameVerifier();
+            case DEFAULT -> new DefaultHostnameVerifier(PublicSuffixMatcherLoader.getDefault());
+        };
         try {
             SSLConnectionSocketFactory sslsf = null;
             SSLContext theContext = sslContext;

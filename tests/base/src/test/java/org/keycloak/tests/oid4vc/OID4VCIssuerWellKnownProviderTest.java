@@ -401,7 +401,7 @@ public class OID4VCIssuerWellKnownProviderTest extends OID4VCIssuerTestBase {
         assertEquals(endpoints.getOid4vcCredential(), credentialIssuer.getCredentialEndpoint());
         assertNull(credentialIssuer.getDisplay(), "Display was not configured");
         assertEquals(1, credentialIssuer.getAuthorizationServers().size());
-        assertEquals(expectedIssuer, credentialIssuer.getAuthorizationServers().get(0));
+        assertEquals(expectedIssuer, credentialIssuer.getAuthorizationServers().getFirst());
 
         // Check credential_response_encryption
         CredentialResponseEncryptionMetadata encryption = credentialIssuer.getCredentialResponseEncryption();
@@ -651,7 +651,7 @@ public class OID4VCIssuerWellKnownProviderTest extends OID4VCIssuerTestBase {
             assertNotNull(supportedConfig.getCryptographicBindingMethodsSupported(),
                     "Binding methods should be advertised when binding is required");
             assertEquals(1, supportedConfig.getCryptographicBindingMethodsSupported().size());
-            assertEquals(CRYPTOGRAPHIC_BINDING_METHODS_DEFAULT, supportedConfig.getCryptographicBindingMethodsSupported().get(0));
+            assertEquals(CRYPTOGRAPHIC_BINDING_METHODS_DEFAULT, supportedConfig.getCryptographicBindingMethodsSupported().getFirst());
         } else {
             assertNull(supportedConfig.getCryptographicBindingMethodsSupported(),
                     "Binding methods should be omitted when binding is optional");

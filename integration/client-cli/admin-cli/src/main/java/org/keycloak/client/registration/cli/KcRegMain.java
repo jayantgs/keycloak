@@ -31,7 +31,7 @@ public class KcRegMain {
         @Override
         public boolean isTokenGlobal() {
             return false;
-        };
+        }
 
     };
 

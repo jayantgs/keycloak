@@ -32,7 +32,7 @@ import org.w3c.dom.Element;
  */
 public class AnyDomParser extends AbstractStaxParser<List<Element>, AnyDomParser.Dom> {
 
-    public static enum Dom { ANY_DOM };
+    public static enum Dom { ANY_DOM }
 
     public AnyDomParser(QName name) {
         super(name, Dom.ANY_DOM);

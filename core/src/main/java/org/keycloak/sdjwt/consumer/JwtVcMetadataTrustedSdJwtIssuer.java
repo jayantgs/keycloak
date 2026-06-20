@@ -135,7 +135,7 @@ public class JwtVcMetadataTrustedSdJwtIssuer implements TrustedSdJwtIssuer {
                 );
             }
 
-            jwks = Collections.singletonList(matchingJwks.get(0));
+            jwks = Collections.singletonList(matchingJwks.getFirst());
         }
 
         // Build SignatureVerifierContext's

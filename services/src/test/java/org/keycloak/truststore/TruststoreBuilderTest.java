@@ -80,7 +80,7 @@ public class TruststoreBuilderTest {
         TruststoreBuilder.includeKubernetesTrustStorePaths(trustStores, existingFile, existingFile);
 
         assertEquals(2, trustStores.size());
-        assertEquals(existingFile, trustStores.get(0));
+        assertEquals(existingFile, trustStores.getFirst());
         assertEquals(existingFile, trustStores.get(1));
     }
 
@@ -101,7 +101,7 @@ public class TruststoreBuilderTest {
         TruststoreBuilder.includeKubernetesTrustStorePaths(trustStores, existingFile, "/non/existing/service-ca.crt");
 
         assertEquals(1, trustStores.size());
-        assertEquals(existingFile, trustStores.get(0));
+        assertEquals(existingFile, trustStores.getFirst());
     }
 
     @Test
@@ -114,7 +114,7 @@ public class TruststoreBuilderTest {
         TruststoreBuilder.includeKubernetesTrustStorePaths(trustStores, existingFile, "/non/existing/service-ca.crt");
 
         assertEquals(2, trustStores.size());
-        assertEquals("/some/existing/truststore.p12", trustStores.get(0));
+        assertEquals("/some/existing/truststore.p12", trustStores.getFirst());
         assertEquals(existingFile, trustStores.get(1));
     }
 

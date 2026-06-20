@@ -368,8 +368,8 @@ public abstract class AbstractModelSchema<M extends Model, R extends ResourceTyp
             return null;
         }
 
-        if (value instanceof JsonNode) {
-            return (JsonNode) value;
+        if (value instanceof JsonNode node) {
+            return node;
         } else if (value instanceof Collection<?> values) {
             ArrayNode nodes = JsonNodeFactory.instance.arrayNode();
 

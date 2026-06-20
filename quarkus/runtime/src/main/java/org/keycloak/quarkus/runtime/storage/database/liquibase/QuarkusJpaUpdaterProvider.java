@@ -176,7 +176,7 @@ public class QuarkusJpaUpdaterProvider implements JpaUpdaterProvider {
                 logger.infov("Initializing database schema. Using changelog {0}", changelog);
             } else {
                 if (logger.isDebugEnabled()) {
-                    logger.debugv("Updating database from {0} to {1}. Using changelog {2}", ranChangeSets.get(ranChangeSets.size() - 1).getId(), changeSets.get(changeSets.size() - 1).getId(), changelog);
+                    logger.debugv("Updating database from {0} to {1}. Using changelog {2}", ranChangeSets.getLast().getId(), changeSets.getLast().getId(), changelog);
                 } else {
                     logger.infov("Updating database. Using changelog {0}", changelog);
                 }

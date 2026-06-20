@@ -63,12 +63,12 @@ public class ClientScopePolicyProviderFactory implements PolicyProviderFactory<C
     @Override
     public void postInit(KeycloakSessionFactory factory) {
         factory.register(event -> {
-            if (event instanceof ClientScopeRemovedEvent) {
-                KeycloakSession keycloakSession = ((ClientScopeRemovedEvent) event).getKeycloakSession();
+            if (event instanceof ClientScopeRemovedEvent removedEvent) {
+                KeycloakSession keycloakSession = removedEvent.getKeycloakSession();
                 AuthorizationProvider provider = keycloakSession.getProvider(AuthorizationProvider.class);
                 StoreFactory storeFactory = provider.getStoreFactory();
                 PolicyStore policyStore = storeFactory.getPolicyStore();
-                ClientScopeModel removedClientScope = ((ClientScopeRemovedEvent) event).getClientScope();
+                ClientScopeModel removedClientScope = removedEvent.getClientScope();
 
                 Map<Policy.FilterOption, String[]> filters = new HashMap<>();
 

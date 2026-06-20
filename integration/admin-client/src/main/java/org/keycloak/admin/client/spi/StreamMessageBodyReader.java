@@ -68,14 +68,14 @@ public class StreamMessageBodyReader implements MessageBodyReader<Stream<?>> {
         }
 
         Class<?> elementType = Object.class;
-        if (genericType instanceof ParameterizedType) {
-            Type[] typeArguments = ((ParameterizedType) genericType).getActualTypeArguments();
+        if (genericType instanceof ParameterizedType parameterizedType) {
+            Type[] typeArguments = parameterizedType.getActualTypeArguments();
             if (typeArguments.length > 0) {
-                if (typeArguments[0] instanceof WildcardType) {
-                    typeArguments = ((WildcardType)typeArguments[0]).getUpperBounds();
+                if (typeArguments[0] instanceof WildcardType wildcardType) {
+                    typeArguments = wildcardType.getUpperBounds();
                 }
-                if (typeArguments.length > 0 && typeArguments[0] instanceof Class<?>) {
-                    elementType = (Class<?>) typeArguments[0];
+                if (typeArguments.length > 0 && typeArguments[0] instanceof Class<?> class1) {
+                    elementType = class1;
                 }
             }
         }

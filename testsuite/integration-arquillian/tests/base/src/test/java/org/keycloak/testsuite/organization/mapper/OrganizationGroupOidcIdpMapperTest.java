@@ -125,7 +125,7 @@ public class OrganizationGroupOidcIdpMapperTest extends AbstractOrganizationTest
         assertNotNull(children, "Parent should have subgroups");
         assertThat("Parent should have 1 subgroup", children.size(), is(1));
 
-        String childGroupPath = children.get(0).getPath();
+        String childGroupPath = children.getFirst().getPath();
 
         // Create mapper with child subgroup
         IdentityProviderRepresentation idp = orgResource.identityProviders().get(bc.getIDPAlias()).toRepresentation();
@@ -226,7 +226,7 @@ public class OrganizationGroupOidcIdpMapperTest extends AbstractOrganizationTest
 
         List<MemberRepresentation> groupMembers = orgResource.groups().group(groupId).getMembers(null, null, false);
         assertThat(groupMembers, hasSize(1));
-        assertThat(groupMembers.get(0).getId(), is(user.getId()));
+        assertThat(groupMembers.getFirst().getId(), is(user.getId()));
     }
 
     @Test
@@ -334,7 +334,7 @@ public class OrganizationGroupOidcIdpMapperTest extends AbstractOrganizationTest
 
         List<GroupRepresentation> userGroups = realmsResouce().realm(bc.consumerRealmName()).users().get(user.getId()).groups();
         assertThat(userGroups, hasSize(1));
-        assertThat(userGroups.get(0).getPath(), is(groupPath));
+        assertThat(userGroups.getFirst().getPath(), is(groupPath));
     }
 
     @Test

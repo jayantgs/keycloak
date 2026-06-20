@@ -232,10 +232,11 @@ public class ClientAttributeCertificateResource {
     @Consumes(MediaType.APPLICATION_JSON)
     @Tag(name = KeycloakOpenAPI.Admin.Tags.CLIENT_ATTRIBUTE_CERTIFICATE)
     @Operation( summary =
-            "Generate a new keypair and certificate, and get the private key file\n" +
-                    "\n" +
-                    "Generates a keypair and certificate and serves the private key in a specified keystore format.\n" +
-                    "Only generated public certificate is saved in Keycloak DB - the private key is not.")
+            """
+            Generate a new keypair and certificate, and get the private key file
+            
+            Generates a keypair and certificate and serves the private key in a specified keystore format.
+            Only generated public certificate is saved in Keycloak DB - the private key is not.""")
     public byte[] generateAndGetKeystore(@Parameter(description = "Keystore configuration as JSON") final KeyStoreConfig config) {
         auth.clients().requireConfigure(client);
 

@@ -43,8 +43,8 @@ public class OutputUtil {
     }
 
     public static JsonNode convertToJsonNode(Object object) throws IOException {
-        if (object instanceof JsonNode) {
-            return (JsonNode) object;
+        if (object instanceof JsonNode node) {
+            return node;
         }
 
         return MAPPER.convertValue(object, JsonNode.class);

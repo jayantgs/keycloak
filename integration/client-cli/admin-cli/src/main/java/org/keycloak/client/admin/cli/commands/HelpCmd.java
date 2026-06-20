@@ -34,7 +34,7 @@ public class HelpCmd implements Runnable {
         if (args == null || args.size() == 0) {
             printOut(KcAdmCmd.usage());
         } else {
-            outer: switch (args.get(0)) {
+            outer: switch (args.getFirst()) {
             case "config": {
                 if (args.size() > 1) {
                     switch (args.get(1)) {
@@ -88,7 +88,7 @@ public class HelpCmd implements Runnable {
                 break;
             }
             default: {
-                throw new IllegalArgumentException("Unknown command: " + args.get(0));
+                throw new IllegalArgumentException("Unknown command: " + args.getFirst());
             }
             }
         }

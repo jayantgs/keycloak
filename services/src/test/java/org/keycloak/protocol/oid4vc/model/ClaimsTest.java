@@ -39,23 +39,23 @@ public class ClaimsTest {
         Claims claims = Claims.fromJsonString(serializeForm);
         assertNotNull(claims);
         assertEquals(3, claims.size());
-        assertEquals(1, claims.get(0).getPath().size());
-        assertEquals("given_name", claims.get(0).getPath().get(0));
-        assertTrue(claims.get(0).isMandatory());
-        assertEquals(1, claims.get(0).getDisplay().size());
-        assertEquals("First Name", claims.get(0).getDisplay().get(0).getName());
-        assertEquals("en-EN", claims.get(0).getDisplay().get(0).getLocale());
+        assertEquals(1, claims.getFirst().getPath().size());
+        assertEquals("given_name", claims.getFirst().getPath().getFirst());
+        assertTrue(claims.getFirst().isMandatory());
+        assertEquals(1, claims.getFirst().getDisplay().size());
+        assertEquals("First Name", claims.getFirst().getDisplay().getFirst().getName());
+        assertEquals("en-EN", claims.getFirst().getDisplay().getFirst().getLocale());
 
         assertEquals(1, claims.get(1).getPath().size());
-        assertEquals("family_name", claims.get(1).getPath().get(0));
+        assertEquals("family_name", claims.get(1).getPath().getFirst());
         assertFalse(claims.get(1).isMandatory());
-        assertEquals("Nachname", claims.get(1).getDisplay().get(0).getName());
-        assertEquals("de-DE", claims.get(1).getDisplay().get(0).getLocale());
+        assertEquals("Nachname", claims.get(1).getDisplay().getFirst().getName());
+        assertEquals("de-DE", claims.get(1).getDisplay().getFirst().getLocale());
 
         assertEquals(1, claims.get(2).getPath().size());
-        assertEquals("email", claims.get(2).getPath().get(0));
+        assertEquals("email", claims.get(2).getPath().getFirst());
         assertTrue(claims.get(2).isMandatory());
-        assertEquals("E-Mail", claims.get(2).getDisplay().get(0).getName());
-        assertEquals("en-EN", claims.get(2).getDisplay().get(0).getLocale());
+        assertEquals("E-Mail", claims.get(2).getDisplay().getFirst().getName());
+        assertEquals("en-EN", claims.get(2).getDisplay().getFirst().getLocale());
     }
 }

@@ -74,7 +74,7 @@ public class RequiredActionUpdateEmailTest extends AbstractRequiredActionUpdateE
         // login using another session
         configureRequiredActionsToUser("test-user@localhost");
         UserResource testUser = managedRealm.admin().users().get(findUser("test-user@localhost").getId());
-        OAuthClient oauth2 = oauth.newConfig().driver(driver2);;
+        OAuthClient oauth2 = oauth.newConfig().driver(driver2);
         oauth2.doLogin("test-user@localhost", "password");
         EventRepresentation event1 = EventAssertion.expectLoginSuccess(events.poll()).getEvent();
         assertEquals(1, testUser.getUserSessions().size());
@@ -97,7 +97,7 @@ public class RequiredActionUpdateEmailTest extends AbstractRequiredActionUpdateE
         List<UserSessionRepresentation> sessions = testUser.getUserSessions();
         if (logoutOtherSessions) {
             assertEquals(1, sessions.size());
-            assertEquals(event2.getSessionId(), sessions.iterator().next().getId());
+            assertEquals(event2.getSessionId(), sessions.getFirst().getId());
         } else {
             assertEquals(2, sessions.size());
             MatcherAssert.assertThat(sessions.stream().map(UserSessionRepresentation::getId).collect(Collectors.toList()),
@@ -248,7 +248,7 @@ public class RequiredActionUpdateEmailTest extends AbstractRequiredActionUpdateE
         assertEquals("Failed to send email, please try again later.", errorPage.getError());
         rep = testUser.toRepresentation();
         assertEquals(1, rep.getRequiredActions().size());
-        assertEquals(RequiredAction.UPDATE_EMAIL.name(), rep.getRequiredActions().get(0));
+        assertEquals(RequiredAction.UPDATE_EMAIL.name(), rep.getRequiredActions().getFirst());
         assertNull(Optional.ofNullable(rep.getAttributes()).orElse(Map.of()).get(UserModel.EMAIL_PENDING));
         assertNull(rep.getEmail());
     }

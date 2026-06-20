@@ -47,8 +47,8 @@ public abstract class AbstractLoginProtocolFactory implements LoginProtocolFacto
         factory.register(new ProviderEventListener() {
             @Override
             public void onEvent(ProviderEvent event) {
-                if (event instanceof ClientModel.ClientProtocolUpdatedEvent) {
-                    ClientModel client = ((ClientModel.ClientProtocolUpdatedEvent)event).getClient();
+                if (event instanceof ClientModel.ClientProtocolUpdatedEvent updatedEvent) {
+                    ClientModel client = updatedEvent.getClient();
                     addDefaultClientScopes(client.getRealm(), client);
                     addDefaults(client);
                 }

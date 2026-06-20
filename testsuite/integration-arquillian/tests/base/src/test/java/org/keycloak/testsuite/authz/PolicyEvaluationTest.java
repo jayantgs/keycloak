@@ -724,10 +724,10 @@ public class PolicyEvaluationTest extends AbstractAuthzTest {
         realmApi.update(realm);
         getCleanup(realm.getRealm()).addCleanup(() -> realm.setAdminPermissionsEnabled(false));
         ClientsResource clientsApi = realmApi.clients();
-        ClientRepresentation client = clientsApi.findByClientId("resource-server-test").get(0);
+        ClientRepresentation client = clientsApi.findByClientId("resource-server-test").getFirst();
         ClientResource clientApi = clientsApi.get(client.getId());
         AuthorizationResource authorizationApi = clientApi.authorization();
-        UserRepresentation user = realmApi.users().search("marta").get(0);
+        UserRepresentation user = realmApi.users().search("marta").getFirst();
         ResourceRepresentation resource = new ResourceRepresentation(KeycloakModelUtils.generateId());
         try (Response response = authorizationApi.resources().create(resource)) {
             assertEquals(201,  response.getStatus());

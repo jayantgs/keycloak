@@ -54,7 +54,7 @@ public class ExtensionsType {
      */
     @Deprecated
     public Element getElement() {
-        return (any.isEmpty()) ? null : (Element) any.get(0);
+        return (any.isEmpty()) ? null : (Element) any.getFirst();
     }
 
     /**
@@ -96,8 +96,8 @@ public class ExtensionsType {
         List<Element> output = new ArrayList<Element>();
 
         for (Object o : this.any) {
-            if (o instanceof Element) {
-                output.add((Element) o);
+            if (o instanceof Element element) {
+                output.add(element);
             }
         }
 
@@ -106,8 +106,8 @@ public class ExtensionsType {
 
     public EntityAttributes getEntityAttributes() {
         for (Object o : this.any) {
-            if (o instanceof EntityAttributes) {
-                return (EntityAttributes) o;
+            if (o instanceof EntityAttributes attributes) {
+                return attributes;
             }
         }
         return null;
@@ -115,8 +115,8 @@ public class ExtensionsType {
 
     public UIInfoType getUIInfo() {
         for (Object o : this.any) {
-            if (o instanceof UIInfoType) {
-                return (UIInfoType) o;
+            if (o instanceof UIInfoType type) {
+                return type;
             }
         }
         return null;

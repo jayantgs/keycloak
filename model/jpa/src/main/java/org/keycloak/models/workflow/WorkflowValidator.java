@@ -55,7 +55,7 @@ public class WorkflowValidator {
             if (restartSteps.size() > 1) {
                 throw new WorkflowInvalidStateException("Workflow can have only one restart step.");
             }
-            WorkflowStepRepresentation restartStep = restartSteps.get(0);
+            WorkflowStepRepresentation restartStep = restartSteps.getFirst();
             if (steps.indexOf(restartStep) != steps.size() - 1) {
                 throw new WorkflowInvalidStateException("Workflow restart step must be the last step.");
             }

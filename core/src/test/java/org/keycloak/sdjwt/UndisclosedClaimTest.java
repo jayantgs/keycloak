@@ -52,6 +52,6 @@ public class UndisclosedClaimTest {
 
         // Assert that the base64 URL encoded string from the object matches the
         // expected string
-        assertEquals(expected, undisclosedClaim.getDisclosureStrings().get(0));
+        assertEquals(expected, undisclosedClaim.getDisclosureStrings().getFirst());
     }
 }

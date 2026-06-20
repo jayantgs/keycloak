@@ -124,8 +124,8 @@ public class PolicyEvaluationCompositeRoleTest extends AbstractAuthzTest {
         testingClient.server().run(PolicyEvaluationCompositeRoleTest::setup);
 
         RealmResource realm = adminClient.realm(TEST);
-        String resourceServerId = realm.clients().findByClientId("myclient").get(0).getId();
-        UserRepresentation user = realm.users().search("user").get(0);
+        String resourceServerId = realm.clients().findByClientId("myclient").getFirst().getId();
+        UserRepresentation user = realm.users().search("user").getFirst();
 
         PolicyEvaluationRequest request = new PolicyEvaluationRequest();
         request.setUserId(user.getId());

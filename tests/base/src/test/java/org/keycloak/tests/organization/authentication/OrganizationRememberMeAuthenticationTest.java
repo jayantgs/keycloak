@@ -92,7 +92,7 @@ public class OrganizationRememberMeAuthenticationTest extends AbstractOrganizati
 
         List<UserSessionRepresentation> sessions = realm.admin().users().get(member.getId()).getUserSessions();
         assertEquals(1, sessions.size());
-        assertTrue(sessions.get(0).isRememberMe(),
+        assertTrue(sessions.getFirst().isRememberMe(),
                 "User session should have rememberMe enabled");
 
         EventRepresentation login1 = awaitNextEvent();
@@ -158,7 +158,7 @@ public class OrganizationRememberMeAuthenticationTest extends AbstractOrganizati
 
         List<UserSessionRepresentation> sessions = realm.admin().users().get(member.getId()).getUserSessions();
         assertEquals(1, sessions.size());
-        assertFalse(sessions.get(0).isRememberMe(),
+        assertFalse(sessions.getFirst().isRememberMe(),
                 "User session should not have rememberMe enabled");
 
         EventRepresentation login = awaitNextEvent();
@@ -202,7 +202,7 @@ public class OrganizationRememberMeAuthenticationTest extends AbstractOrganizati
         // Regression check: the select-organization round-trip must not wipe the rememberMe authNote.
         List<UserSessionRepresentation> sessions = realm.admin().users().get(member.getId()).getUserSessions();
         assertEquals(1, sessions.size());
-        assertTrue(sessions.get(0).isRememberMe(),
+        assertTrue(sessions.getFirst().isRememberMe(),
                 "rememberMe should survive the select-organization round-trip");
 
         EventRepresentation login = awaitNextEvent();

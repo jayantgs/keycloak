@@ -133,13 +133,13 @@ public class VerifyProfileTest extends AbstractChangeImportedUserPasswordsTest {
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        userId = adminClient.realm("test").users().search("login-test", true).get(0).getId();
-        user2Id = adminClient.realm("test").users().search("login-test2", true).get(0).getId();
-        user3Id = adminClient.realm("test").users().search("login-test3", true).get(0).getId();
-        user4Id = adminClient.realm("test").users().search("login-test4", true).get(0).getId();
-        user5Id = adminClient.realm("test").users().search("login-test5", true).get(0).getId();
-        user6Id = adminClient.realm("test").users().search("login-test6", true).get(0).getId();
-        userWithoutEmailId = adminClient.realm("test").users().search("login-nomail", true).get(0).getId();
+        userId = adminClient.realm("test").users().search("login-test", true).getFirst().getId();
+        user2Id = adminClient.realm("test").users().search("login-test2", true).getFirst().getId();
+        user3Id = adminClient.realm("test").users().search("login-test3", true).getFirst().getId();
+        user4Id = adminClient.realm("test").users().search("login-test4", true).getFirst().getId();
+        user5Id = adminClient.realm("test").users().search("login-test5", true).getFirst().getId();
+        user6Id = adminClient.realm("test").users().search("login-test6", true).getFirst().getId();
+        userWithoutEmailId = adminClient.realm("test").users().search("login-nomail", true).getFirst().getId();
     }
 
     @Rule
@@ -1140,7 +1140,7 @@ public class VerifyProfileTest extends AbstractChangeImportedUserPasswordsTest {
     public static UserRepresentation getUserByUsername(RealmResource testRealm, String username) {
         List<UserRepresentation> users = testRealm.users().search(username);
         if(users!=null && !users.isEmpty())
-            return users.get(0);
+            return users.getFirst();
         return null;
     }
 

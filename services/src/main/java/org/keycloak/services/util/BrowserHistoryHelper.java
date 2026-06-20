@@ -88,8 +88,7 @@ public abstract class BrowserHistoryHelper {
 
             // For now, handle just status 200 with String body. See if more is needed...
             Object entity = response.getEntity();
-            if (entity != null && entity instanceof String) {
-                String responseString = (String) entity;
+            if (entity != null && entity instanceof String responseString) {
 
                 URI lastExecutionURL = new AuthenticationFlowURLHelper(session, session.getContext().getRealm(), session.getContext().getUri()).getLastExecutionUrl(authSession);
 
@@ -152,8 +151,7 @@ public abstract class BrowserHistoryHelper {
             // For now, handle just status 200 with String body. See if more is needed...
             if (response.getStatus() == 200) {
                 Object entity = response.getEntity();
-                if (entity instanceof String) {
-                    String responseString = (String) entity;
+                if (entity instanceof String responseString) {
                     authSession.setAuthNote(CACHED_RESPONSE, responseString);
 
                     URI lastExecutionURL = new AuthenticationFlowURLHelper(session, session.getContext().getRealm(), session.getContext().getUri()).getLastExecutionUrl(authSession);

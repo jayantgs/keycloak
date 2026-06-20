@@ -256,8 +256,8 @@ public class RoleAdapter implements RoleModel, JpaModel<RoleEntity> {
     }
 
     private RoleEntity toRoleEntity(RoleModel model) {
-        if (model instanceof RoleAdapter) {
-            return ((RoleAdapter) model).getEntity();
+        if (model instanceof RoleAdapter adapter) {
+            return adapter.getEntity();
         }
         return em.getReference(RoleEntity.class, model.getId());
     }

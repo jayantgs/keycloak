@@ -66,7 +66,7 @@ public class OID4VCRefreshCredentialTest extends OID4VCIssuerTestBase {
         // Single issued-credential should be present
         List<IssuedVerifiableCredentialRepresentation> issuedCreds1 = testRealm.admin().users().get(user.getId()).verifiableCredentials().getIssuedCredentials();
         assertEquals(1, issuedCreds1.size(), "Single issued credential should be stored");
-        IssuedVerifiableCredentialRepresentation issuedCred1 = issuedCreds1.get(0);
+        IssuedVerifiableCredentialRepresentation issuedCred1 = issuedCreds1.getFirst();
 
         // Assert issued-credential ID matches
         OID4VCAuthorizationDetail authzDetailResponse1 = ctx.getAuthorizationDetail();
@@ -88,7 +88,7 @@ public class OID4VCRefreshCredentialTest extends OID4VCIssuerTestBase {
 
         List<IssuedVerifiableCredentialRepresentation> issuedCreds2 = testRealm.admin().users().get(user.getId()).verifiableCredentials().getIssuedCredentials();
         assertEquals(1, issuedCreds2.size(), "Single issued credential should be stored");
-        IssuedVerifiableCredentialRepresentation issuedCred2 = issuedCreds2.get(0);
+        IssuedVerifiableCredentialRepresentation issuedCred2 = issuedCreds2.getFirst();
 
         // Verify issuedAt and expiresAt did not changed for the stored issued-credential after refresh-token and obtain another VC
         assertEquals(issuedCred1.getId(), issuedCred2.getId());
@@ -116,7 +116,7 @@ public class OID4VCRefreshCredentialTest extends OID4VCIssuerTestBase {
     }
 
     protected void assertSuccessfulCredentialResponse(CredentialResponse credentialResponse) {
-        CredentialResponse.Credential credentialObj = credentialResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credentialResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
         IssuerSignedJWT issuerSignedJWT = SdJwtVP.of(credentialObj.getCredential().toString()).getIssuerSignedJWT();
         assertEquals(minimalJwtTypeCredentialScopeName, issuerSignedJWT.getPayload().get(CLAIM_NAME_VCT).asText());

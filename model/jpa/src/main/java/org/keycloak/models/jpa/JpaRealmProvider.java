@@ -180,7 +180,7 @@ public class JpaRealmProvider implements RealmProvider, ClientProvider, ClientSc
         List<String> entities = query.getResultList();
         if (entities.isEmpty()) return null;
         if (entities.size() > 1) throw new IllegalStateException("Should not be more than one realm with same name");
-        String id = query.getResultList().get(0);
+        String id = query.getResultList().getFirst();
 
         return session.realms().getRealm(id);
     }
@@ -271,7 +271,7 @@ public class JpaRealmProvider implements RealmProvider, ClientProvider, ClientSc
         query.setParameter("realm", realm.getId());
         List<String> roles = query.getResultList();
         if (roles.isEmpty()) return null;
-        return session.roles().getRoleById(realm, roles.get(0));
+        return session.roles().getRoleById(realm, roles.getFirst());
     }
 
     @Override
@@ -311,7 +311,7 @@ public class JpaRealmProvider implements RealmProvider, ClientProvider, ClientSc
         query.setParameter("client", client.getId());
         List<String> roles = query.getResultList();
         if (roles.isEmpty()) return null;
-        return session.roles().getRoleById(client.getRealm(), roles.get(0));
+        return session.roles().getRoleById(client.getRealm(), roles.getFirst());
     }
 
     @Override
@@ -538,7 +538,7 @@ public class JpaRealmProvider implements RealmProvider, ClientProvider, ClientSc
         if (groups.isEmpty()) return null;
         if (groups.size() > 1) throw new IllegalStateException("Should not be more than one Group with same name");
 
-        return session.groups().getGroupById(realm, groups.get(0));
+        return session.groups().getGroupById(realm, groups.getFirst());
     }
 
     @Override
@@ -982,7 +982,7 @@ public class JpaRealmProvider implements RealmProvider, ClientProvider, ClientSc
         query.setParameter("realm", realm.getId());
         List<String> results = query.getResultList();
         if (results.isEmpty()) return null;
-        String id = results.get(0);
+        String id = results.getFirst();
         return session.clients().getClientById(realm, id);
     }
 

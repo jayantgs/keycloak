@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.services.clientpolicy.ClientPoliciesUtil;
 
@@ -24,7 +23,7 @@ public class FileUtils {
         // first try to read the json configuration file from classpath
         InputStream is = ClientPoliciesUtil.class.getResourceAsStream("/" + fileName);
         if (is == null) {
-            Path path = Paths.get(System.getProperty("jboss.server.config.dir")).resolve(fileName);
+            Path path = Path.of(System.getProperty("jboss.server.config.dir")).resolve(fileName);
             if (!Files.isReadable(path)) {
                 throw new IOException(String.format("File \"%s\" does not exists under the config folder", path));
             }

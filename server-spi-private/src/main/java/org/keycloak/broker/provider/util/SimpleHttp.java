@@ -325,8 +325,8 @@ public class SimpleHttp {
         if (httpRequest instanceof HttpPost || httpRequest instanceof  HttpPut || httpRequest instanceof HttpPatch) {
             if (params != null) {
                 ((HttpEntityEnclosingRequestBase) httpRequest).setEntity(getFormEntityFromParameter());
-            } else if (entity instanceof HttpEntity) {
-                ((HttpEntityEnclosingRequestBase) httpRequest).setEntity((HttpEntity) entity);
+            } else if (entity instanceof HttpEntity httpEntity) {
+                ((HttpEntityEnclosingRequestBase) httpRequest).setEntity(httpEntity);
             } else if (entity != null) {
                 if (headers == null || !headers.containsKey(HttpHeaders.CONTENT_TYPE)) {
                     header(HttpHeaders.CONTENT_TYPE, "application/json");

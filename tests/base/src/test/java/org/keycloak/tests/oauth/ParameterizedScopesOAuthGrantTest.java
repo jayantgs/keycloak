@@ -141,7 +141,7 @@ public class ParameterizedScopesOAuthGrantTest {
                 .details(Details.CODE_ID, loginEvent.getDetails().get(Details.CODE_ID));
 
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(realm.admin(), DEFAULT_USERNAME);
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param1")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param1")));
 
         res = oauth.doRefreshTokenRequest(res.getRefreshToken());
         MatcherAssert.assertThat(List.of(res.getScope().split(" ")), Matchers.hasItems("foo-parameter-scope:param1"));
@@ -178,8 +178,8 @@ public class ParameterizedScopesOAuthGrantTest {
                 .details(Details.CODE_ID, loginEvent.getDetails().get(Details.CODE_ID));
 
         userConsents = AccountHelper.getUserConsents(realm.admin(), DEFAULT_USERNAME);
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param1")));
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param2")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param1")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param2")));
 
         res = oauth.doRefreshTokenRequest(res.getRefreshToken());
         MatcherAssert.assertThat(List.of(res.getScope().split(" ")), Matchers.hasItems("foo-parameter-scope:param1", "foo-parameter-scope:param2"));
@@ -238,7 +238,7 @@ public class ParameterizedScopesOAuthGrantTest {
                 .details(Details.CODE_ID, loginEvent.getDetails().get(Details.CODE_ID));
 
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(realm.admin(), DEFAULT_USERNAME);
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param1")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param1")));
 
         res = oauth.doRefreshTokenRequest(res.getRefreshToken());
         MatcherAssert.assertThat(List.of(res.getScope().split(" ")), Matchers.hasItems("foo-parameter-scope:param1"));
@@ -276,8 +276,8 @@ public class ParameterizedScopesOAuthGrantTest {
                 .details(Details.CODE_ID, loginEvent.getDetails().get(Details.CODE_ID));
 
         userConsents = AccountHelper.getUserConsents(realm.admin(), DEFAULT_USERNAME);
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param1")));
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param2")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param1")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param2")));
 
         res = oauth.doRefreshTokenRequest(res.getRefreshToken());
         MatcherAssert.assertThat(List.of(res.getScope().split(" ")), Matchers.hasItems("foo-parameter-scope:param1", "foo-parameter-scope:param2"));
@@ -402,7 +402,7 @@ public class ParameterizedScopesOAuthGrantTest {
 
         // assert consent is granted
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(realm.admin(), DEFAULT_USERNAME);
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param1")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().anyMatch(p -> p.equals("foo-parameter-scope:param1")));
 
         // do a refresh
         tokenRes = oauth.doRefreshTokenRequest(tokenRes.getRefreshToken());
@@ -459,7 +459,7 @@ public class ParameterizedScopesOAuthGrantTest {
 
         // assert consent is not granted as it always consent
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(realm.admin(), DEFAULT_USERNAME);
-        Assertions.assertTrue(((List) userConsents.get(0).get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param1")));
+        Assertions.assertTrue(((List) userConsents.getFirst().get("grantedClientScopes")).stream().noneMatch(p -> p.equals("foo-parameter-scope:param1")));
 
         // do a refresh
         tokenRes = oauth.doRefreshTokenRequest(tokenRes.getRefreshToken());

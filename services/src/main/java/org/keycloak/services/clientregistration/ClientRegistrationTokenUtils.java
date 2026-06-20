@@ -132,10 +132,10 @@ public class ClientRegistrationTokenUtils {
         jwt.audience(issuer);
 
         Set<String> webOriginsSet = webOrigins != null ? new HashSet<>(webOrigins) : null;
-        if (jwt instanceof InitialAccessToken) {
-            ((InitialAccessToken) jwt).setAllowedOrigins(webOriginsSet);
-        } else if (jwt instanceof RegistrationAccessToken) {
-            ((RegistrationAccessToken) jwt).setAllowedOrigins(webOriginsSet);
+        if (jwt instanceof InitialAccessToken token1) {
+            token1.setAllowedOrigins(webOriginsSet);
+        } else if (jwt instanceof RegistrationAccessToken token) {
+            token.setAllowedOrigins(webOriginsSet);
         }
 
         return session.tokens().encode(jwt);

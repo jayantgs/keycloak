@@ -17,7 +17,8 @@
 
 package org.keycloak.it.cli.dist;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
+
 
 import org.keycloak.config.database.Database;
 import org.keycloak.it.junit5.extension.CLIResult;
@@ -87,7 +88,7 @@ class BuildCommandDistTest {
     @Test
     @RawDistOnly(reason = "Raw is enough and we avoid issues with including custom conf file in the container")
     public void testFailInvalidOptionInConf(KeycloakRunner runner) {
-        CLIResult cliResult = runner.run(CONFIG_FILE_LONG_NAME + "=" + Paths.get("src/test/resources/BuildCommandDistTest/keycloak.conf").toAbsolutePath().normalize(), "build");
+        CLIResult cliResult = runner.run(CONFIG_FILE_LONG_NAME + "=" + Path.of("src/test/resources/BuildCommandDistTest/keycloak.conf").toAbsolutePath().normalize(), "build");
         cliResult.assertError("Invalid value for option 'kc.db' in keycloak.conf: foo. Expected values are: dev-file, dev-mem, mariadb, mssql, mysql, oracle, postgres");
     }
 

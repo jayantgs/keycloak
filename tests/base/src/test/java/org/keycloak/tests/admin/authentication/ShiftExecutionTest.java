@@ -47,16 +47,14 @@ public class ShiftExecutionTest extends AbstractAuthenticationTest {
         params.put("newName", "Copy of browser");
         Response response = authMgmtResource.copy("browser", params);
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.authCopyFlowPath("browser"), params, ResourceType.AUTH_FLOW);
-        try {
+        try (response) {
             Assertions.assertEquals(201, response.getStatus(), "Copy flow");
-        } finally {
-            response.close();
         }
 
         // get executions
         List<AuthenticationExecutionInfoRepresentation> executions = authMgmtResource.getExecutions("Copy of browser");
 
-        AuthenticationExecutionInfoRepresentation last = executions.get(executions.size() - 1);
+        AuthenticationExecutionInfoRepresentation last = executions.getLast();
         AuthenticationExecutionInfoRepresentation oneButLast = executions.get(executions.size() - 2);
 
         // Not possible to raisePriority of not-existent flow
@@ -104,7 +102,7 @@ public class ShiftExecutionTest extends AbstractAuthenticationTest {
     public void testBuiltinShiftNotAllowed() {
         List<AuthenticationExecutionInfoRepresentation> executions = authMgmtResource.getExecutions("browser");
 
-        AuthenticationExecutionInfoRepresentation last = executions.get(executions.size() - 1);
+        AuthenticationExecutionInfoRepresentation last = executions.getLast();
         AuthenticationExecutionInfoRepresentation oneButLast = executions.get(executions.size() - 2);
 
         // Not possible to raise - It's builtin flow

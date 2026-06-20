@@ -73,7 +73,7 @@ public interface LoginProtocol extends Provider {
         /**
          * Level of Authentication invalid or minimum not reached.
          */
-        LOA_INVALID;
+        LOA_INVALID
     }
 
     LoginProtocol setSession(KeycloakSession session);

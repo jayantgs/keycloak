@@ -196,7 +196,7 @@ public abstract class AbstractSamlAuthenticationHandler implements SamlAuthentic
             return failedTerminal();
         }
 
-        if (requestAbstractType instanceof LogoutRequestType) {
+        if (requestAbstractType instanceof LogoutRequestType logout) {
             if (deployment.getIDP().getSingleLogoutService().validateRequestSignature()) {
                 try {
                     validateSamlSignature(holder, postBinding, GeneralConstants.SAML_REQUEST_KEY);
@@ -205,7 +205,6 @@ public abstract class AbstractSamlAuthenticationHandler implements SamlAuthentic
                     return failedTerminal();
                 }
             }
-            LogoutRequestType logout = (LogoutRequestType) requestAbstractType;
             return logoutRequest(logout, relayState);
 
         } else {
@@ -324,10 +323,10 @@ public abstract class AbstractSamlAuthenticationHandler implements SamlAuthentic
 
     private String getMessageSigningKeyId(SAML2Object doc) {
         final ExtensionsType extensions;
-        if (doc instanceof RequestAbstractType) {
-            extensions = ((RequestAbstractType) doc).getExtensions();
-        } else if (doc instanceof StatusResponseType) {
-            extensions = ((StatusResponseType) doc).getExtensions();
+        if (doc instanceof RequestAbstractType type1) {
+            extensions = type1.getExtensions();
+        } else if (doc instanceof StatusResponseType type) {
+            extensions = type.getExtensions();
         } else {
             return null;
         }
@@ -382,7 +381,7 @@ public abstract class AbstractSamlAuthenticationHandler implements SamlAuthentic
             assertionElement = isAssertionEncrypted
                     ? AssertionUtil.decryptAssertion(responseType, deployment.getDecryptionKey())
                     : AssertionUtil.getAssertionElement(responseHolder);
-            assertion = responseType.getAssertions().get(0).getAssertion();
+            assertion = responseType.getAssertions().getFirst().getAssertion();
             ConditionsValidator.Builder cvb = new ConditionsValidator.Builder(assertion.getID(), assertion.getConditions(), destinationValidator);
             SubjectConfirmationDataValidator.Builder scdvb = new SubjectConfirmationDataValidator.Builder(assertion.getID(), getSubjectConfirmationData(assertion), destinationValidator)
                     .clockSkewInMillis(deployment.getIDP().getAllowedClockSkew());
@@ -433,8 +432,7 @@ public abstract class AbstractSamlAuthenticationHandler implements SamlAuthentic
 
         Set<StatementAbstractType> statements = assertion.getStatements();
         for (StatementAbstractType statement : statements) {
-            if (statement instanceof AttributeStatementType) {
-                AttributeStatementType attributeStatement = (AttributeStatementType) statement;
+            if (statement instanceof AttributeStatementType attributeStatement) {
                 List<AttributeStatementType.ASTChoiceType> attList = attributeStatement.getAttributes();
                 for (AttributeStatementType.ASTChoiceType obj : attList) {
                     AttributeType attr = obj.getAttribute();
@@ -488,8 +486,8 @@ public abstract class AbstractSamlAuthenticationHandler implements SamlAuthentic
 
         AuthnStatementType authn = null;
         for (Object statement : assertion.getStatements()) {
-            if (statement instanceof AuthnStatementType) {
-                authn = (AuthnStatementType) statement;
+            if (statement instanceof AuthnStatementType type) {
+                authn = type;
                 break;
             }
         }
@@ -588,13 +586,11 @@ public abstract class AbstractSamlAuthenticationHandler implements SamlAuthentic
     private String getAttributeValue(Object attrValue) {
         if (attrValue == null) {
             return "";
-        } else if (attrValue instanceof String) {
-            return (String) attrValue;
-        } else if (attrValue instanceof Node) {
-            Node roleNode = (Node) attrValue;
+        } else if (attrValue instanceof String string) {
+            return string;
+        } else if (attrValue instanceof Node roleNode) {
             return roleNode.getFirstChild().getNodeValue();
-        } else if (attrValue instanceof NameIDType) {
-            NameIDType nameIdType = (NameIDType) attrValue;
+        } else if (attrValue instanceof NameIDType nameIdType) {
             return nameIdType.getValue();
         } else {
             log.warn("Unable to extract unknown SAML assertion attribute value type: " + attrValue.getClass().getName());

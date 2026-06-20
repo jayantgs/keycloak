@@ -136,27 +136,23 @@ public class InfinispanPublicKeyStorageProviderFactory implements PublicKeyStora
     private SessionAndKeyHolder getCacheKeyToInvalidate(ProviderEvent event) {
         ArrayList<String> cacheKeys = new ArrayList<>();
         String cacheKey = null;
-        if (event instanceof ClientModel.ClientUpdatedEvent) {
-            ClientModel.ClientUpdatedEvent eventt = (ClientModel.ClientUpdatedEvent) event;
+        if (event instanceof ClientModel.ClientUpdatedEvent eventt) {
             cacheKey = PublicKeyStorageUtils.getClientModelCacheKey(eventt.getUpdatedClient().getRealm().getId(), eventt.getUpdatedClient().getId(), JWK.Use.SIG);
             cacheKeys.add(cacheKey);
             cacheKey = PublicKeyStorageUtils.getClientModelCacheKey(eventt.getUpdatedClient().getRealm().getId(), eventt.getUpdatedClient().getId(), JWK.Use.ENCRYPTION);
             cacheKeys.add(cacheKey);
             return new SessionAndKeyHolder(eventt.getKeycloakSession(), cacheKeys);
-        } else if (event instanceof ClientModel.ClientRemovedEvent) {
-            ClientModel.ClientRemovedEvent eventt = (ClientModel.ClientRemovedEvent) event;
+        } else if (event instanceof ClientModel.ClientRemovedEvent eventt) {
             cacheKey = PublicKeyStorageUtils.getClientModelCacheKey(eventt.getClient().getRealm().getId(), eventt.getClient().getId(), JWK.Use.SIG);
             cacheKeys.add(cacheKey);
             cacheKey = PublicKeyStorageUtils.getClientModelCacheKey(eventt.getClient().getRealm().getId(), eventt.getClient().getId(), JWK.Use.ENCRYPTION);
             cacheKeys.add(cacheKey);
             return new SessionAndKeyHolder(eventt.getKeycloakSession(), cacheKeys);
-        } else if (event instanceof RealmModel.IdentityProviderUpdatedEvent) {
-            RealmModel.IdentityProviderUpdatedEvent eventt = (RealmModel.IdentityProviderUpdatedEvent) event;
+        } else if (event instanceof RealmModel.IdentityProviderUpdatedEvent eventt) {
             cacheKey = PublicKeyStorageUtils.getIdpModelCacheKey(eventt.getRealm().getId(), eventt.getUpdatedIdentityProvider().getInternalId());
             cacheKeys.add(cacheKey);
             return new SessionAndKeyHolder(eventt.getKeycloakSession(), cacheKeys);
-        } else if (event instanceof RealmModel.IdentityProviderRemovedEvent) {
-            RealmModel.IdentityProviderRemovedEvent eventt = (RealmModel.IdentityProviderRemovedEvent) event;
+        } else if (event instanceof RealmModel.IdentityProviderRemovedEvent eventt) {
             cacheKey = PublicKeyStorageUtils.getIdpModelCacheKey(eventt.getRealm().getId(), eventt.getRemovedIdentityProvider().getInternalId());
             cacheKeys.add(cacheKey);
             return new SessionAndKeyHolder(eventt.getKeycloakSession(), cacheKeys);

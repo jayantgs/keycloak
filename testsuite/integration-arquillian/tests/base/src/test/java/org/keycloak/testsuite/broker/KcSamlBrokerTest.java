@@ -226,7 +226,7 @@ public final class KcSamlBrokerTest extends AbstractAdvancedBrokerTest {
 
         logInAsUserInIDPForFirstTime();
 
-        String consUserId = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).iterator().next().getId();
+        String consUserId = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).getFirst().getId();
         UserResource userResourceCons = adminClient.realm(bc.consumerRealmName()).users().get(consUserId);
 
         Set<String> currentRoles = userResourceCons.roles().realmLevel().listAll().stream()
@@ -332,7 +332,7 @@ public final class KcSamlBrokerTest extends AbstractAdvancedBrokerTest {
                         assertThat(ob, org.keycloak.testsuite.util.Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
                         ResponseType resp = (ResponseType) ob;
 
-                        Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+                        Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
                         AttributeStatementType attributeType = (AttributeStatementType) statements.stream()
                                 .filter(statement -> statement instanceof AttributeStatementType)
@@ -342,7 +342,7 @@ public final class KcSamlBrokerTest extends AbstractAdvancedBrokerTest {
                         attr.addAttributeValue(null);
 
                         attributeType.addAttribute(new AttributeStatementType.ASTChoiceType(attr));
-                        resp.getAssertions().get(0).getAssertion().addStatement(attributeType);
+                        resp.getAssertions().getFirst().getAssertion().addStatement(attributeType);
 
                         return ob;
                     })

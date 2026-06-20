@@ -106,15 +106,15 @@ public class ImportedRsaKeyProviderTest {
 
         assertEquals(kid, keys.getActive().get(algorithm));
 
-        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().get(0);
+        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().getFirst();
 
         assertEquals(id, key.getProviderId());
         assertEquals(AlgorithmType.RSA.name(), key.getType());
         assertEquals(priority, key.getProviderPriority());
         assertEquals(kid, key.getKid());
-        assertEquals(PemUtils.encodeKey(keyPair.getPublic()), keys.getKeys().get(0).getPublicKey());
+        assertEquals(PemUtils.encodeKey(keyPair.getPublic()), keys.getKeys().getFirst().getPublicKey());
         assertEquals(keyPair.getPublic(), PemUtils.decodeCertificate(key.getCertificate()).getPublicKey());
-        assertEquals(keyUse, keys.getKeys().get(0).getUse());
+        assertEquals(keyUse, keys.getKeys().getFirst().getUse());
     }
 
     @Test
@@ -149,9 +149,9 @@ public class ImportedRsaKeyProviderTest {
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
 
-        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().get(0);
+        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().getFirst();
         assertEquals(certificatePem, key.getCertificate());
-        assertEquals(keyUse, keys.getKeys().get(0).getUse());
+        assertEquals(keyUse, keys.getKeys().getFirst().getUse());
     }
 
     @Test
@@ -290,7 +290,7 @@ public class ImportedRsaKeyProviderTest {
 
         KeysMetadataRepresentation keys = realm.admin().keys().getKeyMetadata();
 
-        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().get(0);
+        KeysMetadataRepresentation.KeyMetadataRepresentation key = keys.getKeys().getFirst();
         assertEquals(certificatePem, key.getCertificate());
         assertEquals(KeyUse.SIG, key.getUse());
         assertEquals(KeyStatus.ACTIVE.name(), key.getStatus());
@@ -298,7 +298,7 @@ public class ImportedRsaKeyProviderTest {
         timeOffSet.set(3610);
 
         keys = realm.admin().keys().getKeyMetadata();
-        key = keys.getKeys().get(0);
+        key = keys.getKeys().getFirst();
         assertEquals(KeyStatus.PASSIVE.name(), key.getStatus());
     }
 

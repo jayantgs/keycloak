@@ -39,7 +39,7 @@ public class ReflectionUtils {
                 }
 
                 if (methods.stream().noneMatch(e -> e.getName().equals(m.getName()) && Arrays.equals(e.getParameterTypes(), m.getParameterTypes()))) {
-                    methods.add(0, m);
+                    methods.addFirst(m);
                 }
             }
         }

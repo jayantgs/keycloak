@@ -64,7 +64,7 @@ public class BlankAttributeValidator implements SimpleValidator {
             return context;
         }
 
-        String value = values.isEmpty() ? null: values.get(0);
+        String value = values.isEmpty() ? null: values.getFirst();
 
         if ((failOnNull || value != null) && Validation.isBlank(value)) {
             context.addError(new ValidationError(ID, inputHint, config.getStringOrDefault(CFG_ERROR_MESSAGE, AttributeRequiredByMetadataValidator.ERROR_USER_ATTRIBUTE_REQUIRED)));

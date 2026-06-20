@@ -76,30 +76,30 @@ public class Assert extends Assertions {
     }
 
     private static String name(Object o1) {
-        if (o1 instanceof String) {
-            return (String) o1;
-        } else if (o1 instanceof RealmRepresentation) {
-            return ((RealmRepresentation) o1).getRealm();
-        } else if (o1 instanceof ClientRepresentation) {
-            return ((ClientRepresentation) o1).getClientId();
-        } else if (o1 instanceof IdentityProviderRepresentation) {
-            return ((IdentityProviderRepresentation) o1).getAlias();
-        } else if (o1 instanceof RoleRepresentation) {
-            return ((RoleRepresentation) o1).getName();
-        } else if (o1 instanceof UserRepresentation) {
-            return ((UserRepresentation) o1).getUsername();
-        } else if (o1 instanceof UserFederationProviderFactoryRepresentation) {
-            return ((UserFederationProviderFactoryRepresentation) o1).getId();
-        } else if (o1 instanceof GroupRepresentation) {
-            return ((GroupRepresentation) o1).getName();
-        } else if (o1 instanceof ComponentRepresentation) {
-            return ((ComponentRepresentation) o1).getName();
-        } else if (o1 instanceof ClientScopeRepresentation) {
-            return ((ClientScopeRepresentation) o1).getName();
-        } else if (o1 instanceof ThemeInfoRepresentation) {
-            return ((ThemeInfoRepresentation) o1).getName();
-        } else if (o1 instanceof UserProfileAttributeMetadata) {
-            return ((UserProfileAttributeMetadata) o1).getName();
+        if (o1 instanceof String string) {
+            return string;
+        } else if (o1 instanceof RealmRepresentation representation9) {
+            return representation9.getRealm();
+        } else if (o1 instanceof ClientRepresentation representation8) {
+            return representation8.getClientId();
+        } else if (o1 instanceof IdentityProviderRepresentation representation7) {
+            return representation7.getAlias();
+        } else if (o1 instanceof RoleRepresentation representation6) {
+            return representation6.getName();
+        } else if (o1 instanceof UserRepresentation representation5) {
+            return representation5.getUsername();
+        } else if (o1 instanceof UserFederationProviderFactoryRepresentation representation4) {
+            return representation4.getId();
+        } else if (o1 instanceof GroupRepresentation representation3) {
+            return representation3.getName();
+        } else if (o1 instanceof ComponentRepresentation representation2) {
+            return representation2.getName();
+        } else if (o1 instanceof ClientScopeRepresentation representation1) {
+            return representation1.getName();
+        } else if (o1 instanceof ThemeInfoRepresentation representation) {
+            return representation.getName();
+        } else if (o1 instanceof UserProfileAttributeMetadata metadata) {
+            return metadata.getName();
         }
 
         throw new IllegalArgumentException();

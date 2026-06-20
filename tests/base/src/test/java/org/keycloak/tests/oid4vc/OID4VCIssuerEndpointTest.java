@@ -329,9 +329,9 @@ public abstract class OID4VCIssuerEndpointTest extends OID4VCIssuerTestBase {
                             new TypeReference<>() {}
                     );
                     if (!authDetailsResponse.isEmpty() &&
-                            authDetailsResponse.get(0).getCredentialIdentifiers() != null &&
-                            !authDetailsResponse.get(0).getCredentialIdentifiers().isEmpty()) {
-                        credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+                            authDetailsResponse.getFirst().getCredentialIdentifiers() != null &&
+                            !authDetailsResponse.getFirst().getCredentialIdentifiers().isEmpty()) {
+                        credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
                     }
                 }
             } catch (Exception e) {
@@ -391,7 +391,7 @@ public abstract class OID4VCIssuerEndpointTest extends OID4VCIssuerTestBase {
             assertFalse(credentialResponse.getCredentials().isEmpty(), "The credentials array should not be empty.");
 
             // Get the first credential from the array (maintaining compatibility with single credential tests)
-            CredentialResponse.Credential credentialObj = credentialResponse.getCredentials().get(0);
+            CredentialResponse.Credential credentialObj = credentialResponse.getCredentials().getFirst();
             assertNotNull(credentialObj, "The first credential in the array should not be null.");
 
             JsonWebToken jsonWebToken = TokenVerifier.create((String) credentialObj.getCredential(), JsonWebToken.class).getToken();

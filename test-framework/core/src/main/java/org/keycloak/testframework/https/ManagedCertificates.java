@@ -7,7 +7,6 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.security.KeyPair;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
@@ -185,7 +184,7 @@ public class ManagedCertificates {
         }
 
         try {
-            return Paths.get(url.toURI());
+            return Path.of(url.toURI());
         } catch (URISyntaxException e) {
             throw new IllegalArgumentException("Error loading keystore:" + path, e);
         }

@@ -22,7 +22,6 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.testsuite.arquillian.ContainerInfo;
 import org.keycloak.testsuite.auth.page.login.LoginActions;
@@ -123,13 +122,13 @@ public abstract class AbstractAdapterClusteredTest extends AbstractServletsAdapt
     }
 
     protected void prepareServerDirectory(String baseDir, String targetSubdirectory) throws IOException {
-        Path path = Paths.get(System.getProperty("app.server.home"), targetSubdirectory);
+        Path path = Path.of(System.getProperty("app.server.home"), targetSubdirectory);
         File targetSubdirFile = path.toFile();
         FileUtils.deleteDirectory(targetSubdirFile);
         FileUtils.forceMkdir(targetSubdirFile);
         //workaround for WFARQ-44
-        FileUtils.copyDirectory(Paths.get(System.getProperty("app.server.home"), baseDir, "deployments").toFile(), new File(targetSubdirFile, "deployments"));
-        FileUtils.copyDirectory(Paths.get(System.getProperty("app.server.home"), baseDir, "configuration").toFile(), new File(targetSubdirFile, "configuration"));
+        FileUtils.copyDirectory(Path.of(System.getProperty("app.server.home"), baseDir, "deployments").toFile(), new File(targetSubdirFile, "deployments"));
+        FileUtils.copyDirectory(Path.of(System.getProperty("app.server.home"), baseDir, "configuration").toFile(), new File(targetSubdirFile, "configuration"));
     }
 
     @After

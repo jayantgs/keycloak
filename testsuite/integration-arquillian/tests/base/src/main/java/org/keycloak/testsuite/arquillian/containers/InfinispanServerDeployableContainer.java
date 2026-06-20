@@ -203,7 +203,7 @@ public class InfinispanServerDeployableContainer implements DeployableContainer<
         if (pidFile == null) {
             throw new IllegalStateException(String.format("Unable to find PID file '%s'", pidFile));
         }
-        return Long.parseLong(Files.readAllLines(pidFile.toPath()).get(0).trim());
+        return Long.parseLong(Files.readAllLines(pidFile.toPath()).getFirst().trim());
     }
 
     /**

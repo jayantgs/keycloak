@@ -1485,7 +1485,7 @@ public class SsfTransmitterStreamManagementTests {
         if (clients.isEmpty()) {
             return null;
         }
-        return clients.get(0);
+        return clients.getFirst();
     }
 
     /**

@@ -264,15 +264,11 @@ public class AvailableRoleMappingResource extends RoleMappingResource {
     }
 
     private boolean canPerformOnAllClients(String scope) {
-        switch (scope) {
-            case MAP_ROLES:
-                return auth.clients().canMapRoles(null);
-            case MAP_ROLES_COMPOSITE:
-                return auth.clients().canMapCompositeRoles(null);
-            case MAP_ROLES_CLIENT_SCOPE:
-                return auth.clients().canMapClientScopeRoles(null);
-            default:
-                return false;
-        }
+        return switch (scope) {
+            case MAP_ROLES -> auth.clients().canMapRoles(null);
+            case MAP_ROLES_COMPOSITE -> auth.clients().canMapCompositeRoles(null);
+            case MAP_ROLES_CLIENT_SCOPE -> auth.clients().canMapClientScopeRoles(null);
+            default -> false;
+        };
     }
 }

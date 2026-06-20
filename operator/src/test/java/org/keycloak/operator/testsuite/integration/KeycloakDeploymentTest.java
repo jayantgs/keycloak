@@ -180,7 +180,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                 .during(Duration.ofSeconds(15)) // check if the Deployment is stable
                 .untilAsserted(() -> {
                     var c = k8sclient.apps().statefulSets().inNamespace(namespace).withName(deploymentName).get()
-                            .getSpec().getTemplate().getSpec().getContainers().get(0);
+                            .getSpec().getTemplate().getSpec().getContainers().getFirst();
                     assertThat(c.getImage()).isEqualTo("quay.io/keycloak/non-existing-keycloak");
                     // additionalOptions should not override the first-class
                     assertThat(c.getEnv().stream()
@@ -230,7 +230,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                             .getTemplate()
                             .getSpec()
                             .getContainers()
-                            .get(0);
+                            .getFirst();
 
                     assertThat(firstKCContainer.getEnv().stream()
                             .filter(oneEnvVar -> oneEnvVar.getName().equalsIgnoreCase(healthEnvVar.getName())))
@@ -280,7 +280,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                 .editContainer(0).addToEnv(0, flandersEnvVar).endContainer().endSpec().endTemplate().build(); // deep copy
 
         // managed changes
-        deployment.getSpec().getTemplate().getSpec().getContainers().get(0).setEnv(List.of(flandersEnvVar));
+        deployment.getSpec().getTemplate().getSpec().getContainers().getFirst().setEnv(List.of(flandersEnvVar));
         String originalAnnotationValue = deployment.getMetadata().getAnnotations().put(WatchedResourcesTest.KEYCLOAK_WATCHING_ANNOTATION, "not-right");
 
         deployment.getMetadata().setResourceVersion(null);
@@ -529,7 +529,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                 .list()
                 .getItems();
 
-        assertThat(pods.get(0).getSpec().getContainers().get(0).getArgs()).endsWith("--verbose", "start", "--optimized");
+        assertThat(pods.getFirst().getSpec().getContainers().getFirst().getArgs()).endsWith("--verbose", "start", "--optimized");
     }
 
     @Test
@@ -552,9 +552,9 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                 .list()
                 .getItems();
 
-        assertThat(pods.get(0).getSpec().getContainers().get(0).getArgs()).endsWith("--verbose", "start", "--optimized");
-        assertThat(pods.get(0).getSpec().getImagePullSecrets().size()).isEqualTo(1);
-        assertThat(pods.get(0).getSpec().getImagePullSecrets().get(0).getName()).isEqualTo(imagePullSecretName);
+        assertThat(pods.getFirst().getSpec().getContainers().getFirst().getArgs()).endsWith("--verbose", "start", "--optimized");
+        assertThat(pods.getFirst().getSpec().getImagePullSecrets().size()).isEqualTo(1);
+        assertThat(pods.getFirst().getSpec().getImagePullSecrets().getFirst().getName()).isEqualTo(imagePullSecretName);
     }
 
     @Test
@@ -609,7 +609,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                 .list()
                 .getItems();
 
-        assertTrue(pods.get(0).getSpec().getContainers().get(0).getReadinessProbe().getHttpGet().getPath().contains("foobar"));
+        assertTrue(pods.getFirst().getSpec().getContainers().getFirst().getReadinessProbe().getHttpGet().getPath().contains("foobar"));
     }
 
     @Test
@@ -641,7 +641,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                 .list()
                 .getItems();
 
-        assertTrue(pods.get(0).getSpec().getContainers().get(0).getReadinessProbe().getHttpGet().getPath().contains("barfoo"));
+        assertTrue(pods.getFirst().getSpec().getContainers().getFirst().getReadinessProbe().getHttpGet().getPath().contains("barfoo"));
     }
 
     @Test
@@ -657,7 +657,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
 
         var updateCondition = k8sclient.resource(kc).informOnCondition(kcs -> {
             try {
-                assertKeycloakStatusCondition(kcs.get(0), KeycloakStatusCondition.READY, false, null);
+                assertKeycloakStatusCondition(kcs.getFirst(), KeycloakStatusCondition.READY, false, null);
                 return true;
             } catch (AssertionError e) {
                 return false;
@@ -676,7 +676,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
                 .untilAsserted(() -> {
                     var sts = stsGetter.get();
                     assertEquals(kc.getSpec().getInstances(), sts.getSpec().getReplicas()); // just checking specs as we're using a non-existing image
-                    assertEquals(newImage, sts.getSpec().getTemplate().getSpec().getContainers().get(0).getImage());
+                    assertEquals(newImage, sts.getSpec().getTemplate().getSpec().getContainers().getFirst().getImage());
 
                     var currentKc = k8sclient.resources(Keycloak.class)
                             .inNamespace(namespace).withName(kc.getMetadata().getName()).get();
@@ -727,11 +727,11 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
         assertThat(pods).isNotNull();
         assertThat(pods).isNotEmpty();
 
-        var containers = pods.get(0).getSpec().getContainers();
+        var containers = pods.getFirst().getSpec().getContainers();
         assertThat(containers).isNotNull();
         assertThat(containers).isNotEmpty();
 
-        var resources = containers.get(0).getResources();
+        var resources = containers.getFirst().getResources();
         assertThat(resources).isNotNull();
 
         var requests = resources.getRequests();
@@ -760,11 +760,11 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
         assertThat(pods).isNotNull();
         assertThat(pods).isNotEmpty();
 
-        var containers = pods.get(0).getSpec().getContainers();
+        var containers = pods.getFirst().getSpec().getContainers();
         assertThat(containers).isNotNull();
         assertThat(containers).isNotEmpty();
 
-        var resources = containers.get(0).getResources();
+        var resources = containers.getFirst().getResources();
         assertThat(resources).isNotNull();
 
         var requests = resources.getRequests();
@@ -783,7 +783,7 @@ public class KeycloakDeploymentTest extends BaseOperatorTest {
         var pods = k8sclient.pods().inNamespace(namespace).withLabels(Constants.DEFAULT_LABELS).list().getItems();
         assertThat(pods).isNotNull();
         assertThat(pods).isNotEmpty();
-        assertThat(pods.get(0).getSpec().getAutomountServiceAccountToken()).isEqualTo(Boolean.FALSE);
+        assertThat(pods.getFirst().getSpec().getAutomountServiceAccountToken()).isEqualTo(Boolean.FALSE);
     }
     private void handleFakeImagePullSecretCreation(Keycloak keycloakCR,
                                                    String secretDescriptorFilename) {

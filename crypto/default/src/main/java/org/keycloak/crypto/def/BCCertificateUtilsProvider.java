@@ -130,17 +130,13 @@ public class BCCertificateUtilsProvider implements CertificateUtilsProvider {
             certGen.addExtension(Extension.basicConstraints, true, new BasicConstraints(0));
 
             // Content Signer
-            ContentSigner sigGen;
-            switch (caCert.getPublicKey().getAlgorithm())
+            ContentSigner sigGen = switch (caCert.getPublicKey().getAlgorithm())
             {
-                case "EC":
-                    sigGen = new JcaContentSignerBuilder("SHA256WithECDSA").setProvider(BouncyIntegration.PROVIDER)
+                case "EC" -> new JcaContentSignerBuilder("SHA256WithECDSA").setProvider(BouncyIntegration.PROVIDER)
                                                                                .build(caPrivateKey);
-                    break;
-                default:
-                    sigGen = new JcaContentSignerBuilder("SHA256WithRSAEncryption").setProvider(BouncyIntegration.PROVIDER)
+                default -> new JcaContentSignerBuilder("SHA256WithRSAEncryption").setProvider(BouncyIntegration.PROVIDER)
                                                                                        .build(caPrivateKey);
-            }
+            };
 
             // Certificate
             return new JcaX509CertificateConverter().setProvider(BouncyIntegration.PROVIDER).getCertificate(certGen.build(sigGen));
@@ -314,11 +310,9 @@ public class BCCertificateUtilsProvider implements CertificateUtilsProvider {
             ContentSigner contentSigner = new JcaContentSignerBuilder("SHA256withRSA")
                     .setProvider(BouncyIntegration.PROVIDER)
                     .build(keyPair.getPrivate());
-            X509Certificate x509Certificate = new JcaX509CertificateConverter()
+            return new JcaX509CertificateConverter()
                     .setProvider(BouncyIntegration.PROVIDER)
                     .getCertificate(certGen.build(contentSigner));
-
-            return x509Certificate;
         } catch (CertificateException | OperatorCreationException e) {
             throw new IllegalStateException(e);
         }

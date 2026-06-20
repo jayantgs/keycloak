@@ -49,7 +49,7 @@ public class DefaultVaultRawSecret implements VaultRawSecret {
     private byte[] secretArray;
 
     public static VaultRawSecret forBuffer(Optional<ByteBuffer> buffer) {
-        if (buffer == null || ! buffer.isPresent()) {
+        if (buffer == null || buffer.isEmpty()) {
             return EMPTY_VAULT_SECRET;
         }
         return new DefaultVaultRawSecret(buffer.get());

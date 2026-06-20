@@ -249,7 +249,7 @@ public class PersistenceXmlDatasourcesTest {
         assertPersistenceXml(content, descriptors -> {
             assertNotNull(descriptors);
             assertThat(descriptors.size(), is(1));
-            var descriptor = descriptors.get(0);
+            var descriptor = descriptors.getFirst();
             assertNotNull(descriptor);
             asserts.accept(descriptor);
         });

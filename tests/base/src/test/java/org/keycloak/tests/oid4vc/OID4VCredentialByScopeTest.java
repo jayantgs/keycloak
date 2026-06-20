@@ -103,7 +103,7 @@ public class OID4VCredentialByScopeTest extends OID4VCIssuerTestBase {
         PredicateCredentialClientPolicy offerRequiredPolicy = VC_POLICY_CREDENTIAL_OFFER_REQUIRED;
 
         Function<List<Boolean>, Boolean> runner = (params) -> {
-            Boolean createOffer = params.get(0);
+            Boolean createOffer = params.getFirst();
             Boolean policyEnabled = params.get(1);
             Boolean scopeEnabled = params.get(2);
 
@@ -197,7 +197,7 @@ public class OID4VCredentialByScopeTest extends OID4VCIssuerTestBase {
     private void verifyCredentialResponse(OID4VCTestContext ctx, String expUser, CredentialResponse credResponse) throws Exception {
 
         String scope = ctx.getCredentialScope().getName();
-        CredentialResponse.Credential credentialObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
 
         JsonWebToken jsonWebToken = TokenVerifier.create((String) credentialObj.getCredential(), JsonWebToken.class).getToken();

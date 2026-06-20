@@ -202,7 +202,7 @@ public abstract class AbstractKerberosTest extends AbstractAuthTest {
         Assertions.assertEquals(302, spnegoResponse.getStatus());
 
         List<UserRepresentation> users = testRealmResource().users().search(expectedUsername, 0, 1);
-        String userId = users.get(0).getId();
+        String userId = users.getFirst().getId();
         EventAssertion.expectLoginSuccess(events.poll())
                 .clientId(clientId)
                 .userId(userId)
@@ -309,12 +309,12 @@ public abstract class AbstractKerberosTest extends AbstractAuthTest {
             if (expectedKerberosPrincipal == null) {
                 Assertions.assertNull(user.getAttributes().get(KerberosConstants.KERBEROS_PRINCIPAL));
             } else {
-                Assertions.assertEquals(expectedKerberosPrincipal, user.getAttributes().get(KerberosConstants.KERBEROS_PRINCIPAL).get(0));
+                Assertions.assertEquals(expectedKerberosPrincipal, user.getAttributes().get(KerberosConstants.KERBEROS_PRINCIPAL).getFirst());
             }
 
             if (updateProfileActionExpected) {
                 Assertions.assertEquals(UserModel.RequiredAction.UPDATE_PROFILE.toString(),
-                        user.getRequiredActions().iterator().next());
+                        user.getRequiredActions().getFirst());
             } else {
                 Assertions.assertTrue(user.getRequiredActions().isEmpty());
             }
@@ -367,7 +367,7 @@ public abstract class AbstractKerberosTest extends AbstractAuthTest {
         String parentId = testRealmResource().toRepresentation().getId();
         List<ComponentRepresentation> reps = testRealmResource().components().query(parentId, UserStorageProvider.class.getName());
         Assertions.assertEquals(1, reps.size());
-        ComponentRepresentation kerberosProvider = reps.get(0);
+        ComponentRepresentation kerberosProvider = reps.getFirst();
 
         updater.accept(kerberosProvider);
 

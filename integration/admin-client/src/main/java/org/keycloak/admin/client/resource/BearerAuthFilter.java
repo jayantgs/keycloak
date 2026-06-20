@@ -65,8 +65,7 @@ public class BearerAuthFilter implements ClientRequestFilter, ClientResponseFilt
                 return;
             }
             for (Object authHeader : authHeaders) {
-                if (authHeader instanceof String) {
-                    String headerValue = (String) authHeader;
+                if (authHeader instanceof String headerValue) {
                     String authHeaderPrefix = getAuthHeaderPrefix();
                     if (headerValue.startsWith(authHeaderPrefix)) {
                         String token = headerValue.substring( authHeaderPrefix.length() );

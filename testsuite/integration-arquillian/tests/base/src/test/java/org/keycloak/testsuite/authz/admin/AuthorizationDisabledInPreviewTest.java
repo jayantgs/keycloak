@@ -44,7 +44,7 @@ public class AuthorizationDisabledInPreviewTest extends AbstractClientTest {
     @Test
     @UncaughtServerErrorExpected
     public void testAuthzServicesRemoved() {
-        String id = testRealmResource().clients().findAll().get(0).getId();
+        String id = testRealmResource().clients().findAll().getFirst().getId();
         try {
             testRealmResource().clients().get(id).authorization().getSettings();
         } catch (ServerErrorException e) {

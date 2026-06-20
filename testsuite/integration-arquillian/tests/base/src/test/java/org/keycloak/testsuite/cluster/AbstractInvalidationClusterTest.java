@@ -159,9 +159,17 @@ public abstract class AbstractInvalidationClusterTest<T, TR> extends AbstractClu
                 String tf = ReflectionToStringBuilder.reflectionToString(testEntityOnFailNode, ToStringStyle.SHORT_PREFIX_STYLE);
                 String ts = ReflectionToStringBuilder.reflectionToString(testEntityOnSurvivorNode, ToStringStyle.SHORT_PREFIX_STYLE);
                 log.error(String.format(
-                        "\nEntity on fail node: \n%s\n"
-                        + "\nEntity on survivor node: \n%s\n"
-                        + "\nDifference: \n%s\n",
+                        """
+                        
+                        Entity on fail node:\s
+                        %s
+                        
+                        Entity on survivor node:\s
+                        %s
+                        
+                        Difference:\s
+                        %s
+                        """,
                         tf, ts, StringUtils.difference(tf, ts)));
             }
         }

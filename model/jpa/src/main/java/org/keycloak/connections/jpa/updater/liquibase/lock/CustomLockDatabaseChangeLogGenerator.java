@@ -49,8 +49,8 @@ public class CustomLockDatabaseChangeLogGenerator extends LockDatabaseChangeLogG
     public Sql[] generateSql(LockDatabaseChangeLogStatement statement, Database database, SqlGeneratorChain sqlGeneratorChain) {
 
         Sql selectForUpdateSql = generateSelectForUpdate(database,
-                (statement instanceof CustomLockDatabaseChangeLogStatement)?
-                        ((CustomLockDatabaseChangeLogStatement) statement).getId() : 1);
+                (statement instanceof CustomLockDatabaseChangeLogStatement cldcls)?
+                        cldcls.getId() : 1);
 
         return new Sql[] { selectForUpdateSql };
     }

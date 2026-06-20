@@ -177,13 +177,13 @@ public class GenericPolicyManagementTest extends AbstractAuthorizationTest {
                 .policies(null, "Permission A", null, null, null, true, null, "*", -1, -1);
         
         assertEquals(1, policies.size());
-        assertEquals(1, policies.get(0).getResourcesData().size());
+        assertEquals(1, policies.getFirst().getResourcesData().size());
 
         policies = authorization.policies()
                 .policies(null, "Permission A", null, null, null, true, null, null, -1, -1);
 
         assertEquals(1, policies.size());
-        assertNull(policies.get(0).getResourcesData());
+        assertNull(policies.getFirst().getResourcesData());
     }
 
     private PolicyResource createTestingPolicy() {
@@ -307,7 +307,7 @@ public class GenericPolicyManagementTest extends AbstractAuthorizationTest {
         assertTrue(associatedPolicies.stream().filter(associated -> associated.getId().equals(finalAssociatedPolicy.getId())).findFirst().isPresent());
         List<PolicyRepresentation> dependentPolicies = policies.policy(associatedPolicy.getId()).dependentPolicies();
         assertEquals(1, dependentPolicies.size());
-        assertEquals(dependentPolicy.getId(), dependentPolicies.get(0).getId());
+        assertEquals(dependentPolicy.getId(), dependentPolicies.getFirst().getId());
     }
 
     private void assertAssociatedResource(String resourceName, PolicyRepresentation policy) {

@@ -18,7 +18,7 @@
 package org.keycloak.it.cli.dist;
 
 import java.io.File;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import org.keycloak.it.junit5.extension.CLIResult;
 import org.keycloak.it.junit5.extension.DistributionTest;
@@ -87,7 +87,7 @@ public class StartDevCommandDistTest {
 
     @Test
     void testConfigKeystoreAbsolutePath(KeycloakRunner runner) {
-        CLIResult cliResult = runner.run("start-dev", "--config-keystore=" + Paths.get("src/test/resources/keystore").toAbsolutePath().normalize(),
+        CLIResult cliResult = runner.run("start-dev", "--config-keystore=" + Path.of("src/test/resources/keystore").toAbsolutePath().normalize(),
                 "--config-keystore-password=secret");
 
         // keytool -importpass -alias kc.log-level -keystore keystore -storepass secret -storetype PKCS12 -v (with "org.keycloak.timer:debug" as the stored password)

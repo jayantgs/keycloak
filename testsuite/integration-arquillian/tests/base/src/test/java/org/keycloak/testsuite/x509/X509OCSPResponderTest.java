@@ -19,7 +19,7 @@
 package org.keycloak.testsuite.x509;
 
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 import jakarta.ws.rs.core.Response;
 
@@ -106,7 +106,7 @@ public class X509OCSPResponderTest extends AbstractX509AuthenticationTest {
         String cfgId = createConfig(directGrantExecution.getId(), cfg);
         Assertions.assertNotNull(cfgId);
 
-        String keyStorePath = Paths.get(System.getProperty("client.certificate.keystore"))
+        String keyStorePath = Path.of(System.getProperty("client.certificate.keystore"))
                 .getParent().resolve("client-ca.jks").toString();
         String keyStorePassword = System.getProperty("client.certificate.keystore.passphrase");
         String trustStorePath = System.getProperty("client.truststore");
@@ -138,7 +138,7 @@ public class X509OCSPResponderTest extends AbstractX509AuthenticationTest {
         String cfgId = createConfig(directGrantExecution.getId(), cfg);
         Assertions.assertNotNull(cfgId);
 
-        String keyStorePath = Paths.get(System.getProperty("client.certificate.keystore"))
+        String keyStorePath = Path.of(System.getProperty("client.certificate.keystore"))
                 .getParent().resolve("test-user-cert-intermediary-ca.jks").toString();
         String keyStorePassword = System.getProperty("client.certificate.keystore.passphrase");
         String trustStorePath = System.getProperty("client.truststore");
@@ -171,7 +171,7 @@ public class X509OCSPResponderTest extends AbstractX509AuthenticationTest {
         String cfgId = createConfig(directGrantExecution.getId(), cfg);
         Assertions.assertNotNull(cfgId);
 
-        String keyStorePath = Paths.get(System.getProperty("client.certificate.keystore"))
+        String keyStorePath = Path.of(System.getProperty("client.certificate.keystore"))
                 .getParent().resolve("client-ca.jks").toString();
         String keyStorePassword = System.getProperty("client.certificate.keystore.passphrase");
         String trustStorePath = System.getProperty("client.truststore");

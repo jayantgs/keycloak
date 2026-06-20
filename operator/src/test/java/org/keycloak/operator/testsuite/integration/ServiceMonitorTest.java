@@ -93,7 +93,7 @@ public class ServiceMonitorTest extends BaseOperatorTest {
             var sm = getServiceMonitor(kc);
             assertThat(sm).isNotNull();
             assertThat(sm.getSpec().getEndpoints()).hasSize(1);
-            assertThat(sm.getSpec().getEndpoints().get(0).getPort()).isEqualTo("https");
+            assertThat(sm.getSpec().getEndpoints().getFirst().getPort()).isEqualTo("https");
         });
     }
 
@@ -115,8 +115,8 @@ public class ServiceMonitorTest extends BaseOperatorTest {
             var sm = getServiceMonitor(kc);
             assertThat(sm).isNotNull();
             assertThat(sm.getSpec().getEndpoints()).hasSize(1);
-            assertThat(sm.getSpec().getEndpoints().get(0).getInterval()).isEqualTo("1s");
-            assertThat(sm.getSpec().getEndpoints().get(0).getScrapeTimeout()).isEqualTo("2s");
+            assertThat(sm.getSpec().getEndpoints().getFirst().getInterval()).isEqualTo("1s");
+            assertThat(sm.getSpec().getEndpoints().getFirst().getScrapeTimeout()).isEqualTo("2s");
             assertEquals("bar", sm.getMetadata().getAnnotations().get("foo"));
             assertEquals("b", sm.getMetadata().getAnnotations().get("a"));
             assertEquals("bar", sm.getMetadata().getLabels().get("foo"));

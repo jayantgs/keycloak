@@ -117,8 +117,8 @@ public final class Build extends AbstractCommand {
         if (Environment.isWindows()) {
             ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
 
-            if (classLoader instanceof RunnerClassLoader) {
-                ((RunnerClassLoader) classLoader).resetInternalCaches();
+            if (classLoader instanceof RunnerClassLoader loader) {
+                loader.resetInternalCaches();
             }
         }
     }

@@ -58,7 +58,7 @@ public class OrganizationFederationTest extends AbstractOrganizationTest {
         List<UserRepresentation> users = managedRealm.admin().users().search("member");
 
         if (!users.isEmpty()) {
-            UserRepresentation member = users.get(0);
+            UserRepresentation member = users.getFirst();
             managedRealm.admin().users().get(member.getId()).remove();
         }
     }
@@ -124,7 +124,7 @@ public class OrganizationFederationTest extends AbstractOrganizationTest {
             Stream<OrganizationModel> memberOf = orgProvider.getByMember(member);
             List<OrganizationModel> results = memberOf.toList();
             assertEquals(1, results.size());
-            assertEquals("orga", results.get(0).getAlias());
+            assertEquals("orga", results.getFirst().getAlias());
         });
     }
 

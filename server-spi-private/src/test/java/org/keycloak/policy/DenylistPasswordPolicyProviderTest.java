@@ -3,7 +3,6 @@ package org.keycloak.policy;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.attribute.FileTime;
 
 import org.keycloak.policy.DenylistPasswordPolicyProviderFactory.FileBasedPasswordDenylist;
@@ -21,7 +20,7 @@ public class DenylistPasswordPolicyProviderTest {
     @Test
     public void testPasswordLookupIsCaseInsensitive() {
         FileBasedPasswordDenylist denylist =
-                new FileBasedPasswordDenylist(Paths.get("src/test/java/org/keycloak/policy"), "short_denylist.txt",
+                new FileBasedPasswordDenylist(Path.of("src/test/java/org/keycloak/policy"), "short_denylist.txt",
                         DenylistPasswordPolicyProviderFactory.DEFAULT_FALSE_POSITIVE_PROBABILITY,
                         DenylistPasswordPolicyProviderFactory.DEFAULT_CHECK_INTERVAL_SECONDS * 1000L);
 

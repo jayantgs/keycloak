@@ -196,7 +196,7 @@ public class JpaUserFederatedStorageProvider implements
             throw new IllegalStateException("More results found for identityProvider=" + link.getIdentityProvider() +
                     ", userId=" + link.getUserId() + ", results=" + results);
         } else {
-            return results.get(0);
+            return results.getFirst();
         }
     }
 
@@ -237,7 +237,7 @@ public class JpaUserFederatedStorageProvider implements
                 .setParameter("realmId", realm.getId())
                 .setParameter("identityProvider", socialProvider);
         List<BrokerLinkEntity> results = query.getResultList();
-        return results.size() > 0 ? results.get(0) : null;
+        return results.size() > 0 ? results.getFirst() : null;
     }
 
     @Override
@@ -353,7 +353,7 @@ public class JpaUserFederatedStorageProvider implements
         if (results.size() > 1) {
             throw new ModelException("More results found for user [" + userId + "] and client [" + clientId + "]");
         } else if (results.size() == 1) {
-            return results.get(0);
+            return results.getFirst();
         } else {
             return null;
         }
@@ -626,7 +626,7 @@ public class JpaUserFederatedStorageProvider implements
 
         //add in linkedlist to last position
         List<FederatedUserCredentialEntity> credentials = getStoredCredentialEntitiesStream(userId).collect(Collectors.toList());
-        int priority = credentials.isEmpty() ? JpaUserCredentialStore.PRIORITY_DIFFERENCE : credentials.get(credentials.size() - 1).getPriority() + JpaUserCredentialStore.PRIORITY_DIFFERENCE;
+        int priority = credentials.isEmpty() ? JpaUserCredentialStore.PRIORITY_DIFFERENCE : credentials.getLast().getPriority() + JpaUserCredentialStore.PRIORITY_DIFFERENCE;
         entity.setPriority(priority);
 
         em.persist(entity);
@@ -706,7 +706,7 @@ public class JpaUserFederatedStorageProvider implements
                 .setParameter("userId", userId);
         List<FederatedUserCredentialEntity> results = query.getResultList();
         if (results.isEmpty()) return null;
-        return toModel(results.get(0));
+        return toModel(results.getFirst());
     }
 
     @Override

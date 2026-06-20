@@ -168,12 +168,12 @@ public class LDAPAdminRestApiTest extends AbstractLDAPTest {
 
         // Trying to update LDAP_ID should fail (Updating existing attribute, which was present)
         user.getAttributes().remove("KERberos_principal");
-        user.getAttributes().get(LDAPConstants.LDAP_ID).remove(0);
+        user.getAttributes().get(LDAPConstants.LDAP_ID).removeFirst();
         user.getAttributes().get(LDAPConstants.LDAP_ID).add("123");
         updateUserExpectError(userRes, user);
 
         // Trying to delete LDAP_ID should fail (Removing attribute, which was present here already)
-        user.getAttributes().get(LDAPConstants.LDAP_ID).remove(0);
+        user.getAttributes().get(LDAPConstants.LDAP_ID).removeFirst();
         updateUserExpectError(userRes, user);
 
         user.getAttributes().remove(LDAPConstants.LDAP_ID);
@@ -183,7 +183,7 @@ public class LDAPAdminRestApiTest extends AbstractLDAPTest {
 
         // Trying to update LDAP_ENTRY_DN should fail
         user.getAttributes().put(LDAPConstants.LDAP_ID, origLdapId);
-        user.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN).remove(0);
+        user.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN).removeFirst();
         user.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN).add("ou=foo,dc=bar");
         updateUserExpectError(userRes, user);
 
@@ -243,7 +243,7 @@ public class LDAPAdminRestApiTest extends AbstractLDAPTest {
 
         String realmId = managedRealm.admin().toRepresentation().getId();
         List<ComponentRepresentation> storageProviders = managedRealm.admin().components().query(realmId, UserStorageProvider.class.getName());
-        ComponentRepresentation ldapProvider = storageProviders.get(0);
+        ComponentRepresentation ldapProvider = storageProviders.getFirst();
         List<String> originalUrl = ldapProvider.getConfig().get(LDAPConstants.CONNECTION_URL);
 
         getCleanup().addCleanup(() -> {
@@ -276,7 +276,7 @@ public class LDAPAdminRestApiTest extends AbstractLDAPTest {
 
         // fix the LDAP connection configuration and try again to update the user
         storageProviders = managedRealm.admin().components().query(realmId, UserStorageProvider.class.getName());
-        ComponentRepresentation ldapProviderValid = storageProviders.get(0);
+        ComponentRepresentation ldapProviderValid = storageProviders.getFirst();
         ldapProviderValid.getConfig().put(LDAPConstants.CONNECTION_URL, originalUrl);
         managedRealm.admin().components().component(ldapProviderValid.getId()).update(ldapProviderValid);
         user1 = userResource.toRepresentation();
@@ -362,7 +362,7 @@ public class LDAPAdminRestApiTest extends AbstractLDAPTest {
 
     private void enableSyncRegistration(RealmRepresentation realmRep, Boolean aFalse) {
         ComponentRepresentation ldapStorage = managedRealm.admin().components()
-                .query(realmRep.getId(), UserStorageProvider.class.getName()).get(0);
+                .query(realmRep.getId(), UserStorageProvider.class.getName()).getFirst();
         ldapStorage.getConfig().put(LDAPConstants.SYNC_REGISTRATIONS, Collections.singletonList(aFalse.toString()));
         managedRealm.admin().components().component(ldapStorage.getId()).update(ldapStorage);
     }

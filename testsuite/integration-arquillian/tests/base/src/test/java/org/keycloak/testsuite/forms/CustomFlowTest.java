@@ -223,12 +223,10 @@ public class CustomFlowTest extends AbstractFlowTest {
         params.put("newName", flowAlias);
         Response response = authMgmtResource.copy("browser", params);
         String flowId = null;
-        try {
+        try (response) {
             assertThat("Copy flow", response, statusCodeIs(Response.Status.CREATED));
             AuthenticationFlowRepresentation newFlow = findFlowByAlias(flowAlias);
             flowId = newFlow.getId();
-        } finally {
-            response.close();
         }
 
         AuthenticationExecutionRepresentation execution = AuthenticationExecutionBuilder.create()

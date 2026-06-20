@@ -42,8 +42,8 @@ public class AppInitiatedRegistrationTest extends AbstractTestRealmKeycloakTest 
 
         appPage.assertCurrent();
 
-        UserRepresentation user = managedRealm.admin().users().searchByEmail("test-user@localhost", true).get(0);
+        UserRepresentation user = managedRealm.admin().users().searchByEmail("test-user@localhost", true).getFirst();
         // ensure that the locale was set on the user
-        Assertions.assertEquals("en", user.getAttributes().get("locale").get(0));
+        Assertions.assertEquals("en", user.getAttributes().get("locale").getFirst());
     }
 }

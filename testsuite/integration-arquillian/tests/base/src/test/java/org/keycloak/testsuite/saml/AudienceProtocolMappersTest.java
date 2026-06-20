@@ -86,10 +86,10 @@ public class AudienceProtocolMappersTest extends AbstractSamlTest {
         assertThat(document.getSamlObject(), Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
         Assertions.assertNotNull(((ResponseType) document.getSamlObject()).getAssertions());
         assertThat(((ResponseType) document.getSamlObject()).getAssertions().size(), greaterThan(0));
-        Assertions.assertNotNull(((ResponseType) document.getSamlObject()).getAssertions().get(0));
-        Assertions.assertNotNull(((ResponseType) document.getSamlObject()).getAssertions().get(0).getAssertion());
+        Assertions.assertNotNull(((ResponseType) document.getSamlObject()).getAssertions().getFirst());
+        Assertions.assertNotNull(((ResponseType) document.getSamlObject()).getAssertions().getFirst().getAssertion());
         AudienceRestrictionType audience = ((ResponseType) document.getSamlObject())
-                .getAssertions().get(0).getAssertion().getConditions().getConditions()
+                .getAssertions().getFirst().getAssertion().getConditions().getConditions()
                 .stream()
                 .filter(AudienceRestrictionType.class::isInstance)
                 .map(AudienceRestrictionType.class::cast)
@@ -147,7 +147,7 @@ public class AudienceProtocolMappersTest extends AbstractSamlTest {
         // this way it should contain the three apps by default
         this.testExpectedAudiences(SAML_CLIENT_ID_EMPLOYEE_2, "http://localhost:8280/employee/", "http://localhost:8280/employee-role-mapping/");
         // remove one of the groups (employee) and check the employee audience is removed
-        String employeeId = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee/").get(0).getId();
+        String employeeId = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee/").getFirst().getId();
         Assertions.assertNotNull(employeeId);
         try (RoleScopeUpdater rsc = UserAttributeUpdater.forUserByUsername(adminClient, REALM_NAME, bburkeUser.getUsername())
                 .clientRoleScope(employeeId)
@@ -168,15 +168,15 @@ public class AudienceProtocolMappersTest extends AbstractSamlTest {
             this.testExpectedAudiences(SAML_CLIENT_ID_EMPLOYEE_2);
 
             // add another client in the scope
-            String employee2Id = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee2/").get(0).getId();
+            String employee2Id = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee2/").getFirst().getId();
             Assertions.assertNotNull(employee2Id);
-            String employeeId = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee/").get(0).getId();
+            String employeeId = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee/").getFirst().getId();
             Assertions.assertNotNull(employeeId);
             List<RoleRepresentation> availables = adminClient.realm(REALM_NAME).clients().get(employee2Id).getScopeMappings().clientLevel(employeeId).listAvailable();
             assertThat(availables.size(), greaterThan(0));
             // assign scope to only employee2 (employee-role-mapping should not be there)
             try (RoleScopeUpdater ru = cau.clientRoleScope(employeeId)
-                    .add(availables.get(0))
+                    .add(availables.getFirst())
                     .update()) {
                 this.testExpectedAudiences(SAML_CLIENT_ID_EMPLOYEE_2, "http://localhost:8280/employee/");
             }
@@ -196,9 +196,9 @@ public class AudienceProtocolMappersTest extends AbstractSamlTest {
 
         try {
             // add a mapping to the client scope to employee2.employee role (this way employee should be in the audience)
-            String employee2Id = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee2/").get(0).getId();
+            String employee2Id = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee2/").getFirst().getId();
             Assertions.assertNotNull(employee2Id);
-            String employeeId = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee/").get(0).getId();
+            String employeeId = adminClient.realm(REALM_NAME).clients().findByClientId("http://localhost:8280/employee/").getFirst().getId();
             Assertions.assertNotNull(employeeId);
             List<RoleRepresentation> availables = adminClient.realm(REALM_NAME).clientScopes().get(clientScopeId).getScopeMappings().clientLevel(employeeId).listAvailable();
             assertThat(availables.size(), greaterThan(0));

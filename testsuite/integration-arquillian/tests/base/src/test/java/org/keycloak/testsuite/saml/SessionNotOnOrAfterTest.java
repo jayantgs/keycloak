@@ -44,12 +44,12 @@ public class SessionNotOnOrAfterTest extends AbstractSamlTest {
         Assertions.assertNotNull(resp);
         Assertions.assertNotNull(resp.getAssertions());
         assertThat(resp.getAssertions().size(), greaterThan(0));
-        Assertions.assertNotNull(resp.getAssertions().get(0));
-        Assertions.assertNotNull(resp.getAssertions().get(0).getAssertion());
+        Assertions.assertNotNull(resp.getAssertions().getFirst());
+        Assertions.assertNotNull(resp.getAssertions().getFirst().getAssertion());
 
         // session lifespan
-        Assertions.assertNotNull(resp.getAssertions().get(0).getAssertion().getStatements());
-        Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+        Assertions.assertNotNull(resp.getAssertions().getFirst().getAssertion().getStatements());
+        Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
         AuthnStatementType authType = statements.stream()
                 .filter(statement -> statement instanceof AuthnStatementType)
                 .map(s -> (AuthnStatementType) s)
@@ -60,16 +60,16 @@ public class SessionNotOnOrAfterTest extends AbstractSamlTest {
         assertThat(authType.getSessionNotOnOrAfter(), is(XMLTimeUtil.add(authType.getAuthnInstant(), ssoMaxLifespan * 1000L)));
 
         // Conditions
-        Assertions.assertNotNull(resp.getAssertions().get(0).getAssertion().getConditions());
-        Assertions.assertNotNull(resp.getAssertions().get(0).getAssertion().getConditions());
-        ConditionsType condition = resp.getAssertions().get(0).getAssertion().getConditions();
+        Assertions.assertNotNull(resp.getAssertions().getFirst().getAssertion().getConditions());
+        Assertions.assertNotNull(resp.getAssertions().getFirst().getAssertion().getConditions());
+        ConditionsType condition = resp.getAssertions().getFirst().getAssertion().getConditions();
 
         Assertions.assertEquals(XMLTimeUtil.add(condition.getNotBefore(), accessCodeLifespan * 1000L), condition.getNotOnOrAfter());
 
         // SubjectConfirmation (confirmationData has no NotBefore, using the previous one because it's the same)
-        Assertions.assertNotNull(resp.getAssertions().get(0).getAssertion().getSubject());
-        Assertions.assertNotNull(resp.getAssertions().get(0).getAssertion().getSubject().getConfirmation());
-        List<SubjectConfirmationType> confirmations = resp.getAssertions().get(0).getAssertion().getSubject().getConfirmation();
+        Assertions.assertNotNull(resp.getAssertions().getFirst().getAssertion().getSubject());
+        Assertions.assertNotNull(resp.getAssertions().getFirst().getAssertion().getSubject().getConfirmation());
+        List<SubjectConfirmationType> confirmations = resp.getAssertions().getFirst().getAssertion().getSubject().getConfirmation();
 
         SubjectConfirmationDataType confirmationData = confirmations.stream()
                 .map(c -> c.getSubjectConfirmationData())

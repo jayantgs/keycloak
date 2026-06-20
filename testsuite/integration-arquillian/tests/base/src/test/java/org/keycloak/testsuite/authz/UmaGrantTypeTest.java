@@ -427,7 +427,7 @@ public class UmaGrantTypeTest extends AbstractResourceServerTest {
     public void testCORSHeadersInFailedRptRequest() throws Exception {
         AccessTokenResponse accessTokenResponse = getAuthzClient().obtainAccessToken("marta", "password");
 
-        UserRepresentation userRepresentation = getRealm().users().search("marta").get(0);
+        UserRepresentation userRepresentation = getRealm().users().search("marta").getFirst();
         UserRepresentation updatedUser = UserBuilder.update(userRepresentation).enabled(false).build();
         getRealm().users().get(userRepresentation.getId()).update(updatedUser);
 

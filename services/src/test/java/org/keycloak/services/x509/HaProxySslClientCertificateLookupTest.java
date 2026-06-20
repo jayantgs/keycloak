@@ -76,7 +76,7 @@ public class HaProxySslClientCertificateLookupTest {
         CertificateFactory cf = CryptoIntegration.getProvider().getX509CertFactory();
         Collection<? extends Certificate> certs = cf.generateCertificates(new ByteArrayInputStream(chainDerBytes));
         List<Certificate> certList = new ArrayList<>(certs);
-        chainCert1Base64 = Base64.getEncoder().encodeToString(certList.get(0).getEncoded());
+        chainCert1Base64 = Base64.getEncoder().encodeToString(certList.getFirst().getEncoded());
         chainCert2Base64 = Base64.getEncoder().encodeToString(certList.get(1).getEncoded());
     }
 

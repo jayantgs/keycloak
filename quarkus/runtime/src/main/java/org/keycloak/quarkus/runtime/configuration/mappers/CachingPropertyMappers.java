@@ -3,7 +3,6 @@ package org.keycloak.quarkus.runtime.configuration.mappers;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -61,7 +60,7 @@ final class CachingPropertyMappers implements PropertyMapperGrouping {
                         .to("kc.spi-cache-embedded--default--config-file")
                         .transformer(CachingPropertyMappers::resolveConfigFile)
                         .validator(s -> {
-                            if (!Files.exists(Paths.get(resolveConfigFile(s, null)))) {
+                            if (!Files.exists(Path.of(resolveConfigFile(s, null)))) {
                                 if (Path.of(s).isAbsolute()) {
                                     throw new PropertyException("Cache config file '%s' does not exist".formatted(s));
                                 } else {
@@ -217,12 +216,12 @@ final class CachingPropertyMappers implements PropertyMapperGrouping {
         if (p.isAbsolute()) {
             return p.toString();
         } else {
-            return Environment.getHomeDir().map(f -> Paths.get(f, "conf", value).toString()).orElse(null);
+            return Environment.getHomeDir().map(f -> Path.of(f, "conf", value).toString()).orElse(null);
         }
     }
 
     private static String getConfPathValue(String file) {
-        return Environment.getHomeDir().map(f -> Paths.get(f, "conf", file).toFile()).filter(File::exists)
+        return Environment.getHomeDir().map(f -> Path.of(f, "conf", file).toFile()).filter(File::exists)
                 .map(File::getAbsolutePath).orElse(null);
     }
 

@@ -112,7 +112,7 @@ public class UserResourceTypeEvaluationSpecTest extends AbstractPermissionTest {
             }
         }
 
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         allowPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         denyPolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", myadmin.getId());
         this.myadmin = new ManagedUser(myadmin, realm.admin().users().get(myadmin.getId()));
@@ -987,7 +987,7 @@ public class UserResourceTypeEvaluationSpecTest extends AbstractPermissionTest {
     }
 
     private GroupRepresentation getGroup(String groupName) {
-        return realm.admin().groups().groups(groupName, -1, -1).get(0);
+        return realm.admin().groups().groups(groupName, -1, -1).getFirst();
     }
 
     private void joinGroup(ManagedUser user, String groupName) {
@@ -1012,7 +1012,7 @@ public class UserResourceTypeEvaluationSpecTest extends AbstractPermissionTest {
     private void assertEvaluation(ManagedUser managedUser, DecisionEffect effect, Set<String> grantedScopes) {
         PolicyEvaluationRequest request = new PolicyEvaluationRequest();
 
-        request.setUserId(realm.admin().users().search("myadmin").get(0).getId());
+        request.setUserId(realm.admin().users().search("myadmin").getFirst().getId());
         request.setResourceType(USERS_RESOURCE_TYPE);
         ResourceRepresentation resource = new ResourceRepresentation();
         resource.setName(managedUser.getId());
@@ -1025,7 +1025,7 @@ public class UserResourceTypeEvaluationSpecTest extends AbstractPermissionTest {
             return;
         }
 
-        EvaluationResultRepresentation result = response.getResults().get(0);
+        EvaluationResultRepresentation result = response.getResults().getFirst();
 
         if (!grantedScopes.isEmpty()) {
             if (DecisionEffect.PERMIT.equals(effect)) {

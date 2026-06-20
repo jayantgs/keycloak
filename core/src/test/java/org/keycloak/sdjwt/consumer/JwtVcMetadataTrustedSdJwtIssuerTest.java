@@ -110,7 +110,7 @@ public abstract class JwtVcMetadataTrustedSdJwtIssuerTest {
         // Despite three keys exposed on the metadata endpoint,
         // only the key matching the JWT's kid is resolved.
         assertEquals(1, keys.size());
-        assertEquals("doc-signer-05-25-2022", keys.get(0).getKid());
+        assertEquals("doc-signer-05-25-2022", keys.getFirst().getKid());
     }
 
     @Test
@@ -163,15 +163,17 @@ public abstract class JwtVcMetadataTrustedSdJwtIssuerTest {
         ObjectNode metadata = SdJwtUtils.mapper.createObjectNode();
         metadata.put("issuer", issuerUri);
         metadata.set("jwks", SdJwtUtils.mapper.readTree(
-                "{\n" +
-                        "  \"keys\": [\n" +
-                        "    {\n" +
-                        "      \"kty\": \"EC\",\n" +
-                        "      \"x\": \"invalid\",\n" +
-                        "      \"y\": \"invalid\"\n" +
-                        "    }\n" +
-                        "  ]\n" +
-                        "}"
+                """
+                {
+                  "keys": [
+                    {
+                      "kty": "EC",
+                      "x": "invalid",
+                      "y": "invalid"
+                    }
+                  ]
+                }\
+                """
         ));
 
         genericTestShouldFail(

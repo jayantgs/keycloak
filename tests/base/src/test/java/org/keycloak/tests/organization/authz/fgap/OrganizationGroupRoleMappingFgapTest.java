@@ -130,7 +130,7 @@ public class OrganizationGroupRoleMappingFgapTest {
         // myadmin with VIEW can list role mappings
         List<RoleRepresentation> roles = getAdminOrgGroup().roles().realmLevel().listAll();
         assertThat(roles, hasSize(1));
-        assertThat(roles.get(0).getName(), is("fgap-test-role"));
+        assertThat(roles.getFirst().getName(), is("fgap-test-role"));
     }
 
     @Test
@@ -177,7 +177,7 @@ public class OrganizationGroupRoleMappingFgapTest {
         // Verify role was mapped
         List<RoleRepresentation> roles = getAdminOrgGroup().roles().realmLevel().listAll();
         assertThat(roles, hasSize(1));
-        assertThat(roles.get(0).getName(), is("fgap-test-role"));
+        assertThat(roles.getFirst().getName(), is("fgap-test-role"));
     }
 
     @Test
@@ -226,7 +226,7 @@ public class OrganizationGroupRoleMappingFgapTest {
     }
 
     private UserPolicyRepresentation createAdminPolicy() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         return PermissionTestUtils.createUserPolicy(realm, clientResource, "Allow My Admin " + KeycloakModelUtils.generateId(), myadmin.getId());
     }
 }

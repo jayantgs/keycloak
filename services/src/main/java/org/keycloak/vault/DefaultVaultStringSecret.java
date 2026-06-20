@@ -21,7 +21,7 @@ public class DefaultVaultStringSecret implements VaultStringSecret {
     };
 
     public static VaultStringSecret forString(Optional<String> secret) {
-        if (secret == null || ! secret.isPresent()) {
+        if (secret == null || secret.isEmpty()) {
             return EMPTY_VAULT_SECRET;
         }
         return new DefaultVaultStringSecret(secret.get());

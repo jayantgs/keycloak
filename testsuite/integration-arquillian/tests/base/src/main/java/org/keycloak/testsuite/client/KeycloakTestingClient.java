@@ -186,8 +186,8 @@ public class KeycloakTestingClient implements AutoCloseable {
             String result = testing(realm != null ? realm : "master").runOnServer(encoded);
             if (result != null && !result.isEmpty() && result.trim().startsWith("EXCEPTION:")) {
                 Throwable t = SerializationUtil.decodeException(result);
-                if (t instanceof AssertionError) {
-                    throw (AssertionError) t;
+                if (t instanceof AssertionError error) {
+                    throw error;
                 } else {
                     throw new RunOnServerException(t);
                 }
@@ -202,8 +202,8 @@ public class KeycloakTestingClient implements AutoCloseable {
             String result = testing(realm != null ? realm : "master").runOnServer(encoded);
             if (result != null && !result.isEmpty() && result.trim().startsWith("EXCEPTION:")) {
                 Throwable t = SerializationUtil.decodeException(result);
-                if (t instanceof AssertionError) {
-                    throw (AssertionError) t;
+                if (t instanceof AssertionError error) {
+                    throw error;
                 } else {
                     throw new RunOnServerException(t);
                 }
@@ -221,12 +221,10 @@ public class KeycloakTestingClient implements AutoCloseable {
             if (result != null && !result.isEmpty() && result.trim().startsWith("EXCEPTION:")) {
                 Throwable t = SerializationUtil.decodeException(result);
 
-                if (t instanceof AssertionError) {
-                    throw (AssertionError) t;
-                } else if (t instanceof AssumptionViolatedException) {
-                    throw (AssumptionViolatedException) t;
-                } else {
-                    throw new RunOnServerException(t);
+                switch (t) {
+                    case AssertionError error -> throw error;
+                    case AssumptionViolatedException exception -> throw exception;
+                    case null, default -> throw new RunOnServerException(t);
                 }
             }
         }

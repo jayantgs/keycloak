@@ -1,6 +1,6 @@
 package org.keycloak.vault;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.Arrays;
 
 import org.keycloak.common.util.Environment;
@@ -32,7 +32,7 @@ public class KeystoreVaultProviderTest {
     public void shouldObtainSecret() {
         //given
         // keytool -importpass -storetype pkcs12 -alias test_alias -keystore myks -storepass keystorepassword
-        VaultProvider provider = new FilesKeystoreVaultProvider(Paths.get(Scenario.EXISTING.getAbsolutePathAsString() + "/myks"), "keystorepassword", "PKCS12","test",
+        VaultProvider provider = new FilesKeystoreVaultProvider(Path.of(Scenario.EXISTING.getAbsolutePathAsString() + "/myks"), "keystorepassword", "PKCS12","test",
                 Arrays.asList(AbstractVaultProviderFactory.AvailableResolvers.REALM_UNDERSCORE_KEY.getVaultKeyResolver()));
 
         //when
@@ -47,7 +47,7 @@ public class KeystoreVaultProviderTest {
     @Test
     public void shouldObtainSecretFromDifferentKeystoreType() {
         //given
-        VaultProvider provider = new FilesKeystoreVaultProvider(Paths.get(Scenario.EXISTING.getAbsolutePathAsString() + "/myks.jceks"), "keystorepassword", "JCEKS", "test",
+        VaultProvider provider = new FilesKeystoreVaultProvider(Path.of(Scenario.EXISTING.getAbsolutePathAsString() + "/myks.jceks"), "keystorepassword", "JCEKS", "test",
                 Arrays.asList(AbstractVaultProviderFactory.AvailableResolvers.REALM_UNDERSCORE_KEY.getVaultKeyResolver()));
 
         //when
@@ -62,7 +62,7 @@ public class KeystoreVaultProviderTest {
     @Test
     public void shouldFailBecauseOfTypeMismatch() {
         //given
-        VaultProvider provider = new FilesKeystoreVaultProvider(Paths.get(Scenario.EXISTING.getAbsolutePathAsString() + "/myks"), "keystorepassword", "JCEKS", "test",
+        VaultProvider provider = new FilesKeystoreVaultProvider(Path.of(Scenario.EXISTING.getAbsolutePathAsString() + "/myks"), "keystorepassword", "JCEKS", "test",
                 Arrays.asList(AbstractVaultProviderFactory.AvailableResolvers.REALM_UNDERSCORE_KEY.getVaultKeyResolver()));
 
         //when

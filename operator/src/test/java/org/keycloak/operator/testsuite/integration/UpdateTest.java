@@ -253,11 +253,11 @@ public class UpdateTest extends BaseOperatorTest {
 
     private CompletableFuture<Void> assertUnknownUpdateTypeStatus(Keycloak keycloak) {
         return k8sclient.resource(keycloak).informOnCondition(kcs -> {
-            if (kcs.isEmpty() || kcs.get(0).getStatus() == null) {
+            if (kcs.isEmpty() || kcs.getFirst().getStatus() == null) {
                 return false;
             }
             try {
-                CRAssert.assertKeycloakStatusCondition(kcs.get(0), KeycloakStatusCondition.UPDATE_TYPE, null);
+                CRAssert.assertKeycloakStatusCondition(kcs.getFirst(), KeycloakStatusCondition.UPDATE_TYPE, null);
                 return true;
             } catch (AssertionError e) {
                 return false;

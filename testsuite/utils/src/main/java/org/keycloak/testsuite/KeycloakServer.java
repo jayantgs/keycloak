@@ -23,7 +23,6 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.security.KeyStore;
 import java.text.SimpleDateFormat;
 import java.util.Collections;
@@ -549,7 +548,7 @@ public class KeycloakServer {
 
         log.infof("Loading keystore from file: %s", keyStorePath);
 
-        InputStream stream = Files.newInputStream(Paths.get(keyStorePath));
+        InputStream stream = Files.newInputStream(Path.of(keyStorePath));
 
         if (stream == null) {
             throw new RuntimeException("Could not load keystore");
@@ -577,7 +576,7 @@ public class KeycloakServer {
 
         log.infof("Loading truststore from file: %s", trustStorePath);
 
-        InputStream stream = Files.newInputStream(Paths.get(trustStorePath));
+        InputStream stream = Files.newInputStream(Path.of(trustStorePath));
 
         if (stream == null) {
             throw new RuntimeException("Could not load truststore");

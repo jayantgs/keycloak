@@ -43,7 +43,7 @@ public class GoogleLoginPage extends AbstractSocialLoginPage {
     @Override
     public void login(String user, String password) {
         if (selectAccountLinks.size() > 1) {
-            clickLink(selectAccountLinks.get(selectAccountLinks.size() - 1));
+            clickLink(selectAccountLinks.getLast());
         }
 
         emailInput.clear();

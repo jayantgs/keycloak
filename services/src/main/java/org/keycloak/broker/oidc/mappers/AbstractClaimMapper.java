@@ -92,8 +92,8 @@ public abstract class AbstractClaimMapper extends AbstractIdentityProviderMapper
                 } catch (JWSInputException e) {
                     return null;
                 }
-            } else if (rawIdToken instanceof JsonWebToken) {
-                idToken = (JsonWebToken) rawIdToken;
+            } else if (rawIdToken instanceof JsonWebToken token) {
+                idToken = token;
             }
 
             if (idToken != null) {
@@ -139,8 +139,7 @@ public abstract class AbstractClaimMapper extends AbstractIdentityProviderMapper
             } catch (Exception e) {
 
             }
-        } else if (value instanceof List) {
-            List list = (List)value;
+        } else if (value instanceof List list) {
             for (Object val : list) {
                 if (valueEquals(desiredValue, val)) return true;
             }

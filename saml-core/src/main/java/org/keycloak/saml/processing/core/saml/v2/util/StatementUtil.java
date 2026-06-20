@@ -96,8 +96,7 @@ public class StatementUtil {
             // if the attribute contains roles, add each role as an attribute.
             if (AttributeConstants.ROLES.equalsIgnoreCase(key)) {
                 Object value = entry.getValue();
-                if (value instanceof Collection<?>) {
-                    Collection<?> roles = (Collection<?>) value;
+                if (value instanceof Collection<?> roles) {
                     attrStatement = createAttributeStatement(new ArrayList(roles));
                 }
             } else {
@@ -198,8 +197,7 @@ public class StatementUtil {
             attrMap = new HashMap<>();
 
             for (StatementAbstractType statement : attributeStatementTypes) {
-                if (statement instanceof AttributeStatementType) {
-                    AttributeStatementType attrStat = (AttributeStatementType) statement;
+                if (statement instanceof AttributeStatementType attrStat) {
                     List<ASTChoiceType> attrs = attrStat.getAttributes();
                     for (ASTChoiceType attrChoice : attrs) {
                         AttributeType attr = attrChoice.getAttribute();
@@ -213,7 +211,7 @@ public class StatementUtil {
 
                         if (values != null) {
                             if (values.size() == 1) {
-                                attrMap.put(attributeName, values.get(0));
+                                attrMap.put(attributeName, values.getFirst());
                             } else {
                                 attrMap.put(attributeName, values);
                             }

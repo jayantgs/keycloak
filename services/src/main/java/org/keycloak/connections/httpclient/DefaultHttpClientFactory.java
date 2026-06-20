@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.KeyStore;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
 import org.keycloak.Config;
@@ -294,7 +295,7 @@ public class DefaultHttpClientFactory implements HttpClientFactory {
                                 long delay = baseDelay;
                                 if (useJitter) {
                                     double jitter = 1.0 - jitterFactor +
-                                            (Math.random() * jitterFactor * 2.0);
+                                            (ThreadLocalRandom.current().nextDouble() * jitterFactor * 2.0);
                                     delay = (long)(baseDelay * jitter);
                                 }
                                 Thread.sleep(delay);

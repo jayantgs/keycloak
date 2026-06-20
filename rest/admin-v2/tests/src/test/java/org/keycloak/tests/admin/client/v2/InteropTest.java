@@ -138,7 +138,7 @@ public class InteropTest extends AbstractClientApiV2Test {
             assertThat(response.getStatus(), is(201));
         }
 
-        ClientRepresentation v1Client = realm.clients().findByClientId("v2-created-client").get(0);
+        ClientRepresentation v1Client = realm.clients().findByClientId("v2-created-client").getFirst();
         String clientUuid = v1Client.getId();
 
         try {
@@ -286,7 +286,7 @@ public class InteropTest extends AbstractClientApiV2Test {
             assertThat(response.getStatus(), is(201));
         }
 
-        ClientRepresentation v1Client = realm.clients().findByClientId("v2-saml-client").get(0);
+        ClientRepresentation v1Client = realm.clients().findByClientId("v2-saml-client").getFirst();
         String clientUuid = v1Client.getId();
 
 
@@ -381,7 +381,7 @@ public class InteropTest extends AbstractClientApiV2Test {
             assertThat(response.getStatus(), is(201));
         }
 
-        ClientRepresentation v1Client = realm.clients().findByClientId("v2-client-with-roles").get(0);
+        ClientRepresentation v1Client = realm.clients().findByClientId("v2-client-with-roles").getFirst();
         String clientUuid = v1Client.getId();
 
         try {

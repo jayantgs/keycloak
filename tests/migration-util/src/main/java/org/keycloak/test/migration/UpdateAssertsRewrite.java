@@ -66,7 +66,7 @@ public class UpdateAssertsRewrite extends TestRewrite {
         String start = current.substring(0, current.indexOf('(') + 1);
         String end = current.substring(current.lastIndexOf(')'));
         List<String> arguments = new LinkedList<>(Arrays.asList(current.substring(start.length(), current.lastIndexOf(')')).split(", ")));
-        String messageArgument = arguments.remove(0);
+        String messageArgument = arguments.removeFirst();
         arguments.add(messageArgument);
 
         String updated = start.replace("Assert." + method, "Assertions." + method)

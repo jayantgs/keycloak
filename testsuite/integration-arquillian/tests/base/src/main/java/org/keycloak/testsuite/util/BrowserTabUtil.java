@@ -45,8 +45,8 @@ public class BrowserTabUtil implements AutoCloseable {
     private BrowserTabUtil(WebDriver driver) {
         this.driver = driver;
 
-        if (driver instanceof JavascriptExecutor) {
-            this.jsExecutor = (JavascriptExecutor) driver;
+        if (driver instanceof JavascriptExecutor executor) {
+            this.jsExecutor = executor;
         } else {
             throw new RuntimeException("WebDriver must be instance of JavascriptExecutor");
         }

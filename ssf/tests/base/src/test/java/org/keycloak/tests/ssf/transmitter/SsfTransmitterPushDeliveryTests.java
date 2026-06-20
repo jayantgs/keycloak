@@ -516,7 +516,7 @@ public class SsfTransmitterPushDeliveryTests {
         if (clients.isEmpty()) {
             return null;
         }
-        return clients.get(0);
+        return clients.getFirst();
     }
 
     protected void assignOptionalClientScopes(String clientId, String... scopeNames) {

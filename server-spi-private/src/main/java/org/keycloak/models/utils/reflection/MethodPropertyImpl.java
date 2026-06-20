@@ -224,8 +224,7 @@ class MethodPropertyImpl<V> implements MethodProperty<V> {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof MethodPropertyImpl<?>) {
-            MethodPropertyImpl<?> that = (MethodPropertyImpl<?>) obj;
+        if (obj instanceof MethodPropertyImpl<?> that) {
             if (this.setterMethod == null) {
                 return that.setterMethod == null && this.getterMethod.equals(that.getterMethod);
             } else {

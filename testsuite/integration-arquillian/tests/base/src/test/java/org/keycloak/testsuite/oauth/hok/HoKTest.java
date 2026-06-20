@@ -114,7 +114,7 @@ public class HoKTest extends AbstractTestRealmKeycloakTest {
     private void addRedirectUrlForTls(RealmRepresentation testRealm, String clientId) {
         for (ClientRepresentation client : testRealm.getClients()) {
             if (client.getClientId().equals(clientId)) {
-                URI baseUri = URI.create(client.getRedirectUris().get(0));
+                URI baseUri = URI.create(client.getRedirectUris().getFirst());
                 URI redir = URI.create("https://localhost:" + System.getProperty("auth.server.https.port", "8543") + baseUri.getRawPath());
                 client.getRedirectUris().add(redir.toString());
                 break;

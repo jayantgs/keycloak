@@ -87,9 +87,8 @@ public class SAML11AssertionParser implements StaxParser {
             if (xmlEvent == null)
                 break;
 
-            if (xmlEvent instanceof EndElement) {
+            if (xmlEvent instanceof EndElement endElement) {
                 xmlEvent = StaxParserUtil.getNextEvent(xmlEventReader);
-                EndElement endElement = (EndElement) xmlEvent;
                 String endElementTag = StaxParserUtil.getElementName(endElement);
                 if (endElementTag.equals(JBossSAMLConstants.ASSERTION.get()))
                     break;
@@ -99,8 +98,8 @@ public class SAML11AssertionParser implements StaxParser {
 
             StartElement peekedElement = null;
 
-            if (xmlEvent instanceof StartElement) {
-                peekedElement = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement element) {
+                peekedElement = element;
             } else {
                 peekedElement = StaxParserUtil.peekNextStartElement(xmlEventReader);
             }

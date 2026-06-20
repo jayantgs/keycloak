@@ -15,11 +15,12 @@ import org.junit.Test;
 
 public class SAMLAttributeParserTest {
 
-    private static String XML_DOC_TEMPLATE = "<samlp:AttributeQuery\n" +
-            "    xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\"\n" +
-            "    xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protocol\">\n" +
-            "${ATTRIBUTE_ELEMENT}\n" +
-            "</samlp:AttributeQuery>";
+    private static String XML_DOC_TEMPLATE = """
+            <samlp:AttributeQuery
+                xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
+                xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol">
+            ${ATTRIBUTE_ELEMENT}
+            </samlp:AttributeQuery>""";
 
     @Test
     public void parsesAttributeElementWithKnownAttributesCorrectly() throws Exception {

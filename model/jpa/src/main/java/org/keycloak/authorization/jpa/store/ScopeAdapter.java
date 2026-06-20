@@ -92,8 +92,8 @@ public class ScopeAdapter extends AbstractAuthorizationModel implements Scope, J
     }
 
     public static ScopeEntity toEntity(EntityManager em, Scope scope) {
-        if (scope instanceof ScopeAdapter) {
-            return ((ScopeAdapter)scope).getEntity();
+        if (scope instanceof ScopeAdapter adapter) {
+            return adapter.getEntity();
         } else {
             return em.getReference(ScopeEntity.class, scope.getId());
         }

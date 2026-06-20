@@ -54,7 +54,7 @@ public class OAuthClientSupplier implements Supplier<OAuthClient, InjectOAuthCli
             testAppClient.setAdminUrl(testApp.getAdminUri());
         }
 
-        String clientId = testAppClient.getClientId();;
+        String clientId = testAppClient.getClientId();
         if (!annotation.ref().isEmpty()) {
             clientId = clientId + "-" + annotation.ref();
             testAppClient.setClientId(clientId);

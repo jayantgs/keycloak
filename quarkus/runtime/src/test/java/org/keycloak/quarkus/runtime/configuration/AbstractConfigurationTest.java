@@ -17,7 +17,7 @@
 
 package org.keycloak.quarkus.runtime.configuration;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Properties;
@@ -73,7 +73,7 @@ public abstract class AbstractConfigurationTest {
     @BeforeClass
     public static void resetConfiguration() {
         KeycloakMain.reset(SYSTEM_PROPERTIES);
-        Environment.setHomeDir(Paths.get("src/test/resources/"));
+        Environment.setHomeDir(Path.of("src/test/resources/"));
         KcEnvConfigSource.ENV_OVERRIDE.clear();
     }
 

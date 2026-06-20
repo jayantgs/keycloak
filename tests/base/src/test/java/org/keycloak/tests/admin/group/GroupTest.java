@@ -183,7 +183,7 @@ public class GroupTest extends AbstractGroupTest {
                 .resourcePath(AdminEventPaths.clientResourcePath(clientUuid))
                 .representation(client)
                 .resourceType(ResourceType.CLIENT);
-        client = realm.clients().findByClientId("foo").get(0);
+        client = realm.clients().findByClientId("foo").getFirst();
 
         RoleRepresentation role = RoleBuilder.create().name("foo-role").build();
         realm.clients().get(client.getId()).roles().create(role);
@@ -454,13 +454,13 @@ public class GroupTest extends AbstractGroupTest {
         assertEquals(1, level3Group.getRealmRoles().size());
         assertTrue(level3Group.getRealmRoles().contains("level3Role"));
 
-        UserRepresentation user = realm.users().search("direct-login", -1, -1).get(0);
+        UserRepresentation user = realm.users().search("direct-login", -1, -1).getFirst();
         realm.users().get(user.getId()).joinGroup(level3Group.getId());
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.CREATE, AdminEventPaths.userGroupPath(user.getId(), level3Group.getId()), ResourceType.GROUP_MEMBERSHIP);
 
         List<GroupRepresentation> membership = realm.users().get(user.getId()).groups();
         assertEquals(1, membership.size());
-        assertEquals("level3", membership.get(0).getName());
+        assertEquals("level3", membership.getFirst().getName());
 
         AccessToken token = login("direct-login", "resource-owner", "secret");
         assertTrue(token.getRealmAccess().getRoles().contains("topRole"));
@@ -472,7 +472,7 @@ public class GroupTest extends AbstractGroupTest {
 
         List<GroupRepresentation> defaultGroups = realm.getDefaultGroups();
         assertEquals(1, defaultGroups.size());
-        assertEquals(defaultGroups.get(0).getId(), level3Group.getId());
+        assertEquals(defaultGroups.getFirst().getId(), level3Group.getId());
 
         UserRepresentation newUser = UserBuilder.create()
                 .username("groupUser")
@@ -485,7 +485,7 @@ public class GroupTest extends AbstractGroupTest {
 
         membership = realm.users().get(userId).groups();
         assertEquals(1, membership.size());
-        assertEquals("level3", membership.get(0).getName());
+        assertEquals("level3", membership.getFirst().getName());
 
         realm.removeDefaultGroup(level3Group.getId());
         AdminEventAssertion.assertEvent(adminEvents.poll(), OperationType.DELETE, AdminEventPaths.defaultGroupPath(level3Group.getId()), ResourceType.GROUP);
@@ -877,11 +877,11 @@ public class GroupTest extends AbstractGroupTest {
         // brief representation
         groups = managedRealm.admin().groups().groups("groupWithAttribute", 0, 20);
         assertFalse(groups.isEmpty());
-        assertNull(groups.get(0).getAttributes());
+        assertNull(groups.getFirst().getAttributes());
         // full representation
         groups = managedRealm.admin().groups().groups("groupWithAttribute", 0, 20, false);
         assertFalse(groups.isEmpty());
-        assertTrue(groups.get(0).getAttributes().containsKey("attribute1"));
+        assertTrue(groups.getFirst().getAttributes().containsKey("attribute1"));
     }
 
     @Test
@@ -900,10 +900,10 @@ public class GroupTest extends AbstractGroupTest {
         // Check brief and full retrieval of subgroups of parent
         GroupResource parentGroup = managedRealm.admin().groups().group(parent.getId());
         boolean briefRepresentation = true;
-        assertNull(parentGroup.getSubGroups(null, null, briefRepresentation).get(0).getAttributes());
+        assertNull(parentGroup.getSubGroups(null, null, briefRepresentation).getFirst().getAttributes());
 
         briefRepresentation = false;
-        assertThat(parentGroup.getSubGroups(null, null, briefRepresentation).get(0).getAttributes().get("attribute1"), containsInAnyOrder("value1", "value2"));
+        assertThat(parentGroup.getSubGroups(null, null, briefRepresentation).getFirst().getAttributes().get("attribute1"), containsInAnyOrder("value1", "value2"));
     }
 
     @Test
@@ -959,9 +959,9 @@ public class GroupTest extends AbstractGroupTest {
             managedRealm.cleanup().add(r -> r.users().get(userUuid).remove());
             users.get(userUuid).joinGroup(groupId);
 
-            UserRepresentation defaultRepresentation = group.members(null, null).get(0);
-            UserRepresentation fullRepresentation = group.members(null, null, false).get(0);
-            UserRepresentation briefRepresentation = group.members(null, null, true).get(0);
+            UserRepresentation defaultRepresentation = group.members(null, null).getFirst();
+            UserRepresentation fullRepresentation = group.members(null, null, false).getFirst();
+            UserRepresentation briefRepresentation = group.members(null, null, true).getFirst();
 
             assertEquals(userRepresentation.getAttributes(), fullRepresentation.getAttributes());
             assertEquals(userRepresentation.getAttributes(), defaultRepresentation.getAttributes());
@@ -1022,16 +1022,16 @@ public class GroupTest extends AbstractGroupTest {
             for (Boolean briefRep : List.of(Boolean.TRUE, Boolean.FALSE)) {
                 List<UserRepresentation> members = group.members(null, null, briefRep);
                 assertEquals(1, members.size());
-                assertNull(members.get(0).getEmail());
-                assertNull(members.get(0).getFirstName());
-                assertNull(members.get(0).getUserProfileMetadata());
+                assertNull(members.getFirst().getEmail());
+                assertNull(members.getFirst().getFirstName());
+                assertNull(members.getFirst().getUserProfileMetadata());
             }
 
             // User list endpoint must show the same filtering (parity check)
             List<UserRepresentation> userList = realm.users().search(userName, true);
             assertEquals(1, userList.size());
-            assertNull(userList.get(0).getEmail());
-            assertNull(userList.get(0).getFirstName());
+            assertNull(userList.getFirst().getEmail());
+            assertNull(userList.getFirst().getFirstName());
 
         } finally {
             upResource.update(originalCfg);

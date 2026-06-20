@@ -157,7 +157,7 @@ public final class KcOidcBrokerEventTest extends AbstractBrokerTest {
     protected void loginUser() {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
-        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).iterator().next();
+        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).getFirst();
         events.clear();
         oauth.client("broker-app");
         loginPage.open(bc.consumerRealmName());
@@ -170,7 +170,7 @@ public final class KcOidcBrokerEventTest extends AbstractBrokerTest {
     private void loginUserAfterError() {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
-        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).iterator().next();
+        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).getFirst();
 
         doALoginError();
 
@@ -186,7 +186,7 @@ public final class KcOidcBrokerEventTest extends AbstractBrokerTest {
 
         List<UserRepresentation> users = consumerRealm.users().search(bc.getUserLogin());
         Assertions.assertEquals(1, users.size(), "There must be one user");
-        UserRepresentation consumerUser = users.iterator().next();
+        UserRepresentation consumerUser = users.getFirst();
         Assertions.assertEquals(bc.getUserEmail(), consumerUser.getEmail());
 
         checkFirstLoginEvents(providerUser.getId(), consumerUser.getId());
@@ -195,7 +195,7 @@ public final class KcOidcBrokerEventTest extends AbstractBrokerTest {
     @Override
     protected void testSingleLogout() {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
-        providerRealm.users().search(bc.getUserLogin()).iterator().next();
+        providerRealm.users().search(bc.getUserLogin()).getFirst();
         events.clear();
 
         super.testSingleLogout();
@@ -211,8 +211,8 @@ public final class KcOidcBrokerEventTest extends AbstractBrokerTest {
 
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
-        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).iterator().next();
-        UserRepresentation consumerUser = consumerRealm.users().search(bc.getUserLogin()).iterator().next();
+        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).getFirst();
+        UserRepresentation consumerUser = consumerRealm.users().search(bc.getUserLogin()).getFirst();
         Integer userCount = adminClient.realm(bc.consumerRealmName()).users().count();
 
         // now do the second login
@@ -239,8 +239,8 @@ public final class KcOidcBrokerEventTest extends AbstractBrokerTest {
 
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
-        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).iterator().next();
-        UserRepresentation consumerUser = consumerRealm.users().search(bc.getUserLogin()).iterator().next();
+        UserRepresentation providerUser = providerRealm.users().search(bc.getUserLogin()).getFirst();
+        UserRepresentation consumerUser = consumerRealm.users().search(bc.getUserLogin()).getFirst();
         Integer userCount = adminClient.realm(bc.consumerRealmName()).users().count();
 
         doALoginError();

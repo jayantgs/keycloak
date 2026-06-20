@@ -33,7 +33,7 @@ public class UserRequiredActionsTest extends AbstractUserTest {
         updateUser(user, userRep);
 
         assertEquals(1, user.toRepresentation().getRequiredActions().size());
-        assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.toString(), user.toRepresentation().getRequiredActions().get(0));
+        assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.toString(), user.toRepresentation().getRequiredActions().getFirst());
     }
 
     @Test
@@ -69,7 +69,7 @@ public class UserRequiredActionsTest extends AbstractUserTest {
 
         UserRepresentation userRep = managedRealm.admin().users().get(userId).toRepresentation();
         Assertions.assertEquals(1, userRep.getRequiredActions().size());
-        Assertions.assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.toString(), userRep.getRequiredActions().get(0));
+        Assertions.assertEquals(UserModel.RequiredAction.UPDATE_PASSWORD.toString(), userRep.getRequiredActions().getFirst());
 
         // Remove UPDATE_PASSWORD default action
         updatePasswordReqAction = managedRealm.admin().flows().getRequiredAction(UserModel.RequiredAction.UPDATE_PASSWORD.toString());

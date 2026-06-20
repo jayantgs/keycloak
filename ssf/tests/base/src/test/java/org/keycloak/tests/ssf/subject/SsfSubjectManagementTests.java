@@ -406,7 +406,7 @@ public class SsfSubjectManagementTests {
         List<ClientRepresentation> clients = realm.admin().clients().findByClientId(clientId);
         Assertions.assertFalse(clients.isEmpty(),
                 () -> "expected client '" + clientId + "' to exist");
-        return clients.get(0);
+        return clients.getFirst();
     }
 
     protected void assignOptionalClientScopes(String clientId, String... scopeNames) {

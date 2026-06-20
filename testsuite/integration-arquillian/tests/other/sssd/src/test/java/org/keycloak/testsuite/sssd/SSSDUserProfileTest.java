@@ -291,7 +291,7 @@ public class SSSDUserProfileTest extends AbstractBaseSSSDTest {
         List<ComponentRepresentation> comps = managedRealm.admin().components()
                 .query(TEST_REALM_NAME, UserStorageProvider.class.getName(), PROVIDER_NAME);
         Assertions.assertEquals(1, comps.size());
-        return comps.iterator().next().getId();
+        return comps.getFirst().getId();
     }
 
     private void createMixedUPConfiguration() {

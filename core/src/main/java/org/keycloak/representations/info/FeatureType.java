@@ -28,5 +28,5 @@ public enum FeatureType {
     PREVIEW,
     PREVIEW_DISABLED_BY_DEFAULT,
     EXPERIMENTAL,
-    DEPRECATED;
+    DEPRECATED
 }

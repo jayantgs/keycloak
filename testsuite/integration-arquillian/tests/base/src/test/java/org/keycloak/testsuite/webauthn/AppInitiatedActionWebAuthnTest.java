@@ -225,7 +225,7 @@ public class AppInitiatedActionWebAuthnTest extends AbstractAppInitiatedActionTe
         List<UserSessionRepresentation> sessions = testUser.getUserSessions();
         if (logoutOtherSessions) {
             assertThat(sessions.size(), is(1));
-            assertThat(sessions.iterator().next().getId(), is(event2.getSessionId()));
+            assertThat(sessions.getFirst().getId(), is(event2.getSessionId()));
         } else {
             assertThat(sessions.size(), is(2));
             assertThat(sessions.stream().map(UserSessionRepresentation::getId).collect(Collectors.toList()),

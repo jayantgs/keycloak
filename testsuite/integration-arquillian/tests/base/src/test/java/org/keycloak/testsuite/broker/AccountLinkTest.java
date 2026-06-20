@@ -162,7 +162,7 @@ public class AccountLinkTest extends AbstractKeycloakTest {
         UsersResource users = realm.users();
         List<UserRepresentation> search = users.search(childUsername);
         assertFalse(search.isEmpty());
-        String userId = search.get(0).getId();
+        String userId = search.getFirst().getId();
         List<FederatedIdentityRepresentation> identities = users.get(userId).getFederatedIdentity();
         assertFalse(identities.isEmpty());
 

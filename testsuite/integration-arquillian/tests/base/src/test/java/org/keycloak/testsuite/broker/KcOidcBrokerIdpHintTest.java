@@ -104,7 +104,7 @@ public class KcOidcBrokerIdpHintTest extends AbstractInitializedBaseBrokerTest {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         List<ClientRepresentation> clients = providerRealm.clients().findByClientId(bc.getIDPClientIdInProviderRealm());
         Assertions.assertEquals(1, clients.size());
-        ClientRepresentation brokerClient = clients.get(0);
+        ClientRepresentation brokerClient = clients.getFirst();
         brokerClient.setConsentRequired(true);
         providerRealm.clients().get(brokerClient.getId()).update(brokerClient);
 

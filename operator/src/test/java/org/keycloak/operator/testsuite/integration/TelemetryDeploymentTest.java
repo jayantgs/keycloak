@@ -48,10 +48,10 @@ public class TelemetryDeploymentTest extends BaseOperatorTest {
                 .withLabels(Constants.DEFAULT_LABELS)
                 .list()
                 .getItems()
-                .get(0)
+                .getFirst()
                 .getSpec()
                 .getContainers()
-                .get(0)
+                .getFirst()
                 .getEnv();
 
         assertHeader(envVars, "KC_TELEMETRY_HEADER_AUTHORIZATION", "telemetry-secret");

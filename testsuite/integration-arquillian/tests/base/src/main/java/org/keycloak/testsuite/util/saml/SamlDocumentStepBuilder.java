@@ -112,23 +112,18 @@ public abstract class SamlDocumentStepBuilder<T extends SAML2Object, This extend
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             XMLStreamWriter xmlStreamWriter = StaxUtil.getXMLStreamWriter(bos);
             
-            if (transformed instanceof AuthnRequestType) {
-                new SAMLRequestWriter(xmlStreamWriter).write((AuthnRequestType) transformed);
-            } else if (transformed instanceof LogoutRequestType) {
-                new SAMLRequestWriter(xmlStreamWriter).write((LogoutRequestType) transformed);
-            } else if (transformed instanceof ArtifactResolveType) {
-                new SAMLRequestWriter(xmlStreamWriter).write((ArtifactResolveType) transformed);
-            } else if (transformed instanceof AttributeQueryType) {
-                new SAMLRequestWriter(xmlStreamWriter).write((AttributeQueryType) transformed);
-            } else if (transformed instanceof ResponseType) {
-                new SAMLResponseWriter(xmlStreamWriter).write((ResponseType) transformed);
-            } else if (transformed instanceof ArtifactResponseType) {
-                new SAMLResponseWriter(xmlStreamWriter).write((ArtifactResponseType) transformed);
-            } else if (transformed instanceof StatusResponseType) {
-                new SAMLResponseWriter(xmlStreamWriter).write((StatusResponseType) transformed, SAMLProtocolQNames.LOGOUT_RESPONSE.getQName("samlp"));
-            } else {
-                Assertions.assertNotNull(transformed, "Unknown type: <null>");
-                Assertions.fail("Unknown type: " + transformed.getClass().getName());
+            switch (transformed) {
+                case AuthnRequestType type6 -> new SAMLRequestWriter(xmlStreamWriter).write(type6);
+                case LogoutRequestType type5 -> new SAMLRequestWriter(xmlStreamWriter).write(type5);
+                case ArtifactResolveType type4 -> new SAMLRequestWriter(xmlStreamWriter).write(type4);
+                case AttributeQueryType type3 -> new SAMLRequestWriter(xmlStreamWriter).write(type3);
+                case ResponseType type2 -> new SAMLResponseWriter(xmlStreamWriter).write(type2);
+                case ArtifactResponseType type1 -> new SAMLResponseWriter(xmlStreamWriter).write(type1);
+                case StatusResponseType type -> new SAMLResponseWriter(xmlStreamWriter).write(type, SAMLProtocolQNames.LOGOUT_RESPONSE.getQName("samlp"));
+                case null, default -> {
+                    Assertions.assertNotNull(transformed, "Unknown type: <null>");
+                    Assertions.fail("Unknown type: " + transformed.getClass().getName());
+                }
             }
             return new String(bos.toByteArray(), GeneralConstants.SAML_CHARSET);
         } catch (ProcessingException ex) {

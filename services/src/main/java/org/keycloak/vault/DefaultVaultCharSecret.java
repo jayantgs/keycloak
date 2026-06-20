@@ -45,7 +45,7 @@ public class DefaultVaultCharSecret implements VaultCharSecret {
     };
 
     public static VaultCharSecret forBuffer(Optional<CharBuffer> buffer) {
-        if (buffer == null || ! buffer.isPresent()) {
+        if (buffer == null || buffer.isEmpty()) {
             return EMPTY_VAULT_SECRET;
         }
         return new DefaultVaultCharSecret(buffer.get());

@@ -74,8 +74,8 @@ public final class Utils {
         var kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
         kmf.init(ks, KEY_PASSWORD);
         for (KeyManager km : kmf.getKeyManagers()) {
-            if (km instanceof X509ExtendedKeyManager) {
-                return (X509ExtendedKeyManager) km;
+            if (km instanceof X509ExtendedKeyManager manager) {
+                return manager;
             }
         }
         throw new GeneralSecurityException("Could not obtain an X509ExtendedKeyManager");
@@ -87,8 +87,8 @@ public final class Utils {
         var tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
         tmf.init(ks);
         for (TrustManager tm : tmf.getTrustManagers()) {
-            if (tm instanceof X509ExtendedTrustManager) {
-                return (X509ExtendedTrustManager) tm;
+            if (tm instanceof X509ExtendedTrustManager manager) {
+                return manager;
             }
         }
         throw new GeneralSecurityException("Could not obtain an X509TrustManager");

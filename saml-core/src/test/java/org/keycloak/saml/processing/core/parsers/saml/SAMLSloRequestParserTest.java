@@ -64,8 +64,8 @@ public class SAMLSloRequestParserTest {
 
             assertThat(resp.getExtensions(), not(nullValue()));
             assertThat(resp.getExtensions().getAny().size(), is(1));
-            assertThat(resp.getExtensions().getAny().get(0), instanceOf(Element.class));
-            Element el = (Element) resp.getExtensions().getAny().get(0);
+            assertThat(resp.getExtensions().getAny().getFirst(), instanceOf(Element.class));
+            Element el = (Element) resp.getExtensions().getAny().getFirst();
             assertThat(el.getLocalName(), is("Asynchronous"));
             assertThat(el.getNamespaceURI(), is("urn:oasis:names:tc:SAML:2.0:protocol:ext:async-slo"));
         }

@@ -69,8 +69,8 @@ public class CustomCreateIndexChange extends CreateIndexChange {
         Object indexCreationThreshold = ((AbstractJdbcDatabase) database)
             .get(DefaultLiquibaseConnectionProvider.INDEX_CREATION_THRESHOLD_PARAM);
 
-        if (indexCreationThreshold instanceof Long) {
-            this.indexCreationThreshold = (Long) indexCreationThreshold;
+        if (indexCreationThreshold instanceof Long long1) {
+            this.indexCreationThreshold = long1;
             if (this.indexCreationThreshold <= 0)
                 return super.generateStatements(database);
         } else {

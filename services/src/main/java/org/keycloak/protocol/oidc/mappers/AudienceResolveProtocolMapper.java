@@ -75,8 +75,9 @@ public class AudienceResolveProtocolMapper extends AbstractOIDCProtocolMapper im
 
     @Override
     public String getHelpText() {
-        return "Adds all client_ids of \"allowed\" clients to the audience field of the token. Allowed client means the client\n" +
-                " for which user has at least one client role";
+        return """
+                Adds all client_ids of "allowed" clients to the audience field of the token. Allowed client means the client
+                 for which user has at least one client role""";
     }
 
     @Override

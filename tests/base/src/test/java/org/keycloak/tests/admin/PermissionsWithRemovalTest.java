@@ -70,20 +70,20 @@ public class PermissionsWithRemovalTest extends AbstractPermissionsTest {
         // Check realm only contains name if missing view realm permission
         List<RealmRepresentation> realms = clients.get(AdminRoles.VIEW_USERS).realms().findAll();
         Assert.assertNames(realms, REALM_NAME);
-        assertGettersEmpty(realms.get(0));
+        assertGettersEmpty(realms.getFirst());
 
         realms = clients.get(AdminRoles.VIEW_REALM).realms().findAll();
         Assert.assertNames(realms, REALM_NAME);
-        assertNotNull(realms.get(0).getAccessTokenLifespan());
+        assertNotNull(realms.getFirst().getAccessTokenLifespan());
 
         // Check the same when access with users from 'master' realm
         realms = clients.get("master-" + AdminRoles.VIEW_USERS).realms().findAll();
         Assert.assertNames(realms, REALM_NAME);
-        assertGettersEmpty(realms.get(0));
+        assertGettersEmpty(realms.getFirst());
 
         realms = clients.get("master-" + AdminRoles.VIEW_REALM).realms().findAll();
         Assert.assertNames(realms, REALM_NAME);
-        assertNotNull(realms.get(0).getAccessTokenLifespan());
+        assertNotNull(realms.getFirst().getAccessTokenLifespan());
 
         // Create realm
         invoke(realm -> clients.get("master-admin").realms().create(RealmBuilder.create().name("master").build()),

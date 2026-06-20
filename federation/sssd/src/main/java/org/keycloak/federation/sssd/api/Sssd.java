@@ -48,7 +48,7 @@ public class Sssd {
         if (variant != null && variant.getType() instanceof DBusListType) {
             List<?> value = (List) variant.getValue();
             if (!value.isEmpty()) {
-                return value.iterator().next().toString();
+                return value.getFirst().toString();
             }
         }
         return null;

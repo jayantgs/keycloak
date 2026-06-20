@@ -87,8 +87,8 @@ public abstract class AbstractResourceServerTest extends AbstractAuthzTest {
     @Override
     public void importTestRealms() {
         super.importTestRealms();
-        koloId = adminClient.realm(REALM_NAME).users().search("kolo", true).get(0).getId();
-        martaId = adminClient.realm(REALM_NAME).users().search("marta", true).get(0).getId();
+        koloId = adminClient.realm(REALM_NAME).users().search("kolo", true).getFirst().getId();
+        martaId = adminClient.realm(REALM_NAME).users().search("marta", true).getFirst().getId();
     }
 
     protected AuthorizationResponse authorize(String resourceName, String[] scopeNames, String claimToken) {

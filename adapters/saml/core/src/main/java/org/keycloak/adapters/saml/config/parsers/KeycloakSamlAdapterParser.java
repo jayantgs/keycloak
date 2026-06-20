@@ -65,8 +65,7 @@ public class KeycloakSamlAdapterParser extends AbstractParser {
         while (xmlEventReader.hasNext()) {
             XMLEvent xmlEvent = StaxParserUtil.peek(xmlEventReader);
 
-            if (xmlEvent instanceof StartElement) {
-                StartElement startElement = (StartElement) xmlEvent;
+            if (xmlEvent instanceof StartElement startElement) {
                 final QName name = startElement.getName();
 
                 ParserFactory pf = PARSERS.get(name);

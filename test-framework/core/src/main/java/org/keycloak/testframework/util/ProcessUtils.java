@@ -16,7 +16,7 @@ public class ProcessUtils {
             return keycloakProcess.pid();
         } else if (descendants.size() == 1) {
             // When re-augmentation does not happen `exec` is not used to start Keycloak. In this case java has a different pid to kc.sh
-            return descendants.get(0).pid();
+            return descendants.getFirst().pid();
         } else {
             throw new RuntimeException("Started process has multiple descendants");
         }

@@ -54,7 +54,7 @@ public class StringListMapDeserializerTest {
         assertTrue(attributes.containsKey("foo"));
         List<String> foo = attributes.get("foo");
         assertEquals(1, foo.size());
-        assertEquals("bar", foo.get(0));
+        assertEquals("bar", foo.getFirst());
 
     }
 
@@ -74,7 +74,7 @@ public class StringListMapDeserializerTest {
         assertTrue(attributes.containsKey("foo"));
         List<String> foo = attributes.get("foo");
         assertEquals(1, foo.size());
-        assertNull(foo.get(0));
+        assertNull(foo.getFirst());
     }
 
     @Test

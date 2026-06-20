@@ -7,7 +7,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.security.PublicKey;
 import java.security.cert.CertificateEncodingException;
 import java.security.cert.X509Certificate;
@@ -207,7 +207,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         form.addFormData("providerId", "saml", MediaType.TEXT_PLAIN_TYPE);
 
         URL idpMeta = IdentityProviderSamlTest.class.getResource("saml-idp-metadata-disabled.xml");
-        byte[] content = Files.readAllBytes(Paths.get(idpMeta.toURI()));
+        byte[] content = Files.readAllBytes(Path.of(idpMeta.toURI()));
         String body = new String(content, Charset.forName("utf-8"));
         form.addFormData("file", body, MediaType.APPLICATION_XML_TYPE, "saml-idp-metadata-disabled.xml");
 
@@ -233,7 +233,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         form.addFormData("providerId", "saml", MediaType.TEXT_PLAIN_TYPE);
 
         URL idpMeta = IdentityProviderSamlTest.class.getResource("saml-idp-metadata-two-signing-certs.xml");
-        byte [] content = Files.readAllBytes(Paths.get(idpMeta.toURI()));
+        byte [] content = Files.readAllBytes(Path.of(idpMeta.toURI()));
         String body = new String(content, Charset.forName("utf-8"));
         form.addFormData("file", body, MediaType.APPLICATION_XML_TYPE, "saml-idp-metadata-two-signing-certs");
 
@@ -251,7 +251,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         List<IdentityProviderRepresentation> providers = managedRealm.admin().identityProviders().findAll();
         Assertions.assertNotNull(providers, "identityProviders not null");
         Assertions.assertEquals(1, providers.size(), "identityProviders instance count");
-        assertEqual(rep, providers.get(0));
+        assertEqual(rep, providers.getFirst());
 
         // Perform export, and make sure some of the values are like they're supposed to be
         Response response = managedRealm.admin().identityProviders().get("saml").export("xml");
@@ -272,7 +272,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         form.addFormData("providerId", "saml", MediaType.TEXT_PLAIN_TYPE);
 
         URL idpMeta = IdentityProviderSamlTest.class.getResource("saml-idp-metadata.xml");
-        byte [] content = Files.readAllBytes(Paths.get(idpMeta.toURI()));
+        byte [] content = Files.readAllBytes(Path.of(idpMeta.toURI()));
         String body = new String(content, Charset.forName("utf-8"));
         form.addFormData("file", body, MediaType.APPLICATION_XML_TYPE, "saml-idp-metadata.xml");
 
@@ -306,7 +306,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         form.addFormData("providerId", "saml", MediaType.TEXT_PLAIN_TYPE);
 
         URL idpMeta = IdentityProviderSamlTest.class.getResource("saml-idp-metadata.xml");
-        byte [] content = Files.readAllBytes(Paths.get(idpMeta.toURI()));
+        byte [] content = Files.readAllBytes(Path.of(idpMeta.toURI()));
         String body = new String(content, Charset.forName("utf-8"));
         form.addFormData("file", body, MediaType.APPLICATION_XML_TYPE, "saml-idp-metadata.xml");
 
@@ -367,7 +367,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         form.addFormData("providerId", "saml", MediaType.TEXT_PLAIN_TYPE);
 
         URL idpMeta = IdentityProviderSamlTest.class.getResource(fileName);
-        byte [] content = Files.readAllBytes(Paths.get(idpMeta.toURI()));
+        byte [] content = Files.readAllBytes(Path.of(idpMeta.toURI()));
         String body = new String(content, Charset.forName("utf-8"));
         form.addFormData("file", body, MediaType.APPLICATION_XML_TYPE, fileName);
 
@@ -385,7 +385,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         List<IdentityProviderRepresentation> providers = managedRealm.admin().identityProviders().findAll();
         Assertions.assertNotNull(providers, "identityProviders not null");
         Assertions.assertEquals(1, providers.size(), "identityProviders instance count");
-        assertEqual(rep, providers.get(0));
+        assertEqual(rep, providers.getFirst());
 
         managedRealm.cleanup().add(r -> r.identityProviders().get(id).remove());
     }
@@ -480,11 +480,11 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         Assertions.assertNotNull(entity.getChoiceType(), "ChoiceType not null");
         Assertions.assertEquals(1, entity.getChoiceType().size(), "ChoiceType.size");
 
-        List<EntityDescriptorType.EDTDescriptorChoiceType> descriptors = entity.getChoiceType().get(0).getDescriptors();
+        List<EntityDescriptorType.EDTDescriptorChoiceType> descriptors = entity.getChoiceType().getFirst().getDescriptors();
         Assertions.assertNotNull(descriptors, "Descriptors not null");
         Assertions.assertEquals(1, descriptors.size(), "Descriptors.size");
 
-        SPSSODescriptorType desc = descriptors.get(0).getSpDescriptor();
+        SPSSODescriptorType desc = descriptors.getFirst().getSpDescriptor();
         Assertions.assertNotNull(desc, "SPSSODescriptor not null");
 
         Assertions.assertTrue(desc.isAuthnRequestsSigned(), "AuthnRequestsSigned");
@@ -499,7 +499,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         Assertions.assertNotNull(desc.getAssertionConsumerService(), "AssertionConsumerService not null");
         Assertions.assertEquals(3, desc.getAssertionConsumerService().size(), "AssertionConsumerService.size");
 
-        IndexedEndpointType endpoint = desc.getAssertionConsumerService().get(0);
+        IndexedEndpointType endpoint = desc.getAssertionConsumerService().getFirst();
         final URI samlUri = new URI(keycloakUrls.getBase() + "/realms/default/broker/saml/endpoint");
 
         Assertions.assertEquals(samlUri, endpoint.getLocation(), "AssertionConsumerService.Location");
@@ -521,7 +521,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
         Assertions.assertNotNull(desc.getSingleLogoutService(), "SingleLogoutService not null");
         Assertions.assertEquals(2, desc.getSingleLogoutService().size(), "SingleLogoutService.size");
 
-        EndpointType sloEndpoint = desc.getSingleLogoutService().get(0);
+        EndpointType sloEndpoint = desc.getSingleLogoutService().getFirst();
 
         Assertions.assertEquals(samlUri, sloEndpoint.getLocation(), "SingleLogoutService.Location");
         Assertions.assertEquals(JBossSAMLURIConstants.SAML_HTTP_POST_BINDING.getUri(), sloEndpoint.getBinding(), "SingleLogoutService.Binding");
@@ -533,7 +533,7 @@ public class IdentityProviderSamlTest extends AbstractIdentityProviderTest {
 
         Assertions.assertNotNull(desc.getKeyDescriptor(), "KeyDescriptor not null");
         Assertions.assertEquals(1, desc.getKeyDescriptor().size(), "KeyDescriptor.size");
-        KeyDescriptorType keyDesc = desc.getKeyDescriptor().get(0);
+        KeyDescriptorType keyDesc = desc.getKeyDescriptor().getFirst();
         assertThat(keyDesc, notNullValue());
         assertThat(keyDesc.getUse(), equalTo(KeyTypes.SIGNING));
         NodeList cert = keyDesc.getKeyInfo().getElementsByTagNameNS(XMLSignature.XMLNS, "X509Certificate");

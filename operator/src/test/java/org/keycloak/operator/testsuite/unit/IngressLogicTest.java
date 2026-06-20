@@ -244,6 +244,6 @@ public class IngressLogicTest {
         var kc = MockKeycloakIngress.build("https://my-other.example.com:443/my-path");
         Optional<Ingress> reconciled = kc.getReconciledResource();
         Ingress ingress = reconciled.orElseThrow();
-        assertEquals("my-other.example.com", ingress.getSpec().getRules().get(0).getHost());
+        assertEquals("my-other.example.com", ingress.getSpec().getRules().getFirst().getHost());
     }
 }

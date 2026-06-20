@@ -87,13 +87,13 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testSingleUserPermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         // allow my admin to see alice only
         createPermission(adminPermissionsClient, userAlice.admin().toRepresentation().getId(), usersType, Set.of(VIEW), allowMyAdminPermission);
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
         assertEquals(1, search.size());
-        assertEquals(userAlice.getUsername(), search.get(0).getUsername());
+        assertEquals(userAlice.getUsername(), search.getFirst().getUsername());
     }
 
     @Test
@@ -107,11 +107,11 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         }
 
         //create all-users permission for "myadmin" (so that myadmin can impersonate all users in the realm)
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, usersType, policy, Set.of(IMPERSONATE));
 
         // create user permission forbidding the impersonation for userAlice
-        UserPolicyRepresentation negativePolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation negativePolicy = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         String cannotImpersonateAlice = createPermission(adminPermissionsClient, userAlice.getId(), usersType, Set.of(IMPERSONATE), negativePolicy).getName();
 
         // even though "myadmin" has permission to impersonate all users in realm it should be denied to impersonate userAlice
@@ -148,7 +148,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         }
 
         //create all-users permission for "myadmin" (so that myadmin can manage all users in the realm)
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, usersType, policy, Set.of(VIEW, MANAGE));
 
         // creating user requires manage scope
@@ -161,7 +161,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testManageUserPermission() {
-        String myadminId = realm.admin().users().search("myadmin").get(0).getId();
+        String myadminId = realm.admin().users().search("myadmin").getFirst().getId();
         UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", myadminId);
         ScopePermissionRepresentation allUsersPermission = createAllPermission(adminPermissionsClient, usersType, policy, Set.of(VIEW, MANAGE));
 
@@ -195,7 +195,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testViewAllPermission() {
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         ScopePermissionRepresentation permission = createAllPermission(adminPermissionsClient, usersType, policy, Set.of(VIEW));
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
         assertFalse(search.isEmpty());
@@ -209,7 +209,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testViewUserPermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", myadmin.getId());
         createAllPermission(adminPermissionsClient, usersType, allowMyAdminPermission, Set.of(VIEW));
 
@@ -217,12 +217,12 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         createPermission(adminPermissionsClient, myadmin.getId(), usersType, Set.of(VIEW), denyMyAdminAccessingHisAccountPermission);
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
         assertEquals(1, search.size());
-        assertEquals(userAlice.getUsername(), search.get(0).getUsername());
+        assertEquals(userAlice.getUsername(), search.getFirst().getUsername());
     }
 
     @Test
     public void testViewUserPermissionUserMemberOfGroup() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", myadmin.getId());
         createPermission(adminPermissionsClient, userAlice.getId(), usersType, Set.of(VIEW), allowMyAdminPermission);
 
@@ -234,7 +234,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
             realm.admin().users().get(myadmin.getId()).joinGroup(group.getId());
             List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
             assertEquals(1, search.size());
-            assertEquals(userAlice.getUsername(), search.get(0).getUsername());
+            assertEquals(userAlice.getUsername(), search.getFirst().getUsername());
         } finally {
             realm.admin().users().get(myadmin.getId()).leaveGroup(group.getId());
         }
@@ -242,7 +242,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testViewUserPermissionDenyByDefault() {
-        String myadminId = realm.admin().users().search("myadmin").get(0).getId();
+        String myadminId = realm.admin().users().search("myadmin").getFirst().getId();
         UserPolicyRepresentation disallowMyAdmin = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient,"Not My Admin User Policy", myadminId);
         createAllPermission(adminPermissionsClient, usersType, disallowMyAdmin, Set.of(VIEW));
 
@@ -251,7 +251,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
         assertEquals(1, search.size());
-        assertEquals(userAlice.getUsername(), search.get(0).getUsername());
+        assertEquals(userAlice.getUsername(), search.getFirst().getUsername());
     }
 
     @Test
@@ -270,7 +270,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         }
 
         //create all-users permission for "myadmin" (so that myadmin can map roles to users in the realm)
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         ScopePermissionRepresentation allUsersPermission = createAllPermission(adminPermissionsClient, usersType, policy, Set.of(MAP_ROLES));
 
         try {
@@ -311,7 +311,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testManageGroupMembership() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         GroupRepresentation target = createGroup("target");
         UserRepresentation userBob = createUser("bob");
@@ -341,7 +341,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testManageGroupMembershipDeniedForProtectedGroupMembers() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         UserPolicyRepresentation denyMyAdminPermission = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient, "Not My Admin User Policy", myadmin.getId());
         GroupRepresentation vault = createGroup("vault");
@@ -370,7 +370,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
     @Test
     public void testNoTransitiveUserPermissions() {
         //create all-users manage permission for "myadmin"
-        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").get(0).getId());
+        UserPolicyRepresentation policy = createUserPolicy(realm, adminPermissionsClient,"Only My Admin User Policy", realm.admin().users().search("myadmin").getFirst().getId());
         createAllPermission(adminPermissionsClient, usersType, policy, Set.of(MANAGE));
 
         // with manage permission it is NOT possible to view
@@ -404,7 +404,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testEvaluateAllResourcePermissionsForSpecificResourcePermission() {
-        UserRepresentation adminUser = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation adminUser = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin", adminUser.getId());
         ScopePermissionRepresentation allResourcesPermission = createAllPermission(adminPermissionsClient, usersType, allowPolicy, Set.of(MANAGE, IMPERSONATE));
         // all resource permissions grants manage scope
@@ -456,7 +456,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
     @Test
     public void testResetPassword() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         UserPolicyRepresentation notAllowMyAdminPermission = createUserPolicy(Logic.NEGATIVE, realm, adminPermissionsClient, "Not Allow My Admin User Policy", myadmin.getId());
 
@@ -465,7 +465,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         ScopePermissionRepresentation resetPasswordPermission = createPermission(adminPermissionsClient, userAlice.admin().toRepresentation().getId(), usersType, Set.of(RESET_PASSWORD), notAllowMyAdminPermission);
         List<UserRepresentation> search = realmAdminClient.realm(realm.getName()).users().search(null, -1, -1);
         assertEquals(1, search.size());
-        assertEquals(userAlice.getUsername(), search.get(0).getUsername());
+        assertEquals(userAlice.getUsername(), search.getFirst().getUsername());
 
         CredentialRepresentation credential = new CredentialRepresentation();
         credential.setType(CredentialRepresentation.PASSWORD);
@@ -473,7 +473,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
 
         try {
             UsersResource users = realmAdminClient.realm(realm.getName()).users();
-            users.get(search.get(0).getId()).resetPassword(credential);
+            users.get(search.getFirst().getId()).resetPassword(credential);
             fail("Expected Exception wasn't thrown.");
         } catch (ForbiddenException expected) {
         }
@@ -483,18 +483,18 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         createPermission(adminPermissionsClient, userAlice.admin().toRepresentation().getId(), usersType, Set.of(RESET_PASSWORD), allowMyAdminPermission);
 
         UsersResource users = realmAdminClient.realm(realm.getName()).users();
-        users.get(search.get(0).getId()).resetPassword(credential);
+        users.get(search.getFirst().getId()).resetPassword(credential);
 
         permissionId = getScopePermissionsResource(adminPermissionsClient).findByName(managePermission.getName()).getId();
         getScopePermissionsResource(adminPermissionsClient).findById(permissionId).remove();
         createPermission(adminPermissionsClient, userAlice.admin().toRepresentation().getId(), usersType, Set.of(VIEW), allowMyAdminPermission);
 
-        users.get(search.get(0).getId()).resetPassword(credential);
+        users.get(search.getFirst().getId()).resetPassword(credential);
 
         // set credential label - admin UI sets the label upon resetting the password
-        List<CredentialRepresentation> credentials = users.get(search.get(0).getId()).credentials();
+        List<CredentialRepresentation> credentials = users.get(search.getFirst().getId()).credentials();
         assertThat(credentials, hasSize(1));
-        users.get(search.get(0).getId()).setCredentialUserLabel(credentials.get(0).getId(), "User Label");
+        users.get(search.getFirst().getId()).setCredentialUserLabel(credentials.getFirst().getId(), "User Label");
     }
 
     @Test
@@ -505,7 +505,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         testAdminsGroup.setId(ApiUtil.getCreatedId(realm.admin().groups().add(testAdminsGroup)));
 
         // Add user 'myadmin' as a member of 'test_admins'
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         realm.admin().users().get(myadmin.getId()).joinGroup(testAdminsGroup.getId());
 
         // Create user permission allowing to 'view' all users by members of 'test_admins' group
@@ -523,7 +523,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
     @Test
     public void testViewUserWithAdminRoleAfterDisablingFgap() {
         // setup permission to allow view all users by myadmin
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation allowMyAdminPermission = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         createAllPermission(adminPermissionsClient, usersType, allowMyAdminPermission, Set.of(VIEW));
 
@@ -537,7 +537,7 @@ public class UserResourceTypeEvaluationTest extends AbstractPermissionTest {
         realm.admin().update(realmRep);
 
         //assign view-users role to myadmin
-        String realmManagementClientId = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0).getId();
+        String realmManagementClientId = realm.admin().clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst().getId();
         RoleRepresentation viewUsersRole = realm.admin().clients().get(realmManagementClientId).roles().get(AdminRoles.VIEW_USERS).toRepresentation();
         realm.admin().users().get(myadmin.getId()).roles().clientLevel(realmManagementClientId).add(List.of(viewUsersRole));
 

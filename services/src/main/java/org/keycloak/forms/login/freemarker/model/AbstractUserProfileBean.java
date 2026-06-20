@@ -160,7 +160,7 @@ public abstract class AbstractUserProfileBean {
             if (v == null || v.isEmpty()) {
                 return null;
             } else {
-                return v.get(0);
+                return v.getFirst();
             }
         }
         

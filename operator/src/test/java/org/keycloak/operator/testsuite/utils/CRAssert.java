@@ -280,7 +280,7 @@ public final class CRAssert {
 
         var from = rule.get().getFrom();
         assertEquals(1, from.size(), "Incorrect 'from' list size");
-        assertEquals(Utils.allInstanceLabels(keycloak), from.get(0).getPodSelector().getMatchLabels());
+        assertEquals(Utils.allInstanceLabels(keycloak), from.getFirst().getPodSelector().getMatchLabels());
 
         var ports = portAndProtocol(rule.get());
         assertEquals(Map.of(
@@ -303,11 +303,11 @@ public final class CRAssert {
     public static CompletableFuture<Void> eventuallyRollingUpdateStatus(KubernetesClient client, Keycloak keycloak, String reason) {
         // test the statefulset, rather that the keycloak status as the events with the local api server may happen too quickly and the keycloak status may not get updated
         var cf1 = client.apps().statefulSets().withName(keycloak.getMetadata().getName()).informOnCondition(ss -> {
-            return !ss.isEmpty() && KeycloakController.isRolling(ss.get(0));
+            return !ss.isEmpty() && KeycloakController.isRolling(ss.getFirst());
         });
         var cf2 = client.resource(keycloak).informOnCondition(kcs -> {
             try {
-                assertKeycloakStatusCondition(kcs.get(0), KeycloakStatusCondition.UPDATE_TYPE, false, reason);
+                assertKeycloakStatusCondition(kcs.getFirst(), KeycloakStatusCondition.UPDATE_TYPE, false, reason);
                 return true;
             } catch (AssertionError e) {
                 return false;
@@ -321,7 +321,7 @@ public final class CRAssert {
         String oldImage = RecreateOnImageChangeUpdateLogic.extractImage(statefulSetResource.get()); // assumes a keycloak has already been deployed
         var cf1 = statefulSetResource.informOnCondition(statefulSets -> {
             try {
-                StatefulSet ss = statefulSets.get(0);
+                StatefulSet ss = statefulSets.getFirst();
                 // should scale down using the old image
                 assertTrue(ss.getSpec().getReplicas() == 0 && Objects.equals(RecreateOnImageChangeUpdateLogic.extractImage(ss), oldImage));
                 return true;

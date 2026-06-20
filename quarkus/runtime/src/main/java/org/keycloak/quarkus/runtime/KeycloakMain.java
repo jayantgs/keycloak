@@ -80,7 +80,7 @@ public class KeycloakMain implements QuarkusApplication {
                 @Override
                 public void exit(int exitCode) {
                     Quarkus.asyncExit(exitCode);
-                };
+                }
             };
         } else {
             picocli = new Picocli();

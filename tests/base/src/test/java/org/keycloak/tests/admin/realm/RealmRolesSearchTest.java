@@ -123,7 +123,7 @@ public class RealmRolesSearchTest extends AbstractRealmRolesTest {
         }
 
         List<RoleRepresentation> roles = managedRealm.admin().roles().list("attributesrole", false);
-        assertTrue(roles.get(0).getAttributes().containsKey("attribute1"));
+        assertTrue(roles.getFirst().getAttributes().containsKey("attribute1"));
     }
 
     @Test
@@ -141,7 +141,7 @@ public class RealmRolesSearchTest extends AbstractRealmRolesTest {
         }
 
         List<RoleRepresentation> roles = managedRealm.admin().roles().list("attributesrolebrief", true);
-        assertNull(roles.get(0).getAttributes());
+        assertNull(roles.getFirst().getAttributes());
     }
 
     private static RoleRepresentation makeRole(String name) {

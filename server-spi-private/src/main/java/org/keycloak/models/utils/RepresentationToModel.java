@@ -1142,7 +1142,7 @@ public class RepresentationToModel {
                 }
 
                 List<String> values = rep.getConfig().get(k);
-                if (values == null || values.isEmpty() || values.get(0) == null || values.get(0).trim().isEmpty()) {
+                if (values == null || values.isEmpty() || values.getFirst() == null || values.getFirst().trim().isEmpty()) {
                     component.getConfig().remove(k);
                 } else {
                     ListIterator<String> itr = values.listIterator();

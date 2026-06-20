@@ -174,8 +174,8 @@ public class KeycloakContainerFeaturesController {
 
         // we can't rely on @Inherited annotations as it stops "searching" when it finds the first occurrence of given
         // annotation, i.e. annotation from the most specific test class
-        if (annotatedElement instanceof Class) {
-            Class<?> clazz = ((Class<?>) annotatedElement).getSuperclass();
+        if (annotatedElement instanceof Class<?> class1) {
+            Class<?> clazz = class1.getSuperclass();
             while (clazz != null) {
                 // duplicates (i.e. annotations from less specific test classes) won't be added
                 updateFeatureSet.addAll(getUpdateFeaturesSet(clazz, state));
@@ -195,8 +195,8 @@ public class KeycloakContainerFeaturesController {
         }
 
         //in case of method, checks if there is a feature annotation on the class to set the correct state for the feature
-        if (annotatedElement instanceof Method) {
-            Class<?> clazz = ((Method) annotatedElement).getDeclaringClass();
+        if (annotatedElement instanceof Method method) {
+            Class<?> clazz = method.getDeclaringClass();
             while (clazz != null) {
                 if(Arrays.stream(clazz.getAnnotationsByType(EnableFeature.class)).anyMatch(a -> a.value() == feature)) {
                     return new UpdateFeature(feature, skipRestart, FeatureAction.ENABLE_AND_RESET, annotatedElement);

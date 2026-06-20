@@ -128,7 +128,7 @@ public class ManagedRealm extends ManagedTestResource {
         List<UserRepresentation> result = realmResource.users().search(username);
         Assertions.assertEquals(1, result.size());
 
-        UserRepresentation original = result.get(0);
+        UserRepresentation original = result.getFirst();
         UserBuilder updatedUser = UserBuilder.update(RepresentationUtils.clone(original));
         UserRepresentation updated = update.update(updatedUser).build();
 
@@ -147,7 +147,7 @@ public class ManagedRealm extends ManagedTestResource {
         List<ClientRepresentation> result = realmResource.clients().findByClientId(clientId);
         Assertions.assertEquals(1, result.size());
 
-        ClientRepresentation original = result.get(0);
+        ClientRepresentation original = result.getFirst();
         ClientBuilder updatedClient = ClientBuilder.update(RepresentationUtils.clone(original));
         ClientRepresentation updated = update.update(updatedClient).build();
 

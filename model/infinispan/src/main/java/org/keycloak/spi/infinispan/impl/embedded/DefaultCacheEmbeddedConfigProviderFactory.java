@@ -19,7 +19,7 @@ package org.keycloak.spi.infinispan.impl.embedded;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -183,7 +183,7 @@ public class DefaultCacheEmbeddedConfigProviderFactory implements CacheEmbeddedC
         if (configFile == null) {
             throw new IllegalArgumentException("Option 'configFile' needs to be specified");
         }
-        var configPath = Paths.get(configFile);
+        var configPath = Path.of(configFile);
         var path = configPath.toFile().exists() ?
                 configPath.toFile().getAbsolutePath() :
                 configPath.getFileName().toString();

@@ -294,7 +294,7 @@ public class ClientScopeTest extends AbstractClientScopeTest {
 
         // update with some scopes
         String accountMgmtId =
-                managedRealm.admin().clients().findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).get(0).getId();
+                managedRealm.admin().clients().findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).getFirst().getId();
         RoleRepresentation viewAccountRoleRep = managedRealm.admin().clients().get(accountMgmtId).roles()
                 .get(AccountRoles.VIEW_PROFILE).toRepresentation();
         RoleMappingResource scopesResource = clientScopes().get(scopeId).getScopeMappings();
@@ -441,7 +441,7 @@ public class ClientScopeTest extends AbstractClientScopeTest {
 
         List<RoleRepresentation> roleReps = clientScopes().get(scopeId).getScopeMappings().realmLevel().listAll();
         Assertions.assertEquals(1, roleReps.size());
-        Assertions.assertEquals("foo-role", roleReps.get(0).getName());
+        Assertions.assertEquals("foo-role", roleReps.getFirst().getName());
 
         // Remove realm role
         managedRealm.admin().roles().deleteRole("foo-role");
@@ -679,9 +679,9 @@ public class ClientScopeTest extends AbstractClientScopeTest {
 
         List<ProtocolMapperRepresentation> mappers = protocolMappers.getMappers();
         Assertions.assertEquals(1, mappers.size());
-        Assertions.assertEquals(2, mappers.get(0).getConfig().size());
-        Assertions.assertEquals("test", mappers.get(0).getConfig().get("user.attribute"));
-        Assertions.assertEquals("claim", mappers.get(0).getConfig().get("claim.name"));
+        Assertions.assertEquals(2, mappers.getFirst().getConfig().size());
+        Assertions.assertEquals("test", mappers.getFirst().getConfig().get("user.attribute"));
+        Assertions.assertEquals("claim", mappers.getFirst().getConfig().get("claim.name"));
     }
 
     @Test
@@ -821,7 +821,7 @@ public class ClientScopeTest extends AbstractClientScopeTest {
         try (Response response = clientScopes().create(clientScope)) {
             Assertions.assertEquals(Response.Status.CREATED.getStatusCode(), response.getStatus());
             String location = (String) Optional.ofNullable(response.getHeaders().get(HttpHeaders.LOCATION))
-                                               .map(list -> list.get(0))
+                                               .map(list -> list.getFirst())
                                                .orElse(null);
             Assertions.assertNotNull(location);
             clientScopeId = location.substring(location.lastIndexOf("/") + 1);

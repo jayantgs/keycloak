@@ -146,7 +146,7 @@ public abstract class AbstractUserRepresentation {
     }
 
     public String firstAttribute(String key) {
-        return this.attributes == null ? null : this.attributes.get(key) == null ? null : this.attributes.get(key).isEmpty()? null : this.attributes.get(key).get(0);
+        return this.attributes == null ? null : this.attributes.get(key) == null ? null : this.attributes.get(key).isEmpty()? null : this.attributes.get(key).getFirst();
     }
 
     public void setUserProfileMetadata(UserProfileMetadata userProfileMetadata) {

@@ -631,8 +631,8 @@ public class JpaUserSessionPersisterProvider implements UserSessionPersisterProv
         Set<String> removedClientUUIDs = new HashSet<>();
 
         TypedQuery<PersistentClientSessionEntity> queryClientSessions;
-        String fromUserSessionId = userSessionAdapters.get(0).getId();
-        String toUserSessionId = userSessionAdapters.get(userSessionAdapters.size() - 1).getId();
+        String fromUserSessionId = userSessionAdapters.getFirst().getId();
+        String toUserSessionId = userSessionAdapters.getLast().getId();
 
         queryClientSessions = em.createNamedQuery("findClientSessionsOrderedByIdInterval", PersistentClientSessionEntity.class);
         queryClientSessions.setParameter("offline", offlineStr);

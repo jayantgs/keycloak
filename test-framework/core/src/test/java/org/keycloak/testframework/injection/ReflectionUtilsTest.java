@@ -89,8 +89,8 @@ public class ReflectionUtilsTest {
         List<String> names = methods.stream().map(Method::getName).collect(Collectors.toList());
 
         Assertions.assertEquals(1, methods.size());
-        Assertions.assertEquals("setup", names.get(0));
-        Assertions.assertEquals(OverridingChild.class, methods.get(0).getDeclaringClass());
+        Assertions.assertEquals("setup", names.getFirst());
+        Assertions.assertEquals(OverridingChild.class, methods.getFirst().getDeclaringClass());
     }
 
     @Test
@@ -113,7 +113,7 @@ public class ReflectionUtilsTest {
         List<Method> methods = ReflectionUtils.listMethods(SuperClass.class, MockSetup.class);
 
         Assertions.assertEquals(1, methods.size());
-        Assertions.assertEquals("superSetup", methods.get(0).getName());
+        Assertions.assertEquals("superSetup", methods.getFirst().getName());
     }
 
     @Test
@@ -121,6 +121,6 @@ public class ReflectionUtilsTest {
         List<Method> methods = ReflectionUtils.listMethods(AnnotatedChild.class, MockSetup.class);
 
         Assertions.assertEquals(1, methods.size());
-        Assertions.assertEquals("childOnly", methods.get(0).getName());
+        Assertions.assertEquals("childOnly", methods.getFirst().getName());
     }
 }

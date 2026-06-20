@@ -267,7 +267,7 @@ public class Organizations {
             return null;
         }
 
-        return domains.get(domains.size() - 1);
+        return domains.getLast();
     }
 
     public static boolean isSameDomain(String domain, OrganizationDomainModel model) {
@@ -355,7 +355,7 @@ public class Organizations {
                     .orElseGet(() -> scope == null ? List.of() : scope.resolveOrganizations(user, session).toList());
 
             if (organizations.size() == 1) {
-                OrganizationModel organization = organizations.get(0);
+                OrganizationModel organization = organizations.getFirst();
 
                 if (user == null) {
                     return organization;
@@ -379,7 +379,7 @@ public class Organizations {
 
         if (organizations.size() == 1) {
             // single membership found, return the org
-            return organizations.get(0);
+            return organizations.getFirst();
         }
 
         if (organizations.isEmpty()) {

@@ -57,7 +57,7 @@ public class DuplicateEmailValidator implements SimpleValidator {
             return context;
         }
 
-        String value = values.get(0);
+        String value = values.getFirst();
 
         if (Validation.isBlank(value))
             return context;

@@ -38,7 +38,7 @@ public class ResponseHeaderMatcher<T> extends BaseMatcher<Response> {
 
     @Override
     public boolean matches(Object item) {
-        return (item instanceof Response) && this.matcher.matches(((Response) item).getHeaders());
+        return (item instanceof Response r) && this.matcher.matches(r.getHeaders());
     }
 
     @Override

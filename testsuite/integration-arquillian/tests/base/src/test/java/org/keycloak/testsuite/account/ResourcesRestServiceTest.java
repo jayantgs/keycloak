@@ -169,7 +169,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     private ClientResource getResourceServer() {
         ClientsResource clients = managedRealm.admin().clients();
-        return clients.get(clients.findByClientId("my-resource-server").get(0).getId());
+        return clients.get(clients.findByClientId("my-resource-server").getFirst().getId());
     }
 
     @Override
@@ -322,7 +322,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetResource() {
-        Resource resource = doGet("/" + encodePathAsIs(getMyResources().get(0).getId()), Resource.class);
+        Resource resource = doGet("/" + encodePathAsIs(getMyResources().getFirst().getId()), Resource.class);
 
         String uri = resource.getUri();
         int id = Integer.parseInt(uri.substring(uri.lastIndexOf('/') + 1));
@@ -338,13 +338,13 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
         OAuth2ErrorRepresentation response = doGet("/invalid_resource", OAuth2ErrorRepresentation.class);
         assertEquals("resource_not_found", response.getError());
 
-        response = doGet("/" + encodePathAsIs(getMyResources().get(0).getId()), authzClient.obtainAccessToken("jdoe", "password").getToken(), OAuth2ErrorRepresentation.class);
+        response = doGet("/" + encodePathAsIs(getMyResources().getFirst().getId()), authzClient.obtainAccessToken("jdoe", "password").getToken(), OAuth2ErrorRepresentation.class);
         assertEquals("invalid_resource", response.getError());
     }
 
     @Test
     public void testUserLookupReturnsMinimalData() {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
 
         UserRepresentation user = doGet("/" + encodePathAsIs(resource.getId()) + "/user?value=alice", UserRepresentation.class);
 
@@ -368,12 +368,12 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetPermissions() throws Exception {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
         List<Permission> shares = doGet("/" + encodePathAsIs(resource.getId()) + "/permissions", new TypeReference<List<Permission>>() {});
 
         assertEquals(1, shares.size());
 
-        Permission firstShare = shares.get(0);
+        Permission firstShare = shares.getFirst();
         List<Permission> permissions = new ArrayList<>();
 
         assertTrue(userNames.contains(firstShare.getUsername()));
@@ -418,14 +418,14 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
         AbstractResourceService.ResourcePermission sharedResource = null;
 
         for (String user : users) {
-            sharedResource = getSharedWithMe(user).get(0);
+            sharedResource = getSharedWithMe(user).getFirst();
 
             assertNotNull(sharedResource);
             assertEquals(2, sharedResource.getScopes().size());
         }
 
-        permissions.add(new Permission(users.get(0), "Scope C", "Scope D"));
-        permissions.add(new Permission(users.get(users.size() - 1), "Scope A", "Scope B", "Scope C", "Scope D"));
+        permissions.add(new Permission(users.getFirst(), "Scope C", "Scope D"));
+        permissions.add(new Permission(users.getLast(), "Scope A", "Scope B", "Scope C", "Scope D"));
 
         String resourceId = sharedResource.getId();
         SimpleHttpResponse response = SimpleHttpDefault.doPut(getAccountUrl("resources/" + encodePathAsIs(resourceId) + "/permissions"), httpClient)
@@ -440,7 +440,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
             assertNotNull(sharedResource);
 
-            if (user.equals(users.get(users.size() - 1))) {
+            if (user.equals(users.getLast())) {
                 assertEquals(4, sharedResource.getScopes().size());
             } else {
                 assertEquals(2, sharedResource.getScopes().size());
@@ -468,7 +468,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
         List<Permission> permissions = new ArrayList<>();
         permissions.add(new Permission("alice@test.com", "Scope A"));
 
-        String resourceId = getMyResources().get(0).getId();
+        String resourceId = getMyResources().getFirst().getId();
         SimpleHttpResponse response = SimpleHttpDefault.doPut(
                 getAccountUrl("resources/" + encodePathAsIs(resourceId) + "/permissions"), httpClient)
                 .auth(tokenUtil.getToken())
@@ -481,7 +481,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
     public void failShareResourceInvalidPermissions() throws Exception {
         List<Permission> permissions = new ArrayList<>();
 
-        SimpleHttpResponse response = SimpleHttpDefault.doPut(getAccountUrl("resources/" + encodePathAsIs(getMyResources().get(0).getId()) + "/permissions"), httpClient)
+        SimpleHttpResponse response = SimpleHttpDefault.doPut(getAccountUrl("resources/" + encodePathAsIs(getMyResources().getFirst().getId()) + "/permissions"), httpClient)
                 .auth(tokenUtil.getToken())
                 .json(permissions).asResponse();
 
@@ -535,7 +535,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testResourceEndpointsBlockedWhenUmaDisabled() throws Exception {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
         String resourceId = resource.getId();
 
         final String resourcesUrl = getAccountUrl("resources");
@@ -574,14 +574,14 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
         AbstractResourceService.ResourcePermission sharedResource = null;
 
         for (String user : users) {
-            sharedResource = getSharedWithMe(user).get(0);
+            sharedResource = getSharedWithMe(user).getFirst();
 
             assertNotNull(sharedResource);
             assertEquals(2, sharedResource.getScopes().size());
         }
 
-        permissions.add(new Permission(users.get(0), "Scope C"));
-        permissions.add(new Permission(users.get(users.size() - 1), "Scope B", "Scope D"));
+        permissions.add(new Permission(users.getFirst(), "Scope C"));
+        permissions.add(new Permission(users.getLast(), "Scope B", "Scope D"));
 
         String resourceId = sharedResource.getId();
         SimpleHttpResponse response = SimpleHttpDefault.doPut(getAccountUrl("resources/" + encodePathAsIs(resourceId) + "/permissions"), httpClient)
@@ -596,7 +596,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
             assertNotNull(sharedResource);
 
-            if (user.equals(users.get(users.size() - 1))) {
+            if (user.equals(users.getLast())) {
                 assertEquals(2, sharedResource.getScopes().size());
             } else {
                 assertEquals(1, sharedResource.getScopes().size());
@@ -606,7 +606,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetPermissionRequests() {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
         List<Permission> requests = doGet("/" + encodePathAsIs(resource.getId()) + "/permissions/requests",
                 new TypeReference<List<Permission>>() {});
 
@@ -670,7 +670,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testApprovePermissionRequest() throws IOException {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
         List<Permission> requests = doGet("/" + encodePathAsIs(resource.getId()) + "/permissions/requests",
                 new TypeReference<List<Permission>>() {});
 
@@ -749,7 +749,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetUserInfoOwnUser() {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
 
         UserRepresentation userRep = doGet("/" + encodePathAsIs(resource.getId()) + "/user?value=test-authz-user@localhost",
                 UserRepresentation.class);
@@ -764,7 +764,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetUserInfoWithPermissionRequest() {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
         PermissionResource permissionsApi = authzClient.protection("test-authz-user@localhost", "password").permission();
         List<PermissionTicketRepresentation> permissions = permissionsApi.find(resource.getId(), null, null, null, null, null, null, null);
         for (PermissionTicketRepresentation permission : permissions) {
@@ -792,7 +792,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetUserInfoUnauthorized() throws IOException {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
 
         try (SimpleHttpResponse response = SimpleHttpDefault
                 .doGet(getAccountUrl("resources/" + encodePathAsIs(resource.getId()) + "/user?value=bob"), httpClient)
@@ -806,11 +806,11 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetUserInfoWithGrantedPermission() {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
         List<Permission> permissions = doGet("/" + encodePathAsIs(resource.getId()) + "/permissions",
                 new TypeReference<>() {});
         assertFalse("Should have at least one granted permission", permissions.isEmpty());
-        String grantedUser = permissions.get(0).getUsername();
+        String grantedUser = permissions.getFirst().getUsername();
         UserRepresentation userRep = doGet("/" + encodePathAsIs(resource.getId()) + "/user?value=" + grantedUser,
                 UserRepresentation.class);
 
@@ -823,7 +823,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetUserInfoNonExistent() throws IOException {
-        Resource resource = getMyResources().get(0);
+        Resource resource = getMyResources().getFirst();
 
         try (SimpleHttpResponse response = SimpleHttpDefault
                 .doGet(getAccountUrl("resources/" + encodePathAsIs(resource.getId()) + "/user?value=nonexistent"), httpClient)
@@ -837,7 +837,7 @@ public class ResourcesRestServiceTest extends AbstractRestServiceTest {
 
     @Test
     public void testGetUserInfoDifferentUserCannotAccessAnotherResource() throws IOException {
-        Resource ownerResource = getMyResources().get(0);
+        Resource ownerResource = getMyResources().getFirst();
 
         String aliceToken = authzClient.obtainAccessToken("alice", "password").getToken();
 

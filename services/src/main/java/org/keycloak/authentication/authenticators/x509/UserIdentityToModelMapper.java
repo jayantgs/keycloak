@@ -63,7 +63,7 @@ public abstract class UserIdentityToModelMapper {
             if (_customAttributes.isEmpty() || userIdentityValues.isEmpty() || (_customAttributes.size() != userIdentityValues.size())) {
                 return null;
             }
-            Stream<UserModel> usersStream = session.users().searchForUserByUserAttributeStream(context.getRealm(), _customAttributes.get(0), userIdentityValues.get(0));
+            Stream<UserModel> usersStream = session.users().searchForUserByUserAttributeStream(context.getRealm(), _customAttributes.getFirst(), userIdentityValues.getFirst());
             
             for (int i = 1; i <_customAttributes.size(); ++i) {
                 String customAttribute = _customAttributes.get(i);
@@ -74,7 +74,7 @@ public abstract class UserIdentityToModelMapper {
             if (users.size() > 1) {
                 throw new ModelDuplicateException();
             }
-            return users.size() == 1 ? users.get(0) : null;
+            return users.size() == 1 ? users.getFirst() : null;
         }
     }
 

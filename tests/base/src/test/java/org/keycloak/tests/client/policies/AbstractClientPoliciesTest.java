@@ -90,7 +90,7 @@ public class AbstractClientPoliciesTest {
     }
 
     protected ClientRepresentation findByClientIdByAdmin(ManagedRealm realm, String clientId) throws ClientPolicyException {
-        return realm.admin().clients().findByClientId(clientId).iterator().next();
+        return realm.admin().clients().findByClientId(clientId).getFirst();
     }
 
     protected void updateClientByAdmin(ManagedRealm realm, String cId, Consumer<ClientRepresentation> op) throws ClientPolicyException {

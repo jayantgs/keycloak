@@ -41,7 +41,7 @@ public class OID4VCMetadataDiscoveryTest extends OID4VCIssuerTestBase {
         assertNotNull(credentialIssuer.getAuthorizationServers());
         assertFalse(credentialIssuer.getAuthorizationServers().isEmpty());
 
-        String authServerWellKnownPath = credentialIssuer.getAuthorizationServers().get(0)
+        String authServerWellKnownPath = credentialIssuer.getAuthorizationServers().getFirst()
                 + "/.well-known/" + OAuth2WellKnownProviderFactory.PROVIDER_ID;
         OIDCConfigurationRepresentation authServerConfig = oauth.wellknownRequest()
                 .endpoint(authServerWellKnownPath)

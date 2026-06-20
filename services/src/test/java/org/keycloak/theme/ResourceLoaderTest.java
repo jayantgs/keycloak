@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.junit.Assert;
 import org.junit.Test;
@@ -51,7 +50,7 @@ public class ResourceLoaderTest {
         assertFileAsStream(new File(tempDirectory.toFile(), "test/../resources/"), "myresource.css", true, true);
 
         // relativize tmp folder to the current working directory, something like ../../../tmp/path
-        Path currentDir = Paths.get(".").toAbsolutePath();
+        Path currentDir = Path.of(".").toAbsolutePath();
         if (currentDir.getRoot().equals(parent.toPath().getRoot())) {
             Path relativeParent = currentDir.relativize(parent.toPath());
             assertFileAsStream(relativeParent.toFile(), "myresource.css", true, true);

@@ -29,7 +29,7 @@ public class OID4VCTimeNormalizationTest extends OID4VCTimeNormalizationTestBase
 
         assertNotNull(credentialResponse, "Credential response should not be null");
         assertNotNull(credentialResponse.getCredentials(), "Credentials should not be null");
-        String jwtString = (String) credentialResponse.getCredentials().get(0).getCredential();
+        String jwtString = (String) credentialResponse.getCredentials().getFirst().getCredential();
 
         JsonWebToken jwt = TokenVerifier.create(jwtString, JsonWebToken.class).getToken();
         assertNotNull(jwt, "JWT should not be null");

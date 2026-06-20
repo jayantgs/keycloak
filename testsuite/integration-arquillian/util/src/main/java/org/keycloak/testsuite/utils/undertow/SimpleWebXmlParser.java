@@ -228,8 +228,8 @@ class SimpleWebXmlParser {
 
             for (int i=0; i<nl.getLength() ; i++) {
                 Node node = nl.item(i);
-                if (node instanceof Element) {
-                    result.add(new ElementWrapper((Element) node));
+                if (node instanceof Element element) {
+                    result.add(new ElementWrapper(element));
                 }
             }
 

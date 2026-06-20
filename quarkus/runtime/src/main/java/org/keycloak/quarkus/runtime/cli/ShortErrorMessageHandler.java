@@ -60,7 +60,7 @@ public class ShortErrorMessageHandler implements IParameterExceptionHandler {
             }
         } else if (ex instanceof MissingParameterException mpe) {
             if (mpe.getMissing().size() == 1) {
-                ArgSpec spec = mpe.getMissing().get(0);
+                ArgSpec spec = mpe.getMissing().getFirst();
                 if (spec instanceof OptionSpec option) {
                     errorMessage = getExpectedMessage(option);
                 }
@@ -68,8 +68,8 @@ public class ShortErrorMessageHandler implements IParameterExceptionHandler {
         }
 
         writer.println(cmd.getColorScheme().errorText(errorMessage));
-        if (!(ex instanceof KcUnmatchedArgumentException) && ex instanceof UnmatchedArgumentException) {
-            ex = new KcUnmatchedArgumentException((UnmatchedArgumentException) ex);
+        if (!(ex instanceof KcUnmatchedArgumentException) && ex instanceof UnmatchedArgumentException exception) {
+            ex = new KcUnmatchedArgumentException(exception);
         }
         UnmatchedArgumentException.printSuggestions(ex, writer);
 
@@ -90,7 +90,7 @@ public class ShortErrorMessageHandler implements IParameterExceptionHandler {
     }
 
     private String[] getUnmatchedPartsByOptionSeparator(UnmatchedArgumentException uae, String separator) {
-        return uae.getUnmatched().get(0).split(separator);
+        return uae.getUnmatched().getFirst().split(separator);
     }
 
     private String getExpectedMessage(OptionSpec option) {

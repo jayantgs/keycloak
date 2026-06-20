@@ -1,6 +1,7 @@
 package org.keycloak.it.cli.dist;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
+
 
 import org.keycloak.it.junit5.extension.CLIResult;
 import org.keycloak.it.junit5.extension.DistributionTest;
@@ -66,7 +67,7 @@ public class ShowConfigCommandDistTest {
     @Test
     @RawDistOnly(reason = "Containers are immutable")
     void testShowConfigCommandHidesCredentialsInProfiles(KeycloakRunner runner) {
-        CLIResult result = runner.run(String.format("%s=%s", CONFIG_FILE_LONG_NAME, Paths.get("src/test/resources/ShowConfigCommandTest/keycloak.conf").toAbsolutePath().normalize()), ShowConfig.NAME, "all");
+        CLIResult result = runner.run(String.format("%s=%s", CONFIG_FILE_LONG_NAME, Path.of("src/test/resources/ShowConfigCommandTest/keycloak.conf").toAbsolutePath().normalize()), ShowConfig.NAME, "all");
         String output = result.getOutput();
         Assertions.assertFalse(output.contains("testpw1"));
         Assertions.assertFalse(output.contains("testpw2"));
@@ -79,8 +80,8 @@ public class ShowConfigCommandDistTest {
     void testSmallRyeKeyStoreConfigSource(KeycloakRunner runner) {
         // keystore is shared with QuarkusPropertiesDistTest#testSmallRyeKeyStoreConfigSource
         CLIResult result = runner.run(
-                String.format("%s=%s", CONFIG_FILE_LONG_NAME, Paths.get("src/test/resources/ShowConfigCommandTest/keycloak-keystore.conf").toAbsolutePath().normalize()),
-                "--config-keystore=" + Paths.get("src/test/resources/keystore").toAbsolutePath().normalize(),
+                String.format("%s=%s", CONFIG_FILE_LONG_NAME, Path.of("src/test/resources/ShowConfigCommandTest/keycloak-keystore.conf").toAbsolutePath().normalize()),
+                "--config-keystore=" + Path.of("src/test/resources/keystore").toAbsolutePath().normalize(),
                 ShowConfig.NAME, "all");
         String output = result.getOutput();
         assertThat(output, containsString("kc.config-keystore-password =  " + PropertyMappers.VALUE_MASK));
@@ -109,11 +110,11 @@ public class ShowConfigCommandDistTest {
         result.assertBuild();
 
         runner.setEnvVar("KC_LOG", "file");
-        runner.getDistribution().copyConfigFile(Paths.get("src/test/resources/ShowConfigCommandTest/quarkus.properties"));
+        runner.getDistribution().copyConfigFile(Path.of("src/test/resources/ShowConfigCommandTest/quarkus.properties"));
 
         result = runner.run(
-                String.format("%s=%s", CONFIG_FILE_LONG_NAME, Paths.get("src/test/resources/ShowConfigCommandTest/keycloak-keystore.conf").toAbsolutePath().normalize()),
-                "--config-keystore=" + Paths.get("src/test/resources/keystore").toAbsolutePath().normalize(),
+                String.format("%s=%s", CONFIG_FILE_LONG_NAME, Path.of("src/test/resources/ShowConfigCommandTest/keycloak-keystore.conf").toAbsolutePath().normalize()),
+                "--config-keystore=" + Path.of("src/test/resources/keystore").toAbsolutePath().normalize(),
                 ShowConfig.NAME, "all", "--db=dev-file");
 
         result.assertMessage("(CLI)");

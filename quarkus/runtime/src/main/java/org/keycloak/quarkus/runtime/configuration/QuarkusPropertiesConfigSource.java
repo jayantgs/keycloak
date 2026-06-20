@@ -20,7 +20,7 @@ package org.keycloak.quarkus.runtime.configuration;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -59,7 +59,7 @@ public final class QuarkusPropertiesConfigSource extends AbstractLocationConfigS
     public synchronized List<ConfigSource> getConfigSources(final ClassLoader classLoader) {
         List<ConfigSource> configSources = new ArrayList<>();
 
-        Environment.getHomeDir().map(p -> Paths.get(p, "conf", FILE_NAME).toFile()).filter(File::exists)
+        Environment.getHomeDir().map(p -> Path.of(p, "conf", FILE_NAME).toFile()).filter(File::exists)
                 .ifPresent(configFile -> configSources.addAll(loadConfigSources(configFile.toPath().toUri().toString(),
                         KeycloakPropertiesConfigSource.PROPERTIES_FILE_ORDINAL, classLoader)));
 

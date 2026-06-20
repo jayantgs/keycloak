@@ -192,7 +192,7 @@ public class ResourceAdapter extends AbstractAuthorizationModel implements Resou
             return null;
         }
 
-        return values.get(0);
+        return values.getFirst();
     }
 
     @Override
@@ -243,8 +243,8 @@ public class ResourceAdapter extends AbstractAuthorizationModel implements Resou
     }
 
     public static ResourceEntity toEntity(EntityManager em, Resource resource) {
-        if (resource instanceof ResourceAdapter) {
-            return ((ResourceAdapter)resource).getEntity();
+        if (resource instanceof ResourceAdapter adapter) {
+            return adapter.getEntity();
         } else {
             return em.getReference(ResourceEntity.class, resource.getId());
         }

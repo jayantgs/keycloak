@@ -122,7 +122,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // workflow should have fired an activated event
             List<WorkflowProviderEvent.WorkflowActivatedEvent> events = collector.getEvents(WorkflowProviderEvent.WorkflowActivatedEvent.class);
             assertThat(events, hasSize(1));
-            WorkflowProviderEvent.WorkflowActivatedEvent event = events.get(0);
+            WorkflowProviderEvent.WorkflowActivatedEvent event = events.getFirst();
             String executionId = event.getExecutionId();
             assertThat(event.getWorkflowName(), equalTo("myworkflow"));
             assertThat(event.getWorkflowId(), equalTo(workflowId));
@@ -134,7 +134,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // the step, being non-scheduling, should have executed successfully
             List<WorkflowProviderEvent.WorkflowStepExecutedEvent> stepEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepExecutedEvent.class);
             assertThat(stepEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepExecutedEvent stepEvent = stepEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepExecutedEvent stepEvent = stepEvents.getFirst();
             assertThat(stepEvent.getWorkflowName(), equalTo("myworkflow"));
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(stepEvent.getResourceType(), equalTo(ResourceType.USERS));
@@ -145,7 +145,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // execution should have completed the workflow
             List<WorkflowProviderEvent.WorkflowCompletedEvent> completedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowCompletedEvent.class);
             assertThat(completedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.get(0);
+            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.getFirst();
             assertThat(completedEvent.getWorkflowName(), equalTo("myworkflow"));
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(completedEvent.getResourceType(), equalTo(ResourceType.USERS));
@@ -194,7 +194,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // workflow should have fired an activated event
             List<WorkflowProviderEvent.WorkflowActivatedEvent> events = collector.getEvents(WorkflowProviderEvent.WorkflowActivatedEvent.class);
             assertThat(events, hasSize(1));
-            WorkflowProviderEvent.WorkflowActivatedEvent event = events.get(0);
+            WorkflowProviderEvent.WorkflowActivatedEvent event = events.getFirst();
             String executionId = event.getExecutionId();
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(event.getResourceId(), equalTo(userId));
@@ -203,7 +203,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // the step, being non-scheduling, should have executed successfully
             List<WorkflowProviderEvent.WorkflowStepExecutedEvent> stepEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepExecutedEvent.class);
             assertThat(stepEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepExecutedEvent stepEvent = stepEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepExecutedEvent stepEvent = stepEvents.getFirst();
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(stepEvent.getResourceId(), equalTo(userId));
             assertThat(stepEvent.getStepProviderId(), equalTo(DisableUserStepProviderFactory.ID));
@@ -212,7 +212,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // execution should have completed the workflow
             List<WorkflowProviderEvent.WorkflowCompletedEvent> completedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowCompletedEvent.class);
             assertThat(completedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.get(0);
+            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.getFirst();
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(completedEvent.getResourceId(), equalTo(userId));
             assertThat(completedEvent.getExecutionId(), equalTo(executionId));
@@ -252,7 +252,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // workflow should have fired an activated event
             List<WorkflowProviderEvent.WorkflowActivatedEvent> events = collector.getEvents(WorkflowProviderEvent.WorkflowActivatedEvent.class);
             assertThat(events, hasSize(1));
-            WorkflowProviderEvent.WorkflowActivatedEvent event = events.get(0);
+            WorkflowProviderEvent.WorkflowActivatedEvent event = events.getFirst();
             String executionId = event.getExecutionId();
             assertThat(event.getWorkflowName(), equalTo("my-scheduling-workflow"));
             assertThat(event.getWorkflowId(), equalTo(workflowId));
@@ -264,7 +264,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // scheduled step should have fired a step scheduled event
             List<WorkflowProviderEvent.WorkflowStepScheduledEvent> stepScheduledEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepScheduledEvent.class);
             assertThat(stepScheduledEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.getFirst();
             assertThat(stepScheduledEvent.getWorkflowName(), equalTo("my-scheduling-workflow"));
             assertThat(stepScheduledEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(stepScheduledEvent.getResourceType(), equalTo(ResourceType.USERS));
@@ -292,7 +292,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // step should have executed successfully
             List<WorkflowProviderEvent.WorkflowStepExecutedEvent> stepEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepExecutedEvent.class);
             assertThat(stepEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepExecutedEvent stepEvent = stepEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepExecutedEvent stepEvent = stepEvents.getFirst();
             assertThat(stepEvent.getWorkflowName(), equalTo("my-scheduling-workflow"));
             assertThat(stepEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(stepEvent.getResourceId(), equalTo(userId));
@@ -302,7 +302,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // execution should have completed the workflow
             List<WorkflowProviderEvent.WorkflowCompletedEvent> completedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowCompletedEvent.class);
             assertThat(completedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.get(0);
+            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.getFirst();
             assertThat(completedEvent.getWorkflowName(), equalTo("my-scheduling-workflow"));
             assertThat(completedEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(completedEvent.getResourceId(), equalTo(userId));
@@ -343,7 +343,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // workflow should have fired an activated event
             List<WorkflowProviderEvent.WorkflowActivatedEvent> events = collector.getEvents(WorkflowProviderEvent.WorkflowActivatedEvent.class);
             assertThat(events, hasSize(1));
-            WorkflowProviderEvent.WorkflowActivatedEvent event = events.get(0);
+            WorkflowProviderEvent.WorkflowActivatedEvent event = events.getFirst();
             String executionId = event.getExecutionId();
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(event.getResourceId(), equalTo(userId));
@@ -351,7 +351,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // scheduled step should have fired a step scheduled event
             List<WorkflowProviderEvent.WorkflowStepScheduledEvent> stepScheduledEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepScheduledEvent.class);
             assertThat(stepScheduledEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.getFirst();
             assertThat(stepScheduledEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(stepScheduledEvent.getResourceId(), equalTo(userId));
             assertThat(stepScheduledEvent.getStepProviderId(), equalTo(DisableUserStepProviderFactory.ID));
@@ -372,7 +372,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // deactivation should have fired a workflow deactivated event
             List<WorkflowProviderEvent.WorkflowDeactivatedEvent> deactivatedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowDeactivatedEvent.class);
             assertThat(deactivatedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowDeactivatedEvent deactivatedEvent = deactivatedEvents.get(0);
+            WorkflowProviderEvent.WorkflowDeactivatedEvent deactivatedEvent = deactivatedEvents.getFirst();
             assertThat(deactivatedEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(deactivatedEvent.getResourceId(), equalTo(userId));
             assertThat(deactivatedEvent.getExecutionId(), equalTo(workflowExecutionId));
@@ -424,7 +424,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // workflow should have fired an activated event
             List<WorkflowProviderEvent.WorkflowActivatedEvent> events = collector.getEvents(WorkflowProviderEvent.WorkflowActivatedEvent.class);
             assertThat(events, hasSize(1));
-            WorkflowProviderEvent.WorkflowActivatedEvent event = events.get(0);
+            WorkflowProviderEvent.WorkflowActivatedEvent event = events.getFirst();
             String executionId = event.getExecutionId();
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(event.getResourceId(), equalTo(userId));
@@ -432,7 +432,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // scheduled step should have fired a step scheduled event
             List<WorkflowProviderEvent.WorkflowStepScheduledEvent> stepScheduledEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepScheduledEvent.class);
             assertThat(stepScheduledEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.getFirst();
             assertThat(stepScheduledEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(stepScheduledEvent.getResourceId(), equalTo(userId));
             assertThat(stepScheduledEvent.getStepProviderId(), equalTo(DisableUserStepProviderFactory.ID));
@@ -454,7 +454,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // restart should have fired a workflow restarted event
             List<WorkflowProviderEvent.WorkflowRestartedEvent> restartedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowRestartedEvent.class);
             assertThat(restartedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowRestartedEvent restartedEvent = restartedEvents.get(0);
+            WorkflowProviderEvent.WorkflowRestartedEvent restartedEvent = restartedEvents.getFirst();
             assertThat(restartedEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(restartedEvent.getResourceId(), equalTo(userId));
             assertThat(restartedEvent.getExecutionId(), equalTo(workflowExecutionId));
@@ -462,7 +462,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // step should have been rescheduled, so a new event should have fired
             List<WorkflowProviderEvent.WorkflowStepScheduledEvent> stepRescheduledEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepScheduledEvent.class);
             assertThat(stepRescheduledEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepScheduledEvent stepRescheduledEvent = stepRescheduledEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepScheduledEvent stepRescheduledEvent = stepRescheduledEvents.getFirst();
             assertThat(stepRescheduledEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(stepRescheduledEvent.getResourceId(), equalTo(userId));
             assertThat(stepRescheduledEvent.getStepProviderId(), equalTo(DisableUserStepProviderFactory.ID));
@@ -511,7 +511,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // workflow should have fired an activated event
             List<WorkflowProviderEvent.WorkflowActivatedEvent> events = collector.getEvents(WorkflowProviderEvent.WorkflowActivatedEvent.class);
             assertThat(events, hasSize(1));
-            WorkflowProviderEvent.WorkflowActivatedEvent event = events.get(0);
+            WorkflowProviderEvent.WorkflowActivatedEvent event = events.getFirst();
             String executionId = event.getExecutionId();
             assertThat(event.getWorkflowId(), equalTo(workflowId));
             assertThat(event.getResourceId(), equalTo(userId));
@@ -519,7 +519,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // scheduled step should have fired a step scheduled event
             List<WorkflowProviderEvent.WorkflowStepScheduledEvent> stepScheduledEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepScheduledEvent.class);
             assertThat(stepScheduledEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.getFirst();
             assertThat(stepScheduledEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(stepScheduledEvent.getResourceId(), equalTo(userId));
             assertThat(stepScheduledEvent.getStepProviderId(), equalTo(DisableUserStepProviderFactory.ID));
@@ -544,7 +544,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // cancellation should have fired a workflow deactivated event
             List<WorkflowProviderEvent.WorkflowDeactivatedEvent> cancelledEvents = collector.getEvents(WorkflowProviderEvent.WorkflowDeactivatedEvent.class);
             assertThat(cancelledEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowDeactivatedEvent deactivatedEvent = cancelledEvents.get(0);
+            WorkflowProviderEvent.WorkflowDeactivatedEvent deactivatedEvent = cancelledEvents.getFirst();
             assertThat(deactivatedEvent.getWorkflowId(), equalTo(workflowId));
             assertThat(deactivatedEvent.getResourceId(), equalTo(userId));
             assertThat(deactivatedEvent.getExecutionId(), equalTo(workflowExecutionId));
@@ -590,7 +590,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
 
             List<WorkflowProviderEvent.WorkflowStepScheduledEvent> stepScheduledEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepScheduledEvent.class);
             assertThat(stepScheduledEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepScheduledEvent stepScheduledEvent = stepScheduledEvents.getFirst();
             assertThat(stepScheduledEvent.getWorkflowId(), equalTo(firstWorkflowId));
             assertThat(stepScheduledEvent.getResourceId(), equalTo(userId));
             assertThat(stepScheduledEvent.getStepProviderId(), equalTo(DisableUserStepProviderFactory.ID));
@@ -601,9 +601,9 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
 
         // migrate the user from the first workflow to the second
         WorkflowRepresentation firstWorkflow = managedRealm.admin().workflows().workflow(firstWorkflowId).toRepresentation();
-        String fromStepId = firstWorkflow.getSteps().get(0).getId();
+        String fromStepId = firstWorkflow.getSteps().getFirst().getId();
         WorkflowRepresentation secondWorkflow = managedRealm.admin().workflows().workflow(secondWorkflowId).toRepresentation();
-        String toStepId = secondWorkflow.getSteps().get(0).getId();
+        String toStepId = secondWorkflow.getSteps().getFirst().getId();
 
         managedRealm.admin().workflows().migrate(fromStepId, toStepId).close();
 
@@ -613,7 +613,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
 
             List<WorkflowProviderEvent.WorkflowResourceMigratedEvent> migratedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowResourceMigratedEvent.class);
             assertThat(migratedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowResourceMigratedEvent migratedEvent = migratedEvents.get(0);
+            WorkflowProviderEvent.WorkflowResourceMigratedEvent migratedEvent = migratedEvents.getFirst();
             assertThat(migratedEvent.getSourceWorkflowId(), equalTo(firstWorkflowId));
             assertThat(migratedEvent.getDestinationWorkflowId(), equalTo(secondWorkflowId));
             assertThat(migratedEvent.getSourceStepId(), equalTo(fromStepId));
@@ -625,7 +625,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
             // destination workflow has only a non-scheduling step, so we should also have step executed and workflow completed events
             List<WorkflowProviderEvent.WorkflowStepExecutedEvent> stepExecutedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowStepExecutedEvent.class);
             assertThat(stepExecutedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowStepExecutedEvent stepExecutedEvent = stepExecutedEvents.get(0);
+            WorkflowProviderEvent.WorkflowStepExecutedEvent stepExecutedEvent = stepExecutedEvents.getFirst();
             assertThat(stepExecutedEvent.getWorkflowId(), equalTo(secondWorkflowId));
             assertThat(stepExecutedEvent.getResourceId(), equalTo(userId));
             assertThat(stepExecutedEvent.getExecutionId(), equalTo(migratedEvent.getNewExecutionId()));
@@ -633,7 +633,7 @@ public class WorkflowProviderEventsTest extends AbstractWorkflowTest {
 
             List<WorkflowProviderEvent.WorkflowCompletedEvent> completedEvents = collector.getEvents(WorkflowProviderEvent.WorkflowCompletedEvent.class);
             assertThat(completedEvents, hasSize(1));
-            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.get(0);
+            WorkflowProviderEvent.WorkflowCompletedEvent completedEvent = completedEvents.getFirst();
             assertThat(completedEvent.getWorkflowId(), equalTo(secondWorkflowId));
             assertThat(completedEvent.getResourceId(), equalTo(userId));
             assertThat(completedEvent.getExecutionId(), equalTo(migratedEvent.getNewExecutionId()));

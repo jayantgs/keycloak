@@ -57,7 +57,7 @@ public class KcSamlBrokerSessionNotOnOrAfterTest extends AbstractBrokerTest {
 
         assertThat(samlResponse.getSamlObject(), Matchers.isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
         ResponseType resp = (ResponseType) samlResponse.getSamlObject();
-        Set<StatementAbstractType> statements = resp.getAssertions().get(0).getAssertion().getStatements();
+        Set<StatementAbstractType> statements = resp.getAssertions().getFirst().getAssertion().getStatements();
 
         AuthnStatementType authType = statements.stream()
                 .filter(statement -> statement instanceof AuthnStatementType)

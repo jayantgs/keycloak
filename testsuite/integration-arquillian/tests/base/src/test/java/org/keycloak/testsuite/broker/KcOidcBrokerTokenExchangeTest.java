@@ -106,7 +106,7 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
 
         ClientRepresentation brokerApp = realmsResouce().realm(bc.providerRealmName())
                 .clients()
-                .findByClientId("brokerapp").get(0);
+                .findByClientId("brokerapp").getFirst();
         org.keycloak.testsuite.util.oauth.AccessTokenResponse tokenResponse = oauth.realm(bc.providerRealmName()).client(brokerApp.getClientId(), brokerApp.getSecret()).doPasswordGrantRequest(bc.getUserLogin(), bc.getUserPassword());
         assertThat(tokenResponse.getIdToken(), notNullValue());
 
@@ -133,7 +133,7 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
     private void assertExternalToInternalExchange(String subjectIssuer, boolean idToken, boolean userInfo) throws Exception {
         RealmResource providerRealm = realmsResouce().realm(bc.providerRealmName());
         ClientsResource clients = providerRealm.clients();
-        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").get(0);
+        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").getFirst();
         brokerApp.setDirectAccessGrantsEnabled(true);
         ClientResource brokerAppResource = providerRealm.clients().get(brokerApp.getId());
         brokerAppResource.update(brokerApp);
@@ -170,7 +170,7 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
 
         testingClient.server(BrokerTestConstants.REALM_CONS_NAME).run(KcOidcBrokerTokenExchangeTest::setupRealm);
 
-        ClientRepresentation client = consumerRealm.clients().findByClientId("test-app").get(0);
+        ClientRepresentation client = consumerRealm.clients().findByClientId("test-app").getFirst();
 
         try (Client httpClient = AdminClientUtil.createResteasyClient()) {
             WebTarget exchangeUrl = getConsumerTokenEndpoint(httpClient);
@@ -181,9 +181,9 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
             try (Response response = sendExternalInternalTokenExchangeRequest(exchangeUrl, subjectToken, subjectTokenType)) {
                 assertThat(response.getStatus(), equalTo(200));
                 externalToInternalTokenResponse = response.readEntity(AccessTokenResponse.class);
-                UserRepresentation user = consumerRealm.users().search(bc.getUserLogin()).get(0);
+                UserRepresentation user = consumerRealm.users().search(bc.getUserLogin()).getFirst();
                 getCleanup(bc.consumerRealmName()).addUserId(user.getId());
-                assertThat(user.getAttributes().get("mapped-from-claim").get(0), equalTo("hard-coded"));
+                assertThat(user.getAttributes().get("mapped-from-claim").getFirst(), equalTo("hard-coded"));
             }
 
             try (Response response = exchangeUrl.request()
@@ -276,7 +276,7 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
         testingClient.server(BrokerTestConstants.REALM_CONS_NAME).run(KcOidcBrokerTokenExchangeTest::setupRealm);
         RealmResource providerRealm = realmsResouce().realm(bc.providerRealmName());
         ClientsResource clients = providerRealm.clients();
-        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").get(0);
+        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").getFirst();
         brokerApp.setDirectAccessGrantsEnabled(true);
         ClientResource brokerAppResource = providerRealm.clients().get(brokerApp.getId());
         brokerAppResource.update(brokerApp);
@@ -299,15 +299,12 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
         String logoutToken = testingClient.testApp().getBackChannelRawLogoutToken();
         Assertions.assertNotNull(logoutToken);
 
-        Client httpClient = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client httpClient = AdminClientUtil.createResteasyClient()) {
             WebTarget exchangeUrl = getConsumerTokenEndpoint(httpClient);
             // test user info validation.
             try (Response response = sendExternalInternalTokenExchangeRequest(exchangeUrl, logoutToken, OAuth2Constants.JWT_TOKEN_TYPE)) {
                 assertThat(response.getStatus(), equalTo(Status.BAD_REQUEST.getStatusCode()));
             }
-        } finally {
-            httpClient.close();
         }
     }
 
@@ -316,7 +313,7 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
         testingClient.server(BrokerTestConstants.REALM_CONS_NAME).run(KcOidcBrokerTokenExchangeTest::setupRealm);
         RealmResource providerRealm = realmsResouce().realm(bc.providerRealmName());
         ClientsResource clients = providerRealm.clients();
-        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").get(0);
+        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").getFirst();
         brokerApp.setDirectAccessGrantsEnabled(true);
         ClientResource brokerAppResource = providerRealm.clients().get(brokerApp.getId());
         brokerAppResource.update(brokerApp);
@@ -345,15 +342,12 @@ public class KcOidcBrokerTokenExchangeTest extends AbstractInitializedBaseBroker
         String logoutToken = testingClient.testApp().getBackChannelRawLogoutToken();
         Assertions.assertNotNull(logoutToken);
 
-        Client httpClient = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client httpClient = AdminClientUtil.createResteasyClient()) {
             WebTarget exchangeUrl = getConsumerTokenEndpoint(httpClient);
             // test user info validation.
             try (Response response = sendExternalInternalTokenExchangeRequest(exchangeUrl, logoutToken, OAuth2Constants.JWT_TOKEN_TYPE)) {
                 assertThat(response.getStatus(), equalTo(Status.OK.getStatusCode()));
             }
-        } finally {
-            httpClient.close();
         }
     }
 

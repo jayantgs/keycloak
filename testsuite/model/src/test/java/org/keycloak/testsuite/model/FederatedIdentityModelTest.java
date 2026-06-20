@@ -77,8 +77,8 @@ public class FederatedIdentityModelTest extends KeycloakModelTest {
 
 		List<FederatedIdentityModel.FederatedIdentityCreatedEvent> recordedEvents = new ArrayList<>();
 		ProviderEventListener providerEventListener = event -> {
-			if (event instanceof FederatedIdentityModel.FederatedIdentityCreatedEvent) {
-				recordedEvents.add((FederatedIdentityModel.FederatedIdentityCreatedEvent) event);
+			if (event instanceof FederatedIdentityModel.FederatedIdentityCreatedEvent createdEvent) {
+				recordedEvents.add(createdEvent);
 			}
 		};
 		getFactory().register(providerEventListener);
@@ -89,7 +89,7 @@ public class FederatedIdentityModelTest extends KeycloakModelTest {
 				session.users().addFederatedIdentity(realm, user, federatedIdentity);
 
 				assertThat(recordedEvents, hasSize(1));
-				FederatedIdentityModel.FederatedIdentityCreatedEvent event = recordedEvents.get(0);
+				FederatedIdentityModel.FederatedIdentityCreatedEvent event = recordedEvents.getFirst();
 				assertThat(event.getKeycloakSession(), equalTo(session));
 				assertThat(event.getRealm(), equalTo(realm));
 				assertThat(event.getUser(), equalTo(user));
@@ -106,8 +106,8 @@ public class FederatedIdentityModelTest extends KeycloakModelTest {
 	public void removeFederatedIdentity() {
 		List<FederatedIdentityModel.FederatedIdentityRemovedEvent> recordedEvents = new ArrayList<>();
 		ProviderEventListener providerEventListener = event -> {
-			if (event instanceof FederatedIdentityModel.FederatedIdentityRemovedEvent) {
-				recordedEvents.add((FederatedIdentityModel.FederatedIdentityRemovedEvent) event);
+			if (event instanceof FederatedIdentityModel.FederatedIdentityRemovedEvent removedEvent) {
+				recordedEvents.add(removedEvent);
 			}
 		};
 		getFactory().register(providerEventListener);
@@ -120,7 +120,7 @@ public class FederatedIdentityModelTest extends KeycloakModelTest {
 				session.users().removeFederatedIdentity(realm, user, IDENTITY_PROVIDER_ALIAS);
 
 				assertThat(recordedEvents, hasSize(1));
-				FederatedIdentityModel.FederatedIdentityRemovedEvent event = recordedEvents.get(0);
+				FederatedIdentityModel.FederatedIdentityRemovedEvent event = recordedEvents.getFirst();
 				assertThat(event.getKeycloakSession(), equalTo(session));
 				assertThat(event.getRealm(), equalTo(realm));
 				assertThat(event.getUser(), equalTo(user));

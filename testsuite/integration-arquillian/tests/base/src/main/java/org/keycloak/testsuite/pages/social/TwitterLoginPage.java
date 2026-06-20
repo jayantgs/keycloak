@@ -50,7 +50,7 @@ public class TwitterLoginPage extends AbstractSocialLoginPage {
 
        List<WebElement> signInBtn = driver.findElements(By.id(signInBtnLocator));
         if (signInBtn.size() > 0) {
-            signInBtn.get(0).click();
+            signInBtn.getFirst().click();
         }
 
         pause(3000);

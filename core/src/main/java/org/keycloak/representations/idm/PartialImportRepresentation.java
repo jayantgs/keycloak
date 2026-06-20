@@ -28,7 +28,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
  */
 @JsonIgnoreProperties(ignoreUnknown=true)
 public class PartialImportRepresentation {
-    public enum Policy { SKIP, OVERWRITE, FAIL };
+    public enum Policy { SKIP, OVERWRITE, FAIL }
 
     protected Policy policy = Policy.FAIL;
     protected String ifResourceExists;

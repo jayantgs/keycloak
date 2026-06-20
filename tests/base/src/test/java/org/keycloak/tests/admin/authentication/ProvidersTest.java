@@ -54,7 +54,7 @@ public class ProvidersTest extends AbstractAuthenticationTest {
 
         Assertions.assertNotNull(result, "null result");
         Assertions.assertEquals(1, result.size(), "size");
-        Map<String, Object> item = result.get(0);
+        Map<String, Object> item = result.getFirst();
 
         Assertions.assertEquals("registration-page-form", item.get("id"), "id");
         Assertions.assertEquals("Registration Page", item.get("displayName"), "displayName");
@@ -122,7 +122,7 @@ public class ProvidersTest extends AbstractAuthenticationTest {
         Assertions.assertEquals(IdpCreateUserIfUniqueAuthenticatorFactory.PROVIDER_ID, infoRep.getProviderId());
         Assertions.assertEquals("Detect if there is existing Keycloak account with same email like identity provider. If no, create new user", infoRep.getHelpText());
         Assertions.assertEquals(1, infoRep.getProperties().size());
-        Assert.assertProviderConfigProperty(infoRep.getProperties().get(0), "require.password.update.after.registration", "Require Password Update After Registration",
+        Assert.assertProviderConfigProperty(infoRep.getProperties().getFirst(), "require.password.update.after.registration", "Require Password Update After Registration",
                 null, "If this option is true and new user is successfully imported from Identity Provider to Keycloak (there is no duplicated email or username detected in Keycloak DB), then this user is required to update his password",
                 "boolean");
     }

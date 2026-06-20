@@ -152,7 +152,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         logInAsUserInIDPForFirstTime();
 
         UserResource consumerUserResource = adminClient.realm(bc.consumerRealmName()).users().get(
-                adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).get(0).getId());
+                adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).getFirst().getId());
         Set<String> currentRoles = consumerUserResource.roles().realmLevel().listAll().stream()
                 .map(RoleRepresentation::getName)
                 .collect(Collectors.toSet());
@@ -188,7 +188,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
     private void loginFetchingUserFromUserEndpoint(boolean loginIsDenied) {
         RealmResource realm = realmsResouce().realm(bc.providerRealmName());
         ClientsResource clients = realm.clients();
-        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").get(0);
+        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").getFirst();
 
         try {
             IdentityProviderResource identityProviderResource = realmsResouce().realm(bc.consumerRealmName()).identityProviders().get(bc.getIDPAlias());
@@ -249,7 +249,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
     public void loginFetchingUserFromUserEndpointWithClaimMapper() {
         RealmResource realm = realmsResouce().realm(bc.providerRealmName());
         ClientsResource clients = realm.clients();
-        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").get(0);
+        ClientRepresentation brokerApp = clients.findByClientId("brokerapp").getFirst();
         IdentityProviderResource identityProviderResource = getIdentityProviderResource();
 
         clients.get(brokerApp.getId()).getProtocolMappers().createMapper(createHardcodedClaim("hard-coded", "hard-coded", "hard-coded", "String", true, true, true)).close();
@@ -275,7 +275,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         UserRepresentation user = getFederatedIdentity();
 
         Assertions.assertEquals(1, user.getAttributes().size());
-        Assertions.assertEquals("hard-coded", user.getAttributes().get("hard-coded").get(0));
+        Assertions.assertEquals("hard-coded", user.getAttributes().get("hard-coded").getFirst());
     }
 
 
@@ -293,7 +293,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         waitForPage(driver, "sign in to", true);
 
         RealmResource realm = adminClient.realm(bc.providerRealmName());
-        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).get(0);
+        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).getFirst();
         ClientResource clientResource = realm.clients().get(rep.getId());
         ProtocolMapperRepresentation hardCodedAzp = createHardcodedClaim("hard", "azp", "invalid-azp", ProviderConfigProperty.STRING_TYPE, true, true, true);
         clientResource.getProtocolMappers().createMapper(hardCodedAzp);
@@ -323,7 +323,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
             ClientModel client = session.clients().getClientByClientId(realm, "broker-app");
             List<UserSessionModel> userSessions = session.sessions().readOnlyStreamUserSessions(realm, client, -1, -1).toList();
             assertThat(userSessions, hasSize(1));
-            UserSessionModel userSession = userSessions.get(0);
+            UserSessionModel userSession = userSessions.getFirst();
             assertThat(AuthenticationManager.isSessionValid(realm, userSession), is(false));
         });
 
@@ -356,7 +356,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         waitForPage(driver, "sign in to", true);
 
         RealmResource realm = adminClient.realm(bc.providerRealmName());
-        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).get(0);
+        ClientRepresentation rep = realm.clients().findByClientId(BrokerTestConstants.CLIENT_ID).getFirst();
         ClientResource clientResource = realm.clients().get(rep.getId());
         ProtocolMapperRepresentation hardCodedAzp = createHardcodedClaim("hard", "aud", "invalid-aud", ProviderConfigProperty.LIST_TYPE, true, true, true);
         clientResource.getProtocolMappers().createMapper(hardCodedAzp);
@@ -416,7 +416,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         List<UserRepresentation> users = providerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        UserRepresentation providerUser = users.get(0);
+        UserRepresentation providerUser = users.getFirst();
         assertThat(providerUser.isEmailVerified(), is(true));
         // first broker login
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
@@ -435,9 +435,9 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         updateAccountInformationPage.updateAccountInformation("FirstName", "LastName");
         users = consumerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        List<String> requiredActions = users.get(0).getRequiredActions();
+        List<String> requiredActions = users.getFirst().getRequiredActions();
         assertEquals(0, requiredActions.size());
-        assertThat(users.get(0).isEmailVerified(), is(true));
+        assertThat(users.getFirst().isEmailVerified(), is(true));
 
         // logout
         AccountHelper.logout(consumerRealm, bc.getUserLogin());
@@ -451,7 +451,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         loginPage.open(bc.consumerRealmName());
         logInWithBroker(bc);
         users = consumerRealm.users().search(bc.getUserLogin());
-        assertThat(users.get(0).isEmailVerified(), is(false));
+        assertThat(users.getFirst().isEmailVerified(), is(false));
         assertThat(appPage.isCurrent(), is(false));
 
         // set the email to verified at the provider realm to trust the verification and update the account at the consumer realm
@@ -469,7 +469,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         List<UserRepresentation> users = providerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        UserRepresentation providerUser = users.get(0);
+        UserRepresentation providerUser = users.getFirst();
         assertThat(providerUser.isEmailVerified(), is(true));
         // first broker login
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
@@ -488,10 +488,10 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         updateAccountInformationPage.updateAccountInformation("updated@keycloak.org", "FirstName", "LastName");
         users = consumerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        List<String> requiredActions = users.get(0).getRequiredActions();
+        List<String> requiredActions = users.getFirst().getRequiredActions();
         assertEquals(1, requiredActions.size());
         // email updated by the user, must verify the email
-        assertThat(users.get(0).getEmail(), is("updated@keycloak.org"));
+        assertThat(users.getFirst().getEmail(), is("updated@keycloak.org"));
     }
 
     @Test
@@ -499,7 +499,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         List<UserRepresentation> users = providerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        UserRepresentation providerUser = users.get(0);
+        UserRepresentation providerUser = users.getFirst();
         assertThat(providerUser.isEmailVerified(), is(true));
         // first broker login
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
@@ -518,10 +518,10 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         updateAccountInformationPage.updateAccountInformation(bc.getUserEmail(), "FirstName", "LastName");
         users = consumerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        List<String> requiredActions = users.get(0).getRequiredActions();
+        List<String> requiredActions = users.getFirst().getRequiredActions();
         assertEquals(0, requiredActions.size());
         // email updated by the user, must verify the email
-        assertThat(users.get(0).getEmail(), is(bc.getUserEmail()));
+        assertThat(users.getFirst().getEmail(), is(bc.getUserEmail()));
     }
 
     @Test
@@ -529,7 +529,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         RealmResource providerRealm = adminClient.realm(bc.providerRealmName());
         List<UserRepresentation> users = providerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        UserRepresentation providerUser = users.get(0);
+        UserRepresentation providerUser = users.getFirst();
         assertThat(providerUser.isEmailVerified(), is(true));
         // first broker login
         RealmResource consumerRealm = adminClient.realm(bc.consumerRealmName());
@@ -548,9 +548,9 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         updateAccountInformationPage.updateAccountInformation("FirstName", "LastName");
         users = consumerRealm.users().search(bc.getUserLogin());
         assertEquals(1, users.size());
-        List<String> requiredActions = users.get(0).getRequiredActions();
+        List<String> requiredActions = users.getFirst().getRequiredActions();
         assertEquals(0, requiredActions.size());
-        assertThat(users.get(0).isEmailVerified(), is(true));
+        assertThat(users.getFirst().isEmailVerified(), is(true));
 
         // logout
         AccountHelper.logout(consumerRealm, bc.getUserLogin());
@@ -694,7 +694,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
             RealmResource consumerRealmResource = realmsResouce().realm(bc.consumerRealmName());
             List<UserRepresentation> foundUsers = consumerRealmResource.users().searchByUsername(USERNAME, true);
             assertThat(foundUsers, Matchers.hasSize(1));
-            UserRepresentation consumerUser = foundUsers.get(0);
+            UserRepresentation consumerUser = foundUsers.getFirst();
             assertThat(consumerUser, Matchers.notNullValue());
             String consumerUserID = consumerUser.getId();
             UserResource consumerUserResource = consumerRealmResource.users().get(consumerUserID);
@@ -791,7 +791,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
             RealmResource consumerRealmResource = realmsResouce().realm(bc.consumerRealmName());
             List<UserRepresentation> foundUsers = consumerRealmResource.users().searchByUsername(USERNAME, true);
             assertThat(foundUsers, Matchers.hasSize(1));
-            UserRepresentation consumerUser = foundUsers.get(0);
+            UserRepresentation consumerUser = foundUsers.getFirst();
             assertThat(consumerUser, Matchers.notNullValue());
             String consumerUserID = consumerUser.getId();
             UserResource consumerUserResource = consumerRealmResource.users().get(consumerUserID);
@@ -853,7 +853,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
     private void checkFederatedIdentityLink(UserResource userResource, String userID, String username) {
         List<FederatedIdentityRepresentation> federatedIdentities = userResource.getFederatedIdentity();
         assertThat(federatedIdentities, Matchers.hasSize(1));
-        FederatedIdentityRepresentation federatedIdentity = federatedIdentities.get(0);
+        FederatedIdentityRepresentation federatedIdentity = federatedIdentities.getFirst();
         assertThat(federatedIdentity.getIdentityProvider(), Matchers.equalTo(IDP_OIDC_ALIAS));
         assertThat(federatedIdentity.getUserId(), Matchers.equalTo(userID));
         assertThat(federatedIdentity.getUserName(), Matchers.equalTo(username));
@@ -885,7 +885,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
 
         Assertions.assertEquals(1, users.size());
 
-        return users.get(0);
+        return users.getFirst();
     }
 
     private IdentityProviderResource getIdentityProviderResource() {
@@ -900,7 +900,7 @@ public final class KcOidcBrokerTest extends AbstractAdvancedBrokerTest {
         public List<ClientRepresentation> createProviderClients() {
             List<ClientRepresentation> clients = super.createProviderClients();
 
-            ClientRepresentation client = clients.get(0);
+            ClientRepresentation client = clients.getFirst();
             ProtocolMapperRepresentation userAttrMapper = new ProtocolMapperRepresentation();
             userAttrMapper.setName(USER_ATTRIBUTE_NAME);
             userAttrMapper.setProtocol(OIDCLoginProtocol.LOGIN_PROTOCOL);

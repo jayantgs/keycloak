@@ -155,8 +155,8 @@ final class SecurityActions {
         catch (final PrivilegedActionException pae) {
             final Throwable t = pae.getCause();
             // Rethrow
-            if (t instanceof NoSuchMethodException) {
-                throw (NoSuchMethodException) t;
+            if (t instanceof NoSuchMethodException exception) {
+                throw exception;
             } else {
                 // No other checked Exception thrown by Class.getConstructor
                 try {
@@ -194,8 +194,8 @@ final class SecurityActions {
         catch (final PrivilegedActionException pae) {
             final Throwable t = pae.getCause();
             // Rethrow
-            if (t instanceof NoSuchFieldException) {
-                throw (NoSuchFieldException) t;
+            if (t instanceof NoSuchFieldException exception) {
+                throw exception;
             } else {
                 // No other checked Exception thrown by Class.getConstructor
                 try {
@@ -269,20 +269,20 @@ final class SecurityActions {
         catch (final PrivilegedActionException pae) {
             final Throwable t = pae.getCause();
             // Rethrow
-            if (t instanceof SecurityException) {
-                throw (SecurityException) t;
+            if (t instanceof SecurityException exception) {
+                throw exception;
             }
-            if (t instanceof NullPointerException) {
-                throw (NullPointerException) t;
-            } else if (t instanceof IllegalArgumentException) {
-                throw (IllegalArgumentException) t;
-            } else {
-                // No other checked Exception thrown by System.getProperty
-                try {
-                    throw (RuntimeException) t;
-                } // Just in case we've really messed up
-                catch (final ClassCastException cce) {
-                    throw new RuntimeException("Obtained unchecked Exception; this code should never be reached", t);
+            switch (t) {
+                case NullPointerException exception2 -> throw exception2;
+                case IllegalArgumentException exception1 -> throw exception1;
+                case null, default -> {
+                    // No other checked Exception thrown by System.getProperty
+                    try {
+                        throw (RuntimeException) t;
+                    } // Just in case we've really messed up
+                    catch (final ClassCastException cce) {
+                        throw new RuntimeException("Obtained unchecked Exception; this code should never be reached", t);
+                    }
                 }
             }
         }

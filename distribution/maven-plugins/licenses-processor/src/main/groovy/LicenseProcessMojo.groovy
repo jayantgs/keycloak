@@ -1,3 +1,4 @@
+import groovy.xml.XmlParser
 import java.nio.file.FileSystem
 import java.nio.file.FileSystems
 import java.nio.file.Files

@@ -1015,7 +1015,7 @@ public class RealmAdminResource {
         auth.realm().requireViewEvents();
 
         EventStoreProvider eventStore = session.getProvider(EventStoreProvider.class);
-        AdminEventQuery query = eventStore.createAdminQuery().realm(realm.getId());;
+        AdminEventQuery query = eventStore.createAdminQuery().realm(realm.getId());
 
         if (authRealm != null) {
             query.authRealm(authRealm);
@@ -1344,7 +1344,7 @@ public class RealmAdminResource {
                 .resourcePath(result.getResourceType().getPath(), result.getId())
                 .representation(result.getRepresentation())
                 .success();
-    };
+    }
 
     private static void fireUpdateEvent(PartialImportResult result, AdminEventBuilder adminEvent) {
         adminEvent.operation(OperationType.UPDATE)

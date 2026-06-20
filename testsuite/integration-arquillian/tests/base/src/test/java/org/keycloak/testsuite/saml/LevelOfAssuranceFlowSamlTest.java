@@ -84,7 +84,7 @@ public class LevelOfAssuranceFlowSamlTest extends AbstractSamlTest {
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
         super.addTestRealms(testRealms);
-        RealmRepresentation testSaml = testRealms.iterator().next();
+        RealmRepresentation testSaml = testRealms.getFirst();
         testSaml.setOtpPolicyAlgorithm("HmacSHA1");
         testSaml.setOtpPolicyDigits(6);
         testSaml.setOtpPolicyInitialCounter(0);
@@ -817,7 +817,7 @@ public class LevelOfAssuranceFlowSamlTest extends AbstractSamlTest {
             org.jsoup.nodes.Document page = Jsoup.parse(pageContent);
             Elements forms = page.getElementsByTag("form");
             Assertions.assertEquals(1, forms.size());
-            Element form = forms.get(0);
+            Element form = forms.getFirst();
             HttpPost res = new HttpPost(form.attr("action"));
             UrlEncodedFormEntity formEntity = new UrlEncodedFormEntity(Collections.emptyList(), StandardCharsets.UTF_8);
             res.setEntity(formEntity);

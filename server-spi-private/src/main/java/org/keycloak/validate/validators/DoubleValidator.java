@@ -46,8 +46,8 @@ public class DoubleValidator extends AbstractNumberValidator implements Configur
 
     @Override
     protected Number convert(Object value, ValidatorConfig config) {
-        if (value instanceof Number) {
-            return (Number) value;
+        if (value instanceof Number number) {
+            return number;
         }
         return Double.valueOf(value.toString());
     }

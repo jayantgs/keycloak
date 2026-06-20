@@ -155,7 +155,7 @@ public class SessionRestServiceTest extends AbstractRestServiceTest {
 
         assertEquals(1, devices.size(), "Should have a single device");
 
-        DeviceRepresentation device = devices.get(0);
+        DeviceRepresentation device = devices.getFirst();
 
         assertTrue(device.getCurrent());
         assertEquals("Windows", device.getOs());
@@ -164,7 +164,7 @@ public class SessionRestServiceTest extends AbstractRestServiceTest {
 
         List<SessionRepresentation> sessions = device.getSessions();
         assertEquals(1, sessions.size());
-        SessionRepresentation session = sessions.get(0);
+        SessionRepresentation session = sessions.getFirst();
         assertThat(session.getIpAddress(), anyOf(equalTo("127.0.0.1"), equalTo("0:0:0:0:0:0:0:1")));
         assertTrue(device.getLastAccess() == session.getLastAccess());
 
@@ -363,7 +363,7 @@ public class SessionRestServiceTest extends AbstractRestServiceTest {
 
         assertEquals(1, devices.size(), "Should have a single device");
 
-        DeviceRepresentation device = devices.get(0);
+        DeviceRepresentation device = devices.getFirst();
 
         assertTrue(device.getCurrent());
         assertEquals("Other", device.getOs());
@@ -371,7 +371,7 @@ public class SessionRestServiceTest extends AbstractRestServiceTest {
 
         List<SessionRepresentation> sessions = device.getSessions();
         assertEquals(1, sessions.size());
-        SessionRepresentation session = sessions.get(0);
+        SessionRepresentation session = sessions.getFirst();
         assertThat(session.getIpAddress(), anyOf(equalTo("127.0.0.1"), equalTo("0:0:0:0:0:0:0:1")));
         assertEquals(device.getLastAccess(), session.getLastAccess());
 

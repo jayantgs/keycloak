@@ -181,7 +181,7 @@ public class OID4VCConsentTest extends OID4VCIssuerTestBase {
                 .details(Details.CREDENTIAL_TYPE, sdJwtTypeNaturalPersonScopeName)
                 .type(EventType.VERIFIABLE_CREDENTIAL_REQUEST);
 
-        CredentialResponse.Credential credentialObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
         IssuerSignedJWT issuerSignedJWT = SdJwtVP.of(credentialObj.getCredential().toString()).getIssuerSignedJWT();
         assertEquals("oid4vc_natural_person", issuerSignedJWT.getPayload().get(CLAIM_NAME_VCT).asText());

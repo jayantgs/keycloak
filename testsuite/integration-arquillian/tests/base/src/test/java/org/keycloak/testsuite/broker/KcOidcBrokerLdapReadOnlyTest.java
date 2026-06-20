@@ -78,12 +78,12 @@ public final class KcOidcBrokerLdapReadOnlyTest extends AbstractInitializedBaseB
         appPage.assertCurrent();
 
         // unset email on the provider realm
-        UserRepresentation user = adminClient.realm(bc.providerRealmName()).users().search(bc.getUserLogin()).get(0);
+        UserRepresentation user = adminClient.realm(bc.providerRealmName()).users().search(bc.getUserLogin()).getFirst();
         user.setEmail("");
         adminClient.realm(bc.providerRealmName()).users().get(user.getId()).update(user);
 
         // logout user on the consumer realm and login again
-        user = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).get(0);
+        user = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).getFirst();
         adminClient.realm(bc.consumerRealmName()).users().get(user.getId()).logout();
         oauth.client("broker-app");
         loginPage.open(bc.consumerRealmName());
@@ -91,7 +91,7 @@ public final class KcOidcBrokerLdapReadOnlyTest extends AbstractInitializedBaseB
         appPage.assertCurrent();
 
         // email should remain unchanged
-        user = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).get(0);
+        user = adminClient.realm(bc.consumerRealmName()).users().search(bc.getUserLogin()).getFirst();
         assertEquals(bc.getUserEmail(), user.getEmail());
     }
 

@@ -144,7 +144,7 @@ public class OID4VCPublicClientTest extends OID4VCIssuerTestBase {
     private void verifyCredentialResponse(OID4VCTestContext ctx, String expUser, CredentialResponse credResponse) throws Exception {
 
         String scope = ctx.getScope();
-        CredentialResponse.Credential credentialObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credentialObj = credResponse.getCredentials().getFirst();
         assertNotNull(credentialObj, "The first credential in the array should not be null");
 
         wallet.verifyCredentialsSignature(credResponse);

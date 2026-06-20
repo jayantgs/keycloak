@@ -569,7 +569,7 @@ public class ClientRegistrationTest extends AbstractClientRegistrationTest {
         ClientRepresentation updatedClient = reg.get(CLIENT_ID);
 
         assertEquals(1, updatedClient.getRedirectUris().size());
-        assertEquals("http://localhost:8080/app", updatedClient.getRedirectUris().get(0));
+        assertEquals("http://localhost:8080/app", updatedClient.getRedirectUris().getFirst());
     }
 
 
@@ -642,11 +642,11 @@ public class ClientRegistrationTest extends AbstractClientRegistrationTest {
         addProtocolMapper(initialClient, "mapperA");
         registerClient(initialClient, true);
         ClientRepresentation client = reg.get(CLIENT_ID);
-        client.getProtocolMappers().get(0).getConfig().put("claim.name", "updatedClaimName");
+        client.getProtocolMappers().getFirst().getConfig().put("claim.name", "updatedClaimName");
         reg.update(client);
 
         ClientRepresentation updatedClient = reg.get(CLIENT_ID);
-        assertThat("Updating protocolMapper failed", updatedClient.getProtocolMappers().get(0).getConfig().get("claim.name"), is("updatedClaimName"));
+        assertThat("Updating protocolMapper failed", updatedClient.getProtocolMappers().getFirst().getConfig().get("claim.name"), is("updatedClaimName"));
     }
 
     private void addProtocolMapper(ClientRepresentation client, String mapperName) {

@@ -74,7 +74,7 @@ public class LdapManyGroupsInitializerCommand extends AbstractCommand  {
             log.errorf("Expected 1 LDAP Provider, but found: %d providers", components.size());
             throw new HandledException();
         }
-        ComponentModel ldapModel = components.get(0);
+        ComponentModel ldapModel = components.getFirst();
 
         // Check that street mapper exists. It's required for now, so that "street" attribute is written to the LDAP
         ComponentModel groupMapperModel = getMapperModel(realm, ldapModel, "groupsMapper");

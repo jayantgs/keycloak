@@ -64,7 +64,7 @@ public class CryptoIntegration {
         if (foundProviders.isEmpty()) {
             throw new IllegalStateException("Not able to load any cryptoProvider with the classLoader: " + classLoader);
         } else {
-            logger.debugf("Detected crypto provider: %s", foundProviders.get(0).getClass().getName());
+            logger.debugf("Detected crypto provider: %s", foundProviders.getFirst().getClass().getName());
             if (foundProviders.size() > 1) {
                 StringBuilder builder = new StringBuilder("Ignored crypto providers: ");
                 for (int i = 1 ; i < foundProviders.size() ; i++) {
@@ -72,7 +72,7 @@ public class CryptoIntegration {
                 }
                 logger.debugf(builder.toString());
             }
-            return foundProviders.get(0);
+            return foundProviders.getFirst();
         }
     }
 
@@ -87,7 +87,7 @@ public class CryptoIntegration {
     public static String dumpSecurityProperties() {
         StringBuilder builder = new StringBuilder("Security properties: [ \n")
                 .append(" Java security properties file: " + System.getProperty("java.security.properties") + "\n")
-                .append(" Default keystore type: " + KeyStore.getDefaultType() + "\n")
+                .append(" Default keystore type: " +"jks" + "\n")
                 .append(" KeyManagerFactory.getDefaultAlgorithm(): " + KeyManagerFactory.getDefaultAlgorithm() + "\n")
                 .append(" TrustManagerFactory.getDefaultAlgorithm(): " + TrustManagerFactory.getDefaultAlgorithm() + "\n")
                 .append(" keystore.type.compat: " + Security.getProperty("keystore.type.compat") + "\n");

@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -153,7 +152,7 @@ public class LinkExpirationFormatterMethodTest {
     @Test
     public void convert() throws IOException {
         String[] units = { "seconds", "minutes", "hours", "days"};
-        for (Path path : Files.list(Paths.get("../themes/src/main/resources-community/theme/base/email/messages" )).collect(Collectors.toList())) {
+        for (Path path : Files.list(Path.of("../themes/src/main/resources-community/theme/base/email/messages" )).collect(Collectors.toList())) {
             Properties p = new Properties();
             p.load(Files.newBufferedReader(path, StandardCharsets.UTF_8));
             FileWriter fw = new FileWriter(path.toFile(), true);

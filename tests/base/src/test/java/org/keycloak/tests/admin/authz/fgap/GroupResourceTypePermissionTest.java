@@ -45,40 +45,40 @@ public class GroupResourceTypePermissionTest extends AbstractPermissionTest {
         adminPermissionsClient.authorization().policies().user().create(policy).close();
         GroupRepresentation group = new GroupRepresentation();
         group.setName("MyGroup");
-        realm.admin().groups().add(group).close();;
+        realm.admin().groups().add(group).close();
     }
 
     @Test
     public void testCreateResourceTypePermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation onlyMyAdminUserPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
         ScopePermissionRepresentation expected = createAllPermission(adminPermissionsClient, AdminPermissionsSchema.GROUPS_RESOURCE_TYPE, onlyMyAdminUserPolicy, AdminPermissionsSchema.GROUPS.getScopes());
         List<ScopePermissionRepresentation> result = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, -1, -1);
         assertEquals(1, result.size());
-        ScopePermissionRepresentation permissionRep = result.get(0);
+        ScopePermissionRepresentation permissionRep = result.getFirst();
         ScopePermissionResource permission = getScopePermissionsResource(adminPermissionsClient).findById(permissionRep.getId());
         assertEquals(expected.getName(), permissionRep.getName());
         assertEquals(AdminPermissionsSchema.GROUPS.getScopes().size(), permission.scopes().size());
         assertEquals(1, permission.associatedPolicies().size());
         assertEquals(1, permission.resources().size());
-        assertEquals(AdminPermissionsSchema.GROUPS_RESOURCE_TYPE, permission.resources().get(0).getDisplayName());
+        assertEquals(AdminPermissionsSchema.GROUPS_RESOURCE_TYPE, permission.resources().getFirst().getDisplayName());
     }
 
     @Test
     public void testCreateResourceObjectPermission() {
-        UserRepresentation myadmin = realm.admin().users().search("myadmin").get(0);
+        UserRepresentation myadmin = realm.admin().users().search("myadmin").getFirst();
         UserPolicyRepresentation onlyMyAdminUserPolicy = createUserPolicy(realm, adminPermissionsClient, "Only My Admin User Policy", myadmin.getId());
-        GroupRepresentation group = realm.admin().groups().groups().get(0);
+        GroupRepresentation group = realm.admin().groups().groups().getFirst();
         ScopePermissionRepresentation expected = createPermission(adminPermissionsClient, group.getId(), AdminPermissionsSchema.GROUPS_RESOURCE_TYPE, AdminPermissionsSchema.GROUPS.getScopes(), onlyMyAdminUserPolicy);
         List<ScopePermissionRepresentation> result = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, -1, -1);
         assertEquals(1, result.size());
-        ScopePermissionRepresentation permissionRep = result.get(0);
+        ScopePermissionRepresentation permissionRep = result.getFirst();
         ScopePermissionResource permission = getScopePermissionsResource(adminPermissionsClient).findById(permissionRep.getId());
         assertEquals(expected.getName(), permissionRep.getName());
         assertEquals(AdminPermissionsSchema.GROUPS.getScopes().size(), permission.scopes().size());
         assertEquals(1, permission.associatedPolicies().size());
         assertEquals(1, permission.resources().size());
-        assertEquals(group.getName(), permission.resources().get(0).getDisplayName());
+        assertEquals(group.getName(), permission.resources().getFirst().getDisplayName());
     }
  
     @Test
@@ -108,12 +108,12 @@ public class GroupResourceTypePermissionTest extends AbstractPermissionTest {
         
         List<PolicyRepresentation> policies = getPolicies().policies(null, "Only", "group", null, null, null, null, null, null, null);
         assertThat(policies, hasSize(2));
-        assertThat(policies.get(0).getConfig().get("groups"), containsString(topGroup1.getId()));
+        assertThat(policies.getFirst().getConfig().get("groups"), containsString(topGroup1.getId()));
         assertThat(policies.get(1).getConfig().get("groups"), containsString(topGroup1.getId()));
 
         List<ScopePermissionRepresentation> permissions = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, null, null);
         assertThat(permissions, hasSize(2));
-        assertThat(getPolicies().policy(permissions.get(0).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(topGroup1.getId()));
+        assertThat(getPolicies().policy(permissions.getFirst().getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(topGroup1.getId()));
         assertThat(getPolicies().policy(permissions.get(1).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), hasItem(topGroup1.getId()));
 
         //remove group
@@ -132,7 +132,7 @@ public class GroupResourceTypePermissionTest extends AbstractPermissionTest {
         //there should be 1 permission left
         permissions = getScopePermissionsResource(adminPermissionsClient).findAll(null, null, null, null, null);
         assertThat(permissions, hasSize(1));
-        assertThat(getPolicies().policy(permissions.get(0).getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), not(hasItem(topGroup1.getId())));
+        assertThat(getPolicies().policy(permissions.getFirst().getId()).resources().stream().map(ResourceRepresentation::getName).collect(Collectors.toList()), not(hasItem(topGroup1.getId())));
     }
 
     private ScopePermissionRepresentation createGroupPermission(GroupRepresentation... groups) {

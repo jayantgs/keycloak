@@ -413,7 +413,7 @@ public class SsfTransmitterEventEmitterTests {
         // sub_id and assert the receiver sees the same nested shape.
         setStreamEventsRequested(Set.of(CaepSessionRevoked.TYPE));
 
-        String userUuid = realm.admin().users().searchByEmail(TEST_EMAIL, true).get(0).getId();
+        String userUuid = realm.admin().users().searchByEmail(TEST_EMAIL, true).getFirst().getId();
         String issuer = realm.getBaseUrl();
 
         String mgmtToken = obtainServiceAccountToken(MGMT_EMITTER, MGMT_EMITTER_SECRET);
@@ -730,7 +730,7 @@ public class SsfTransmitterEventEmitterTests {
         List<ClientRepresentation> clients = realm.admin().clients().findByClientId(clientId);
         Assertions.assertFalse(clients.isEmpty(),
                 () -> "expected client '" + clientId + "' to exist");
-        return clients.get(0);
+        return clients.getFirst();
     }
 
     protected void assignOptionalClientScopes(String clientId, String... scopeNames) {

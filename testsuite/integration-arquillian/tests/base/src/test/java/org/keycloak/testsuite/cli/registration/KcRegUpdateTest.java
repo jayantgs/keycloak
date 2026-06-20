@@ -93,7 +93,7 @@ public class KcRegUpdateTest extends AbstractRegCliTest {
             exe = execute("update my_client --nonexisting --config '" + configFile.getName() + "'");
 
             assertExitCodeAndStreamSizes(exe, 2, 0, 3);
-            Assertions.assertEquals("Unknown option: '--nonexisting'", exe.stderrLines().get(0), "error message");
+            Assertions.assertEquals("Unknown option: '--nonexisting'", exe.stderrLines().getFirst(), "error message");
             Assertions.assertEquals("Try '" + CMD + " update --help' for more information on the available options.", exe.stderrLines().get(2), "try help");
 
 

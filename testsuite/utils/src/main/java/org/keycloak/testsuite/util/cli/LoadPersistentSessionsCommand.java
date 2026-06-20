@@ -82,7 +82,7 @@ public class LoadPersistentSessionsCommand extends AbstractCommand {
             if (lastWorkerSessions.size() < limit) {
                 finished.set(true);
             } else {
-                UserSessionModel lastSession = lastWorkerSessions.get(lastWorkerSessions.size() - 1);
+                UserSessionModel lastSession = lastWorkerSessions.getLast();
                 lastSessionId.set(lastSession.getId());
             }
 

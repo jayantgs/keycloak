@@ -503,7 +503,7 @@ public class LDAPUserProfileTest extends AbstractLDAPTest {
         Assertions.assertNotNull(john.getAttributes().get(LDAPConstants.MODIFY_TIMESTAMP));
 
         // Explicitly changing a read-only attribute must still be rejected
-        String existingTimestamp = john.getAttributes().get(LDAPConstants.CREATE_TIMESTAMP).get(0);
+        String existingTimestamp = john.getAttributes().get(LDAPConstants.CREATE_TIMESTAMP).getFirst();
         john.getAttributes().put(LDAPConstants.CREATE_TIMESTAMP, List.of(existingTimestamp + "X"));
 
         try {
@@ -602,7 +602,7 @@ public class LDAPUserProfileTest extends AbstractLDAPTest {
         Assertions.assertEquals(expectedFirstName, user.getFirstName());
         Assertions.assertEquals(expectedLastname, user.getLastName());
         Assertions.assertEquals(expectedEmail, user.getEmail());
-        Assertions.assertEquals(expectedPostalCode, user.getAttributes().get("postal_code").get(0));
+        Assertions.assertEquals(expectedPostalCode, user.getAttributes().get("postal_code").getFirst());
 
         Assertions.assertNotNull(user.getAttributes().get(LDAPConstants.LDAP_ID));
         Assertions.assertNotNull(user.getAttributes().get(LDAPConstants.LDAP_ENTRY_DN));

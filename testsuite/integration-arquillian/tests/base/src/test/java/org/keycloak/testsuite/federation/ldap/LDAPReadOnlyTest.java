@@ -164,7 +164,7 @@ public class LDAPReadOnlyTest extends AbstractLDAPTest  {
         user = AdminApiUtil.findUserByUsernameId(managedRealm.admin(), "johnkeycloak");
         userRepresentation = user.toRepresentation();
         Assertions.assertEquals(userRepresentation.getRequiredActions().size(), 1);
-        Assertions.assertEquals(userRepresentation.getRequiredActions().get(0), UserModel.RequiredAction.CONFIGURE_TOTP.toString());
+        Assertions.assertEquals(userRepresentation.getRequiredActions().getFirst(), UserModel.RequiredAction.CONFIGURE_TOTP.toString());
 
         // reset
         userRepresentation.setRequiredActions(Collections.emptyList());
@@ -184,7 +184,7 @@ public class LDAPReadOnlyTest extends AbstractLDAPTest  {
         user.update(userRepresentation);
 
         userRepresentation = user.toRepresentation();
-        assertEquals(language, userRepresentation.getAttributes().get(UserModel.LOCALE).get(0));
+        assertEquals(language, userRepresentation.getAttributes().get(UserModel.LOCALE).getFirst());
 
         userRepresentation.getAttributes().remove(UserModel.LOCALE);
         user.update(userRepresentation);
@@ -212,7 +212,7 @@ public class LDAPReadOnlyTest extends AbstractLDAPTest  {
             realm.setFailureFactor(failureFactor);
             managedRealm.admin().update(realm);
 
-            UserRepresentation user = adminClient.realm("test").users().search("johnkeycloak", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("johnkeycloak", 0, 1).getFirst();
             Map<String, Object> bruteForceStatus = managedRealm.admin().attackDetection().bruteForceUserStatus(user.getId());
             assertFalse((boolean) bruteForceStatus.get("disabled"), "User should not be disabled by brute force.");
             assertTrue(user.isEnabled());
@@ -227,7 +227,7 @@ public class LDAPReadOnlyTest extends AbstractLDAPTest  {
             // Make sure user is now disabled
             bruteForceStatus = managedRealm.admin().attackDetection().bruteForceUserStatus(user.getId());
             assertTrue((boolean) bruteForceStatus.get("disabled"), "User should be disabled by brute force.");
-            user = adminClient.realm("test").users().search("johnkeycloak", 0, 1).get(0);
+            user = adminClient.realm("test").users().search("johnkeycloak", 0, 1).getFirst();
             assertFalse(user.isEnabled());
 
             events.clear();
@@ -236,7 +236,7 @@ public class LDAPReadOnlyTest extends AbstractLDAPTest  {
             realm.setPermanentLockout(false);
             realm.setFailureFactor(30);
             managedRealm.admin().update(realm);
-            UserRepresentation user = adminClient.realm("test").users().search("johnkeycloak", 0, 1).get(0);
+            UserRepresentation user = adminClient.realm("test").users().search("johnkeycloak", 0, 1).getFirst();
             user.setEnabled(true);
             updateUser(user);
         }

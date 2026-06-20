@@ -31,8 +31,8 @@ public class LogScreenContents {
 
     public static <T extends Throwable> T fail(WebDriver webDriver, String message, T t) {
         String screenShotBase64 = null;
-        if (webDriver instanceof TakesScreenshot) {
-            screenShotBase64 = ((TakesScreenshot) webDriver).getScreenshotAs(OutputType.BASE64);
+        if (webDriver instanceof TakesScreenshot screenshot) {
+            screenShotBase64 = screenshot.getScreenshotAs(OutputType.BASE64);
         }
         log.error(message + ", url '" + webDriver.getCurrentUrl() + "', title: " + webDriver.getTitle() + ", source: " + webDriver.getPageSource() +
                 (screenShotBase64 != null ? ", screenshot: " + screenShotBase64 : ""));

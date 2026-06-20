@@ -142,7 +142,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         // register - success
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 Arrays.asList("https://app.example.com:51004/oauth2redirect/example-provider", "https://dev.example.com/redirect"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - fail
@@ -195,7 +195,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 Arrays.asList("https://app.example.com:51004/oauth2redirect/example-provider",
                         "https://127.0.0.1/oauth2redirect/example-provider"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - fail
@@ -250,7 +250,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         // register - success
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 Arrays.asList("https://[::1]/oauth2redirect/example-provider", "https://[::1]/"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - fail
@@ -296,7 +296,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 List.of("com.example.app:/oauth2redirect/example-provider",
                         "dev.com.example.app:/oauth2redirect/example-provider/dev"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - fail
@@ -340,7 +340,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         // register - success
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 Arrays.asList("http://localhost:8080/redirect", "http://dev.example.com/redirect/update"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - success
@@ -384,7 +384,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         // register - success
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 Arrays.asList("http://localhost:8080/*", "http://dev.example.com/redirect/update"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - success
@@ -432,7 +432,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         // register - success
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 Arrays.asList("http://oauth.redirect/*", "http://dev-example.org/redirect"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - fail
@@ -505,7 +505,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
 
         // register - success
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(List.of("https://127.0.0.1/auth/admin"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - fail
@@ -560,7 +560,7 @@ public class SecureRedirectUrisEnforcerExecutorTest extends AbstractClientPolici
         // localhost is still allowed (unlike OAuth 2.1)
         List<String> registerResultList = testSecureRedirectUrisEnforcerExecutor_successRegisterByAdmin(
                 List.of("http://localhost/auth/admin"));
-        String alphaClientId = registerResultList.get(0);
+        String alphaClientId = registerResultList.getFirst();
         String alphaCid = registerResultList.get(1);
 
         // update - fail

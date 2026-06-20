@@ -98,7 +98,7 @@ public class RealmImportTest extends BaseOperatorTest {
                 .getTemplate()
                 .getSpec()
                 .getContainers()
-                .get(0)
+                .getFirst()
                 .getArgs();
     }
 
@@ -179,14 +179,14 @@ public class RealmImportTest extends BaseOperatorTest {
         waitForRealmImport(kc);
         var job = k8sclient.batch().v1().jobs().inNamespace(namespace).withName("example-count0-kc").get();
         assertThat(job.getSpec().getTemplate().getMetadata().getLabels().get("app")).isEqualTo("keycloak-realm-import");
-        var container = job.getSpec().getTemplate().getSpec().getContainers().get(0);
+        var container = job.getSpec().getTemplate().getSpec().getContainers().getFirst();
         assertThat(container).isNotNull();
         var envvars = container.getEnv();
         assertThat(envvars.stream().filter(e -> e.getName().equals(getKeycloakOptionEnvVarName("cache"))).findAny().get().getValue()).isEqualTo("local");
         assertThat(envvars.stream().filter(e -> e.getName().equals(getKeycloakOptionEnvVarName("health-enabled"))).findAny().isEmpty());
 
         assertThat(job.getSpec().getTemplate().getSpec().getImagePullSecrets().size()).isEqualTo(1);
-        assertThat(job.getSpec().getTemplate().getSpec().getImagePullSecrets().get(0).getName()).isEqualTo("my-empty-secret");
+        assertThat(job.getSpec().getTemplate().getSpec().getImagePullSecrets().getFirst().getName()).isEqualTo("my-empty-secret");
 
         assertResources(container, config.keycloak().resources().requests().memory(), config.keycloak().resources().limits().memory());
 
@@ -251,7 +251,7 @@ public class RealmImportTest extends BaseOperatorTest {
         var job = k8sclient.batch().v1().jobs().inNamespace(namespace).withName("example-count0-kc").get();
         assertThat(job).isNotNull();
 
-        var container = job.getSpec().getTemplate().getSpec().getContainers().get(0);
+        var container = job.getSpec().getTemplate().getSpec().getContainers().getFirst();
         assertThat(container).isNotNull();
 
         assertResources(container, new Quantity("600M"), new Quantity("3G"));

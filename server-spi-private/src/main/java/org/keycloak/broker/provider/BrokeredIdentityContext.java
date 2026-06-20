@@ -221,7 +221,7 @@ public class BrokeredIdentityContext {
         if (userAttribute == null || userAttribute.isEmpty()) {
             return null;
         } else {
-            return userAttribute.get(0);
+            return userAttribute.getFirst();
         }
     }
 

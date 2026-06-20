@@ -18,6 +18,8 @@
 
 package org.keycloak.authentication.authenticators.x509;
 
+import java.io.Serial;
+
 import org.keycloak.models.AuthenticatorConfigModel;
 
 import static org.keycloak.authentication.authenticators.x509.AbstractX509ClientCertificateAuthenticator.CANONICAL_DN;
@@ -66,6 +68,7 @@ import static org.keycloak.authentication.authenticators.x509.AbstractX509Client
 
 public class X509AuthenticatorConfigModel extends AuthenticatorConfigModel {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public enum IdentityMapperType {

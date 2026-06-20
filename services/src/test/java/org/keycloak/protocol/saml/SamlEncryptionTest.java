@@ -143,7 +143,7 @@ public class SamlEncryptionTest {
         ResponseType responseType = (ResponseType) holder.getSamlObject();
         Assert.assertTrue("Assertion is not encrypted", AssertionUtil.isAssertionEncrypted(responseType));
         AssertionUtil.decryptAssertion(responseType, keyLocator);
-        AssertionType assertion = responseType.getAssertions().get(0).getAssertion();
+        AssertionType assertion = responseType.getAssertions().getFirst().getAssertion();
         Assert.assertEquals("issuer", assertion.getIssuer().getValue());
         MatcherAssert.assertThat(assertion.getSubject().getSubType().getBaseID(), Matchers.instanceOf(NameIDType.class));
         NameIDType nameId = (NameIDType) assertion.getSubject().getSubType().getBaseID();

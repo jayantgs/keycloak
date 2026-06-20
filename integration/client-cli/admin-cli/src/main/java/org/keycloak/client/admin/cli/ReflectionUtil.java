@@ -79,8 +79,8 @@ public class ReflectionUtil {
                         if (c.isArray()) {
                             JsonNode list = obj.get(c.getName());
                             // child expected to be an array
-                            if (list instanceof ArrayNode) {
-                                removeArrayItem((ArrayNode) list, c.getIndex());
+                            if (list instanceof ArrayNode node) {
+                                removeArrayItem(node, c.getIndex());
                             }
                         } else {
                             obj.remove(c.getName());

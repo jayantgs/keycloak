@@ -121,8 +121,8 @@ public class EntityDescriptorType extends TypeWithOtherAttributes {
         }
 
         public EDTDescriptorChoiceType(SSODescriptorType sso) {
-            if (sso instanceof IDPSSODescriptorType) {
-                this.idpDescriptor = (IDPSSODescriptorType) sso;
+            if (sso instanceof IDPSSODescriptorType type) {
+                this.idpDescriptor = type;
             } else
                 this.spDescriptor = (SPSSODescriptorType) sso;
         }

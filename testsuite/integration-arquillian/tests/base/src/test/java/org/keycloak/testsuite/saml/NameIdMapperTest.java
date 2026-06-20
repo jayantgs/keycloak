@@ -77,7 +77,7 @@ public class NameIdMapperTest extends AbstractSamlTest {
 
     private void testExpectedNameId(String expectedNameId) {
         ResponseType rt = getSamlResponseObject();
-        NameIDType nameId = (NameIDType) rt.getAssertions().get(0).getAssertion().getSubject().getSubType().getBaseID();
+        NameIDType nameId = (NameIDType) rt.getAssertions().getFirst().getAssertion().getSubject().getSubType().getBaseID();
         assertEquals(expectedNameId,nameId.getValue());
         assertEquals(JBossSAMLURIConstants.STATUS_SUCCESS.get(),rt.getStatus().getStatusCode().getValue().toString());
     }

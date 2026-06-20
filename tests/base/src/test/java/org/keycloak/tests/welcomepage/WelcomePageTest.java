@@ -118,7 +118,7 @@ public class WelcomePageTest {
         List<UserRepresentation> users = adminClient.realm("master").users().search(Config.getAdminUsername(), true);
         Assertions.assertEquals(1, users.size());
 
-        UserRepresentation adminUser = users.get(0);
+        UserRepresentation adminUser = users.getFirst();
         Assertions.assertEquals("Sebastian", adminUser.getFirstName());
         Assertions.assertEquals("BestAdminInTheWorld", adminUser.getLastName());
         Assertions.assertEquals("admin@localhost", adminUser.getEmail());

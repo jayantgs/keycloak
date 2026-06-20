@@ -69,7 +69,7 @@ public class RealmCleanupTest {
     @Test
     @Order(8)
     public void verifyUpdateUserRollback() {
-        Assertions.assertEquals("Sarah", managedRealm.admin().users().search("someuser").get(0).getFirstName());
+        Assertions.assertEquals("Sarah", managedRealm.admin().users().search("someuser").getFirst().getFirstName());
     }
 
     @Test

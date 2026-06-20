@@ -131,7 +131,7 @@ public class OID4VCSubjectIdMapper extends OID4VCMapper {
         if (attributePath.isEmpty()) {
             return;
         }
-        String propertyName = attributePath.get(attributePath.size() - 1);
+        String propertyName = attributePath.getLast();
         String userAttributeName = mapperModel.getConfig().get(OID4VCMapper.USER_ATTRIBUTE_KEY);
         Consumer<String> userIdConsumer = (val) -> claims.put(propertyName, val);
         if (UserModel.ID.equals(userAttributeName)) {

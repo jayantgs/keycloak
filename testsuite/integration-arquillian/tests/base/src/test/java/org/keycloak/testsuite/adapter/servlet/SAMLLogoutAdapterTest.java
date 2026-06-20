@@ -95,7 +95,7 @@ public class SAMLLogoutAdapterTest extends AbstractServletsAdapterTest {
     private SAML2Object extractNameId(SAML2Object so) {
         assertThat(so, isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
         ResponseType loginResp1 = (ResponseType) so;
-        final AssertionType firstAssertion = loginResp1.getAssertions().get(0).getAssertion();
+        final AssertionType firstAssertion = loginResp1.getAssertions().getFirst().getAssertion();
         assertThat(firstAssertion, org.hamcrest.Matchers.notNullValue());
         assertThat(firstAssertion.getSubject().getSubType().getBaseID(), instanceOf(NameIDType.class));
 
@@ -121,7 +121,7 @@ public class SAMLLogoutAdapterTest extends AbstractServletsAdapterTest {
             .transformObject((SAML2Object o) -> {
               assertThat(o, isSamlResponse(JBossSAMLURIConstants.STATUS_SUCCESS));
               ResponseType rt = (ResponseType) o;
-              NameIDType t = (NameIDType) rt.getAssertions().get(0).getAssertion().getSubject().getSubType().getBaseID();
+              NameIDType t = (NameIDType) rt.getAssertions().getFirst().getAssertion().getSubject().getSubType().getBaseID();
               t.setNameQualifier(NAME_QUALIFIER);
               t.setSPNameQualifier(SP_NAME_QUALIFIER);
               t.setSPProvidedID(SP_PROVIDED_ID);

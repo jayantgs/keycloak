@@ -123,7 +123,7 @@ public class SAMLIdentityProviderFactory extends AbstractIdentityProviderFactory
 
                 List<String> nameIdFormatList = idpDescriptor.getNameIDFormat();
                 if (nameIdFormatList != null && !nameIdFormatList.isEmpty()) {
-                    samlIdentityProviderConfig.setNameIDPolicyFormat(nameIdFormatList.get(0));
+                    samlIdentityProviderConfig.setNameIDPolicyFormat(nameIdFormatList.getFirst());
                 }
 
                 List<KeyDescriptorType> keyDescriptor = idpDescriptor.getKeyDescriptor();

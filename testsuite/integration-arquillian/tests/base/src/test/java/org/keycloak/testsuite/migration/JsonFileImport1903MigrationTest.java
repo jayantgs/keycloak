@@ -81,7 +81,7 @@ public class JsonFileImport1903MigrationTest extends AbstractJsonFileImportMigra
                 .components()
                 .query(null, "org.keycloak.userprofile.UserProfileProvider");
         assertThat(userProfileComponents, hasSize(1));
-        ComponentRepresentation component = userProfileComponents.get(0);
+        ComponentRepresentation component = userProfileComponents.getFirst();
 
         // Test "street" attribute being presented with the expected scope selectors
         UPConfig upConfig = UPConfigUtils.parseConfig(component.getConfig().getFirst(UP_COMPONENT_CONFIG_KEY));

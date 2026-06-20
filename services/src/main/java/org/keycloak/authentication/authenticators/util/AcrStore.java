@@ -81,8 +81,8 @@ public class AcrStore {
         String kcAction = authSession.getClientNote(Constants.KC_ACTION);
         if (user != null && kcAction != null) {
             RequiredActionProvider reqAction = session.getProvider(RequiredActionProvider.class, kcAction);
-            if (reqAction instanceof CredentialAction) {
-                String credentialType = ((CredentialAction) reqAction).getCredentialType(session, authSession);
+            if (reqAction instanceof CredentialAction action) {
+                String credentialType = action.getCredentialType(session, authSession);
                 if (credentialType != null) {
                     Map<String, Integer> credentialTypesToLoa = LoAUtil.getCredentialTypesToLoAMap(session, realm, topLevelFlow);
 

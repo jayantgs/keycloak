@@ -196,7 +196,7 @@ public class OutboxStoreTests {
             List<OutboxEntryEntity> due = new OutboxStore(session).lockDueForDrain(TEST_KIND, 10);
             Assertions.assertEquals(1, due.size(),
                     "only rows whose nextAttemptAt is in the past should be returned");
-            Assertions.assertEquals("corr-past", due.get(0).getCorrelationId());
+            Assertions.assertEquals("corr-past", due.getFirst().getCorrelationId());
         });
     }
 
@@ -233,7 +233,7 @@ public class OutboxStoreTests {
             List<OutboxEntryEntity> due = new OutboxStore(session).lockDueForDrain(TEST_KIND, 10);
             Assertions.assertEquals(1, due.size(),
                     "lockDueForDrain must filter on entryKind");
-            Assertions.assertEquals("corr-test-kind", due.get(0).getCorrelationId());
+            Assertions.assertEquals("corr-test-kind", due.getFirst().getCorrelationId());
         });
     }
 
@@ -525,7 +525,7 @@ public class OutboxStoreTests {
                     .lockPendingForOwner(TEST_KIND, "owner-lp", 10);
             Assertions.assertEquals(2, rows.size(),
                     "only PENDING rows for the target owner should be returned");
-            Assertions.assertEquals("first", rows.get(0).getCorrelationId(),
+            Assertions.assertEquals("first", rows.getFirst().getCorrelationId(),
                     "rows should be returned in arrival (createdAt ASC) order");
             Assertions.assertEquals("second", rows.get(1).getCorrelationId());
         });

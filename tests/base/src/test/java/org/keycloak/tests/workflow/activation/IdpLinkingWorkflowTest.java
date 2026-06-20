@@ -71,7 +71,7 @@ public class IdpLinkingWorkflowTest extends AbstractWorkflowTest {
         // verify that the workflow step executed and set the user attribute
         UserRepresentation userRepresentation = userResource.toRepresentation();
         assertThat(userRepresentation.getAttributes().get("attribute"), notNullValue());
-        assertThat(userRepresentation.getAttributes().get("attribute").get(0), is("attr1"));
+        assertThat(userRepresentation.getAttributes().get("attribute").getFirst(), is("attr1"));
     }
 
     @Test
@@ -114,6 +114,6 @@ public class IdpLinkingWorkflowTest extends AbstractWorkflowTest {
         // verify that the workflow step executed and set the user attribute
         userRepresentation = userResource.toRepresentation();
         assertThat(userRepresentation.getAttributes().get("attribute"), notNullValue());
-        assertThat(userRepresentation.getAttributes().get("attribute").get(0), is("attr1"));
+        assertThat(userRepresentation.getAttributes().get("attribute").getFirst(), is("attr1"));
     }
 }

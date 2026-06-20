@@ -198,7 +198,7 @@ public class DefaultClientSessionContext implements ClientSessionContext {
         }
         // Add both default and optional scopes to scope parameter. Don't add client itself
         String scopeParam = getClientScopesStream()
-                .filter(((Predicate<ClientScopeModel>) ClientModel.class::isInstance).negate())
+                .filter(Predicate.not(ClientModel.class::isInstance))
                 .filter(scope-> scope.isIncludeInTokenScope() || ignoreIncludeInTokenScope)
                 .map(ClientScopeModel::getName)
                 .collect(Collectors.joining(" "));

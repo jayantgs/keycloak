@@ -116,6 +116,6 @@ public class OrganizationGroupSamlIdpMapperTest extends AbstractOrganizationTest
 
         List<MemberRepresentation> groupMembers = orgResource.groups().group(groupId).getMembers(null, null, false);
         assertThat(groupMembers, hasSize(1));
-        assertThat(groupMembers.get(0).getId(), is(user.getId()));
+        assertThat(groupMembers.getFirst().getId(), is(user.getId()));
     }
 }

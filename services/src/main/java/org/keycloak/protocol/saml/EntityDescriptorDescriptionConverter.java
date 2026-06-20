@@ -170,7 +170,7 @@ public class EntityDescriptorDescriptionConverter implements ClientDescriptionCo
             throw new BadRequestException("Expected one entity descriptor");
         }
 
-        EntityDescriptorType entity = (EntityDescriptorType) entities.getEntityDescriptor().get(0);
+        EntityDescriptorType entity = (EntityDescriptorType) entities.getEntityDescriptor().getFirst();
         String entityId = entity.getEntityID();
 
         ClientRepresentation app = new ClientRepresentation();
@@ -242,10 +242,10 @@ public class EntityDescriptorDescriptionConverter implements ClientDescriptionCo
 
         if (spDescriptorType.getExtensions() != null && spDescriptorType.getExtensions().getUIInfo() != null) {
             if (!spDescriptorType.getExtensions().getUIInfo().getLogo().isEmpty()) {
-                attributes.put(ClientModel.LOGO_URI, spDescriptorType.getExtensions().getUIInfo().getLogo().get(0).getValue().toString());
+                attributes.put(ClientModel.LOGO_URI, spDescriptorType.getExtensions().getUIInfo().getLogo().getFirst().getValue().toString());
             }
             if (!spDescriptorType.getExtensions().getUIInfo().getPrivacyStatementURL().isEmpty()) {
-                attributes.put(ClientModel.POLICY_URI, spDescriptorType.getExtensions().getUIInfo().getPrivacyStatementURL().stream().filter(dn -> "en".equals(dn.getLang())).findFirst().orElse(spDescriptorType.getExtensions().getUIInfo().getPrivacyStatementURL().get(0)).getValue().toString());
+                attributes.put(ClientModel.POLICY_URI, spDescriptorType.getExtensions().getUIInfo().getPrivacyStatementURL().stream().filter(dn -> "en".equals(dn.getLang())).findFirst().orElse(spDescriptorType.getExtensions().getUIInfo().getPrivacyStatementURL().getFirst()).getValue().toString());
             }
         }
         

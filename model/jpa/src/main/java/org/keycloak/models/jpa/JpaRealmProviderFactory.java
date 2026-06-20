@@ -74,15 +74,14 @@ public class JpaRealmProviderFactory implements RealmProviderFactory, ProviderEv
 
     @Override
     public void onEvent(ProviderEvent event) {
-        if (event instanceof RoleContainerModel.RoleRemovedEvent) {
-            RoleRemovedEvent e = (RoleContainerModel.RoleRemovedEvent) event;
+        if (event instanceof RoleRemovedEvent e) {
             RoleModel role = e.getRole();
             RoleContainerModel container = role.getContainer();
             RealmModel realm;
-            if (container instanceof RealmModel) {
-                realm = (RealmModel) container;
-            } else if (container instanceof ClientModel) {
-                realm = ((ClientModel) container).getRealm();
+            if (container instanceof RealmModel model1) {
+                realm = model1;
+            } else if (container instanceof ClientModel model) {
+                realm = model.getRealm();
             } else {
                 return;
             }

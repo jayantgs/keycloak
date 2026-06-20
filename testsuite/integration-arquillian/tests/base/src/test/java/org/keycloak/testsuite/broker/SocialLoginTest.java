@@ -537,9 +537,9 @@ public class SocialLoginTest extends AbstractKeycloakTest {
     private void assertAttribute(String attrName, String expectedValue) {
         List<UserRepresentation> users = adminClient.realm(REALM).users().search(null, null, null);
         assertEquals(1, users.size());
-        assertNotNull(users.get(0).getAttributes());
-        assertNotNull(users.get(0).getAttributes().get(attrName));
-        String attrValue = users.get(0).getAttributes().get(attrName).get(0);
+        assertNotNull(users.getFirst().getAttributes());
+        assertNotNull(users.getFirst().getAttributes().get(attrName));
+        String attrValue = users.getFirst().getAttributes().get(attrName).getFirst();
         if (currentTestProvider.equals(LINKEDIN) && attrName.equals("picture")) {
             assertTrue(attrValue.contains(expectedValue.replace("image/","image/v2/").replace("/0/","/")));
         } else {
@@ -616,14 +616,12 @@ public class SocialLoginTest extends AbstractKeycloakTest {
         List<UserRepresentation> users = adminClient.realm(REALM).users().search(null, null, null);
         Assertions.assertEquals(1, users.size());
 
-        String username = users.get(0).getUsername();
+        String username = users.getFirst().getUsername();
         checkFeature(400, username);
 
         testingClient.enableFeature(Profile.Feature.TOKEN_EXCHANGE);
 
-        Client httpClient = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client httpClient = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse tokenResponse = checkFeature(200, username);
             Assertions.assertNotNull(tokenResponse);
             String socialToken = tokenResponse.getToken();
@@ -651,7 +649,7 @@ public class SocialLoginTest extends AbstractKeycloakTest {
             users = adminClient.realm(REALM).users().search(null, null, null);
             Assertions.assertEquals(1, users.size());
 
-            Assertions.assertEquals(username, users.get(0).getUsername());
+            Assertions.assertEquals(username, users.getFirst().getUsername());
 
             // remove all users
             removeUser();
@@ -702,7 +700,6 @@ public class SocialLoginTest extends AbstractKeycloakTest {
             idp.setStoreToken(true);
             adminClient.realm(REALM).identityProviders().get(idp.getAlias()).update(idp);
         } finally {
-            httpClient.close();
             testingClient.disableFeature(Profile.Feature.TOKEN_EXCHANGE);
             checkFeature(400, username);
         }

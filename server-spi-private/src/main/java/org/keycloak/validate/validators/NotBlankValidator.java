@@ -49,8 +49,8 @@ public class NotBlankValidator implements SimpleValidator {
 
         if (input == null) {
             context.addError(new ValidationError(ID, inputHint, MESSAGE_BLANK, input));
-        } else if (input instanceof String) {
-            validateStringValue((String) input, inputHint, context, config);
+        } else if (input instanceof String string) {
+            validateStringValue(string, inputHint, context, config);
         } else if (input instanceof Collection) {
             @SuppressWarnings("unchecked")
             Collection<Object> values = (Collection<Object>) input;

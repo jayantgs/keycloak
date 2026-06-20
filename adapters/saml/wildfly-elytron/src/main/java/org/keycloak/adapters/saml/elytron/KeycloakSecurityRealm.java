@@ -41,8 +41,8 @@ public class KeycloakSecurityRealm implements SecurityRealm {
 
     @Override
     public RealmIdentity getRealmIdentity(Principal principal) throws RealmUnavailableException {
-        if (principal instanceof SamlPrincipal) {
-            return createRealmIdentity((SamlPrincipal) principal);
+        if (principal instanceof SamlPrincipal samlPrincipal) {
+            return createRealmIdentity(samlPrincipal);
         }
         return RealmIdentity.NON_EXISTENT;
     }

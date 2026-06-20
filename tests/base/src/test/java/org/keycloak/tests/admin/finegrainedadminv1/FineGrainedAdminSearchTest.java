@@ -183,7 +183,7 @@ public class FineGrainedAdminSearchTest extends AbstractFineGrainedAdminTest {
             List<ClientRepresentation> result = client.realm(REALM_NAME).clients().findAll("client-search-", true, true, 0, 5);
 
             Assertions.assertEquals(1, result.size());
-            Assertions.assertEquals("client-search-09", result.get(0).getClientId());
+            Assertions.assertEquals("client-search-09", result.getFirst().getClientId());
         }
 
         runOnServer.run(session -> {

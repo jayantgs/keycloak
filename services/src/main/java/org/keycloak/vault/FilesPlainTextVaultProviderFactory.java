@@ -3,7 +3,6 @@ package org.keycloak.vault;
 import java.lang.invoke.MethodHandles;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.Config;
 import org.keycloak.models.KeycloakSession;
@@ -44,7 +43,7 @@ public class FilesPlainTextVaultProviderFactory extends AbstractVaultProviderFac
             return;
         }
 
-        vaultPath = Paths.get(vaultDirectory);
+        vaultPath = Path.of(vaultDirectory);
         if (!Files.exists(vaultPath)) {
             throw new VaultNotFoundException("The " + vaultPath.toAbsolutePath().toString() + " directory doesn't exist");
         }

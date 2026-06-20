@@ -304,9 +304,7 @@ public class OAuthRedirectUriTest extends AbstractKeycloakTest {
 
         String loginUrl = driver.getCurrentUrl();
 
-        CloseableHttpClient client = HttpClients.custom().setDefaultRequestConfig(globalConfig).setDefaultCookieStore(cookieStore).build();
-
-        try {
+        try (CloseableHttpClient client = HttpClients.custom().setDefaultRequestConfig(globalConfig).setDefaultCookieStore(cookieStore).build()) {
             String loginPage = SimpleHttpDefault.doGet(loginUrl, client).asString();
 
             String formAction = loginPage.split("action=\"")[1].split("\"")[0].replaceAll("&amp;", "&");
@@ -314,8 +312,6 @@ public class OAuthRedirectUriTest extends AbstractKeycloakTest {
 
             response.getStatus();
             assertThat(response.getFirstHeader("Location"), Matchers.startsWith("android-app://org.keycloak.examples.cordova/https/keycloak-cordova-example.github.io/login"));
-        } finally {
-            client.close();
         }
     }
 

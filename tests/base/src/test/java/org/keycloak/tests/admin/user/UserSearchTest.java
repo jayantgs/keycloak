@@ -167,7 +167,7 @@ public class UserSearchTest extends AbstractUserTest {
         for (int i = 1; i < 10; i++) {
             List<UserRepresentation> users = managedRealm.admin().users().searchByAttributes(i - 1, 1, null, false, mapToSearchQuery(attributes));
             assertEquals(1, users.size());
-            assertTrue(users.get(0).getAttributes().keySet().stream().anyMatch(attributes::containsKey));
+            assertTrue(users.getFirst().getAttributes().keySet().stream().anyMatch(attributes::containsKey));
         }
     }
 
@@ -184,7 +184,7 @@ public class UserSearchTest extends AbstractUserTest {
         UserRepresentation user1 = managedRealm.admin().users().get(userId).toRepresentation();
 
         Assertions.assertNotNull(user1);
-        assertThat(user1.getAttributes().get("attr").get(0), equalTo(longValue));
+        assertThat(user1.getAttributes().get("attr").getFirst(), equalTo(longValue));
 
         UserRepresentation userRep2 = UserBuilder.create()
                 .username("user2").password("password").name("user2FirstName", "user2LastName")
@@ -311,11 +311,11 @@ public class UserSearchTest extends AbstractUserTest {
 
         List<UserRepresentation> enabledUsersWithFilter = managedRealm.admin().users().search(userCommonName, null, null, null, null, null, true, true);
         assertEquals(1, enabledUsersWithFilter.size());
-        assertEquals(user1.getUsername(), enabledUsersWithFilter.get(0).getUsername());
+        assertEquals(user1.getUsername(), enabledUsersWithFilter.getFirst().getUsername());
 
         List<UserRepresentation> disabledUsers = managedRealm.admin().users().search(userCommonName, null, null, null, null, null, false, false);
         assertEquals(1, disabledUsers.size());
-        assertEquals(user2.getUsername(), disabledUsers.get(0).getUsername());
+        assertEquals(user2.getUsername(), disabledUsers.getFirst().getUsername());
 
         List<UserRepresentation> allUsers = managedRealm.admin().users().search(userCommonName, null, null, null, 0, 100, null, true);
         assertEquals(2, allUsers.size());
@@ -337,14 +337,14 @@ public class UserSearchTest extends AbstractUserTest {
 
         List<UserRepresentation> searchFirstNameAndDisabled = managedRealm.admin().users().search(null, "First", null, null, null, null, false, true);
         assertEquals(1, searchFirstNameAndDisabled.size());
-        assertEquals(user.getUsername(), searchFirstNameAndDisabled.get(0).getUsername());
+        assertEquals(user.getUsername(), searchFirstNameAndDisabled.getFirst().getUsername());
 
         List<UserRepresentation> searchLastNameAndEnabled = managedRealm.admin().users().search(null, null, "Last", null, null, null, true, false);
         assertEquals(0, searchLastNameAndEnabled.size());
 
         List<UserRepresentation> searchEmailAndDisabled = managedRealm.admin().users().search(null, null, null, "user2@localhost", 0, 50, false, true);
         assertEquals(1, searchEmailAndDisabled.size());
-        assertEquals(user.getUsername(), searchEmailAndDisabled.get(0).getUsername());
+        assertEquals(user.getUsername(), searchEmailAndDisabled.getFirst().getUsername());
 
         List<UserRepresentation> searchInvalidSizeAndDisabled = managedRealm.admin().users().search(null, null, null, null, 10, 20, null, false);
         assertEquals(0, searchInvalidSizeAndDisabled.size());
@@ -365,11 +365,11 @@ public class UserSearchTest extends AbstractUserTest {
 
         List<UserRepresentation> searchFilterUserNameAndDisabled = managedRealm.admin().users().search("user3", false, 0, 5);
         assertEquals(1, searchFilterUserNameAndDisabled.size());
-        assertEquals(user.getUsername(), searchFilterUserNameAndDisabled.get(0).getUsername());
+        assertEquals(user.getUsername(), searchFilterUserNameAndDisabled.getFirst().getUsername());
 
         List<UserRepresentation> searchFilterMailAndDisabled = managedRealm.admin().users().search("user3@localhost", false, 0, 5);
         assertEquals(1, searchFilterMailAndDisabled.size());
-        assertEquals(user.getUsername(), searchFilterMailAndDisabled.get(0).getUsername());
+        assertEquals(user.getUsername(), searchFilterMailAndDisabled.getFirst().getUsername());
 
         List<UserRepresentation> searchFilterLastNameAndEnabled = managedRealm.admin().users().search("user3Last", true, 0, 5);
         assertEquals(0, searchFilterLastNameAndEnabled.size());
@@ -423,13 +423,13 @@ public class UserSearchTest extends AbstractUserTest {
                 managedRealm.admin().users().search(null, null, null, null, null, identityProviderAlias1, null, null, null, null,
                         null);
         assertEquals(2, searchByIdpAlias.size());
-        assertEquals(idp1User1Username, searchByIdpAlias.get(0).getUsername());
+        assertEquals(idp1User1Username, searchByIdpAlias.getFirst().getUsername());
         assertEquals(idp1User2Username, searchByIdpAlias.get(1).getUsername());
 
         List<UserRepresentation> searchByIdpUserId =
                 managedRealm.admin().users().search(null, null, null, null, null, null, commonIdpUserId, null, null, null, null);
         assertEquals(2, searchByIdpUserId.size());
-        assertEquals(idp1User2Username, searchByIdpUserId.get(0).getUsername());
+        assertEquals(idp1User2Username, searchByIdpUserId.getFirst().getUsername());
         assertEquals(idp2UserUsername, searchByIdpUserId.get(1).getUsername());
 
         List<UserRepresentation> searchByIdpAliasAndUserId =
@@ -437,7 +437,7 @@ public class UserSearchTest extends AbstractUserTest {
                         null,
                         null);
         assertEquals(1, searchByIdpAliasAndUserId.size());
-        assertEquals(idp1User1Username, searchByIdpAliasAndUserId.get(0).getUsername());
+        assertEquals(idp1User1Username, searchByIdpAliasAndUserId.getFirst().getUsername());
     }
 
     @Test
@@ -476,18 +476,18 @@ public class UserSearchTest extends AbstractUserTest {
         List<UserRepresentation> searchByIdpAliasAndEnabled =
                 managedRealm.admin().users().search(null, null, null, null, null, identityProviderAlias, null, null, null, true, null);
         assertEquals(1, searchByIdpAliasAndEnabled.size());
-        assertEquals(enabledUsername, searchByIdpAliasAndEnabled.get(0).getUsername());
+        assertEquals(enabledUsername, searchByIdpAliasAndEnabled.getFirst().getUsername());
 
         List<UserRepresentation> searchByIdpAliasAndDisabled =
                 managedRealm.admin().users().search(null, null, null, null, null, identityProviderAlias, null, null, null, false,
                         null);
         assertEquals(1, searchByIdpAliasAndDisabled.size());
-        assertEquals(disabledUsername, searchByIdpAliasAndDisabled.get(0).getUsername());
+        assertEquals(disabledUsername, searchByIdpAliasAndDisabled.getFirst().getUsername());
 
         List<UserRepresentation> searchByIdpAliasWithoutEnabledFlag =
                 managedRealm.admin().users().search(null, null, null, null, null, identityProviderAlias, null, null, null, null, null);
         assertEquals(2, searchByIdpAliasWithoutEnabledFlag.size());
-        assertEquals(disabledUsername, searchByIdpAliasWithoutEnabledFlag.get(0).getUsername());
+        assertEquals(disabledUsername, searchByIdpAliasWithoutEnabledFlag.getFirst().getUsername());
         assertEquals(enabledUsername, searchByIdpAliasWithoutEnabledFlag.get(1).getUsername());
     }
 
@@ -495,28 +495,28 @@ public class UserSearchTest extends AbstractUserTest {
     @DatabaseTest
     public void searchById() {
         List<String> userIds = createUsers();
-        String expectedUserId = userIds.get(0);
+        String expectedUserId = userIds.getFirst();
         List<UserRepresentation> users = managedRealm.admin().users().search("id:" + expectedUserId, null, null);
 
         assertEquals(1, users.size());
-        assertEquals(expectedUserId, users.get(0).getId());
+        assertEquals(expectedUserId, users.getFirst().getId());
 
         users = managedRealm.admin().users().search("id:   " + expectedUserId + "     ", null, null);
 
         assertEquals(1, users.size());
-        assertEquals(expectedUserId, users.get(0).getId());
+        assertEquals(expectedUserId, users.getFirst().getId());
 
         // Should allow searching for multiple users
         String expectedUserId2 = userIds.get(1);
-        List<UserRepresentation> multipleUsers = managedRealm.admin().users().search(String.format("id:%s %s", expectedUserId, expectedUserId2), 0 , 10);;
+        List<UserRepresentation> multipleUsers = managedRealm.admin().users().search(String.format("id:%s %s", expectedUserId, expectedUserId2), 0 , 10);
         assertThat(multipleUsers, hasSize(2));
-        assertThat(multipleUsers.get(0).getId(), is(expectedUserId));
+        assertThat(multipleUsers.getFirst().getId(), is(expectedUserId));
         assertThat(multipleUsers.get(1).getId(), is(expectedUserId2));
 
         // Should take arbitrary amount of spaces in between ids
-        List<UserRepresentation> multipleUsers2 = managedRealm.admin().users().search(String.format("id:  %s   %s  ", expectedUserId, expectedUserId2), 0 , 10);;
+        List<UserRepresentation> multipleUsers2 = managedRealm.admin().users().search(String.format("id:  %s   %s  ", expectedUserId, expectedUserId2), 0 , 10);
         assertThat(multipleUsers2, hasSize(2));
-        assertThat(multipleUsers2.get(0).getId(), is(expectedUserId));
+        assertThat(multipleUsers2.getFirst().getId(), is(expectedUserId));
         assertThat(multipleUsers2.get(1).getId(), is(expectedUserId2));
     }
 
@@ -524,23 +524,23 @@ public class UserSearchTest extends AbstractUserTest {
     @DatabaseTest
     public void searchByUsernameSearch() {
         List<String> userIds = createUsers();
-        String expectedUserId = userIds.get(0);
+        String expectedUserId = userIds.getFirst();
         UserRepresentation expectedUserRep = managedRealm.admin().users().get(expectedUserId).toRepresentation();
         String expectedUsername = expectedUserRep.getUsername();
 
         List<UserRepresentation> users = managedRealm.admin().users().search("username:" + expectedUsername, null, null);
 
         assertEquals(1, users.size());
-        assertEquals(expectedUserId, users.get(0).getId());
-        assertEquals(expectedUsername, users.get(0).getUsername());
+        assertEquals(expectedUserId, users.getFirst().getId());
+        assertEquals(expectedUsername, users.getFirst().getUsername());
         assertThat(managedRealm.admin().users().count("username:" + expectedUsername), is(1));
 
         // ensure spaces are ignored
         users = managedRealm.admin().users().search("username:   " + expectedUsername + "     ", null, null);
 
         assertEquals(1, users.size());
-        assertEquals(expectedUserId, users.get(0).getId());
-        assertEquals(expectedUsername, users.get(0).getUsername());
+        assertEquals(expectedUserId, users.getFirst().getId());
+        assertEquals(expectedUsername, users.getFirst().getUsername());
         assertThat(managedRealm.admin().users().count("username:   " + expectedUsername + "     "), is(1));
 
         // Should allow searching for multiple users
@@ -548,14 +548,14 @@ public class UserSearchTest extends AbstractUserTest {
         String expectedUsername2 = managedRealm.admin().users().get(expectedUserId2).toRepresentation().getUsername();
         List<UserRepresentation> multipleUsers = managedRealm.admin().users().search(String.format("username:%s %s", expectedUsername, expectedUsername2), 0, 10);
         assertThat(multipleUsers, hasSize(2));
-        assertThat(multipleUsers.get(0).getId(), is(expectedUserId));
+        assertThat(multipleUsers.getFirst().getId(), is(expectedUserId));
         assertThat(multipleUsers.get(1).getId(), is(expectedUserId2));
         assertThat(managedRealm.admin().users().count(String.format("username:%s %s", expectedUsername, expectedUsername2)), is(2));
 
         // Should take arbitrary amount of spaces in between usernames
         List<UserRepresentation> multipleUsers2 = managedRealm.admin().users().search(String.format("username:  %s   %s  ", expectedUsername, expectedUsername2), 0, 10);
         assertThat(multipleUsers2, hasSize(2));
-        assertThat(multipleUsers2.get(0).getId(), is(expectedUserId));
+        assertThat(multipleUsers2.getFirst().getId(), is(expectedUserId));
         assertThat(multipleUsers2.get(1).getId(), is(expectedUserId2));
         assertThat(managedRealm.admin().users().count(String.format("username:  %s   %s  ", expectedUsername, expectedUsername2)), is(2));
 
@@ -567,23 +567,23 @@ public class UserSearchTest extends AbstractUserTest {
     @DatabaseTest
     public void searchByEmailSearch() {
         List<String> userIds = createUsers();
-        String expectedUserId = userIds.get(0);
+        String expectedUserId = userIds.getFirst();
         UserRepresentation expectedUserRep = managedRealm.admin().users().get(expectedUserId).toRepresentation();
         String expectedEmail = expectedUserRep.getEmail();
 
         List<UserRepresentation> users = managedRealm.admin().users().search("email:" + expectedEmail, null, null);
 
         assertEquals(1, users.size());
-        assertEquals(expectedUserId, users.get(0).getId());
-        assertEquals(expectedEmail, users.get(0).getEmail());
+        assertEquals(expectedUserId, users.getFirst().getId());
+        assertEquals(expectedEmail, users.getFirst().getEmail());
         assertThat(managedRealm.admin().users().count("email:" + expectedEmail), is(1));
 
         // ensure spaces are ignored
         users = managedRealm.admin().users().search("email:   " + expectedEmail + "     ", null, null);
 
         assertEquals(1, users.size());
-        assertEquals(expectedUserId, users.get(0).getId());
-        assertEquals(expectedEmail, users.get(0).getEmail());
+        assertEquals(expectedUserId, users.getFirst().getId());
+        assertEquals(expectedEmail, users.getFirst().getEmail());
         assertThat(managedRealm.admin().users().count("email:   " + expectedEmail + "     "), is(1));
 
         // Should allow searching for multiple users
@@ -591,14 +591,14 @@ public class UserSearchTest extends AbstractUserTest {
         String expectedEmail2 = managedRealm.admin().users().get(expectedUserId2).toRepresentation().getEmail();
         List<UserRepresentation> multipleUsers = managedRealm.admin().users().search(String.format("email:%s %s", expectedEmail, expectedEmail2), 0, 10);
         assertThat(multipleUsers, hasSize(2));
-        assertThat(multipleUsers.get(0).getId(), is(expectedUserId));
+        assertThat(multipleUsers.getFirst().getId(), is(expectedUserId));
         assertThat(multipleUsers.get(1).getId(), is(expectedUserId2));
         assertThat(managedRealm.admin().users().count(String.format("email:%s %s", expectedEmail, expectedEmail2)), is(2));
 
         // Should take arbitrary amount of spaces in between emails
         List<UserRepresentation> multipleUsers2 = managedRealm.admin().users().search(String.format("email:  %s   %s  ", expectedEmail, expectedEmail2), 0, 10);
         assertThat(multipleUsers2, hasSize(2));
-        assertThat(multipleUsers2.get(0).getId(), is(expectedUserId));
+        assertThat(multipleUsers2.getFirst().getId(), is(expectedUserId));
         assertThat(multipleUsers2.get(1).getId(), is(expectedUserId2));
         assertThat(managedRealm.admin().users().count(String.format("email:  %s   %s  ", expectedEmail, expectedEmail2)), is(2));
 
@@ -614,7 +614,7 @@ public class UserSearchTest extends AbstractUserTest {
         // Username search
         List<UserRepresentation> users = managedRealm.admin().users().search("*1*", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search("*y*", null, null);
         assertThat(users.size(), is(0));
@@ -628,7 +628,7 @@ public class UserSearchTest extends AbstractUserTest {
         // First/Last name search
         users = managedRealm.admin().users().search("*first1*", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search("*last*", null, null);
         assertThat(users, hasSize(9));
@@ -639,7 +639,7 @@ public class UserSearchTest extends AbstractUserTest {
 
         users = managedRealm.admin().users().search("*1@local*", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
     }
 
     @Test
@@ -662,11 +662,11 @@ public class UserSearchTest extends AbstractUserTest {
 
         users = managedRealm.admin().users().search("username1", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search("username1*", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search(null, null, null);
         assertThat(users, hasSize(9));
@@ -680,11 +680,11 @@ public class UserSearchTest extends AbstractUserTest {
         // First/Last name search
         users = managedRealm.admin().users().search("first1", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search("first1*", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search("last", null, null);
         assertThat(users, hasSize(9));
@@ -695,11 +695,11 @@ public class UserSearchTest extends AbstractUserTest {
         // Email search
         users = managedRealm.admin().users().search("user1@local", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search("user1@local*", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
     }
 
     @Test
@@ -746,7 +746,7 @@ public class UserSearchTest extends AbstractUserTest {
 
         List<UserRepresentation> users = managedRealm.admin().users().search("john_", null, null);
         assertThat(users, hasSize(1));
-        assertThat(users.get(0).getUsername(), is("john_doe"));
+        assertThat(users.getFirst().getUsername(), is("john_doe"));
 
         // Test percent character doesn't act as SQL wildcard - use email since username doesn't allow %
         createUser("fifty", "50%@test.com");
@@ -755,7 +755,7 @@ public class UserSearchTest extends AbstractUserTest {
 
         users = managedRealm.admin().users().search("50%", null, null);
         assertThat(users, hasSize(1));
-        assertThat(users.get(0).getEmail(), is("50%@test.com"));
+        assertThat(users.getFirst().getEmail(), is("50%@test.com"));
 
         // Test combination of wildcards - underscore in email
         createUser("testuser", "test_email@example.com");
@@ -763,7 +763,7 @@ public class UserSearchTest extends AbstractUserTest {
 
         users = managedRealm.admin().users().search("test_email", null, null);
         assertThat(users, hasSize(1));
-        assertThat(users.get(0).getEmail(), is("test_email@example.com"));
+        assertThat(users.getFirst().getEmail(), is("test_email@example.com"));
 
         // Test both percent and underscore in email
         createUser("testpercent", "50%_test@test.com");
@@ -771,7 +771,7 @@ public class UserSearchTest extends AbstractUserTest {
 
         users = managedRealm.admin().users().search("50%_", null, null);
         assertThat(users, hasSize(1));
-        assertThat(users.get(0).getEmail(), is("50%_test@test.com"));
+        assertThat(users.getFirst().getEmail(), is("50%_test@test.com"));
     }
 
     @Test
@@ -782,7 +782,7 @@ public class UserSearchTest extends AbstractUserTest {
         // Username search
         List<UserRepresentation> users = managedRealm.admin().users().search("\"username1\"", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         users = managedRealm.admin().users().search("\"user\"", null, null);
         assertThat(users, hasSize(0));
@@ -793,12 +793,12 @@ public class UserSearchTest extends AbstractUserTest {
         // First/Last name search
         users = managedRealm.admin().users().search("\"first1\"", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
 
         // Email search
         users = managedRealm.admin().users().search("\"user1@localhost\"", null, null);
         assertThat(users, hasSize(1));
-        assertThat(userIds.get(0), equalTo(users.get(0).getId()));
+        assertThat(userIds.getFirst(), equalTo(users.getFirst().getId()));
     }
 
     @Test
@@ -914,16 +914,16 @@ public class UserSearchTest extends AbstractUserTest {
 
         List<UserRepresentation> users = managedRealm.admin().users().search("username", 0, 1);
         assertEquals(1, users.size());
-        assertEquals("username1", users.get(0).getUsername());
+        assertEquals("username1", users.getFirst().getUsername());
 
         users = managedRealm.admin().users().search("username", 5, 2);
         assertEquals(2, users.size());
-        assertEquals("username6", users.get(0).getUsername());
+        assertEquals("username6", users.getFirst().getUsername());
         assertEquals("username7", users.get(1).getUsername());
 
         users = managedRealm.admin().users().search("username", 7, 20);
         assertEquals(2, users.size());
-        assertEquals("username8", users.get(0).getUsername());
+        assertEquals("username8", users.getFirst().getUsername());
         assertEquals("username9", users.get(1).getUsername());
 
         users = managedRealm.admin().users().search("username", 0, 20);
@@ -1121,7 +1121,7 @@ public class UserSearchTest extends AbstractUserTest {
         addSampleIdentityProvider("test-idp", 0);
         
         // Link only user1 to the IDP
-        String user1Id = managedRealm.admin().users().search("user1").get(0).getId();
+        String user1Id = managedRealm.admin().users().search("user1").getFirst().getId();
         FederatedIdentityRepresentation link = new FederatedIdentityRepresentation();
         link.setUserId("external-user-id");
         link.setUserName("user1");

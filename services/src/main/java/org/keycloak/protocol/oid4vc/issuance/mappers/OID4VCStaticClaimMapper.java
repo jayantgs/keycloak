@@ -72,7 +72,7 @@ public class OID4VCStaticClaimMapper extends OID4VCMapper {
         if (attributePath.isEmpty()) {
             return;
         }
-        String propertyName = attributePath.get(attributePath.size() - 1);
+        String propertyName = attributePath.getLast();
         String staticValue = mapperModel.getConfig().get(STATIC_CLAIM_KEY);
         claims.put(propertyName, staticValue);
     }

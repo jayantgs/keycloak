@@ -130,8 +130,8 @@ public class LogHandler implements AutoCloseable {
         for (Handler handler : LogManager.getLogManager().getLogger("").getHandlers()) {
             Filter filter = handler.getFilter();
             handler.setFilter(null);
-            if (filter instanceof LogFilter) {
-                ((LogFilter) filter).clear(forwardLogs);
+            if (filter instanceof LogFilter logFilter) {
+                logFilter.clear(forwardLogs);
             }
         }
     }

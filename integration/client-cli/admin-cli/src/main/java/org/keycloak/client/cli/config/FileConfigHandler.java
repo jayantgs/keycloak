@@ -25,7 +25,6 @@ import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.channels.OverlappingFileLockException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.client.cli.util.IoUtil;
 import org.keycloak.util.JsonSerialization;
@@ -67,7 +66,7 @@ public class FileConfigHandler implements ConfigHandler {
     public static void ensureFile() {
         Path path = null;
         try {
-            path = Paths.get(new File(configFile).getAbsolutePath());
+            path = Path.of(new File(configFile).getAbsolutePath());
             IoUtil.ensureFile(path);
         } catch (Exception e) {
             throw new RuntimeException("Failed to create config file: " + path, e);

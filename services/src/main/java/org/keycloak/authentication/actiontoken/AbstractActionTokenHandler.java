@@ -91,7 +91,7 @@ public abstract class AbstractActionTokenHandler<T extends JsonWebToken> impleme
 
     @Override
     public String getAuthenticationSessionIdFromToken(T token, ActionTokenContext<T> tokenContext, AuthenticationSessionModel currentAuthSession) {
-        return token instanceof DefaultActionToken ? ((DefaultActionToken) token).getCompoundAuthenticationSessionId() : null;
+        return token instanceof DefaultActionToken dat ? dat.getCompoundAuthenticationSessionId() : null;
     }
 
     @Override

@@ -109,7 +109,7 @@ public class ClientQueryTest extends AbstractClientApiV2Test {
     public void filterByClientId() throws IOException {
         var clients = queryClients("clientId eq \"query-test-oidc\"");
         assertThat(clients.size(), is(1));
-        assertThat(clients.get(0).getClientId(), is("query-test-oidc"));
+        assertThat(clients.getFirst().getClientId(), is("query-test-oidc"));
     }
 
     @Test
@@ -138,15 +138,15 @@ public class ClientQueryTest extends AbstractClientApiV2Test {
     public void filterByStringValue() throws IOException {
         var clients = queryClients("displayName eq \"Query Test OIDC Client\"");
         assertThat(clients.size(), is(1));
-        assertThat(clients.get(0).getClientId(), is("query-test-oidc"));
+        assertThat(clients.getFirst().getClientId(), is("query-test-oidc"));
     }
 
     @Test
     public void filterByRolesWithAnd() throws IOException {
         var clients = queryClients("roles eq \"admin\" and roles eq \"user\"");
         assertThat(clients.size(), is(1));
-        assertThat(clients.get(0).getClientId(), is("query-test-oidc"));
-        assertTrue(clients.get(0).getRoles().containsAll(Set.of("admin", "user")));
+        assertThat(clients.getFirst().getClientId(), is("query-test-oidc"));
+        assertTrue(clients.getFirst().getRoles().containsAll(Set.of("admin", "user")));
     }
 
     @Test

@@ -758,7 +758,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
     }
 
     protected ClientRepresentation findByClientIdByAdmin(String clientId) throws ClientPolicyException {
-        return adminClient.realm(REALM_NAME).clients().findByClientId(clientId).iterator().next();
+        return adminClient.realm(REALM_NAME).clients().findByClientId(clientId).getFirst();
     }
 
     protected void updateClientByAdmin(String cId, Consumer<ClientRepresentation> op) throws ClientPolicyException {
@@ -849,7 +849,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         audienceMapper.setConfig(audienceConfig);
 
         // Find client UUID from clientId
-        String cId = adminClient.realm(REALM_NAME).clients().findByClientId(clientId).get(0).getId();
+        String cId = adminClient.realm(REALM_NAME).clients().findByClientId(clientId).getFirst().getId();
         adminClient.realm(REALM_NAME).clients().get(cId).getProtocolMappers().createMapper(audienceMapper);
 
         return clientId;
@@ -920,7 +920,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         ClientProfilesRepresentation reps = getProfilesWithoutGlobals();
 
         if (reps.getProfiles().stream().anyMatch(i->profileName.equals(i.getName()))) {
-            ClientProfileRepresentation rep = reps.getProfiles().stream().filter(i->profileName.equals(i.getName())).toList().get(0);
+            ClientProfileRepresentation rep = reps.getProfiles().stream().filter(i->profileName.equals(i.getName())).toList().getFirst();
             reps.getProfiles().remove(rep);
             reps.getProfiles().add(profileRep);
             updateProfiles(convertToProfilesJson(reps));
@@ -973,7 +973,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         ClientPoliciesRepresentation reps = getPolicies();
 
         if (reps.getPolicies().stream().anyMatch(i->policyName.equals(i.getName()))) {
-            ClientPolicyRepresentation rep = reps.getPolicies().stream().filter(i->policyName.equals(i.getName())).toList().get(0);
+            ClientPolicyRepresentation rep = reps.getPolicies().stream().filter(i->policyName.equals(i.getName())).toList().getFirst();
             reps.getPolicies().remove(rep);
             reps.getPolicies().add(policyRep);
             updatePolicies(convertToPoliciesJson(reps));
@@ -986,7 +986,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         ClientPoliciesRepresentation reps = getPolicies();
 
         if (reps.getPolicies().stream().anyMatch(i->policyName.equals(i.getName()))) {
-            ClientPolicyRepresentation rep = reps.getPolicies().stream().filter(i->policyName.equals(i.getName())).toList().get(0);
+            ClientPolicyRepresentation rep = reps.getPolicies().stream().filter(i->policyName.equals(i.getName())).toList().getFirst();
             reps.getPolicies().remove(rep);
             updatePolicies(convertToPoliciesJson(reps));
         }
@@ -1173,7 +1173,7 @@ public abstract class AbstractClientPoliciesTest extends AbstractKeycloakTest {
         if (f.apply(rep) == null) return null;
         List<T> reps = f.apply(rep).stream().filter(i->g.apply(i).equals(name)).toList();
         if (reps.size() != 1) return null;
-        return reps.get(0);
+        return reps.getFirst();
     }
 
     private void assertExpectedEmptyConfig(String executorProviderId, ClientProfileRepresentation profileRep) {

@@ -137,7 +137,7 @@ public class ProtectedResource {
             return null;
         }
 
-        return representations.get(0);
+        return representations.getFirst();
     }
 
     /**
@@ -154,7 +154,7 @@ public class ProtectedResource {
             return null;
         }
 
-        return representations.get(0);
+        return representations.getFirst();
     }
 
     /**

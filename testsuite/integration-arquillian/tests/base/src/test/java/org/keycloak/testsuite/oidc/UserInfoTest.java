@@ -157,17 +157,13 @@ public class UserInfoTest extends AbstractKeycloakTest {
     }
 
     public void testSuccessGet(String acceptHeader) throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
             Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getToken(), acceptHeader);
 
             UserInfo userInfo = testSuccessfulUserInfoResponse(response);
             testRolesAreNotInUserInfoResponse(userInfo);
 
-        } finally {
-            client.close();
         }
     }
 
@@ -183,9 +179,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
     @Test
     public void testSuccess_postMethod_header() throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             WebTarget userInfoTarget = UserInfoClientUtil.getUserInfoWebTarget(client);
@@ -195,16 +189,12 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
             testSuccessfulUserInfoResponse(response);
 
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testSuccess_postMethod_body() throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             Form form = new Form();
@@ -216,16 +206,12 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
             testSuccessfulUserInfoResponse(response);
 
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testSuccess_postMethod_charset_body() throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             Form form = new Form();
@@ -238,8 +224,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
             testSuccessfulUserInfoResponse(response);
 
-        } finally {
-            client.close();
         }
     }
 
@@ -281,21 +265,16 @@ public class UserInfoTest extends AbstractKeycloakTest {
         events.clear();
 
         // Send UserInfo request and ensure it is correct
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getAccessToken());
 
             testSuccessfulUserInfoResponse(response, clientId);
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testSuccess_postMethod_header_textEntity() throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             WebTarget userInfoTarget = UserInfoClientUtil.getUserInfoWebTarget(client);
@@ -305,8 +284,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
             testSuccessfulUserInfoResponse(response);
 
-        } finally {
-            client.close();
         }
     }
 
@@ -450,20 +427,16 @@ public class UserInfoTest extends AbstractKeycloakTest {
         return new RsaCekManagementProvider(null, algAlgorithm).jweAlgorithmProvider();
     }
     private JWEEncryptionProvider getJweEncryptionProvider(String encAlgorithm) {
-        JWEEncryptionProvider jweEncryptionProvider = null;
-        switch(encAlgorithm) {
+        return switch(encAlgorithm) {
             case JWEConstants.A128GCM:
             case JWEConstants.A192GCM:
-            case JWEConstants.A256GCM:
-                jweEncryptionProvider = new AesGcmContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
-                break;
+            case JWEConstants.A256GCM: yield new AesGcmContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
             case JWEConstants.A128CBC_HS256:
             case JWEConstants.A192CBC_HS384:
-            case JWEConstants.A256CBC_HS512:
-                jweEncryptionProvider = new AesCbcHmacShaContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
-                break;
-        }
-        return jweEncryptionProvider;
+            case JWEConstants.A256CBC_HS512: yield new AesCbcHmacShaContentEncryptionProvider(null, encAlgorithm).jweEncryptionProvider();
+            default:
+                yield null;
+        };
     }
 
     private JOSEHeader getHeader(String base64Header) {
@@ -484,9 +457,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
         clientResource.update(clientRep);
 
         // test signed response
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getToken());
@@ -520,8 +491,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
             String expectedIssuer = Urls.realmIssuer(new URI(AUTH_SERVER_ROOT), "test");
             Assertions.assertEquals(expectedIssuer, userInfo.getIssuer());
 
-        } finally {
-            client.close();
         }
 
         // Revert signed userInfo request
@@ -546,9 +515,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
     @Test
     public void testSessionExpired() {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             String realmName = "test";
@@ -572,16 +539,12 @@ public class UserInfoTest extends AbstractKeycloakTest {
                     .details(Details.AUTH_METHOD, Details.VALIDATE_ACCESS_TOKEN);
             Assertions.assertNull(events.poll());
 
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testAccessTokenExpired() {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             timeOffSet.set(600);
@@ -603,8 +566,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
                     .sessionId(null)
                     .details(Details.AUTH_METHOD, Details.VALIDATE_ACCESS_TOKEN)
                     .clientId(null);
-        } finally {
-            client.close();
         }
     }
 
@@ -626,9 +587,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
         events.clear();
 
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getAccessToken());
 
             assertEquals(Status.UNAUTHORIZED.getStatusCode(), response.getStatus());
@@ -646,8 +605,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
                     .sessionId(accessTokenResponse.getSessionState())
                     .details(Details.AUTH_METHOD, Details.VALIDATE_ACCESS_TOKEN)
                     .clientId("test-app");
-        } finally {
-            client.close();
         }
     }
 
@@ -681,9 +638,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
     @Test
     public void testNotBeforeTokens() {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             int time = Time.currentTime() + 60;
@@ -711,7 +666,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
             realm.update(rep);
 
             // do the same with client's notBefore
-            ClientResource clientResource = realm.clients().get(realm.clients().findByClientId("test-app").get(0).getId());
+            ClientResource clientResource = realm.clients().get(realm.clients().findByClientId("test-app").getFirst().getId());
             ClientRepresentation clientRep = clientResource.toRepresentation();
             clientRep.setNotBefore(time);
             clientResource.update(clientRep);
@@ -774,16 +729,12 @@ public class UserInfoTest extends AbstractKeycloakTest {
             response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getToken());
             assertEquals(Status.OK.getStatusCode(), response.getStatus());
 
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testSessionExpiredOfflineAccess() throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client, true, true);
 
             runOnServer.run(RunHelpers.removeExpired());
@@ -792,16 +743,12 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
             testSuccessfulUserInfoResponse(response);
             response.close();
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testUnsuccessfulUserInfoRequest() throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             try (Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, "bad")) {
                 assertEquals(Status.UNAUTHORIZED.getStatusCode(), response.getStatus());
                 assertNoCacheHeaders(response);
@@ -819,32 +766,24 @@ public class UserInfoTest extends AbstractKeycloakTest {
                         .details(Details.AUTH_METHOD, Details.VALIDATE_ACCESS_TOKEN);
             }
 
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testUnsuccessfulUserInfoRequestWithEmptyAccessToken() {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             try (Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, "")) {
                 String wwwAuthHeader = response.getHeaderString(HttpHeaders.WWW_AUTHENTICATE);
                 assertEquals(Status.UNAUTHORIZED.getStatusCode(), response.getStatus());
                 assertNoCacheHeaders(response);
                 assertEquals(wwwAuthHeader, "Bearer realm=\"test\"");
             }
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testUnsuccessfulUserInfoRequestwithDuplicatedParams() {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             Form form = new Form();
@@ -855,16 +794,12 @@ public class UserInfoTest extends AbstractKeycloakTest {
             Response response = userInfoTarget.request().post(Entity.form(form));
             response.close();
             assertEquals(Status.BAD_REQUEST.getStatusCode(), response.getStatus());
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testUnsuccessfulUserInfoRequestWithMultipleTokens() {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
             String accessToken = accessTokenResponse.getToken();
 
@@ -877,16 +812,12 @@ public class UserInfoTest extends AbstractKeycloakTest {
                     .post(Entity.form(form));
             response.close();
             assertEquals(Status.BAD_REQUEST.getStatusCode(), response.getStatus());
-        } finally {
-            client.close();
         }
     }
 
     @Test
     public void testUnsuccessfulUserInfoRequestWithoutOpenIDScope() {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client, false, false);
             try (Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getToken())) {
                 assertEquals(Status.FORBIDDEN.getStatusCode(), response.getStatus());
@@ -904,8 +835,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
                         .sessionId(null)
                         .details(Details.AUTH_METHOD, Details.VALIDATE_ACCESS_TOKEN);
             }
-        } finally {
-            client.close();
         }
     }
 
@@ -916,7 +845,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
         UserResource userResource = AdminApiUtil.findUserByUsernameId(realm, "test-user@localhost");
         UserRepresentation user = userResource.toRepresentation();
 
-        try {
+        try (client) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
             user.setEnabled(false);
             userResource.update(user);
@@ -936,8 +865,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
                     .userId(user.getId())
                     .hasSessionId()
                     .details(Details.AUTH_METHOD, Details.VALIDATE_ACCESS_TOKEN);
-        } finally {
-            client.close();
         }
 
         user.setEnabled(true);
@@ -950,12 +877,11 @@ public class UserInfoTest extends AbstractKeycloakTest {
         String accessToken = oauth.client("saml-client", "secret").doPasswordGrantRequest( "test-user@localhost", "password").getAccessToken();
 
         // change client's protocol
-        ClientRepresentation samlClient = adminClient.realm("test").clients().findByClientId("saml-client").get(0);
+        ClientRepresentation samlClient = adminClient.realm("test").clients().findByClientId("saml-client").getFirst();
         samlClient.setProtocol("saml");
         adminClient.realm("test").clients().get(samlClient.getId()).update(samlClient);
 
-        Client client = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             events.clear();
             Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessToken);
             response.close();
@@ -967,8 +893,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
                     .userId(null)
                     .sessionId(null)
                     .details(Details.AUTH_METHOD, Details.VALIDATE_ACCESS_TOKEN);
-        } finally {
-            client.close();
         }
     }
 
@@ -977,16 +901,13 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
         switchIncludeRolesInUserInfoEndpoint(true);
 
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
             Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getToken());
 
             UserInfo userInfo = testSuccessfulUserInfoResponse(response);
             testRolesInUserInfoResponse(userInfo);
         } finally {
-            client.close();
             switchIncludeRolesInUserInfoEndpoint(false);
         }
     }
@@ -1060,9 +981,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
             clientResource.update(clientRep);
 
             // test signed response
-            Client client = AdminClientUtil.createResteasyClient();
-
-            try {
+            try (Client client = AdminClientUtil.createResteasyClient()) {
                 AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
                 Response response = UserInfoClientUtil.executeUserInfoRequest_getMethod(client, accessTokenResponse.getToken(), acceptHeader);
@@ -1094,8 +1013,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
                 String expectedIssuer = Urls.realmIssuer(new URI(AUTH_SERVER_ROOT), "test");
                 Assertions.assertEquals(expectedIssuer, userInfo.getIssuer());
 
-            } finally {
-                client.close();
             }
 
             // Revert signed userInfo request
@@ -1165,9 +1082,7 @@ public class UserInfoTest extends AbstractKeycloakTest {
 
     @Test
     public void test_noContentType() throws Exception {
-        Client client = AdminClientUtil.createResteasyClient();
-
-        try {
+        try (Client client = AdminClientUtil.createResteasyClient()) {
             AccessTokenResponse accessTokenResponse = executeGrantAccessTokenRequest(client);
 
             WebTarget userInfoTarget = UserInfoClientUtil.getUserInfoWebTarget(client);
@@ -1179,8 +1094,6 @@ public class UserInfoTest extends AbstractKeycloakTest {
             Assertions.assertEquals(200, response.getStatus());
             Assertions.assertEquals("OK", response.getStatusInfo().toString());
 
-        } finally {
-            client.close();
         }
     }
 }

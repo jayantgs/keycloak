@@ -409,7 +409,7 @@ public class AdminPermissionsSchema extends AuthorizationSchema {
             if (getResourceTypes().get(resource.getName()) == null) {
                 List<Policy> policies = authorization.getStoreFactory().getPolicyStore().findByResource(resourceServer, resource);
                 // if there is single resource remaining delete it
-                if (policies.size() == 1 && policy.equals(policies.get(0))) {
+                if (policies.size() == 1 && policy.equals(policies.getFirst())) {
                     authorization.getStoreFactory().getResourceStore().delete(resource.getId());
                 } else {
                     policy.removeResource(resource);
@@ -428,7 +428,7 @@ public class AdminPermissionsSchema extends AuthorizationSchema {
                 if (getResourceTypes().get(resource.getName()) == null) {
                     List<Policy> policies = authorization.getStoreFactory().getPolicyStore().findByResource(policy.getResourceServer(), resource);
                     // if there is single resource remaining delete it
-                    if (policies.size() == 1 && policy.equals(policies.get(0))) {
+                    if (policies.size() == 1 && policy.equals(policies.getFirst())) {
                         authorization.getStoreFactory().getResourceStore().delete(resource.getId());
                     }
                 }

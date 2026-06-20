@@ -243,7 +243,7 @@ public class AccountCredentialResource {
     // credential type.
     private Set<String> getEnabledCredentialTypes() {
         return realm.getAuthenticationFlowsStream()
-                .filter(((Predicate<AuthenticationFlowModel>) this::isFlowEffectivelyDisabled).negate())
+                .filter(Predicate.not(this::isFlowEffectivelyDisabled))
                 .flatMap(flow ->
                         realm.getAuthenticationExecutionsStream(flow.getId())
                                 .filter(exe -> Objects.nonNull(exe.getAuthenticator()) && exe.getRequirement() != DISABLED)

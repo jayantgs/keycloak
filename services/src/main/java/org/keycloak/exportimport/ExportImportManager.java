@@ -21,7 +21,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -127,7 +126,7 @@ public class ExportImportManager {
             if ("singleFile".equals(providerId)) {
                 Set<String> filesToImport = new HashSet<>();
 
-                File[] files = Paths.get(dir).toFile().listFiles();
+                File[] files = Path.of(dir).toFile().listFiles();
                 Objects.requireNonNull(files, "directory not found");
                 for (File file : files) {
                     Path filePath = file.toPath();
@@ -146,8 +145,8 @@ public class ExportImportManager {
                     filesToImport.add(file.getAbsolutePath());
                 }
 
-                if (factory instanceof ImportProviderFactory) {
-                    return filesToImport.stream().map(file -> ((ImportProviderFactory)factory).create(session, Map.of(ExportImportConfig.FILE, file)));
+                if (factory instanceof ImportProviderFactory providerFactory) {
+                    return filesToImport.stream().map(file -> providerFactory.create(session, Map.of(ExportImportConfig.FILE, file)));
                 }
             }
             return Stream.empty();

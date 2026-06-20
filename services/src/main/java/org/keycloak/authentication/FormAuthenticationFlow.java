@@ -248,7 +248,7 @@ public class FormAuthenticationFlow implements AuthenticationFlow {
                     }
                 }
             }
-            ValidationContextImpl first = errors.get(0);
+            ValidationContextImpl first = errors.getFirst();
             first.getEvent().error(first.error);
             return renderForm(first.formData, messages);
         }
@@ -282,7 +282,7 @@ public class FormAuthenticationFlow implements AuthenticationFlow {
         List<String> token = query.get(Constants.TOKEN);
 
         if (token != null && !token.isEmpty()) {
-            builder.queryParam(Constants.TOKEN, token.get(0));
+            builder.queryParam(Constants.TOKEN, token.getFirst());
         }
 
         return builder.build(processor.getRealm().getName());

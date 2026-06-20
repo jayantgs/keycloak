@@ -3,7 +3,6 @@ package org.keycloak.infinispan.compatibility;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.HashMap;
@@ -60,7 +59,7 @@ public class CachingEmbeddedMetadataProvider extends AbstractCompatibilityMetada
         }
         meta.put("version", majorMinorOf(Version.getVersion()));
         meta.put("jgroupsVersion", majorMinorOf(org.jgroups.Version.printVersion()));
-        meta.put(CONFIG, sha256Of(Paths.get(config.get(CONFIG))));
+        meta.put(CONFIG, sha256Of(Path.of(config.get(CONFIG))));
         return meta;
     }
     @Override

@@ -765,7 +765,7 @@ public class RequiredActionTotpSetupTest extends AbstractTestRealmKeycloakTest {
         List<UserSessionRepresentation> sessions = testUser.getUserSessions();
         if (logoutOtherSessions) {
             assertEquals(1, sessions.size());
-            assertEquals(event2.getSessionId(), sessions.iterator().next().getId());
+            assertEquals(event2.getSessionId(), sessions.getFirst().getId());
         } else {
             assertEquals(2, sessions.size());
             MatcherAssert.assertThat(sessions.stream().map(UserSessionRepresentation::getId).collect(Collectors.toList()),

@@ -52,7 +52,7 @@ public class RoleBasedStepTest extends AbstractWorkflowTest {
         List.of("a", "b", "c").forEach(name -> realmRoles.create(RoleBuilder.create().name("realm-role-" + name).build()));
         ClientsResource clients = admin.clients();
         clients.create(ClientBuilder.create().clientId("myclient").build()).close();
-        ClientRepresentation client = clients.findByClientId("myclient").get(0);
+        ClientRepresentation client = clients.findByClientId("myclient").getFirst();
         RolesResource clientRoles = clients.get(client.getId()).roles();
         List.of("a", "b", "c").forEach(name -> clientRoles.create(RoleBuilder.create().name("client-role-" + name).build()));
     }
@@ -139,7 +139,7 @@ public class RoleBasedStepTest extends AbstractWorkflowTest {
 
             if (parts.length > 1) {
                 ClientsResource clients = admin.clients();
-                ClientRepresentation client = clients.findByClientId(parts[0]).get(0);
+                ClientRepresentation client = clients.findByClientId(parts[0]).getFirst();
                 RoleRepresentation clientRole = clients.get(client.getId()).roles().get(parts[1]).toRepresentation();
                 user.roles().clientLevel(client.getId()).add(List.of(clientRole));
             } else {

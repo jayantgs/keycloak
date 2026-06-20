@@ -447,8 +447,7 @@ public class DocumentUtil {
         Node child = parent.getFirstChild();
         
         while(child != null) {
-            if(child instanceof Element) {
-                Element childElement = (Element)child;
+            if(child instanceof Element childElement) {
                 
                 String ns = childElement.getNamespaceURI();
                 String localName = childElement.getLocalName();

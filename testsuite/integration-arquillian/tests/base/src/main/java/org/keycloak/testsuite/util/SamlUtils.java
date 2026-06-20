@@ -50,6 +50,6 @@ public class SamlUtils {
 
         SAMLParser parser = SAMLParser.getInstance();
         EntityDescriptorType o = (EntityDescriptorType) parser.parse(new StringInputStream(spDescriptorString));
-        return o.getChoiceType().get(0).getDescriptors().get(0).getSpDescriptor();
+        return o.getChoiceType().getFirst().getDescriptors().getFirst().getSpDescriptor();
     }
 }

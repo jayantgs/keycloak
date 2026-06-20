@@ -23,12 +23,10 @@ public class TokensManager {
             String kid = verifier.getHeader().getKeyId();
             String algorithm = verifier.getHeader().getAlgorithm().name();
             KeyWrapper key = keyManager.getPublicKey(algorithm, kid);
-            AsymmetricSignatureVerifierContext verifierContext;
-            switch (algorithm) {
-                case Algorithm.ES256, Algorithm.ES384, Algorithm.ES512 ->
-                        verifierContext = new ServerECDSASignatureVerifierContext(key);
-                default -> verifierContext = new AsymmetricSignatureVerifierContext(key);
-            }
+            AsymmetricSignatureVerifierContext verifierContext = switch (algorithm) {
+                case Algorithm.ES256, Algorithm.ES384, Algorithm.ES512 -> new ServerECDSASignatureVerifierContext(key);
+                default -> new AsymmetricSignatureVerifierContext(key);
+            };
             verifier.verifierContext(verifierContext);
             verifier.verify();
             return verifier.getToken();

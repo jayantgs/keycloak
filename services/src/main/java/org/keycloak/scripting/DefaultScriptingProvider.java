@@ -72,8 +72,8 @@ public class DefaultScriptingProvider implements ScriptingProvider {
 
         ScriptEngine engine = getPreparedScriptEngine(scriptModel);
 
-        if (engine instanceof Compilable) {
-            return new CompiledEvaluatableScriptAdapter(scriptModel, tryCompile(scriptModel, (Compilable) engine));
+        if (engine instanceof Compilable compilable) {
+            return new CompiledEvaluatableScriptAdapter(scriptModel, tryCompile(scriptModel, compilable));
         }
 
         return new UncompiledEvaluatableScriptAdapter(scriptModel, engine);

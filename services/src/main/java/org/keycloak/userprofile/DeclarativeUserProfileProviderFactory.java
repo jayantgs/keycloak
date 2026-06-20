@@ -20,7 +20,7 @@
 package org.keycloak.userprofile;
 
 import java.io.IOException;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -279,9 +279,9 @@ public class DeclarativeUserProfileProviderFactory implements UserProfileProvide
         UserProfileMetadata metadata = createDefaultProfile(SCIM, readOnlyValidator);
         String coreSchema = "urn:ietf:params:scim:schemas:core:2.0:User";
 
-        metadata.getAttribute(UserModel.USERNAME).get(0)
+        metadata.getAttribute(UserModel.USERNAME).getFirst()
                 .addAnnotations(Map.of(ANNOTATION_SCIM_SCHEMA_ATTRIBUTE, "userName"));
-        metadata.getAttribute(UserModel.EMAIL).get(0)
+        metadata.getAttribute(UserModel.EMAIL).getFirst()
                 .addAnnotations(Map.of(ANNOTATION_SCIM_SCHEMA_ATTRIBUTE, "emails"));
         metadata.addAttribute(UserModel.FIRST_NAME, -1, AttributeMetadata.ALWAYS_TRUE, AttributeMetadata.ALWAYS_TRUE)
                 .addAnnotations(Map.of(ANNOTATION_SCIM_SCHEMA_ATTRIBUTE, "name.givenName"));
@@ -448,10 +448,10 @@ public class DeclarativeUserProfileProviderFactory implements UserProfileProvide
     private UserProfileMetadata createRegistrationUserCreationProfile(AttributeValidatorMetadata readOnlyValidator) {
         UserProfileMetadata metadata = createDefaultProfile(REGISTRATION, readOnlyValidator);
 
-        metadata.getAttribute(UserModel.USERNAME).get(0).addValidators(Arrays.asList(
+        metadata.getAttribute(UserModel.USERNAME).getFirst().addValidators(Arrays.asList(
                 new AttributeValidatorMetadata(RegistrationEmailAsUsernameUsernameValueValidator.ID), new AttributeValidatorMetadata(RegistrationUsernameExistsValidator.ID), new AttributeValidatorMetadata(UsernameHasValueValidator.ID)));
 
-        metadata.getAttribute(UserModel.EMAIL).get(0).addValidators(Collections.singletonList(
+        metadata.getAttribute(UserModel.EMAIL).getFirst().addValidators(Collections.singletonList(
                 new AttributeValidatorMetadata(RegistrationEmailAsUsernameEmailValueValidator.ID)));
 
         metadata.addAttribute(UserModel.LOCALE, -1, DeclarativeUserProfileProviderFactory::isInternationalizationEnabled, DeclarativeUserProfileProviderFactory::isInternationalizationEnabled)
@@ -562,7 +562,7 @@ public class DeclarativeUserProfileProviderFactory implements UserProfileProvide
         // If no user-defined configuration is set, the system default configuration must have been set
         // In Quarkus, the system default configuration is set at build time for optimization purposes
         parsedConfig = ofNullable(config.get("configFile"))
-                .map(Paths::get)
+                .map(Path::of)
                 .map(UPConfigUtils::parseConfig)
                 .orElse(PARSED_DEFAULT_RAW_CONFIG);
 

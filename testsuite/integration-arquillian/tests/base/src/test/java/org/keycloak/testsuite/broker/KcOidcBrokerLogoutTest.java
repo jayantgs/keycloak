@@ -247,7 +247,7 @@ public class KcOidcBrokerLogoutTest extends AbstractKcOidcBrokerLogoutTest {
                 .update();
              ClientAttributeUpdater clientUpdaterProvider = ClientAttributeUpdater.forClient(adminClient, bc.providerRealmName(), bc.getIDPClientIdInProviderRealm())
                 .setAttribute(OIDCConfigAttributes.BACKCHANNEL_LOGOUT_URL, "") // use frontchannel in client logout
-                .update();) {
+                .update()) {
 
             config.put("backchannelSupported", Boolean.FALSE.toString());
             config.put("sendIdTokenOnLogout", Boolean.FALSE.toString());

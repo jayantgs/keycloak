@@ -394,14 +394,11 @@ public class XMLEncryptionUtil {
      */
     private static String getXMLEncryptionURLForKeyUnwrap(String publicKeyAlgo, int keySize) {
         if ("AES".equals(publicKeyAlgo)) {
-            switch (keySize) {
-                case 192:
-                    return XMLCipher.AES_192_KeyWrap;
-                case 256:
-                    return XMLCipher.AES_256_KeyWrap;
-                default:
-                    return XMLCipher.AES_128_KeyWrap;
-            }
+            return switch (keySize) {
+                case 192 -> XMLCipher.AES_192_KeyWrap;
+                case 256 -> XMLCipher.AES_256_KeyWrap;
+                default -> XMLCipher.AES_128_KeyWrap;
+            };
         }
         if (publicKeyAlgo.contains("RSA"))
             return RSA_ENCRYPTION_SCHEME;
@@ -418,14 +415,11 @@ public class XMLEncryptionUtil {
      */
     private static String getXMLEncryptionURL(String algo, int keySize) {
         if ("AES".equals(algo)) {
-            switch (keySize) {
-                case 192:
-                    return XMLCipher.AES_192;
-                case 256:
-                    return XMLCipher.AES_256;
-                default:
-                    return XMLCipher.AES_128;
-            }
+            return switch (keySize) {
+                case 192 -> XMLCipher.AES_192;
+                case 256 -> XMLCipher.AES_256;
+                default -> XMLCipher.AES_128;
+            };
         }
         if (algo.contains("RSA"))
             return XMLCipher.RSA_v1dot5;

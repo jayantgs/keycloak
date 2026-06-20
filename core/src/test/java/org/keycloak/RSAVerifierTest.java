@@ -108,7 +108,7 @@ public abstract class RSAVerifierTest {
 
         List<String> x5c = tokenVerifier.getHeader().getX5c();
         Assert.assertEquals(2, x5c.size());
-        Assert.assertEquals(Base64.getEncoder().encodeToString(idpCertificate.getEncoded()), x5c.get(0));
+        Assert.assertEquals(Base64.getEncoder().encodeToString(idpCertificate.getEncoded()), x5c.getFirst());
         Assert.assertEquals(Base64.getEncoder().encodeToString(caCertificate.getEncoded()), x5c.get(1));
         Assert.assertEquals(JsonSerialization.mapper.convertValue(jwk, Map.class),
                             JsonSerialization.mapper.convertValue(tokenVerifier.getHeader().getKey(), Map.class));

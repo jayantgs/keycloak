@@ -270,9 +270,9 @@ public abstract class OID4VCAuthorizationCodeFlowTestBase extends OID4VCIssuerTe
         String credentialIdentifier = null;
         List<OID4VCAuthorizationDetail> authDetails = refreshed.getOID4VCAuthorizationDetails();
         if (authDetails != null && !authDetails.isEmpty()) {
-            List<String> ids = authDetails.get(0).getCredentialIdentifiers();
+            List<String> ids = authDetails.getFirst().getCredentialIdentifiers();
             if (ids != null && !ids.isEmpty()) {
-                credentialIdentifier = ids.get(0);
+                credentialIdentifier = ids.getFirst();
             }
         }
         assertNotNull(credentialIdentifier, "Refreshed token should have credential identifier");
@@ -484,7 +484,7 @@ public abstract class OID4VCAuthorizationCodeFlowTestBase extends OID4VCIssuerTe
         events.clear();
 
         // Revoke verifiable credential from user
-        String userId = testRealm.admin().users().search(TEST_USER).get(0).getId();
+        String userId = testRealm.admin().users().search(TEST_USER).getFirst().getId();
         try {
             testRealm.admin().users().get(userId).verifiableCredentials().revokeCredential(ctx.getScope());
 
@@ -598,10 +598,10 @@ public abstract class OID4VCAuthorizationCodeFlowTestBase extends OID4VCIssuerTe
         assertNotNull(authDetails, "authorization_details should be derived from requested OID4VC scope");
         assertFalse(authDetails.isEmpty(), "authorization_details should not be empty");
         assertEquals(ctx.getCredentialConfigurationId(),
-                authDetails.get(0).getCredentialConfigurationId(),
+                authDetails.getFirst().getCredentialConfigurationId(),
                 "credential_configuration_id should match requested scope");
-        assertNotNull(authDetails.get(0).getCredentialIdentifiers(), "credential_identifiers should be present");
-        assertFalse(authDetails.get(0).getCredentialIdentifiers().isEmpty(),
+        assertNotNull(authDetails.getFirst().getCredentialIdentifiers(), "credential_identifiers should be present");
+        assertFalse(authDetails.getFirst().getCredentialIdentifiers().isEmpty(),
                 "credential_identifiers should not be empty");
     }
 
@@ -932,7 +932,7 @@ public abstract class OID4VCAuthorizationCodeFlowTestBase extends OID4VCIssuerTe
         assertNotNull(authDetails, "authorization_details should be present in the response");
         assertEquals(1, authDetails.size());
 
-        OID4VCAuthorizationDetail detail = authDetails.get(0);
+        OID4VCAuthorizationDetail detail = authDetails.getFirst();
         assertNotNull(detail.getCredentialIdentifiers(), "Credential identifiers should be present");
         assertEquals(1, detail.getCredentialIdentifiers().size());
         assertNotNull(detail.getCredentialConfigurationId(), "Credential configuration id should not be null");
@@ -941,7 +941,7 @@ public abstract class OID4VCAuthorizationCodeFlowTestBase extends OID4VCIssuerTe
         assertNotNull(ids, "Credential identifiers should not be null");
         assertEquals(1, ids.size(),
                 "Credential identifiers expected to have 1 item. Had " + ids.size() + " with value " + ids);
-        return ids.get(0);
+        return ids.getFirst();
     }
 
     /**
@@ -957,7 +957,7 @@ public abstract class OID4VCAuthorizationCodeFlowTestBase extends OID4VCIssuerTe
         assertNotNull(parsedResponse.getCredentials(), "Credentials should be present");
         assertEquals(1, parsedResponse.getCredentials().size(), "Should have exactly one credential");
 
-        CredentialResponse.Credential wrapper = parsedResponse.getCredentials().get(0);
+        CredentialResponse.Credential wrapper = parsedResponse.getCredentials().getFirst();
         assertNotNull(wrapper, "Credential wrapper should not be null");
 
         Object credentialObj = wrapper.getCredential();
@@ -1005,7 +1005,7 @@ public abstract class OID4VCAuthorizationCodeFlowTestBase extends OID4VCIssuerTe
 
     /** Captures user state before a test that modifies the user profile. */
     protected UserState storeUserState() {
-        UserRepresentation userRep = testRealm.admin().users().search(TEST_USER).get(0);
+        UserRepresentation userRep = testRealm.admin().users().search(TEST_USER).getFirst();
         UserResource userResource = testRealm.admin().users().get(userRep.getId());
         userRep = userResource.toRepresentation();
         return new UserState(userResource, userRep,

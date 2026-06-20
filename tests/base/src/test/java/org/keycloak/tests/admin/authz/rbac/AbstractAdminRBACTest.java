@@ -65,10 +65,10 @@ abstract class AbstractAdminRBACTest {
     protected void grantMasterRealmManagementRole(String targetRealmName, String masterUserName, String adminRole) {
         List<UserRepresentation> users = masterRealm.admin().users().search(masterUserName, true);
         assertEquals(1, users.size());
-        UserRepresentation masterUser = users.get(0);
+        UserRepresentation masterUser = users.getFirst();
         RealmResource masterRealmApi = masterRealm.admin();
         UserResource userApi = masterRealmApi.users().get(masterUser.getId());
-        ClientRepresentation mgmtClient = masterRealmApi.clients().findByClientId(targetRealmName + "-realm").get(0);
+        ClientRepresentation mgmtClient = masterRealmApi.clients().findByClientId(targetRealmName + "-realm").getFirst();
         ClientResource mgmtClientApi = masterRealmApi.clients().get(mgmtClient.getId());
         RoleRepresentation role = mgmtClientApi.roles().get(adminRole).toRepresentation();
         userApi.roles().clientLevel(mgmtClient.getId()).add(List.of(role));
@@ -77,8 +77,8 @@ abstract class AbstractAdminRBACTest {
     protected void grantRealmManagementRole(RealmResource realm, String userName, String adminRole) {
         List<UserRepresentation> users = realm.users().search(userName, true);
         assertEquals(1, users.size());
-        UserResource userApi = realm.users().get(users.get(0).getId());
-        ClientRepresentation mgmtClient = realm.clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).get(0);
+        UserResource userApi = realm.users().get(users.getFirst().getId());
+        ClientRepresentation mgmtClient = realm.clients().findByClientId(Constants.REALM_MANAGEMENT_CLIENT_ID).getFirst();
         ClientResource mgmtClientApi = realm.clients().get(mgmtClient.getId());
         RoleRepresentation role = mgmtClientApi.roles().get(adminRole).toRepresentation();
         userApi.roles().clientLevel(mgmtClient.getId()).add(List.of(role));

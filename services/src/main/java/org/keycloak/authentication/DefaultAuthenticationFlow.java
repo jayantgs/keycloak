@@ -340,7 +340,7 @@ public class DefaultAuthenticationFlow implements AuthenticationFlow {
      */
     void fillListsOfExecutions(Stream<AuthenticationExecutionModel> executionsToProcess, List<AuthenticationExecutionModel> requiredList, List<AuthenticationExecutionModel> alternativeList) {
         executionsToProcess
-                .filter(((Predicate<AuthenticationExecutionModel>) this::isConditionalAuthenticator).negate())
+                .filter(Predicate.not(this::isConditionalAuthenticator))
                 .forEachOrdered(execution -> {
                     if (execution.isRequired() || execution.isConditional()) {
                         requiredList.add(execution);
@@ -368,7 +368,7 @@ public class DefaultAuthenticationFlow implements AuthenticationFlow {
     boolean isConditionalSubflowDisabled(AuthenticationExecutionModel model) {
         if (model == null || !model.isAuthenticatorFlow() || !model.isConditional()) {
             return false;
-        };
+        }
         List<AuthenticationExecutionModel> modelList = processor.getRealm()
                 .getAuthenticationExecutionsStream(model.getFlowId()).collect(Collectors.toList());
         List<AuthenticationExecutionModel> conditionalAuthenticatorList = modelList.stream()
@@ -453,7 +453,7 @@ public class DefaultAuthenticationFlow implements AuthenticationFlow {
                 //move to next
                 return null;
             }
-            model = finalSelectionOptions.get(0).getAuthenticationExecution();
+            model = finalSelectionOptions.getFirst().getAuthenticationExecution();
             factory = (AuthenticatorFactory) processor.getSession().getKeycloakSessionFactory().getProviderFactory(Authenticator.class, model.getAuthenticator());
             if (factory == null) {
                 throw new RuntimeException("Unable to find factory for AuthenticatorFactory: " + model.getAuthenticator() + " did you forget to declare it in a META-INF/services file?");

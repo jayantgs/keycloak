@@ -164,8 +164,8 @@ public class Option<T> {
         if (value == null) {
             return null;
         }
-        if (value instanceof List) {
-            return ((List<?>) value).stream().map(String::valueOf).collect(Collectors.joining(","));
+        if (value instanceof List<?> list) {
+            return list.stream().map(String::valueOf).collect(Collectors.joining(","));
         }
         return String.valueOf(value);
     }

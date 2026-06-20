@@ -164,7 +164,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         }
 
         assertNames(migrationRealm.clients().findAll(), expectedClientIds.toArray(new String[expectedClientIds.size()]));
-        String id2 = migrationRealm.clients().findByClientId("migration-test-client").get(0).getId();
+        String id2 = migrationRealm.clients().findByClientId("migration-test-client").getFirst().getId();
         assertNames(migrationRealm.clients().get(id2).roles().list(), "migration-test-client-role");
         assertNames(migrationRealm.users().search("", 0, 5), "migration-test-user", "offline-test-user", "consent-user");
         assertNames(migrationRealm.groups().groups(), "migration-test-group");
@@ -173,8 +173,8 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         List<Map<String, Object>> userConsents = AccountHelper.getUserConsents(migrationRealm, "consent-user");
         Assertions.assertNotNull(userConsents);
         Assertions.assertEquals(1, userConsents.size());
-        Assertions.assertEquals("migration-consent-client", userConsents.get(0).get("clientId"));
-        assertThat((List<String>) userConsents.get(0).get("grantedClientScopes"),
+        Assertions.assertEquals("migration-consent-client", userConsents.getFirst().get("clientId"));
+        assertThat((List<String>) userConsents.getFirst().get("grantedClientScopes"),
                 Matchers.containsInAnyOrder("roles", "email", "profile"));
     }
 
@@ -182,7 +182,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         assertNames(masterRealm.roles().list(), "offline_access", "uma_authorization", "default-roles-master", "create-realm", "master-test-realm-role", "admin");
         assertNames(masterRealm.clients().findAll(), "admin-cli", "security-admin-console", "broker", "account", "account-console",
                 "master-realm", "master-test-client", "Migration-realm", "Migration2-realm");
-        String id = masterRealm.clients().findByClientId("master-test-client").get(0).getId();
+        String id = masterRealm.clients().findByClientId("master-test-client").getFirst().getId();
         assertNames(masterRealm.clients().get(id).roles().list(), "master-test-client-role");
         assertNames(masterRealm.users().search("", 0, 5), "admin", "master-test-user");
         assertNames(masterRealm.groups().groups(), "master-test-group");
@@ -199,7 +199,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         List<ClientRepresentation> client = realm.clients().findByClientId("migration-saml-client");
         Assertions.assertNotNull(client, "migration-saml-client client is missing");
         Assertions.assertEquals(1, client.size(), "migration-saml-client client is missing");
-        Assertions.assertNull(client.get(0).getAttributes().get(DefaultThemeSelectorProvider.LOGIN_THEME_KEY), "migration-saml-client login theme was not removed");
+        Assertions.assertNull(client.getFirst().getAttributes().get(DefaultThemeSelectorProvider.LOGIN_THEME_KEY), "migration-saml-client login theme was not removed");
     }
 
     protected void testHttpChallengeFlow(RealmResource realm) {
@@ -214,7 +214,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         List<ComponentRepresentation> userProfileComponents = realm.components().query(null, "org.keycloak.userprofile.UserProfileProvider");
         assertThat(userProfileComponents, hasSize(1));
 
-        ComponentRepresentation component = userProfileComponents.get(0);
+        ComponentRepresentation component = userProfileComponents.getFirst();
         assertThat(component.getProviderId(), equalTo("declarative-user-profile"));
         assertThat(component.getConfig().size(), equalTo(1));
         assertThat(component.getConfig().getList(UP_COMPONENT_CONFIG_KEY), not(empty()));
@@ -537,7 +537,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
     }
 
     protected void testDeleteAccount(RealmResource realm) {
-        ClientRepresentation accountClient = realm.clients().findByClientId(ACCOUNT_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation accountClient = realm.clients().findByClientId(ACCOUNT_MANAGEMENT_CLIENT_ID).getFirst();
         ClientResource accountResource = realm.clients().get(accountClient.getId());
 
         assertNotNull(accountResource.roles().get(AccountRoles.DELETE_ACCOUNT).toRepresentation());
@@ -545,7 +545,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
     }
 
     private void testAccountClient(RealmResource realm) {
-        ClientRepresentation accountClient = realm.clients().findByClientId(ACCOUNT_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation accountClient = realm.clients().findByClientId(ACCOUNT_MANAGEMENT_CLIENT_ID).getFirst();
 
         ClientResource accountResource = realm.clients().get(accountClient.getId());
         RoleRepresentation viewAppRole = accountResource.roles().get(AccountRoles.VIEW_APPLICATIONS).toRepresentation();
@@ -562,34 +562,34 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
     }
 
     private void testAdminClientUrls(RealmResource realm) {
-        ClientRepresentation adminConsoleClient = realm.clients().findByClientId(Constants.ADMIN_CONSOLE_CLIENT_ID).get(0);
+        ClientRepresentation adminConsoleClient = realm.clients().findByClientId(Constants.ADMIN_CONSOLE_CLIENT_ID).getFirst();
 
         assertEquals(Constants.AUTH_ADMIN_URL_PROP, adminConsoleClient.getRootUrl());
         String baseUrl = "/admin/" + realm.toRepresentation().getRealm() + "/console/";
         assertEquals(baseUrl, adminConsoleClient.getBaseUrl());
-        assertEquals(baseUrl + "*", adminConsoleClient.getRedirectUris().iterator().next());
+        assertEquals(baseUrl + "*", adminConsoleClient.getRedirectUris().getFirst());
         assertEquals(1, adminConsoleClient.getRedirectUris().size());
-        assertEquals("+", adminConsoleClient.getWebOrigins().iterator().next());
+        assertEquals("+", adminConsoleClient.getWebOrigins().getFirst());
         assertEquals(1, adminConsoleClient.getWebOrigins().size());
     }
 
     private void testAdminClientPkce(RealmResource realm) {
-        ClientRepresentation adminConsoleClient = realm.clients().findByClientId(Constants.ADMIN_CONSOLE_CLIENT_ID).get(0);
+        ClientRepresentation adminConsoleClient = realm.clients().findByClientId(Constants.ADMIN_CONSOLE_CLIENT_ID).getFirst();
         assertEquals("S256", adminConsoleClient.getAttributes().get(OIDCConfigAttributes.PKCE_CODE_CHALLENGE_METHOD));
     }
 
     private void testAccountClientUrls(RealmResource realm) {
-        ClientRepresentation accountConsoleClient = realm.clients().findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation accountConsoleClient = realm.clients().findByClientId(Constants.ACCOUNT_MANAGEMENT_CLIENT_ID).getFirst();
 
         assertEquals(Constants.AUTH_BASE_URL_PROP, accountConsoleClient.getRootUrl());
         String baseUrl = "/realms/" + realm.toRepresentation().getRealm() + "/account/";
         assertEquals(baseUrl, accountConsoleClient.getBaseUrl());
-        assertEquals(baseUrl + "*", accountConsoleClient.getRedirectUris().iterator().next());
+        assertEquals(baseUrl + "*", accountConsoleClient.getRedirectUris().getFirst());
         assertEquals(1, accountConsoleClient.getRedirectUris().size());
     }
 
     private void testAccountConsoleClient(RealmResource realm) {
-        ClientRepresentation accountConsoleClient = realm.clients().findByClientId(Constants.ACCOUNT_CONSOLE_CLIENT_ID).get(0);
+        ClientRepresentation accountConsoleClient = realm.clients().findByClientId(Constants.ACCOUNT_CONSOLE_CLIENT_ID).getFirst();
 
         assertEquals(Constants.AUTH_BASE_URL_PROP, accountConsoleClient.getRootUrl());
         assertEquals("/realms/" + realm.toRepresentation().getRealm() + "/account/", accountConsoleClient.getBaseUrl());
@@ -608,7 +608,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         Assert.assertNames(scopes.getClientMappings().get(ACCOUNT_MANAGEMENT_CLIENT_ID).getMappings(), MANAGE_ACCOUNT, VIEW_GROUPS);
         List<ProtocolMapperRepresentation> mappers = clientResource.getProtocolMappers().getMappers();
         assertEquals(1, mappers.size());
-        assertEquals("oidc-audience-resolve-mapper", mappers.get(0).getProtocolMapper());
+        assertEquals("oidc-audience-resolve-mapper", mappers.getFirst().getProtocolMapper());
     }
 
     private void testFirstBrokerLoginFlowMigrated(RealmResource realm, boolean imported) {
@@ -616,7 +616,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
 
         List<AuthenticationExecutionInfoRepresentation> authExecutions = realm.flows().getExecutions(DefaultAuthenticationFlows.FIRST_BROKER_LOGIN_FLOW);
 
-        testAuthenticationExecution(authExecutions.get(0), null,
+        testAuthenticationExecution(authExecutions.getFirst(), null,
                 IdpReviewProfileAuthenticatorFactory.PROVIDER_ID, AuthenticationExecutionModel.Requirement.REQUIRED, 0, 0);
 
         testAuthenticationExecution(authExecutions.get(1), true,
@@ -667,14 +667,14 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
 
     private void testDecisionStrategySetOnResourceServer() {
         ClientsResource clients = migrationRealm.clients();
-        ClientRepresentation clientRepresentation = clients.findByClientId("authz-servlet").get(0);
+        ClientRepresentation clientRepresentation = clients.findByClientId("authz-servlet").getFirst();
         ResourceServerRepresentation settings = clients.get(clientRepresentation.getId()).authorization().getSettings();
         assertEquals(DecisionStrategy.UNANIMOUS, settings.getDecisionStrategy());
     }
 
     private void testGroupPolicyTypeFineGrainedAdminPermission() {
         ClientsResource clients = migrationRealm.clients();
-        ClientRepresentation clientRepresentation = clients.findByClientId("realm-management").get(0);
+        ClientRepresentation clientRepresentation = clients.findByClientId("realm-management").getFirst();
         List<ResourceRepresentation> resources = clients.get(clientRepresentation.getId()).authorization().resources().resources();
 
         assertEquals(5, resources.size());
@@ -685,8 +685,8 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
     }
 
     private void testCliConsoleScopeSize(RealmResource realm) {
-        ClientRepresentation cli = realm.clients().findByClientId(Constants.ADMIN_CLI_CLIENT_ID).get(0);
-        ClientRepresentation console = realm.clients().findByClientId(Constants.ADMIN_CONSOLE_CLIENT_ID).get(0);
+        ClientRepresentation cli = realm.clients().findByClientId(Constants.ADMIN_CLI_CLIENT_ID).getFirst();
+        ClientRepresentation console = realm.clients().findByClientId(Constants.ADMIN_CONSOLE_CLIENT_ID).getFirst();
         MappingsRepresentation scopeMappings = realm.clients().get(console.getId()).getScopeMappings().getAll();
         Assertions.assertNull(scopeMappings.getClientMappings());
         Assertions.assertNull(scopeMappings.getRealmMappings());
@@ -709,7 +709,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
     }
 
     protected void testViewGroups(RealmResource realm) {
-        ClientRepresentation accountClient = realm.clients().findByClientId(ACCOUNT_MANAGEMENT_CLIENT_ID).get(0);
+        ClientRepresentation accountClient = realm.clients().findByClientId(ACCOUNT_MANAGEMENT_CLIENT_ID).getFirst();
 
         ClientResource accountResource = realm.clients().get(accountClient.getId());
         RoleRepresentation viewAppRole = accountResource.roles().get(VIEW_GROUPS).toRepresentation();
@@ -747,7 +747,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         for (RealmResource realm : realms) {
             List<ClientRepresentation> clients = realm.clients().findByClientId(ACCOUNT_MANAGEMENT_CLIENT_ID);
             if (!clients.isEmpty()) {
-                String accountClientId = clients.get(0).getId();
+                String accountClientId = clients.getFirst().getId();
                 ClientResource accountClient = realm.clients().get(accountClientId);
                 accountClient.roles().get(MANAGE_ACCOUNT_LINKS).toRepresentation(); //the role should be presented, it'll throw javax.ws.rs.NotFoundException in case the role is not found
 
@@ -775,7 +775,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         components = masterRealm.components().query(realmId, KeyProvider.class.getName(), "rsa");
         assertEquals(1, components.size());
 
-        ComponentRepresentation component = testingClient.server(MASTER).fetch(RunHelpers.internalComponent(components.get(0).getId()));
+        ComponentRepresentation component = testingClient.server(MASTER).fetch(RunHelpers.internalComponent(components.getFirst().getId()));
         assertEquals(expectedMasterRealmKey, component.getConfig().getFirst("privateKey"));
 
         components = masterRealm.components().query(realmId, KeyProvider.class.getName(), "hmac-generated");
@@ -793,7 +793,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         components = migrationRealm.components().query(realmId, KeyProvider.class.getName(), "rsa");
         assertEquals(1, components.size());
 
-        ComponentRepresentation component = testingClient.server(MIGRATION).fetch(RunHelpers.internalComponent(components.get(0).getId()));
+        ComponentRepresentation component = testingClient.server(MIGRATION).fetch(RunHelpers.internalComponent(components.getFirst().getId()));
         assertEquals(expectedMigrationRealmKey, component.getConfig().getFirst("privateKey"));
 
         components = migrationRealm.components().query(realmId, KeyProvider.class.getName(), "hmac-generated-hs512");
@@ -837,8 +837,8 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
 
     private void testResourceWithMultipleUris() {
         ClientsResource clients = migrationRealm.clients();
-        ClientRepresentation clientRepresentation = clients.findByClientId("authz-servlet").get(0);
-        ResourceRepresentation resource = clients.get(clientRepresentation.getId()).authorization().resources().findByName("Protected Resource").get(0);
+        ClientRepresentation clientRepresentation = clients.findByClientId("authz-servlet").getFirst();
+        ResourceRepresentation resource = clients.get(clientRepresentation.getId()).authorization().resources().findByName("Protected Resource").getFirst();
         assertThat(resource.getUris(), containsInAnyOrder("/*"));
     }
 
@@ -857,7 +857,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
             //test admin roles - master admin client
             List<ClientRepresentation> clients = realm.clients().findByClientId(realm.toRepresentation().getRealm() + "-realm");
             if (!clients.isEmpty()) {
-                ClientResource masterAdminClient = realm.clients().get(clients.get(0).getId());
+                ClientResource masterAdminClient = realm.clients().get(clients.getFirst().getId());
                 masterAdminClient.roles().get(AdminRoles.VIEW_AUTHORIZATION).toRepresentation();
                 masterAdminClient.roles().get(AdminRoles.MANAGE_AUTHORIZATION).toRepresentation();
                 //test admin roles - admin role composite
@@ -1356,7 +1356,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         RealmRepresentation rep = realm.toRepresentation();
         List<ComponentRepresentation> componentsRep = realm.components().query(rep.getId(), UserStorageProvider.class.getName());
         assertThat(componentsRep.size(), equalTo(1));
-        MultivaluedHashMap<String, String> config = componentsRep.get(0).getConfig();
+        MultivaluedHashMap<String, String> config = componentsRep.getFirst().getConfig();
         assertNotNull(config);
         assertThat(config.getFirst(LDAPConstants.USE_TRUSTSTORE_SPI), equalTo(LDAPConstants.USE_TRUSTSTORE_ALWAYS));
     }
@@ -1365,7 +1365,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         RealmRepresentation rep = realm.toRepresentation();
         List<ComponentRepresentation> ldapProviders = realm.components().query(rep.getId(), UserStorageProvider.class.getName());
         assertThat(ldapProviders.size(), equalTo(1));
-        String ldapProviderId = ldapProviders.get(0).getId();
+        String ldapProviderId = ldapProviders.getFirst().getId();
 
         List<ComponentRepresentation> mappers = realm.components().query(ldapProviderId,
                 "org.keycloak.storage.ldap.mappers.LDAPStorageMapper");
@@ -1382,7 +1382,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
         RealmRepresentation rep = realm.toRepresentation();
         List<ComponentRepresentation> ldapProviders = realm.components().query(rep.getId(), UserStorageProvider.class.getName());
         assertThat(ldapProviders.size(), equalTo(1));
-        String ldapProviderId = ldapProviders.get(0).getId();
+        String ldapProviderId = ldapProviders.getFirst().getId();
 
         List<ComponentRepresentation> mappers = realm.components().query(ldapProviderId,
                 "org.keycloak.storage.ldap.mappers.LDAPStorageMapper");
@@ -1410,7 +1410,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
     private void testClientAttributes(RealmResource realm) {
         List<ClientRepresentation> clients = realm.clients().findByClientId("migration-saml-client");
         Assertions.assertEquals(1, clients.size());
-        ClientRepresentation client = clients.get(0);
+        ClientRepresentation client = clients.getFirst();
         Assertions.assertNotNull(client.getAttributes().get("saml.artifact.binding.identifier"));
         Assertions.assertNotNull(client.getAttributes().get("saml_idp_initiated_sso_url_name"));
         List<String> clientIds = realm.clients().query("saml.artifact.binding.identifier:\"" + client.getAttributes().get("saml.artifact.binding.identifier") + "\"")
@@ -1453,7 +1453,7 @@ public abstract class AbstractMigrationTest extends AbstractKeycloakTest {
     }
 
     private void testLightweightClientAndFullScopeAllowed(RealmResource realm, String clientId) {
-        ClientRepresentation clientRepresentation = realm.clients().findByClientId(clientId).get(0);
+        ClientRepresentation clientRepresentation = realm.clients().findByClientId(clientId).getFirst();
         assertTrue(clientRepresentation.isFullScopeAllowed());
         assertTrue(Boolean.parseBoolean(clientRepresentation.getAttributes().get(Constants.USE_LIGHTWEIGHT_ACCESS_TOKEN_ENABLED)));
     }

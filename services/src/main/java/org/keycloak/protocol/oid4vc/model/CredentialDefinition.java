@@ -51,7 +51,7 @@ public class CredentialDefinition {
         // Ensure VerifiableCredential is always included as a base type
         // per the W3C Verifiable Credentials Data Model specification.
         if (!types.contains(VERIFIABLE_CREDENTIAL_TYPE)) {
-            types.add(0, VERIFIABLE_CREDENTIAL_TYPE);
+            types.addFirst(VERIFIABLE_CREDENTIAL_TYPE);
         }
 
         return new CredentialDefinition().setContext(contexts)

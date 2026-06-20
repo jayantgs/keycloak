@@ -45,7 +45,7 @@ public class KcUnmatchedArgumentException extends CommandLine.UnmatchedArgumentE
      */
     @Override
     public List<String> getSuggestions() {
-        String unmatched = this.getUnmatched().get(0);
+        String unmatched = this.getUnmatched().getFirst();
         List<String> candidates;
         int maxSuggestions;
         if (isUnknownOption()) {

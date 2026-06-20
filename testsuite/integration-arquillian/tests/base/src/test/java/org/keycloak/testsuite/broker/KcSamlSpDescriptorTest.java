@@ -92,14 +92,14 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             SPSSODescriptorType spDescriptor = getExportedSamlProvider();
 
             assertThat(spDescriptor.getAttributeConsumingService(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getIndex(), is(12));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getName(), is("email_attr_name"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getFriendlyName(), is("email_attr_friendlyname"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getNameFormat(), is(JBossSAMLURIConstants.ATTRIBUTE_FORMAT_BASIC.getUri().toString()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName().get(0).getValue(), is(bc.consumerRealmName()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getIndex(), is(12));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), not(empty()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getName(), is("email_attr_name"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getFriendlyName(), is("email_attr_friendlyname"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getNameFormat(), is(JBossSAMLURIConstants.ATTRIBUTE_FORMAT_BASIC.getUri().toString()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName().getFirst().getValue(), is(bc.consumerRealmName()));
         }
     }
 
@@ -125,14 +125,14 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             SPSSODescriptorType spDescriptor = getExportedSamlProvider();
 
             assertThat(spDescriptor.getAttributeConsumingService(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getIndex(), is(12));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getName(), is("email_attr_name"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getFriendlyName(), is("email_attr_friendlyname"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getNameFormat(), is(JBossSAMLURIConstants.ATTRIBUTE_FORMAT_BASIC.getUri().toString()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName().get(0).getValue(), is("My Attribute Set"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getIndex(), is(12));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), not(empty()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getName(), is("email_attr_name"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getFriendlyName(), is("email_attr_friendlyname"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getNameFormat(), is(JBossSAMLURIConstants.ATTRIBUTE_FORMAT_BASIC.getUri().toString()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName().getFirst().getValue(), is("My Attribute Set"));
         }
     }
 
@@ -159,14 +159,14 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             SPSSODescriptorType spDescriptor = getExportedSamlProvider();
 
             assertThat(spDescriptor.getAttributeConsumingService(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getIndex(), is(12));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getName(), is("email_attr_name"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getFriendlyName(), is("email_attr_friendlyname"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getNameFormat(), is(JBossSAMLURIConstants.ATTRIBUTE_FORMAT_URI.getUri().toString()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName().get(0).getValue(), is(bc.consumerRealmName()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getIndex(), is(12));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), not(empty()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getName(), is("email_attr_name"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getFriendlyName(), is("email_attr_friendlyname"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getNameFormat(), is(JBossSAMLURIConstants.ATTRIBUTE_FORMAT_URI.getUri().toString()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName().getFirst().getValue(), is(bc.consumerRealmName()));
         }
     }
 
@@ -192,13 +192,13 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             SPSSODescriptorType spDescriptor = getExportedSamlProvider();
 
             assertThat(spDescriptor.getAttributeConsumingService(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getIndex(), is(9));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute(), not(empty()));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getName(), is("role_attr_name"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getRequestedAttribute().get(0).getFriendlyName(), is("role_attr_friendlyname"));
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName(), notNullValue());
-            assertThat(spDescriptor.getAttributeConsumingService().get(0).getServiceName().get(0).getValue(), is("My Attribute Set"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getIndex(), is(9));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute(), not(empty()));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getName(), is("role_attr_name"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getRequestedAttribute().getFirst().getFriendlyName(), is("role_attr_friendlyname"));
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName(), notNullValue());
+            assertThat(spDescriptor.getAttributeConsumingService().getFirst().getServiceName().getFirst().getValue(), is("My Attribute Set"));
         }
     }
 
@@ -304,7 +304,7 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
         String spDescriptorString = identityProviderResource.export(null).readEntity(String.class);
         SAMLParser parser = SAMLParser.getInstance();
         EntityDescriptorType o = (EntityDescriptorType) parser.parse(new StringInputStream(spDescriptorString));
-        return o.getChoiceType().get(0).getDescriptors().get(0).getSpDescriptor();
+        return o.getChoiceType().getFirst().getDescriptors().getFirst().getSpDescriptor();
     }
 
     private void hasEncAlgorithms(SPSSODescriptorType spDescriptor, String... expectedAlgorithms) {
@@ -340,7 +340,7 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             String spDescriptorString = identityProviderResource.export(null).readEntity(String.class);
             SAMLParser parser = SAMLParser.getInstance();
             EntityDescriptorType o = (EntityDescriptorType) parser.parse(new StringInputStream(spDescriptorString));
-            SPSSODescriptorType spDescriptor = o.getChoiceType().get(0).getDescriptors().get(0).getSpDescriptor();
+            SPSSODescriptorType spDescriptor = o.getChoiceType().getFirst().getDescriptors().getFirst().getSpDescriptor();
 
             //the SPSSODescriptor should have at least one KeyDescriptor for encryption and one for Signing
             List<KeyDescriptorType> encKeyDescr = spDescriptor.getKeyDescriptor().stream().filter(k -> KeyTypes.ENCRYPTION.equals(k.getUse())).collect(Collectors.toList());
@@ -394,16 +394,16 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             String spDescriptorString = identityProviderResource.export(null).readEntity(String.class);
             SAMLParser parser = SAMLParser.getInstance();
             EntityDescriptorType o = (EntityDescriptorType) parser.parse(new StringInputStream(spDescriptorString));
-            SPSSODescriptorType spDescriptor = o.getChoiceType().get(0).getDescriptors().get(0).getSpDescriptor();
+            SPSSODescriptorType spDescriptor = o.getChoiceType().getFirst().getDescriptors().getFirst().getSpDescriptor();
 
             assertThat(spDescriptor.getSingleLogoutService().size(), is(2));
-            assertThat(spDescriptor.getSingleLogoutService().get(0).getBinding().toString(),
+            assertThat(spDescriptor.getSingleLogoutService().getFirst().getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_POST_BINDING.get()));
             assertThat(spDescriptor.getSingleLogoutService().get(1).getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_REDIRECT_BINDING.get()));
 
             assertThat(spDescriptor.getAssertionConsumerService().size(), is(3));
-            assertThat(spDescriptor.getAssertionConsumerService().get(0).getBinding().toString(),
+            assertThat(spDescriptor.getAssertionConsumerService().getFirst().getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_POST_BINDING.get()));
             assertThat(spDescriptor.getAssertionConsumerService().get(1).getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_REDIRECT_BINDING.get()));
@@ -425,16 +425,16 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             String spDescriptorString = identityProviderResource.export(null).readEntity(String.class);
             SAMLParser parser = SAMLParser.getInstance();
             EntityDescriptorType o = (EntityDescriptorType) parser.parse(new StringInputStream(spDescriptorString));
-            SPSSODescriptorType spDescriptor = o.getChoiceType().get(0).getDescriptors().get(0).getSpDescriptor();
+            SPSSODescriptorType spDescriptor = o.getChoiceType().getFirst().getDescriptors().getFirst().getSpDescriptor();
 
             assertThat(spDescriptor.getSingleLogoutService().size(), is(2));
-            assertThat(spDescriptor.getSingleLogoutService().get(0).getBinding().toString(),
+            assertThat(spDescriptor.getSingleLogoutService().getFirst().getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_REDIRECT_BINDING.get()));
             assertThat(spDescriptor.getSingleLogoutService().get(1).getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_POST_BINDING.get()));
 
             assertThat(spDescriptor.getAssertionConsumerService().size(), is(3));
-            assertThat(spDescriptor.getAssertionConsumerService().get(0).getBinding().toString(),
+            assertThat(spDescriptor.getAssertionConsumerService().getFirst().getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_REDIRECT_BINDING.get()));
             assertThat(spDescriptor.getAssertionConsumerService().get(1).getBinding().toString(),
                     is(JBossSAMLURIConstants.SAML_HTTP_POST_BINDING.get()));
@@ -451,12 +451,12 @@ public class KcSamlSpDescriptorTest extends AbstractBrokerTest {
             String spDescriptorString = identityProviderResource.export(null).readEntity(String.class);
             SAMLParser parser = SAMLParser.getInstance();
             EntityDescriptorType o = (EntityDescriptorType) parser.parse(new StringInputStream(spDescriptorString));
-            SPSSODescriptorType spDescriptor = o.getChoiceType().get(0).getDescriptors().get(0).getSpDescriptor();
+            SPSSODescriptorType spDescriptor = o.getChoiceType().getFirst().getDescriptors().getFirst().getSpDescriptor();
 
             assertThat(spDescriptor.getSingleLogoutService().size(), is(2));
             assertThat(spDescriptor.getAssertionConsumerService().size(), is(3));
-            assertThat(spDescriptor.getSingleLogoutService().get(0).getBinding().toString(),
-                    is(spDescriptor.getAssertionConsumerService().get(0).getBinding().toString()));
+            assertThat(spDescriptor.getSingleLogoutService().getFirst().getBinding().toString(),
+                    is(spDescriptor.getAssertionConsumerService().getFirst().getBinding().toString()));
 
         }
     }

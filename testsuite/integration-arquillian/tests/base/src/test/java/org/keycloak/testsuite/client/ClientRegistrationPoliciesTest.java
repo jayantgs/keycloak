@@ -82,7 +82,7 @@ public class ClientRegistrationPoliciesTest extends AbstractClientRegistrationTe
     @Override
     public void addTestRealms(List<RealmRepresentation> testRealms) {
         super.addTestRealms(testRealms);
-        testRealms.get(0).setId(REALM_NAME);
+        testRealms.getFirst().setId(REALM_NAME);
     }
 
     @After
@@ -431,7 +431,7 @@ public class ClientRegistrationPoliciesTest extends AbstractClientRegistrationTe
         }).collect(Collectors.toList());
 
         Assertions.assertEquals(list.size(), 1);
-        ConfigPropertyRepresentation allowedProtocolMappers = list.get(0);
+        ConfigPropertyRepresentation allowedProtocolMappers = list.getFirst();
 
         Assertions.assertEquals(allowedProtocolMappers.getName(), expectedConfigPropName);
         return allowedProtocolMappers.getOptions();
@@ -711,7 +711,7 @@ public class ClientRegistrationPoliciesTest extends AbstractClientRegistrationTe
         ClientRepresentation registeredClient = reg.create(clientRep);
 
         Assertions.assertEquals(1, registeredClient.getProtocolMappers().size());
-        ProtocolMapperRepresentation hardcodedMapper = registeredClient.getProtocolMappers().get(0);
+        ProtocolMapperRepresentation hardcodedMapper = registeredClient.getProtocolMappers().getFirst();
 
         // Revert
         AdminApiUtil.findClientResourceByClientId(managedRealm.admin(), "test-app").remove();

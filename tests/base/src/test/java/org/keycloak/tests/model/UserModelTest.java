@@ -94,21 +94,21 @@ public class UserModelTest {
             List<UserModel> search = currentSession.users().searchForUserStream(realm, attributes)
                     .collect(Collectors.toList());
             assertThat(search, hasSize(1));
-            assertThat(search.get(0).getUsername(), equalTo("user"));
+            assertThat(search.getFirst().getUsername(), equalTo("user"));
 
             attributes.clear();
             attributes.put(UserModel.EMAIL, "email");
             search = currentSession.users().searchForUserStream(realm, attributes)
                     .collect(Collectors.toList());
             assertThat(search, hasSize(1));
-            assertThat(search.get(0).getUsername(), equalTo("user"));
+            assertThat(search.getFirst().getUsername(), equalTo("user"));
 
             attributes.clear();
             attributes.put(UserModel.LAST_NAME, "last-name");
             attributes.put(UserModel.EMAIL, "email");
             search = currentSession.users().searchForUserStream(realm, attributes).collect(Collectors.toList());
             assertThat(search, hasSize(1));
-            assertThat(search.get(0).getUsername(), equalTo("user"));
+            assertThat(search.getFirst().getUsername(), equalTo("user"));
         });
     }
 
@@ -264,7 +264,7 @@ public class UserModelTest {
             List<String> attrVals = user.getAttributeStream("key2").collect(Collectors.toList());
 
             assertThat(attrVals, hasSize(1));
-            assertThat(attrVals.get(0), equalTo("val23"));
+            assertThat(attrVals.getFirst(), equalTo("val23"));
         });
     }
 

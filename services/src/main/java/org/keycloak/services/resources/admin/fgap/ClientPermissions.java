@@ -204,7 +204,7 @@ class ClientPermissions implements ClientPermissionEvaluator,  ClientPermissionM
         deletePolicy(getMapRolesCompositePermissionName(client), server);
         deletePolicy(getConfigurePermissionName(client), server);
         deletePolicy(getExchangeToPermissionName(client), server);
-        Resource resource = authz.getStoreFactory().getResourceStore().findByName(server, getResourceName(client));;
+        Resource resource = authz.getStoreFactory().getResourceStore().findByName(server, getResourceName(client));
         if (resource != null) authz.getStoreFactory().getResourceStore().delete(resource.getId());
     }
 

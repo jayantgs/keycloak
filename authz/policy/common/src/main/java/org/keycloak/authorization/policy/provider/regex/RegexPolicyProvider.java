@@ -107,7 +107,7 @@ public class RegexPolicyProvider implements PolicyProvider {
             return null;
         }
 
-        Attributes.Entry attribute = attributes.getValue(paths.get(0));
+        Attributes.Entry attribute = attributes.getValue(paths.getFirst());
 
         if (attribute == null || attribute.isEmpty()) {
             return null;

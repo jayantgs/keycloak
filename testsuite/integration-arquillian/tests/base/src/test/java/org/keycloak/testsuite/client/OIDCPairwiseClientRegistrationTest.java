@@ -366,7 +366,7 @@ public class OIDCPairwiseClientRegistrationTest extends AbstractClientRegistrati
         String tokenUserId = accessToken.getSubject();
 
         // Assert public client has same subject like userId
-        UserRepresentation user = realmsResouce().realm("test").users().search("test-user", 0, 1).get(0);
+        UserRepresentation user = realmsResouce().realm("test").users().search("test-user", 0, 1).getFirst();
         Assertions.assertEquals(user.getId(), tokenUserId);
 
         // Create pairwise client
@@ -395,15 +395,12 @@ public class OIDCPairwiseClientRegistrationTest extends AbstractClientRegistrati
         Assertions.assertNotEquals(pairwiseUserId, user.getId());
 
         // Send request to userInfo endpoint
-        Client jaxrsClient = AdminClientUtil.createResteasyClient();
-        try {
+        try (Client jaxrsClient = AdminClientUtil.createResteasyClient()) {
             // Check that userInfo contains pairwise subjectId as well
             Response userInfoResponse = UserInfoClientUtil.executeUserInfoRequest_getMethod(jaxrsClient, accessTokenResponse.getAccessToken());
             UserInfo userInfo = UserInfoClientUtil.testSuccessfulUserInfoResponse(userInfoResponse, "test-user", "test-user@localhost");
             String userInfoSubId = userInfo.getSubject();
             Assertions.assertEquals(pairwiseUserId, userInfoSubId);
-        } finally {
-            jaxrsClient.close();
         }
     }
 

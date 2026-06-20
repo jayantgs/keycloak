@@ -222,7 +222,7 @@ public class HAIPIssuerConformanceTest extends OID4VCIssuerTestBase {
 
         CredentialScopeRepresentation credScope = ctx.getCredentialScope();
         String issuer = wallet.getIssuerMetadata(ctx).getCredentialIssuer();
-        CredentialResponse.Credential credObj = credResponse.getCredentials().get(0);
+        CredentialResponse.Credential credObj = credResponse.getCredentials().getFirst();
         assertNotNull(credObj, "The first credential in the array should not be null");
 
         SdJwtVP sdJwtVP = SdJwtVP.of(credObj.getCredential().toString());

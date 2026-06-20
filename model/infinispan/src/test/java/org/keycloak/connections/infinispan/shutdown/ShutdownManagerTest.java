@@ -96,7 +96,7 @@ public class ShutdownManagerTest {
 
         manager.onShutdown();
 
-        assertNotNull(listener.deadlines.get(0));
+        assertNotNull(listener.deadlines.getFirst());
     }
 
     @Test
@@ -110,8 +110,8 @@ public class ShutdownManagerTest {
         manager.onShutdown();
 
         var expectedDeadline = Date.from(Instant.parse("2026-01-01T00:00:03Z"));
-        assertEquals(expectedDeadline, listener.deadlines.get(0));
-        assertEquals(startTime, listener.invocations.get(0));
+        assertEquals(expectedDeadline, listener.deadlines.getFirst());
+        assertEquals(startTime, listener.invocations.getFirst());
     }
 
     @Test
@@ -123,7 +123,7 @@ public class ShutdownManagerTest {
         var before = Instant.ofEpochMilli(Time.currentTimeMillis());
         manager.onShutdown();
 
-        var deadline = listener.deadlines.get(0);
+        var deadline = listener.deadlines.getFirst();
         assertTrue(deadline.after(Date.from(before)));
     }
 
@@ -140,7 +140,7 @@ public class ShutdownManagerTest {
 
         manager.onShutdown();
 
-        assertEquals(listener1.deadlines.get(0), listener2.deadlines.get(0));
+        assertEquals(listener1.deadlines.getFirst(), listener2.deadlines.getFirst());
     }
 
     @Test

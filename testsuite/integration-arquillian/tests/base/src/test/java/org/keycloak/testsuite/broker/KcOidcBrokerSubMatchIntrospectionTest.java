@@ -43,7 +43,7 @@ public class KcOidcBrokerSubMatchIntrospectionTest extends AbstractBrokerTest {
 
                 mappers.add(hardcodedClaim);
 
-                clients.get(0).setProtocolMappers(mappers);
+                clients.getFirst().setProtocolMappers(mappers);
 
                 return clients;
             }

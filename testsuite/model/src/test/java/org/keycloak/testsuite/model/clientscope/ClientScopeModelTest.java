@@ -90,8 +90,8 @@ public class ClientScopeModelTest extends KeycloakModelTest {
             List<String> actualClientScopes = session.clientScopes().getClientScopesStream(realm).map(ClientScopeModel::getId).collect(Collectors.toList());
             assertThat(actualClientScopes, containsInAnyOrder(clientScopes.toArray()));
 
-            ClientScopeModel clientScopeById = session.clientScopes().getClientScopeById(realm, clientScopes.get(0));
-            assertThat(clientScopeById.getId(), is(clientScopes.get(0)));
+            ClientScopeModel clientScopeById = session.clientScopes().getClientScopeById(realm, clientScopes.getFirst());
+            assertThat(clientScopeById.getId(), is(clientScopes.getFirst()));
 
             session.clientScopes().removeClientScopes(realm);
 

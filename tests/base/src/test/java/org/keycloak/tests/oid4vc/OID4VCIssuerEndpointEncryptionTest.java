@@ -84,7 +84,7 @@ public class OID4VCIssuerEndpointEncryptionTest extends OID4VCIssuerEndpointTest
 
         CredentialResponse decryptedResponse = response.getCredentialResponse(responsePrivateKey);
         assertNotNull(decryptedResponse.getCredentials());
-        JsonWebToken jwt = TokenVerifier.create((String) decryptedResponse.getCredentials().get(0).getCredential(), JsonWebToken.class).getToken();
+        JsonWebToken jwt = TokenVerifier.create((String) decryptedResponse.getCredentials().getFirst().getCredential(), JsonWebToken.class).getToken();
         VerifiableCredential credential = JsonSerialization.mapper.convertValue(jwt.getOtherClaims().get("vc"), VerifiableCredential.class);
         assertTrue(credential.getCredentialSubject().getClaims().containsKey("scope-name"));
     }
@@ -251,7 +251,7 @@ public class OID4VCIssuerEndpointEncryptionTest extends OID4VCIssuerEndpointTest
         List<OID4VCAuthorizationDetail> authDetailsResponse = tokenResponse.getOID4VCAuthorizationDetails();
         assertNotNull(authDetailsResponse);
         assertFalse(authDetailsResponse.isEmpty());
-        String credentialIdentifier = authDetailsResponse.get(0).getCredentialIdentifiers().get(0);
+        String credentialIdentifier = authDetailsResponse.getFirst().getCredentialIdentifiers().getFirst();
         assertNotNull(credentialIdentifier);
         String cNonce = getCNonce();
         return new FlowData(token, credentialIdentifier, issuer.getCredentialIssuer(), cNonce, issuer);

@@ -64,7 +64,7 @@ public class RealmSpecificAdminClientTest {
         List<ClientRepresentation> clients = realmResource.clients().findByClientId("myclient");
         Assertions.assertEquals(1, clients.size());
 
-        ClientRepresentation client = clients.get(0);
+        ClientRepresentation client = clients.getFirst();
         Assertions.assertTrue(client.isEnabled());
         Assertions.assertTrue(client.isDirectAccessGrantsEnabled());
         Assertions.assertEquals("mysecret", client.getSecret());
@@ -72,7 +72,7 @@ public class RealmSpecificAdminClientTest {
         List<UserRepresentation> users = realm.admin().users().search("myadmin");
         Assertions.assertEquals(1, users.size());
 
-        UserRepresentation user = users.get(0);
+        UserRepresentation user = users.getFirst();
         Assertions.assertTrue(user.isEnabled());
         Assertions.assertEquals("My", user.getFirstName());
         Assertions.assertEquals("Admin", user.getLastName());

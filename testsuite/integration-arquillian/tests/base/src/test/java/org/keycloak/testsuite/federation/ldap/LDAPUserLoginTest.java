@@ -177,7 +177,7 @@ public class LDAPUserLoginTest extends AbstractLDAPTest {
 
             List<UserRepresentation> knownUsers = getAdminClient().realm(TEST_REALM_NAME).users().search(DEFAULT_TEST_USERS.get("VALID_USER_NAME"));
             Assertions.assertTrue(!knownUsers.isEmpty());
-            final String userId = knownUsers.get(0).getId();
+            final String userId = knownUsers.getFirst().getId();
             EventAssertion.assertError(events.poll()).type(EventType.LOGIN_ERROR).userId(userId).error(Errors.INVALID_USER_CREDENTIALS);
 
         }

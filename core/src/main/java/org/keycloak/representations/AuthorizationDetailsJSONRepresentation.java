@@ -151,7 +151,7 @@ public class AuthorizationDetailsJSONRepresentation implements Serializable {
             if (accessList.isEmpty()) {
                 throw new RuntimeException("A RAR Scope representation should never have an empty access property");
             }
-            return accessList.get(0);
+            return accessList.getFirst();
         }
         return null;
     }

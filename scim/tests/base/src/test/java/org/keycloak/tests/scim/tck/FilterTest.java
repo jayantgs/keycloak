@@ -93,7 +93,7 @@ public class FilterTest extends AbstractScimTest {
         ListResponse<Group> groupResponse = client.groups().getAll(groupFilter);
         assertThat(groupResponse, is(not(nullValue())));
         assertThat(groupResponse.getTotalResults(), is(1));
-        assertThat(groupResponse.getResources().get(0).getDisplayName(), is(groupA.getDisplayName()));
+        assertThat(groupResponse.getResources().getFirst().getDisplayName(), is(groupA.getDisplayName()));
     }
 
     @Test
@@ -235,12 +235,12 @@ public class FilterTest extends AbstractScimTest {
         String filter = ResourceFilter.filter().eq("active", "true").build();
         ListResponse<User> response = client.users().getAll(filter);
         assertSingleResult(response, bob.getUserName());
-        assertThat(response.getResources().get(0).getActive(), is(true));
+        assertThat(response.getResources().getFirst().getActive(), is(true));
 
         filter = ResourceFilter.filter().eq("active", "false").build();
         response = client.users().getAll(filter);
         assertSingleResult(response, alice.getUserName());
-        assertThat(response.getResources().get(0).getActive(), is(false));
+        assertThat(response.getResources().getFirst().getActive(), is(false));
     }
 
     @Test
@@ -484,7 +484,7 @@ public class FilterTest extends AbstractScimTest {
         filter = ResourceFilter.filter().eq("userName", userName).or().pr("unkonwn").build();
         response = client.users().getAll(filter);
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getUserName(), is(userName));
+        assertThat(response.getResources().getFirst().getUserName(), is(userName));
 
         // using 'not' with an unknown attribute should not match any users since the condition inside 'not' cannot be satisfied
         filter = ResourceFilter.filter().not().pr("unkonwn").build();
@@ -625,7 +625,7 @@ public class FilterTest extends AbstractScimTest {
         ListResponse<User> response = client.users().getAll(filter);
         assertThat(response, is(not(nullValue())));
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getUserName(), is(user2.getUserName()));
+        assertThat(response.getResources().getFirst().getUserName(), is(user2.getUserName()));
 
         // search by cost center using starts-with filter
         filter = ResourceFilter.filter().sw(ENTERPRISE_USER_SCHEMA + ":costCenter", "AMER").build();
@@ -652,7 +652,7 @@ public class FilterTest extends AbstractScimTest {
         filter = ResourceFilter.filter().eq(ENTERPRISE_USER_SCHEMA + ":manager", "Bruce Wayne").build();
         response = client.users().getAll(filter);
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getUserName(), is(user1.getUserName()));
+        assertThat(response.getResources().getFirst().getUserName(), is(user1.getUserName()));
     }
 
     private void assertNoResults(ListResponse<User> response) {
@@ -663,7 +663,7 @@ public class FilterTest extends AbstractScimTest {
     private void assertSingleResult(ListResponse<User> response, String expectedUsername) {
         assertThat(response, is(not(nullValue())));
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getUserName(), is(expectedUsername));
+        assertThat(response.getResources().getFirst().getUserName(), is(expectedUsername));
 
     }
 
@@ -737,7 +737,7 @@ public class FilterTest extends AbstractScimTest {
 
         assertThat(response, is(not(nullValue())));
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getUserName(), is(userName));
+        assertThat(response.getResources().getFirst().getUserName(), is(userName));
 
         // filter by meta.lastModified lt <after> — should include the user
         filter = ResourceFilter.filter()
@@ -749,7 +749,7 @@ public class FilterTest extends AbstractScimTest {
 
         assertThat(response, is(not(nullValue())));
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getUserName(), is(userName));
+        assertThat(response.getResources().getFirst().getUserName(), is(userName));
 
         // filter by meta.created gt <after> — should NOT include the user
         filter = ResourceFilter.filter()
@@ -785,7 +785,7 @@ public class FilterTest extends AbstractScimTest {
 
         assertThat(response, is(not(nullValue())));
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getDisplayName(), is(displayName));
+        assertThat(response.getResources().getFirst().getDisplayName(), is(displayName));
 
         // filter by meta.lastModified lt <after> — should include the group
         filter = ResourceFilter.filter()
@@ -797,7 +797,7 @@ public class FilterTest extends AbstractScimTest {
 
         assertThat(response, is(not(nullValue())));
         assertThat(response.getTotalResults(), is(1));
-        assertThat(response.getResources().get(0).getDisplayName(), is(displayName));
+        assertThat(response.getResources().getFirst().getDisplayName(), is(displayName));
 
         // filter by meta.created gt <after> — should NOT include the group
         filter = ResourceFilter.filter()

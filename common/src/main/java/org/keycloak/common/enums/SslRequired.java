@@ -36,19 +36,12 @@ public enum SslRequired {
     }
 
     public boolean isRequired(String host) {
-        switch (this) {
-            case ALL:
-                return true;
-            case NONE:
-                return false;
-            case EXTERNAL:
-                // NOTE: this is sometimes using hostnames here, which require DNS resolution
-                // It assumes that the resolution will be the same on the client side
-                // - this will go away once EXTERNAL is no longer supported
-                return !isLocal(host);
-            default:
-                return true;
-        }
+        return switch (this) {
+            case ALL -> true;
+            case NONE -> false;
+            case EXTERNAL -> !isLocal(host);
+            default -> true;
+        };
     }
 
     private boolean isLocal(String host) {

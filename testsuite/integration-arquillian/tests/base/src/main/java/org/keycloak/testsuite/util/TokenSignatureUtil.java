@@ -127,16 +127,12 @@ public class TokenSignatureUtil {
     }
 
     public static String convertAlgorithmToECDomainParamNistRep(String algorithm) {
-        switch(algorithm) {
-            case Algorithm.ES256 :
-                return "P-256";
-            case Algorithm.ES384 :
-                return "P-384";
-            case Algorithm.ES512 :
-                return "P-521";
-            default :
-                return null;
-        }
+        return switch(algorithm) {
+            case Algorithm.ES256  -> "P-256";
+            case Algorithm.ES384  -> "P-384";
+            case Algorithm.ES512  -> "P-521";
+            default  -> null;
+        };
     }
 
     private static void registerKeyProvider(String realm, String providerSpecificKey, String providerSpecificValue, String providerId, Keycloak adminClient, TestContext testContext) {

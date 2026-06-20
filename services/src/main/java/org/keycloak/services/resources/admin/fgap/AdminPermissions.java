@@ -64,23 +64,21 @@ public class AdminPermissions {
     public static void registerListener(ProviderEventManager manager) {
         if (Profile.isFeatureEnabled(Profile.Feature.ADMIN_FINE_GRAINED_AUTHZ)) {
             manager.register(event -> {
-                if (event instanceof RoleContainerModel.RoleRemovedEvent) {
-                    RoleContainerModel.RoleRemovedEvent cast = (RoleContainerModel.RoleRemovedEvent) event;
-                    RoleModel role = cast.getRole();
-                    RealmModel realm;
-                    if (role.getContainer() instanceof ClientModel) {
-                        realm = ((ClientModel) role.getContainer()).getRealm();
+                switch (event) {
+                    case RoleContainerModel.RoleRemovedEvent cast -> {
+                        RoleModel role = cast.getRole();
+                        RealmModel realm;
+                        if (role.getContainer() instanceof ClientModel) {
+                            realm = ((ClientModel) role.getContainer()).getRealm();
 
-                    } else {
-                        realm = (RealmModel) role.getContainer();
+                        } else {
+                            realm = (RealmModel) role.getContainer();
+                        }
+                        management(cast.getKeycloakSession(), realm).roles().setPermissionsEnabled(role, false);
                     }
-                    management(cast.getKeycloakSession(), realm).roles().setPermissionsEnabled(role, false);
-                } else if (event instanceof ClientModel.ClientRemovedEvent) {
-                    ClientModel.ClientRemovedEvent cast = (ClientModel.ClientRemovedEvent) event;
-                    management(cast.getKeycloakSession(), cast.getClient().getRealm()).clients().setPermissionsEnabled(cast.getClient(), false);
-                } else if (event instanceof GroupModel.GroupRemovedEvent) {
-                    GroupModel.GroupRemovedEvent cast = (GroupModel.GroupRemovedEvent) event;
-                    management(cast.getKeycloakSession(), cast.getRealm()).groups().setPermissionsEnabled(cast.getGroup(), false);
+                    case ClientModel.ClientRemovedEvent cast -> management(cast.getKeycloakSession(), cast.getClient().getRealm()).clients().setPermissionsEnabled(cast.getClient(), false);
+                    case GroupModel.GroupRemovedEvent cast -> management(cast.getKeycloakSession(), cast.getRealm()).groups().setPermissionsEnabled(cast.getGroup(), false);
+                    case null, default -> {}
                 }
             });
         }

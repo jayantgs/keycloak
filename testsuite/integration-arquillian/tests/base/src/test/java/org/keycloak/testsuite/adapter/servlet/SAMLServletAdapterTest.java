@@ -1869,9 +1869,9 @@ public class SAMLServletAdapterTest extends AbstractSAMLServletAdapterTest {
         checkLoggedOut(employeeRoleMappingPage, testRealmSAMLPostLoginPage);
 
         // assign the supervisor role to user bburke - it should be mapped to coordinator next time he logs in.
-        UserRepresentation bburke = adminClient.realm(DEMO).users().search("bburke", 0, 1).get(0);
+        UserRepresentation bburke = adminClient.realm(DEMO).users().search("bburke", 0, 1).getFirst();
         ClientRepresentation clientRepresentation = adminClient.realm(DEMO)
-                .clients().findByClientId("http://localhost:8280/employee-role-mapping/").get(0);
+                .clients().findByClientId("http://localhost:8280/employee-role-mapping/").getFirst();
         RoleRepresentation role = adminClient.realm(DEMO).clients().get(clientRepresentation.getId())
                 .roles().get("supervisor").toRepresentation();
 
@@ -2048,7 +2048,7 @@ public class SAMLServletAdapterTest extends AbstractSAMLServletAdapterTest {
         Assertions.assertEquals(1, users.size());
 
         // impersonate and get all returned cookies
-        List<Cookie> cookies = impersonate("admindemo", "password", users.get(0).getId());
+        List<Cookie> cookies = impersonate("admindemo", "password", users.getFirst().getId());
         Assertions.assertNotNull(cookies);
 
         // go to the authenticate page and add all the returned cookies by the impersonation

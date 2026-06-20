@@ -21,7 +21,6 @@ import java.io.Closeable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import org.keycloak.common.enums.SslRequired;
 import org.keycloak.exportimport.ExportImportConfig;
@@ -143,7 +142,7 @@ public class ExportModelTest extends KeycloakModelTest {
     public TestName name = new TestName();
 
     private Path prepareTestFolder() throws IOException {
-        Path singleFileExportFolder = Paths.get("target", "test", this.getClass().getName(), name.getMethodName());
+        Path singleFileExportFolder = Path.of("target", "test", this.getClass().getName(), name.getMethodName());
         if (singleFileExportFolder.toFile().exists()) {
             FileUtils.deleteDirectory(singleFileExportFolder.toFile());
         }

@@ -86,7 +86,7 @@ public class OrganizationMemberWithLdapTest extends AbstractOrganizationTest {
 
         OrganizationResource organization = managedRealm.admin().organizations().get(createOrganization().getId());
         OrganizationRepresentation orgRepresentation = organization.toRepresentation();
-        UserRepresentation ldapUser = managedRealm.admin().users().searchByUsername("johnkeycloak", true).get(0);
+        UserRepresentation ldapUser = managedRealm.admin().users().searchByUsername("johnkeycloak", true).getFirst();
 
         // make the LDAP user join the organization and check it was successful.
         try (Response response = organization.members().addMember(ldapUser.getId())) {
@@ -95,7 +95,7 @@ public class OrganizationMemberWithLdapTest extends AbstractOrganizationTest {
         List<OrganizationRepresentation> orgMemberships = organization.members().member(ldapUser.getId()).getOrganizations(true);
         assertThat(orgMemberships, notNullValue());
         assertThat(orgMemberships, hasSize(1));
-        assertThat(orgMemberships.get(0).getId(), equalTo(orgRepresentation.getId()));
+        assertThat(orgMemberships.getFirst().getId(), equalTo(orgRepresentation.getId()));
 
         // check that the org group was NOT pushed to LDAP as a result of joining the org.
         AtomicReference<String> orgId = new AtomicReference<>(orgRepresentation.getId());
